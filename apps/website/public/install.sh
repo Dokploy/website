@@ -699,8 +699,8 @@ install_dokploy() {
         -p 80:80/tcp \
         -p 443:443/tcp \
         -p 443:443/udp \
-        traefik:v3.7.19; then
-        ok "traefik:v3.7.19"
+        traefik:v3.8.0; then
+        ok "traefik:v3.8.0"
     else
         warn "could not start dokploy-traefik, see the log"
     fi
@@ -719,7 +719,7 @@ install_dokploy() {
     #     --publish mode=host,published=443,target=443 \
     #     --publish mode=host,published=80,target=80 \
     #     --publish mode=host,published=443,target=443,protocol=udp \
-    #     traefik:v3.7.19
+    #     traefik:v3.8.0
 
     format_ip_for_url() {
         local ip="$1"
