@@ -14,7 +14,7 @@ To configure database backups, navigate to the `Backups` tab of your database. H
 - **Destination**: Specify where your backups will be stored. Buckets can be configured in the `/dashboard/settings/destinations` route.
 - **Database**: Enter the name of the database you want to backup.
 - **Schedule**: Define the schedule for your backups using cron syntax.
-- **Prefix Destination**: Choose a path under which backups will be stored in your bucket.
+- **Prefix Destination**: The path in your bucket where backups are stored. Each service gets its own folder inside it, so a prefix of `dokploy` stores them in `dokploy/<service>/`. Leave it as `/` to store them in a folder named after the service.
 - **Custom File Name** (optional): A name that is added before the automatically generated timestamp of each backup file.
 - **Keep the latest** (optional): Only keeps the latest N files of this backup. Other backups in the same prefix are not affected. If left empty, all backups are kept.
 - **Enabled**: Toggle whether backups are active. The default setting is enabled.
