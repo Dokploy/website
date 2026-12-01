@@ -15,8 +15,8 @@ To configure database backups, navigate to the `Backups` tab of your database. H
 - **Database**: Enter the name of the database you want to backup.
 - **Schedule**: Define the schedule for your backups using cron syntax.
 - **Prefix Destination**: Choose a path under which backups will be stored in your bucket.
-- **Custom File Name** (optional): A name that is prepended to the automatically generated timestamp of each backup file.
-- **Keep the latest** (optional): Only keeps the latest N backups in the destination. If left empty, all backups are kept.
+- **Custom File Name** (optional): A name that is added before the automatically generated timestamp of each backup file.
+- **Keep the latest** (optional): Only keeps the latest N files of this backup. Other backups in the same prefix are not affected. If left empty, all backups are kept.
 - **Enabled**: Toggle whether backups are active. The default setting is enabled.
 
 ## Backing Up Databases in Docker Compose
