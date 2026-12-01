@@ -41,6 +41,11 @@ If you choose the second option, we will proceed to configure the different serv
 1. dokploy server running (Manager).
 2. Have at least one extra server with the same architecture as the dokploy server.
 3. Have a Docker registry.
+4. Open these ports between all servers: `2377/tcp`, `7946/tcp` + `udp` and `4789/udp`. Without them, Traefik can't reach apps running on other nodes and returns a 502.
+
+<Callout type="warn">
+  Only allow these ports from your other cluster servers, never from the whole internet. Swarm traffic between nodes isn't encrypted by default, so if you can, connect the servers over a private network (your provider's private network/VPC, or a WireGuard/Tailscale mesh) and add nodes using their private IPs.
+</Callout>
 
 ## Configuring the Docker Registry
 

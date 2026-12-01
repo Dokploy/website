@@ -379,10 +379,41 @@ install_docker_latest() {
     curl -sSL https://get.docker.com | sh
 }
 
+# At boot Docker can try to start dokploy-traefik before swarm has created
+# dokploy-network. The start fails once and --restart always never retries it,
+# so every domain stays down. This unit starts it as soon as the network exists.
+install_traefik_boot_service() {
+    [ -d /run/systemd/system ] || return 2
+    cat > /etc/systemd/system/dokploy-traefik.service <<'EOF'
+[Unit]
+Description=Start dokploy-traefik once the swarm network exists
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'for i in $$(seq 1 90); do if docker network inspect dokploy-network >/dev/null 2>&1; then docker start dokploy-traefik >/dev/null 2>&1 && exit 0; fi; sleep 2; done; exit 1'
+
+[Install]
+WantedBy=multi-user.target
+EOF
+    run systemctl daemon-reload && run systemctl enable dokploy-traefik.service
+}
+
+traefik_boot_service_step() {
+    step "Enabling Traefik start at boot"
+    install_traefik_boot_service
+    case $? in
+        0) ok "dokploy-traefik.service" ;;
+        2) ok "skipped, systemd not found" ;;
+        *) warn "could not enable dokploy-traefik.service, see the log" ;;
+    esac
+}
+
 install_dokploy() {
     setup_log install
     print_header "installer"
-    STEP_TOTAL=9
+    STEP_TOTAL=10
 
     step "Resolving Dokploy version"
     resolve_version
@@ -679,11 +710,13 @@ install_dokploy() {
         -p 80:80/tcp \
         -p 443:443/tcp \
         -p 443:443/udp \
-        traefik:v3.7.19; then
-        ok "traefik:v3.7.19"
+        traefik:v3.8.0; then
+        ok "traefik:v3.8.0"
     else
         warn "could not start dokploy-traefik, see the log"
     fi
+
+    traefik_boot_service_step
 
 
     # Optional: Use docker service create instead of docker run
@@ -697,7 +730,7 @@ install_dokploy() {
     #     --publish mode=host,published=443,target=443 \
     #     --publish mode=host,published=80,target=80 \
     #     --publish mode=host,published=443,target=443,protocol=udp \
-    #     traefik:v3.7.19
+    #     traefik:v3.8.0
 
     format_ip_for_url() {
         local ip="$1"
@@ -765,7 +798,7 @@ install_dokploy() {
 update_dokploy() {
     setup_log update
     print_header "updater"
-    STEP_TOTAL=3
+    STEP_TOTAL=4
 
     step "Resolving Dokploy version"
     resolve_version
@@ -786,6 +819,8 @@ update_dokploy() {
     else
         warn "update failed, see the log"
     fi
+
+    traefik_boot_service_step
 
 
     if [ "$PRETTY" = 1 ]; then
