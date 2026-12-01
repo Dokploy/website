@@ -622,6 +622,9 @@ install_dokploy() {
     [ "$PRETTY" = 1 ] || echo "Generated secure database credentials and auth secret (stored in Docker Secrets)"
     ok "stored as Docker secrets"
 
+    existing_db=0
+    docker volume inspect dokploy-postgres >/dev/null 2>&1 && existing_db=1
+
     step "Starting PostgreSQL"
     if run docker service create \
     --name dokploy-postgres \
@@ -634,6 +637,14 @@ install_dokploy() {
     --mount type=volume,source=dokploy-postgres,target=/var/lib/postgresql/data \
     $endpoint_mode \
     postgres:16; then
+        if [ "$existing_db" = 1 ]; then
+            i=0
+            until docker exec "$(docker ps -q -f name=dokploy-postgres)" pg_isready -q -U dokploy >/dev/null 2>&1 || [ "$i" -ge 30 ]; do
+                i=$((i + 1))
+                sleep 2
+            done
+            run docker exec "$(docker ps -q -f name=dokploy-postgres)" sh -c 'psql -U dokploy -d dokploy -c "ALTER USER dokploy WITH PASSWORD '\''$(cat /run/secrets/postgres_password)'\''"'
+        fi
         ok "postgres:16"
     else
         warn "could not create the dokploy-postgres service, see the log"
