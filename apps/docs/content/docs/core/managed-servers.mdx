@@ -1,0 +1,68 @@
+---
+title: Managed Servers
+description: "Let Dokploy Cloud create and run the server for your apps, with no setup."
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+A managed server is a server that Dokploy Cloud creates and sets up for you. You pick a size and a region, and in about a minute it is ready to deploy. There is nothing to install or connect.
+
+Managed servers are billed on their own, per server. You don't need a Hobby or Startup plan to use them, and every size includes all standard features with unlimited users.
+
+## Sizes
+
+| Size | CPU | RAM | Disk | Transfer per month | Price |
+|------|-----|-----|------|--------------------|-------|
+| **Hobby** | 1 vCPU | 2 GB | 50 GB | 2 TB | $19.99/month |
+| **Starter** | 2 vCPU | 4 GB | 80 GB | 4 TB | $39.99/month |
+| **Pro** | 4 vCPU | 8 GB | 160 GB | 5 TB | $79.99/month |
+| **Business** | 8 vCPU | 16 GB | 320 GB | 6 TB | $159.99/month |
+
+Managed servers are billed monthly.
+
+## Regions
+
+You can create a server in North America (New York, San Francisco, Atlanta, Toronto), Europe (Frankfurt, Amsterdam, London) and Asia-Pacific (Singapore, Bangalore, Sydney). Dokploy preselects the region closest to you. Some sizes are not available in every region.
+
+## Creating a server
+
+You can create a managed server in two places:
+
+- **During onboarding**: choose **Dokploy Cloud**, pick a size and a region, and pay.
+- **Any time later**: go to **Settings → Cloud Servers**.
+
+After the payment, Dokploy creates the server and installs everything it needs. The onboarding shows the progress and moves on by itself when the server is ready.
+
+## Transfer
+
+Each size includes an amount of outbound transfer per month. Dokploy emails you when a server reaches 80% and 100% of it. Transfer above the included amount is billed at **$0.03 per GB** on the next invoice.
+
+## Changing the size
+
+You can move a server to a bigger size from **Settings → Cloud Servers**. The price difference is prorated for the rest of the billing period.
+
+## Firewall
+
+Each managed server has an optional firewall that you can turn on and configure from **Settings → Cloud Servers**. Servers of the same organization share a private network.
+
+## Payments
+
+If the payment method is missing or expires before the renewal date, Dokploy emails you 7, 3 and 1 day before the renewal.
+
+If a renewal payment fails:
+
+1. The server keeps running, and Dokploy emails you with the date it will be deleted.
+2. One day later, you get a final notice.
+3. **Two days after the failed payment**, the server and all its data are deleted.
+
+Updating the payment method in **Settings → Billing** before that date keeps the server.
+
+<Callout type="warn">
+  Deleting a managed server deletes all its data. Set up [backups](/docs/core/backups) for your databases and volumes if you need to keep them.
+</Callout>
+
+## Deleting a server
+
+Delete a server from **Settings → Cloud Servers**. A server that still has services must be emptied first: delete its services or move them to another server.
+
+The unused part of the current billing period is added to your account as credit for future invoices.

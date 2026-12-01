@@ -1,11 +1,20 @@
 ---
 title: Dokploy Cloud
-description: "Deploy your apps to multiple servers remotely without worrying about the underlying infrastructure."
+description: "Use Dokploy without installing it: we host the dashboard, and your apps run on a server we create for you or on your own."
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Dokploy Cloud is the managed version of Dokploy. Instead of installing and maintaining Dokploy on your own server, the **control plane** (UI, database, and management layer) is hosted by us — you just connect your own servers and deploy.
+Dokploy Cloud is the managed version of Dokploy. Instead of installing and maintaining Dokploy on your own server, the **control plane** (UI, database, and management layer) is hosted by us. Your apps run on servers that you get in one of two ways:
+
+| | **Dokploy Cloud** (server included) | **Dokploy Connect** (your server) |
+|---|---|---|
+| **Server** | We create it for you in about a minute | You bring one from any provider |
+| **Setup** | Nothing to do | Run one command on your server |
+| **Price** | From $19.99/month, server included | From $4.50/month per server, plus your provider's bill |
+| **Billing** | Monthly | Monthly or yearly (20% off) |
+
+You can mix both: add [managed servers](/docs/core/managed-servers) and your own servers in the same organization.
 
 ## How it works
 
@@ -51,17 +60,29 @@ Your code and data **never leave your servers**. Dokploy Cloud only manages the 
 ## Getting started
 
 1. Register on [Dokploy Cloud](https://app.dokploy.com).
-2. Add a server by providing the SSH connection details (IP, port, SSH key).
-3. Dokploy Cloud will set up the server automatically (Docker, Traefik, monitoring agent).
-4. Start deploying your applications, databases, and compose stacks.
+2. Choose where your apps run:
+   - **Dokploy Cloud**: pick a server size and a region. The server is ready in about a minute.
+   - **Dokploy Connect**: pick a plan (Hobby or Startup), then run the connect command on your server. Dokploy installs Docker, Traefik and the monitoring agent for you.
+3. Start deploying your applications, databases, and compose stacks.
+
+There is no free trial: you pay when you pick a plan or create a server, and you can cancel any time.
 
 <Callout type="info">
-You can connect servers from **any provider** — they just need to be reachable via SSH. You can even mix providers (e.g., Hetzner for production, DigitalOcean for staging).
+With Dokploy Connect you can use servers from **any provider**, as long as they are reachable via SSH. You can even mix providers (e.g., Hetzner for production, DigitalOcean for staging).
 </Callout>
 
 ## Pricing
 
-Dokploy Cloud offers several plans:
+**Dokploy Cloud, server included.** Every size includes all standard features with unlimited users. See [Managed servers](/docs/core/managed-servers) for details.
+
+| Size | CPU | RAM | Disk | Transfer | Price |
+|------|-----|-----|------|----------|-------|
+| **Hobby** | 1 vCPU | 2 GB | 50 GB | 2 TB | $19.99/month |
+| **Starter** | 2 vCPU | 4 GB | 80 GB | 4 TB | $39.99/month |
+| **Pro** | 4 vCPU | 8 GB | 160 GB | 5 TB | $79.99/month |
+| **Business** | 8 vCPU | 16 GB | 320 GB | 6 TB | $159.99/month |
+
+**Dokploy Connect, your server.**
 
 | Plan | Price | Servers included | Additional servers |
 |------|-------|------------------|--------------------|
@@ -70,9 +91,9 @@ Dokploy Cloud offers several plans:
 | **Enterprise** | Custom | Custom | Contact sales |
 | **Agency** | Custom | Custom | Contact partner team |
 
-All plans include **unlimited deployments, databases, and applications** per server. Annual billing saves 20%.
+All plans include **unlimited deployments, databases, and applications**. Yearly billing on Dokploy Connect saves 20%.
 
-See the [Pricing](https://dokploy.com/pricing) page for full plan details and feature limits.
+See the [Pricing](https://dokploy.com/pricing) page for full plan details.
 
 ## When to use Cloud vs Self-Hosted
 
