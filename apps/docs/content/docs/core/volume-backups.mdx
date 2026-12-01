@@ -89,7 +89,7 @@ Since N8N uses SQLite (stored in the `n8n_data` volume), we can't use Dokploy's 
 | **Destination** | Your S3 destination | Must be configured in your account |
 | **Service Name** | `n8n` | Auto-complete will suggest available services |
 | **Volume Name** | `n8n_data` | Auto-filled when service is selected |
-| **Backup Prefix** | Optional | Additional prefix for backup files |
+| **Backup Prefix** | Optional | Path in your bucket where backups are stored, each service gets its own folder inside it |
 | **Turn off Container** | Optional | See safety considerations below |
 | **Enabled** | ✓ | Enable the backup schedule |
 
