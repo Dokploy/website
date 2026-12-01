@@ -137,7 +137,7 @@ const pricingRows = [
 	{
 		label: "Entry price",
 		dokploy:
-			"$4.50/month per server (Hobby), with a 7-day free trial; self-hosting is free",
+			"Managed servers from $19.99/month, or $4.50/month per server you bring (Hobby); self-hosting is free",
 		render: "$0/month workspace + compute per service",
 	},
 	{

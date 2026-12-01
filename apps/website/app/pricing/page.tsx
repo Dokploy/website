@@ -2,9 +2,9 @@ import { Pricing } from "@/components/pricing";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-	title: "Dokploy Pricing—Simple, Affordable Pricing. For Your Team",
+	title: "Dokploy Pricing—Simple pricing, wherever your apps run",
 	description:
-		"Deploy and manage apps with Dokploy. Compare Dokploy's Hobby, Startup, and Enterprise plans to find the right fit for your team.",
+		"Compare Dokploy Cloud with the server included, Dokploy Connect for your own servers, and Enterprise for self-hosted teams.",
 };
 
 export default function PricingPage() {
