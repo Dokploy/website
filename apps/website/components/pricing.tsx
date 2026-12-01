@@ -29,21 +29,23 @@ const REGISTER_URL = `${CLOUD_APP_URL}/register`;
 
 type Tab = "cloud" | "connect" | "self";
 
-const TABS: { id: Tab; label: string; sub: string; recommended?: boolean }[] =
-	[
-		{
-			id: "cloud",
-			label: "Dokploy Cloud",
-			sub: "Fully managed, server included",
-			recommended: true,
-		},
-		{ id: "connect", label: "Dokploy Connect", sub: "Your server, our dashboard" },
-		{ id: "self", label: "Self-hosted", sub: "Your infrastructure" },
-	];
+const TABS: { id: Tab; label: string; sub: string; recommended?: boolean }[] = [
+	{
+		id: "cloud",
+		label: "Dokploy Cloud",
+		sub: "Fully managed, server included",
+		recommended: true,
+	},
+	{
+		id: "connect",
+		label: "Dokploy Connect",
+		sub: "Your server, our dashboard",
+	},
+	{ id: "self", label: "Self-hosted", sub: "Your infrastructure" },
+];
 
 const TAB_INTRO: Record<Tab, string> = {
-	cloud:
-		"We set up everything you need to deploy. Just pick a server size.",
+	cloud: "We set up everything you need to deploy. Just pick a server size.",
 	connect:
 		"We run the Dokploy dashboard for you. You connect servers from any provider, and they only run your apps.",
 	self: "Install Dokploy for free on your own infrastructure, or add Enterprise for SSO, audit logs, support and a contract.",
@@ -445,7 +447,9 @@ export function Pricing() {
 											{plan.who}
 										</span>
 										<span className="mt-3 text-3xl font-semibold tracking-tight text-white">
-											{formatPrice(isAnnual ? plan.monthly * 0.8 : plan.monthly)}
+											{formatPrice(
+												isAnnual ? plan.monthly * 0.8 : plan.monthly,
+											)}
 											<span className="text-sm font-normal text-muted-foreground">
 												{" "}
 												{plan.unit}
