@@ -92,6 +92,22 @@ With **Run replicas only on worker nodes** enabled, replicas run only on worker 
 
 We also recommend using a [build server](/docs/core/remote-servers/build-server), so builds don't use the CPU of the node that routes traffic.
 
+## Replica status
+
+When high availability is enabled, the card shows how many replicas are running and on which node each one runs. It refreshes every 10 seconds.
+
+The status is **Degraded** when:
+
+- **Fewer replicas are running than configured.** For example, while Swarm replaces a replica that stopped or starts the replicas of a node that went down.
+- **The replicas are stacked on fewer nodes than available.** This usually happens after a node goes down and comes back: Swarm moves its replicas to the other nodes, but doesn't move them back when the node returns.
+- **All replicas run on a single node because it's the only one available.** The application keeps responding, but if that node goes down, the application goes down too. Bring the other nodes back or add new ones.
+
+### Rebalance
+
+When the replicas are stacked while other nodes are available, the card shows a **Rebalance** button. It forces Swarm to recreate the replicas one at a time (the same as `docker service update --force`), so they are spread across the nodes again.
+
+Rebalance doesn't build or deploy a new version: it uses the same image and settings. Because replicas are replaced one at a time and only after the new one passes its health check, the application keeps responding during the rebalance.
+
 ## Set up a domain
 
 Nothing changes compared to a regular application. Create an `A` record that points the domain to the IP address of the manager node and add the domain in the **Domains** tab. Let's Encrypt certificates work as usual.
