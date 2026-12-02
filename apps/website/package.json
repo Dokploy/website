@@ -4,11 +4,11 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"dev": "next dev --port 3001",
-		"build": "next build --webpack",
+		"dev": "node scripts/generate-page-meta.mjs && next dev --port 3001",
+		"build": "node scripts/generate-page-meta.mjs && next build --webpack",
 		"start": "next start",
 		"lint": "next lint",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "node scripts/generate-page-meta.mjs && tsc --noEmit"
 	},
 	"browserslist": "defaults, not ie <= 11",
 	"dependencies": {
