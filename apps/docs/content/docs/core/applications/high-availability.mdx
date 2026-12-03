@@ -122,5 +122,6 @@ These are the results we measured on a cluster of 1 manager and 2 workers, with 
 | Docker stopped on a worker node | 0 of 1032 |
 | Network of a worker node cut suddenly | 1 of 1160 (one request timed out at the moment of the cut) |
 | Deploy of a broken image, with a health check | 0 of 1632, rolled back automatically and marked as failed |
+| Rebalance of 2 replicas stacked on one node | 0 of 1806 |
 
 A node that loses its network suddenly is detected by Swarm after a few seconds. Requests already sent to a replica on that node in that moment can fail.
