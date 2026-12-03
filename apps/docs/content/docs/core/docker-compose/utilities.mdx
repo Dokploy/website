@@ -11,7 +11,7 @@ All open source templates come with this feature enabled by default.
 
 This feature allows you to deploy your application in a separate network, isolated from other applications. This isolation is particularly useful when you need to deploy multiple instances of the same application.
 
-For example, if you want to deploy two WordPress instances, you would typically encounter service naming conflicts since they share the same network (dokploy-network). Docker doesn't allow services with identical names in the same network. Consider this typical WordPress service:
+For example, if you want to deploy two WordPress instances, both have a service called `wordpress`. Docker allows services with the same name on the shared `dokploy-network`, but it answers that name with any of the matching containers, so a request to `wordpress` (or `db`, `api`, etc.) from one app can reach the other app. Consider this typical WordPress service:
 
 ```yaml
 services:
