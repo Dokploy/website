@@ -16,7 +16,7 @@ It's available for **applications** deployed on a cluster with 2 or more nodes. 
 | A container crashes or stops responding | Swarm removes it from traffic and starts a new one. The other replicas keep responding. |
 | A worker node goes down | The replicas on that node are started again on the other nodes. The other replicas keep responding while that happens. |
 | A deploy with a broken image or a failing health check | Swarm rolls back to the previous version on its own and the deployment is marked as failed. |
-| The manager node goes down | **Not covered.** Traefik runs on the manager, so traffic stops until the manager is back. |
+| The manager node goes down | **Not covered.** Traefik runs on the manager, so traffic stops until the manager is back. To cover it, see [High Availability with a Load Balancer](/docs/core/applications/high-availability-load-balancer). |
 
 <Callout type="warn">
   High availability covers the application only. If the application depends on a database that runs on a single node and that node goes down, the application keeps responding but its requests to the database fail.
