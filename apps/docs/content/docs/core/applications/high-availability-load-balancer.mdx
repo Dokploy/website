@@ -63,8 +63,7 @@ This example uses a DigitalOcean Load Balancer. The settings are the same for ot
 1. Create a load balancer in the same region as your nodes.
 2. Add **all the nodes** of the cluster as targets, including the manager.
 3. Add a forwarding rule from `HTTP` port `80` to `HTTP` port `8080` on the nodes.
-4. For HTTPS, add a rule from `HTTPS` port `443` to `HTTP` port `8080` and select a certificate. DigitalOcean can issue a Let's Encrypt certificate if the domain's DNS is managed by DigitalOcean; otherwise, upload your own certificate.
-5. Configure the health check:
+4. Configure the health check:
 
 | Setting | Value |
 | --- | --- |
