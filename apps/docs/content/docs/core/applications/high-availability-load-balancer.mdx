@@ -84,22 +84,6 @@ This example uses a DigitalOcean Load Balancer. The settings are the same for ot
 
 Create an `A` record that points your domain to the IP address of the load balancer.
 
-### 4. Restrict the port (recommended)
-
-The published port is open to the internet on every node, so anyone could reach the application without going through the load balancer. Allow it only from the load balancer.
-
-Most cloud load balancers, like DigitalOcean's, reach the nodes through the private network (VPC). In that case, drop the port when it arrives through the public interface. Run this on **every node**, replacing `eth0` with the public interface of the node and `8080` with your port:
-
-```bash
-iptables -I DOCKER-USER -i eth0 -p tcp -m conntrack --ctorigdstport 8080 -j DROP
-```
-
-Check that `http://<node-ip>:8080` no longer responds from outside, and that the load balancer still does.
-
-<Callout type="warn">
-  `ufw` rules don't apply to ports published by Docker, because Docker adds its own `iptables` rules before them. Use the `DOCKER-USER` chain as above, or the firewall of your cloud provider. Rules added with `iptables` are lost when the server restarts: save them with a tool like `iptables-persistent`.
-</Callout>
-
 ## Use 3 manager nodes
 
 With a single manager, the application keeps responding while the manager is down, but Swarm can't replace lost replicas and you can't deploy until it's back.
