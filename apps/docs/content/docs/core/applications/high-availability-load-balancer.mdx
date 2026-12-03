@@ -77,7 +77,7 @@ This example uses a DigitalOcean Load Balancer. The settings are the same for ot
 | Healthy threshold | `5` |
 
 <Callout type="info">
-  Set the healthy threshold to `5`. With a lower value, the load balancer can send traffic to a node that just came back before the routing mesh on that node is ready, and some requests fail. In our tests, the manager coming back caused 19 failed requests with a threshold of `2` and none with `5`.
+  Set the healthy threshold to `5`. With a lower value, the load balancer can send traffic to a node that just came back before the routing mesh on that node is ready, and some requests fail.
 </Callout>
 
 ### 3. Point your domain to the load balancer
@@ -132,21 +132,4 @@ If your nodes are on different providers or the provider has no load balancer, u
 
 ## What to expect when something fails
 
-These are the results we measured on a cluster of 1 manager and 2 workers with a DigitalOcean Load Balancer, an application with 2 replicas, and HTTP traffic of 8 concurrent requests during each test. Nodes were powered off without warning.
-
-| Test | Failed requests |
-| --- | --- |
-| No failure | 0 of 312 |
-| A worker node with a replica is powered off | 24 of 1777, and 38 of 1774 in a second run. All within 10 to 15 seconds after the node went down. |
-| The manager node, with a replica, is powered off | 34 of 2693, within 17 seconds after the node went down. |
-| The manager stays down for 60 more seconds | 0 of 936 |
-| The manager comes back, healthy threshold `2` | 19 of 1734, within 6 seconds |
-| The manager comes back, healthy threshold `5` | 0 of 5185 |
-| A worker comes back, healthy threshold `5` | 0 of 4124 |
-| Port restricted to the load balancer with `DOCKER-USER` | 0 of 1380 |
-| 3 managers: the leader is powered off | 72 of 4902, within 15 seconds while a new leader was elected |
-| 3 managers: rolling update while the old leader is down | 0 failed, the update completed |
-
-For comparison, when the manager was powered off, the same application routed through Traefik stopped responding until the manager was back.
-
-Requests fail for a few seconds after a node goes down suddenly because the load balancer and Swarm need some time to detect it. After that, the remaining replicas serve every request.
+When a node goes down suddenly, the load balancer and Swarm need a few seconds to detect it. During that time some requests can fail. After that, the remaining replicas serve every request, even while the manager is down.
