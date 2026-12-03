@@ -11,7 +11,7 @@ Scheduled backups are available for **Postgres**, **MySQL**, **MariaDB**, **Mong
 
 To configure database backups, navigate to the `Backups` tab of your database. Here's what you'll need to set up:
 
-- **Destination**: Specify where your backups will be stored. Buckets can be configured in the `/dashboard/settings/destinations` route.
+- **Destination**: Specify where your backups will be stored. Buckets can be configured in the `/dashboard/settings/destinations` route. Destinations with [encryption](/docs/core/actions#encryption) enabled show an `Encrypted` badge, and their backups are encrypted before upload.
 - **Database**: Enter the name of the database you want to backup.
 - **Schedule**: Define the schedule for your backups using cron syntax.
 - **Prefix Destination**: The path in your bucket where backups are stored. Each service gets its own folder inside it, so a prefix of `dokploy` stores them in `dokploy/<service>/`. Leave it as `/` to store them in a folder named after the service.
