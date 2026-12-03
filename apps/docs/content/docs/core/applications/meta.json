@@ -7,7 +7,6 @@
 		"rollbacks",
 		"zero-downtime",
 		"high-availability",
-		"high-availability-load-balancer",
 		"going-production"
 	]
 }
