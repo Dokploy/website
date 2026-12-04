@@ -4,18 +4,17 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"dev": "next dev --port 3001",
-		"build": "next build --webpack",
+		"dev": "node scripts/generate-page-meta.mjs && next dev --port 3001",
+		"build": "node scripts/generate-page-meta.mjs && next build --webpack",
 		"start": "next start",
 		"lint": "next lint",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "node scripts/generate-page-meta.mjs && tsc --noEmit"
 	},
 	"browserslist": "defaults, not ie <= 11",
 	"dependencies": {
 		"@headlessui/react": "^2.2.0",
 		"@headlessui/tailwindcss": "^0.2.0",
 		"@next/third-parties": "16.0.7",
-		"@openpanel/nextjs": "^1.5.1",
 		"@prettier/plugin-xml": "^3.4.1",
 		"@radix-ui/react-accordion": "^1.2.1",
 		"@radix-ui/react-avatar": "^1.1.1",

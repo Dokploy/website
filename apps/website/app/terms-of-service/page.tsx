@@ -11,7 +11,7 @@ export default function TermsOfServicePage() {
 		<div className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-4 py-12">
 			<h1 className="mb-6 text-center text-3xl font-bold">Terms of Service</h1>
 			<p className="text-center text-sm text-muted-foreground">
-				Dokploy.com · Last Updated: January 2026
+				Dokploy.com · Last Updated: November 2026
 			</p>
 
 			<section className="flex flex-col gap-2">
@@ -325,6 +325,33 @@ export default function TermsOfServicePage() {
 					law. Service Credits under Section 7.3 of these Terms are
 					Customer&apos;s sole and exclusive remedy for any failure to meet
 					uptime commitments and are not cash refunds.
+				</p>
+				<h3 className="text-xl font-medium">6.6 Cloud Servers</h3>
+				<p>
+					Cloud Servers are virtual servers that we provision and bill for you
+					as part of the Cloud Services. Each Cloud Server is a separate monthly
+					subscription, charged in advance, in addition to any other
+					subscription plan. You are responsible for backing up the data stored
+					on your Cloud Servers.
+				</p>
+				<p>
+					Each Cloud Server plan includes a monthly data transfer allowance.
+					Outbound data transfer above the included amount is billed at $0.03
+					per GB on your next invoice.
+				</p>
+				<p>
+					If a renewal payment for a Cloud Server fails, the Cloud Server is
+					powered off. If the payment is not completed within two [2] days, the
+					Cloud Server and all data stored on it are permanently deleted and
+					cannot be recovered.
+				</p>
+				<p>
+					You may delete a Cloud Server at any time. Deleting a Cloud Server
+					permanently deletes all data stored on it. The unused portion of the
+					period you already paid is added to your account balance as credit and
+					applied to your future invoices. This credit is not refunded in cash.
+					A Cloud Server deleted within its first hour is charged for one full
+					hour.
 				</p>
 			</section>
 

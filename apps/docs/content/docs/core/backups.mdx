@@ -26,6 +26,12 @@ When a backup is created, Dokploy will:
 - Combine and compress both into a single backup file (.zip)
 - Upload the backup to your specified S3 destination
 
+If the destination has [encryption](/docs/core/actions#encryption) enabled, the backup is encrypted before it is uploaded and stored with a `.zip.bin` suffix.
+
+<Callout type="warn">
+The encryption key is stored in the Dokploy database, which is inside this backup. Save the key outside Dokploy: to restore the backup on a new installation, you need to create a destination with that key first.
+</Callout>
+
 ## Restoring Backups
 
 To restore a backup:
