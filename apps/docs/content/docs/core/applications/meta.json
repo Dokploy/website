@@ -6,6 +6,7 @@
 		"preview-deployments",
 		"rollbacks",
 		"zero-downtime",
+		"high-availability",
 		"going-production"
 	]
 }

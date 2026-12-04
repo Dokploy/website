@@ -86,7 +86,7 @@ Since N8N uses SQLite (stored in the `n8n_data` volume), we can't use Dokploy's 
 |---------|-------|-------------|
 | **Name** | `my-n8n-backup` | Unique identifier for your backup |
 | **Schedule** | `0 0 * * *` | Daily backup at midnight (cron format) |
-| **Destination** | Your S3 destination | Must be configured in your account |
+| **Destination** | Your S3 destination | Must be configured in your account. If it has [encryption](/docs/core/actions#encryption) enabled, backups are encrypted before upload |
 | **Service Name** | `n8n` | Auto-complete will suggest available services |
 | **Volume Name** | `n8n_data` | Auto-filled when service is selected |
 | **Backup Prefix** | Optional | Path in your bucket where backups are stored, each service gets its own folder inside it |
@@ -113,6 +113,8 @@ Since N8N uses SQLite (stored in the `n8n_data` volume), we can't use Dokploy's 
 3. Choose your S3 destination where the backup is stored
 4. Select the specific backup you want to restore
 5. Enter the target volume name for restoration
+
+Encrypted backups (files ending in `.bin`) are decrypted automatically during the restore.
 
 ### Volume Naming for Docker Compose
 
