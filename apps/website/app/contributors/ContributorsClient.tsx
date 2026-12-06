@@ -1,0 +1,146 @@
+"use client";
+
+import { Container } from "@/components/Container";
+import { Button } from "@/components/ui/button";
+import type { Contributor } from "@/lib/github-contributors";
+import { Github, Users } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+
+type ContributorsClientProps = {
+	contributors: Contributor[];
+	totalCount: number;
+	hasError: boolean;
+};
+
+export function ContributorsClient({
+	contributors,
+	totalCount,
+	hasError,
+}: ContributorsClientProps) {
+	const router = useRouter();
+	const [isRefreshing, startTransition] = useTransition();
+	const [limit, setLimit] = useState(20);
+	const displayedContributors = contributors.slice(0, limit);
+	const hasMore = limit < contributors.length;
+	const remainingCount = Math.max(0, totalCount - contributors.length);
+
+	return (
+		<div className="relative z-10 border-b border-border/30 pt-10 pb-16 sm:pt-12 sm:pb-20">
+			<Container>
+				{contributors.length > 0 ? (
+					<div className="flex flex-col items-center">
+						<div className="grid w-full grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5 lg:gap-6">
+							{displayedContributors.map((contributor) => (
+								<Link
+									key={contributor.id}
+									href={contributor.html_url}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="group flex flex-col items-center gap-3 rounded-2xl border border-border/50 bg-[#0d0d0d] p-6 transition-colors hover:bg-[#1a1a1a]"
+								>
+									<div className="relative h-20 w-20 overflow-hidden rounded-full ring-2 ring-border/50 transition-all group-hover:ring-primary">
+										<Image
+											src={contributor.avatar_url}
+											alt={`${contributor.login}'s avatar`}
+											fill
+											className="object-cover"
+											sizes="(max-width: 768px) 80px, 80px"
+										/>
+									</div>
+									<div className="flex flex-col items-center text-center">
+										<h3 className="text-sm font-medium text-white sm:text-base">
+											{contributor.login}
+										</h3>
+										<p className="text-xs text-muted-foreground">
+											{contributor.contributions} contributions
+										</p>
+									</div>
+								</Link>
+							))}
+
+							{!hasMore && remainingCount > 0 && (
+								<Link
+									href="https://github.com/dokploy/dokploy/graphs/contributors"
+									target="_blank"
+									rel="noopener noreferrer"
+									className="group flex flex-col items-center justify-center gap-3 rounded-2xl border border-border/50 bg-[#0d0d0d] p-6 transition-colors hover:bg-[#1a1a1a]"
+								>
+									<div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-dashed border-border/50 bg-white/5 transition-all group-hover:border-primary/50">
+										<Users className="h-8 w-8 text-muted-foreground" />
+									</div>
+									<div className="flex flex-col items-center text-center">
+										<h3 className="text-sm font-medium text-white sm:text-base">
+											+ {remainingCount} more
+										</h3>
+										<p className="text-xs text-muted-foreground">
+											unlisted contributors
+										</p>
+									</div>
+								</Link>
+							)}
+						</div>
+
+						{hasMore && (
+							<Button
+								onClick={() => setLimit((prev) => prev + 20)}
+								variant="outline"
+								size="lg"
+								className="mt-12"
+							>
+								Show More Contributors
+							</Button>
+						)}
+					</div>
+				) : hasError ? (
+					<div className="rounded-2xl border border-border/50 bg-[#0d0d0d] p-12 text-center">
+						<p className="text-muted-foreground">
+							Failed to load contributors. Please try again.
+						</p>
+						<Button
+							variant="outline"
+							size="lg"
+							className="mt-6"
+							disabled={isRefreshing}
+							onClick={() => startTransition(() => router.refresh())}
+						>
+							Retry
+						</Button>
+					</div>
+				) : (
+					<div className="rounded-2xl border border-border/50 bg-[#0d0d0d] p-12 text-center">
+						<p className="text-muted-foreground">
+							No contributors found at the moment.
+						</p>
+					</div>
+				)}
+			</Container>
+
+			{/* CTA Section */}
+			<section className="relative z-10 mt-16 py-12 text-center">
+				<Container>
+					<h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+						Want to contribute? Start now.
+					</h2>
+					<p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
+						Join our growing community and help us build the future of
+						application deployment. Check out our repository and find an issue
+						to tackle!
+					</p>
+					<Button asChild size="lg" className="mt-8">
+						<Link
+							href="https://github.com/dokploy/dokploy"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Github className="mr-2 h-5 w-5" />
+							Contribute on GitHub
+						</Link>
+					</Button>
+				</Container>
+			</section>
+		</div>
+	);
+}
