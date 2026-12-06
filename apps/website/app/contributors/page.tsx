@@ -1,6 +1,8 @@
 import { Container } from "@/components/Container";
 import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
+import { getGitHubContributors } from "@/lib/github-contributors";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { ContributorsClient } from "./ContributorsClient";
 
 export const metadata: Metadata = {
@@ -9,7 +11,14 @@ export const metadata: Metadata = {
 		"Meet the amazing contributors who are building and shaping the future of Dokploy.",
 };
 
-export default function ContributorsPage() {
+export default async function ContributorsPage() {
+	await connection();
+
+	const data = await getGitHubContributors().catch((error) => {
+		console.error("Error fetching GitHub contributors:", error);
+		return null;
+	});
+
 	return (
 		<div className="relative bg-black">
 			<AnimatedGridPattern
@@ -39,7 +48,11 @@ export default function ContributorsPage() {
 			</section>
 
 			{/* Contributors List & CTA */}
-			<ContributorsClient />
+			<ContributorsClient
+				contributors={data?.contributors ?? []}
+				totalCount={data?.totalCount ?? 0}
+				hasError={data === null}
+			/>
 		</div>
 	);
 }

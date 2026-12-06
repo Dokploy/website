@@ -2,78 +2,30 @@
 
 import { Container } from "@/components/Container";
 import { Button } from "@/components/ui/button";
+import type { Contributor } from "@/lib/github-contributors";
 import { Github, Users } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 
-type Contributor = {
-	id: number;
-	login: string;
-	avatar_url: string;
-	html_url: string;
-	contributions: number;
+type ContributorsClientProps = {
+	contributors: Contributor[];
+	totalCount: number;
+	hasError: boolean;
 };
 
-export function ContributorsClient() {
-	const [contributors, setContributors] = useState<Contributor[]>([]);
-	const [totalCount, setTotalCount] = useState(0);
-	const [isLoading, setIsLoading] = useState(true);
-	const [hasError, setHasError] = useState(false);
+export function ContributorsClient({
+	contributors,
+	totalCount,
+	hasError,
+}: ContributorsClientProps) {
+	const router = useRouter();
+	const [isRefreshing, startTransition] = useTransition();
 	const [limit, setLimit] = useState(20);
-
-	const fetchData = async () => {
-		try {
-			setHasError(false);
-			setIsLoading(true);
-			const response = await fetch("/api/contributors");
-			if (response.ok) {
-				const data = await response.json();
-				setContributors(data.contributors || []);
-				setTotalCount(data.totalCount || 0);
-			} else {
-				setHasError(true);
-			}
-		} catch (error) {
-			console.error("Error fetching contributors:", error);
-			setHasError(true);
-		} finally {
-			setIsLoading(false);
-		}
-	};
-
-	useEffect(() => {
-		fetchData();
-	}, []);
-
 	const displayedContributors = contributors.slice(0, limit);
 	const hasMore = limit < contributors.length;
 	const remainingCount = Math.max(0, totalCount - contributors.length);
-
-	if (isLoading) {
-		return (
-			<div className="relative z-10 border-b border-border/30 pt-10 pb-16 sm:pt-12 sm:pb-20">
-				<Container>
-					<div className="grid w-full grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5 lg:gap-6">
-						{Array.from({ length: 40 }).map((_, i) => (
-							<div
-								key={`skeleton-${i}`}
-								className={`flex-col items-center gap-3 rounded-2xl border border-border/50 bg-[#0d0d0d] p-6 ${
-									i >= 20 ? "hidden md:flex" : "flex"
-								}`}
-							>
-								<div className="h-20 w-20 rounded-full bg-white/10 animate-pulse" />
-								<div className="flex flex-col items-center gap-2 animate-pulse">
-									<div className="h-4 w-20 rounded bg-white/10" />
-									<div className="h-3 w-16 rounded bg-white/10" />
-								</div>
-							</div>
-						))}
-					</div>
-				</Container>
-			</div>
-		);
-	}
 
 	return (
 		<div className="relative z-10 border-b border-border/30 pt-10 pb-16 sm:pt-12 sm:pb-20">
@@ -151,7 +103,8 @@ export function ContributorsClient() {
 							variant="outline"
 							size="lg"
 							className="mt-6"
-							onClick={fetchData}
+							disabled={isRefreshing}
+							onClick={() => startTransition(() => router.refresh())}
 						>
 							Retry
 						</Button>
@@ -169,7 +122,7 @@ export function ContributorsClient() {
 			<section className="relative z-10 mt-16 py-12 text-center">
 				<Container>
 					<h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-						Eager to contribute? Start it Now..
+						Want to contribute? Start now.
 					</h2>
 					<p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground">
 						Join our growing community and help us build the future of
