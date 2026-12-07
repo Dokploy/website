@@ -379,25 +379,38 @@ install_docker_latest() {
     curl -sSL https://get.docker.com | sh
 }
 
-# At boot Docker can try to start dokploy-traefik before swarm has created
-# dokploy-network. The start fails once and --restart always never retries it,
-# so every domain stays down. This unit starts it as soon as the network exists.
+# --restart always never retries a failed start of dokploy-traefik: at boot
+# before swarm has created dokploy-network, or after a crash when the network
+# has no free address. Then every domain stays down. Only a failed start leaves
+# a start error, so the unit skips a Traefik stopped on purpose, and the timer
+# runs it every minute.
 install_traefik_boot_service() {
     [ -d /run/systemd/system ] || return 2
     cat > /etc/systemd/system/dokploy-traefik.service <<'EOF'
 [Unit]
-Description=Start dokploy-traefik once the swarm network exists
+Description=Start dokploy-traefik when Docker failed to start it
 After=docker.service
-Requires=docker.service
+Requisite=docker.service
 
 [Service]
 Type=oneshot
-ExecStart=/bin/sh -c 'for i in $$(seq 1 90); do if docker network inspect dokploy-network >/dev/null 2>&1; then docker start dokploy-traefik >/dev/null 2>&1 && exit 0; fi; sleep 2; done; exit 1'
+ExecStart=/bin/sh -c 'for i in $$(seq 1 90); do if docker network inspect dokploy-network >/dev/null 2>&1; then [ -z "$$(docker inspect -f "{{.State.Error}}" dokploy-traefik 2>/dev/null)" ] && exit 0; docker start dokploy-traefik >/dev/null 2>&1 && exit 0; fi; sleep 2; done; exit 1'
 
 [Install]
 WantedBy=multi-user.target
 EOF
-    run systemctl daemon-reload && run systemctl enable dokploy-traefik.service
+    cat > /etc/systemd/system/dokploy-traefik.timer <<'EOF'
+[Unit]
+Description=Check dokploy-traefik every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+
+[Install]
+WantedBy=timers.target
+EOF
+    run systemctl daemon-reload && run systemctl enable dokploy-traefik.service && run systemctl enable --now dokploy-traefik.timer
 }
 
 traefik_boot_service_step() {
