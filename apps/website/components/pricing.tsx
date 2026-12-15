@@ -37,6 +37,13 @@ import { Button, buttonVariants } from "./ui/button";
 const CLOUD_APP_URL = "https://app.dokploy.com";
 const REGISTER_URL = `${CLOUD_APP_URL}/register`;
 
+// The app reads these params to preselect the plan in its onboarding.
+const registerUrl = (plan: string, isAnnual = false) => {
+	const params = new URLSearchParams({ plan });
+	if (isAnnual) params.set("interval", "year");
+	return `${REGISTER_URL}?${params}`;
+};
+
 type Tab = "cloud" | "connect" | "self";
 
 const TABS: { id: Tab; label: string; sub: string; recommended?: boolean }[] = [
@@ -272,7 +279,7 @@ export function Pricing() {
 											{size.tagline}
 										</span>
 										<Link
-											href={REGISTER_URL}
+											href={registerUrl(`cloud-${size.id}`)}
 											target="_blank"
 											className={buttonVariants({
 												variant: size.recommended ? "default" : "outline",
@@ -377,7 +384,7 @@ export function Pricing() {
 											))}
 										</ul>
 										<Link
-											href={REGISTER_URL}
+											href={registerUrl(`connect-${plan.id}`, isAnnual)}
 											target="_blank"
 											className={buttonVariants({
 												variant: plan.recommended ? "default" : "outline",

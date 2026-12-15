@@ -12,6 +12,7 @@ export const yearlyPrice = (monthly: number) =>
 
 export const CLOUD_SIZES = [
 	{
+		id: "hobby",
 		name: "Hobby",
 		price: 19.99,
 		cpus: 1,
@@ -21,6 +22,7 @@ export const CLOUD_SIZES = [
 		tagline: "Try Dokploy or run one small app.",
 	},
 	{
+		id: "starter",
 		name: "Starter",
 		price: 39.99,
 		cpus: 2,
@@ -31,6 +33,7 @@ export const CLOUD_SIZES = [
 		recommended: true,
 	},
 	{
+		id: "pro",
 		name: "Pro",
 		price: 79.99,
 		cpus: 4,
@@ -40,6 +43,7 @@ export const CLOUD_SIZES = [
 		tagline: "Several apps with a database.",
 	},
 	{
+		id: "business",
 		name: "Business",
 		price: 159.99,
 		cpus: 8,
@@ -60,6 +64,7 @@ export const CLOUD_INCLUDES = [
 
 export const CONNECT_PLANS = [
 	{
+		id: "hobby",
 		name: "Hobby",
 		who: "Everything an individual developer needs.",
 		monthly: 4.5,
@@ -74,6 +79,7 @@ export const CONNECT_PLANS = [
 		],
 	},
 	{
+		id: "startup",
 		name: "Startup",
 		who: "For small to mid-size teams.",
 		monthly: 15,
