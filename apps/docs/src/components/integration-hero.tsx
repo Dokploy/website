@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import type { ComponentType } from "react";
 import {
+	AzureDevopsIcon,
 	BitbucketIcon,
 	DockerIcon,
 	GiteaIcon,
@@ -74,6 +75,11 @@ const PROVIDERS: Record<string, Provider> = {
 	gitlab: { name: "GitLab", category: GIT, icon: GitlabIcon },
 	bitbucket: { name: "Bitbucket", category: GIT, icon: BitbucketIcon },
 	gitea: { name: "Gitea", category: GIT, icon: GiteaIcon },
+	"azure-devops": {
+		name: "Azure DevOps",
+		category: GIT,
+		icon: AzureDevopsIcon,
+	},
 	docker: { name: "Docker", category: "Image source", icon: DockerIcon },
 
 	dockerhub: { name: "Docker Hub", category: REGISTRY, icon: DockerIcon },

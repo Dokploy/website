@@ -1,6 +1,6 @@
 ---
 title: Gitea
-description: 'Configure Gitea repositories for deployments. This includes setting up access tokens, repository names, and branches.'
+description: 'Connect Gitea to Dokploy with an OAuth2 application, deploy from your repositories and set up automatic deployments with a webhook.'
 ---
 
 
@@ -8,70 +8,69 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 <IntegrationHero provider="gitea" />
 
-Dokploy offers a way to connect your Gitea Repository to your Dokploy panel, you can use Organizations or personal accounts.
+Dokploy connects to Gitea through an OAuth2 application. It works with gitea.com and with self-hosted Gitea instances.
 
+## Add the provider
 
-Go to `Git` and select `Gitea` as the source, then you can use the following options:
+In Dokploy, go to **Settings → Git**, click **Add provider** and select **Gitea**. The form has these fields:
 
-- **Application ID**: Select the application ID that you want to connect to Dokploy.
-- **Personal Secret**: Select the secret that you want to connect to Dokploy.
-- **Organization Name(Optional)**: Select the organization name that you want to connect to Dokploy (Ideal for Gitea Organizations).
+| Field | Description |
+|-------|-------------|
+| **Name** | A name to identify this provider in Dokploy, e.g. `my-gitea`. |
+| **Gitea URL** | The URL of your Gitea instance. Defaults to `https://gitea.com`. |
+| **Client ID** | The Client ID of the Gitea OAuth2 application. |
+| **Client secret** | The Client Secret of the Gitea OAuth2 application. |
+| **Internal URL** (under **Advanced**) | Optional. When Gitea runs next to Dokploy (e.g. `http://gitea:3000`), Dokploy uses this URL for the OAuth token exchange. |
 
-Follow the steps to connect your Gitea account to Dokploy:
+Follow these steps:
 
-1. Go to your Gitea instance's settings (e.g., `https://gitea.com/user/settings/applications`) and scroll to the `Create a new OAuth2 Application`.
-2. Set Application Name: e.g., `Dokploy-Gitea-App`. Choose any name you want.
-3. Redirect URI: Copy the `Redirect URI` from Dokploy. e.g., `https://dokploy.com/api/providers/gitea/callback`.
-4. Check Confidential Client
-5. Click on `Create Application`.
-6. Copy the `Client ID` and `Client Secret` from Gitea and paste them in Dokploy's `Gitea` Modal section.
-7. Click on `Configure Gitea App`.
-8. That operation will save the Gitea Provider configuration and redirect you to Gitia to authorize Dokploy to have access.
-9. Click on `Authorize`.
-10. You will be redirected to the `Git` section of Dokploy.
-11. Now you can use the repositories from your Gitea Account in `Applications` or `Docker Compose` services.
+1. In Gitea, go to **Settings → Applications** (e.g. `https://gitea.com/user/settings/applications`, or the same path on your Gitea URL) and scroll to **Create a new OAuth2 Application**. The Dokploy form links to this page.
+2. Set an application name, e.g. `Dokploy-Gitea-App`.
+3. Set **Redirect URI** to the one shown in the Dokploy form, e.g. `https://dokploy.example.com/api/providers/gitea/callback`.
+4. Check **Confidential Client**.
+5. Click **Create Application**.
+6. Copy the **Client ID** and **Client Secret** from Gitea into the Dokploy form.
+7. Click **Add Gitea**. Dokploy saves the provider and opens Gitea in a new tab to authorize Dokploy.
+8. In Gitea, click **Authorize**. You are redirected back to Dokploy.
+9. You can now use your Gitea repositories in **Applications** and **Docker Compose** services: in the service, go to **Settings → Source**, choose **Repository**, then **Gitea**, and select the account, repository and branch.
 
-<Callout type='warn'>
-Dokploy doesn't support Gitea Automatic deployments on each push you make to your repository.
-</Callout>
-
+To edit the provider or check it, click the **Edit** (pencil) icon on it in **Settings → Git**. The dialog has a **Test connection** button, and an **Authorize** button to run the OAuth authorization again if it didn't finish.
 
 ## Setup Automatic Deployments
 
-You can configure automatic deployments in Dokploy for the Following Services:
+Dokploy doesn't create the Gitea webhook for you. To deploy on each push, add a webhook to your repository manually. This works for:
 
 1. **Applications**
 2. **Docker Compose**
 
 The steps are the same for both services.
 
-1. Go to either `Applications` or `Docker Compose` and go to `Deployments` Tab.
-2. Copy the `Webhook URL`.
-3. Go to your Gitea Account and select the repository.
-4. In the left menu, select `Settings` and then `Webhooks`.
-5. Click on `Add Webhook`.
-6. Set the `URL` to the one you copied in the previous step.
-7. In the Trigger section, select `Push Events`.
-8. Click on `Add Webhook`.
-9. Click on `Save`.
-10. Now you have automatic deployments enabled for the selected repository.
+1. In the service, go to **Settings → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
+2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
+3. In Gitea, open the repository.
+4. Go to **Settings → Webhooks**.
+5. Click **Add Webhook** and choose **Gitea**.
+6. Set **Target URL** to the webhook URL you copied.
+7. Under **Trigger On**, select **Push Events**.
+8. Click **Add Webhook**.
 
+Now every push to the configured branch triggers a deployment. [Watch paths](/docs/core/watch-paths) are supported.
 
 ## Clarification on Automatic Deployments
 
-By default, Dokploy will automatically deploy your application on the Branch you have selected.
+Dokploy only deploys pushes to the branch you have selected in the service.
 
-e.g., Let's suppose you have an `application` in this way:
+For example, suppose you have an application set up like this:
 
 Repository: `my-app`
 Branch: `feature`
 
-If you try to make a push on another branch e.g., `main`, Dokploy will not automatically deploy your application, because 
-your application has selected `feature` as the Branch.
+If you push to another branch, e.g. `main`, Dokploy won't deploy your application, because the application has `feature` as its branch.
 
 <Callout>
-In the case you want to have multiple applications in the same repository, e.g., (development, staging, production), you can create 3 `Applications` in Dokploy
-and select the branch in each of them.
-
-This is very useful if you want to have multiple environments for the same application.
+If you want several environments from the same repository (e.g. development, staging and production), create one application per environment in Dokploy and select a different branch in each of them.
 </Callout>
+
+## Managing the provider
+
+You can share the provider with your organization and hide repositories from it. See [Managing Git providers](/docs/core/providers#managing-git-providers).

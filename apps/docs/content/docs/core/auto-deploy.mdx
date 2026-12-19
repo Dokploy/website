@@ -10,26 +10,40 @@ Auto deploy is only valid for the following services:
 - Applications
 - Docker Compose
 
+## Requirement: Autodeploy switch
+
+Every webhook-based deployment requires the service's **Autodeploy** switch to be on. You find it in the service's **Settings → Source**. If it is off, Dokploy rejects the webhook with "Automatic deployments are disabled".
+
 ## Github
 
-For Github, we provide autodeploy without any configuration. This will automatically deploy your application whenever you push to your repository.
+For services that use the **GitHub** provider, the GitHub App sends the events to Dokploy, so you don't need to add a webhook. Each push to the selected branch deploys the service.
+
+The **Trigger Type** field in the service's source settings controls what deploys it:
+
+- **On Push** (default): deploys on every push to the selected branch. [Watch paths](/docs/core/watch-paths) apply.
+- **On Tag**: deploys when a tag (`refs/tags/*`) is pushed to the repository.
+
+See [GitHub](/docs/core/github#automatic-deployments) for details.
 
 ## Webhook URL
 
-Webhooks allow you to automatically deploy your application whenever changes are made in your source repository.
+For the other sources, you add a webhook in your Git provider or registry that points to the service's webhook URL. Dokploy accepts webhooks from:
 
-- GitHub
+- GitHub (for services that use the **Public Git URL** source)
 - GitLab
 - Bitbucket
 - Gitea
-- DockerHub (Only for Applications)
+- Azure DevOps (`Code pushed` service hooks)
+- Soft Serve (for services that use the **Public Git URL** source)
+- Docker Hub (Only for Applications)
+- GitHub Container Registry / GitHub Packages (Only for Applications)
 
 
 
 ### Configuration Steps
 
-1. **Enable Auto Deploy**: Toggle the 'Auto Deploy' button found in the general tab of your application settings in Dokploy.
-2. **Obtain Webhook URL**: Locate the Webhook URL from the deployment logs.
+1. **Enable Autodeploy**: In your service, go to **Settings → Source** and turn on the **Autodeploy** switch.
+2. **Obtain Webhook URL**: Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**. From the same menu, **Regenerate webhook** creates a new URL and invalidates the old one.
 
 <ImageZoom
   src="/assets/webhook-url.webp"
@@ -41,7 +55,7 @@ Webhooks allow you to automatically deploy your application whenever changes are
 3. **Configure Your Repository**:
    - Navigate to your repository settings on your chosen platform.
    - Add the webhook URL provided by Dokploy.
-   - Ensure the settings match the configuration necessary for triggering the webhook.
+   - Select push events as the trigger. For GitHub webhooks, set the content type to `application/json`.
 
 <ImageZoom
   src="/assets/webhook-github.webp"
@@ -53,26 +67,39 @@ Webhooks allow you to automatically deploy your application whenever changes are
 #### Important Notes
 
 - **Branch Matching**: When using Git-based providers (GitHub, GitLab, Gitea, etc.), ensure that the branch configured in Dokploy matches the branch you intend to push to. Misalignment will result in a "Branch Not Match" error.
-- **Docker Tags**: For deployments using DockerHub, ensure the tag pushed matches the one specified in Dokploy.
-- The steps are the same for all the providers.
+- **Watch Paths**: If the service has [watch paths](/docs/core/watch-paths), pushes that don't change a matching file are skipped. Azure DevOps doesn't support watch paths.
+- **Docker Tags**: For deployments using Docker Hub or GHCR, ensure the tag pushed matches the one specified in Dokploy.
 
 
 <Callout type="info">
-    The steps are almost the same for all the Git providers, GitHub, GitLab, Bitbucket, Gitea.
+    The steps are almost the same for all the Git providers. See the guide of each provider for the exact steps: [GitLab](/docs/core/gitlab#setup-automatic-deployments), [Bitbucket](/docs/core/bitbucket#setup-automatic-deployments), [Gitea](/docs/core/gitea#setup-automatic-deployments) and [Azure DevOps](/docs/core/azure-devops#setup-automatic-deployments).
 </Callout>
 
 
-## Dockerhub (Only Applications)
+## Docker Hub (Applications)
 
-To setup auto deploys for Dockerhub, follow the steps below:
+To setup auto deploys for Docker Hub, follow the steps below:
 
-1. Go to your application and select `Deployments` tab.
-2. Copy the `Webhook URL`.
-3. Go to your Dockerhub repository and select `Webhooks` tab.
-4. Set a name for the webhook and paste the `Webhook URL` copied in step 2.
-5. That's it, now every time you push to your repository, your application will trigger a deployment in dokploy.
+1. In your application, make sure **Autodeploy** is on in **Settings → Source**.
+2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
+3. Go to your Docker Hub repository and select the `Webhooks` tab.
+4. Set a name for the webhook and paste the webhook URL copied in step 2.
+5. That's it, now every time you push to your repository, your application will trigger a deployment in Dokploy.
 
 The deployment will trigger only if the `Tag` matches the one specified in Dokploy.
+
+## GitHub Container Registry (Applications)
+
+Applications that deploy an image from `ghcr.io` can redeploy when a new version of the image is published to GitHub Packages:
+
+1. In your application, make sure **Autodeploy** is on in **Settings → Source**.
+2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
+3. In GitHub, open the repository (or organization) that publishes the package and go to **Settings → Webhooks → Add webhook**.
+4. Set **Payload URL** to the webhook URL and **Content type** to `application/json`.
+5. Choose **Let me select individual events** and select **Registry packages** only.
+6. Save the webhook.
+
+Dokploy deploys when the image name and tag in the event match the application's **Docker Image**. Untagged versions (such as per-platform manifests and attestations that GitHub sends for every push) are skipped.
 
 ## API Method
 

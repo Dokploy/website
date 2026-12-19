@@ -1,75 +1,104 @@
 ---
 title: Bitbucket
-description: 'Configure your Bitbucket repositories for deployments. This includes setting up access tokens, repository names, and branches.'
+description: 'Connect Bitbucket Cloud to Dokploy with an Atlassian API token, deploy from your repositories and set up automatic deployments with a webhook.'
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
 <IntegrationHero provider="bitbucket" />
 
-Dokploy offers a way to connect your Bitbucket Repository to your Dokploy panel, you can use Groups Names or personal accounts.
+Dokploy connects to Bitbucket Cloud with an **Atlassian API token**. You can use your personal account or a workspace.
 
-Go to `Git` and select `Bitbucket` as the source, then you can use the following options:
+## Create an API token
 
-- **Bitbucket Username**: Set the username that you want to connect to Dokploy.
-- **App Password**: Set the app password you've created.
-- **Workspace(Optional)**: Assign a workspace name, this is useful if you want to connect to another workspace.
+1. Go to [https://id.atlassian.com/manage-profile/security/api-tokens](https://id.atlassian.com/manage-profile/security/api-tokens) and click **Create API token with scopes**.
+2. Give the token a name, e.g. `Dokploy`, and an expiry date.
+3. Select **Bitbucket** as the app.
+4. Select these scopes:
+   - `read:repository`
+   - `read:pullrequest`
+   - `read:webhook`
+   - `read:workspace`
+   - `write:webhook`
+5. Create the token and copy it. Atlassian only shows it once.
 
-Follow the steps to connect your Bitbucket account to Dokploy.
+## Add the provider in Dokploy
 
-1. Go to `https://bitbucket.org/account/settings/app-passwords/new` .
-2. Set Label: eg. `Dokploy-Bitbucket-App`. you can choose any name that you want.
-3. In permissions make sure to select `Account: Read`, `Workspace membership: Read`, `Projects: Read`
-, `Repositories: Read` `Pull requests: Read` and `Webhooks: Read and write`.
-4. Click on `Create`.
-5. Copy the `App Password` and paste it in Dokploy `Bitbucket` Modal section.
-6. Set your `Bitbucket Username`.
-7. (Optional) If you want to use Workspaces, go to `https://bitbucket.org/account/workspaces/`, eg. If you have 
-`dokploy-workspace` copy and paste it in Workspace Name, please make sure to use the slugified name, if you use names like Dokploy Workspace in this field can cause issues.
-7. Click on `Configure Bitbucket`.
-8. If everything is correct, you can update enter to the Update Icon, and click on `Test Connection` to make sure everything is working.
-9. Now you can use the repositories from your Gitlab Account in `Applications` or `Docker Compose` services.
+1. In Dokploy, go to **Settings → Git** and click **Add provider**.
+2. Select **Bitbucket**.
+3. Fill in the fields:
 
-<Callout type='warn'>
-Dokploy doesn't support Bitbucket Automatic deployments on each push you make to your repository.
+| Field | Description |
+|-------|-------------|
+| **Name** | A name to identify this provider in Dokploy, e.g. `my-bitbucket`. |
+| **Username** | Your Bitbucket username. |
+| **Email** | The email address of your Atlassian account. |
+| **API token** | The API token you created above. |
+| **Workspace** (under **Advanced**) | Optional. The workspace slug, for workspaces of an organization. |
+
+<Callout type="warn">
+The form marks **Email** as optional, but Dokploy needs it in practice: Bitbucket API calls made with an API token authenticate with your Atlassian account email and the token. Without it, Dokploy can't list your repositories or branches.
 </Callout>
 
+<Callout type="info">
+For **Workspace**, use the workspace slug as it appears in the URL (e.g. `dokploy-workspace` in `https://bitbucket.org/dokploy-workspace/`), not its display name. You can see your workspaces at [https://bitbucket.org/account/workspaces/](https://bitbucket.org/account/workspaces/).
+</Callout>
+
+4. Click **Add Bitbucket**.
+5. To check the connection, click the **Edit** (pencil) icon on the provider in **Settings → Git**, then click **Test connection**.
+6. You can now use your Bitbucket repositories in **Applications** and **Docker Compose** services: in the service, go to **Settings → Source**, choose **Repository**, then **Bitbucket**, and select the account, repository and branch.
+
+## Migrating from App Passwords
+
+Earlier versions of Dokploy connected to Bitbucket with **App Passwords**. Atlassian has replaced App Passwords with API tokens:
+
+- Since September 9, 2025, you can no longer create new App Passwords.
+- Existing App Passwords stop working on July 28, 2026. Atlassian ran brownouts from June 9, 2026, which is the date Dokploy's edit dialog shows.
+
+Providers that still use an App Password (and have no API token) show a **Deprecated** badge in **Settings → Git**. To migrate one:
+
+1. [Create an API token](#create-an-api-token) with the scopes above.
+2. In **Settings → Git**, click the **Edit** (pencil) icon on the deprecated provider.
+3. Fill in **Email** with your Atlassian account email and **API token** with the new token. The old value stays under **Advanced → App password**; when an API token is set, Dokploy uses the token.
+4. Click **Test connection**, then **Save**.
+
+Your services keep using the same provider, so you don't need to reconfigure them.
 
 ## Setup Automatic Deployments
 
-You can configure automatic deployments in Dokploy for the Following Services:
+Dokploy doesn't create the Bitbucket webhook for you. To deploy on each push, add a webhook to your repository manually. This works for:
 
 1. **Applications**
 2. **Docker Compose**
 
 The steps are the same for both services.
 
-1. Go to either `Applications` or `Docker Compose` and go to `Deployments` Tab.
-2. Copy the `Webhook URL`.
-3. Go to your Bitbucket Account and select the repository.
-4. In the left menu, select `Repository Settings` and then `Webhooks`.
-5. Click on `Add Webhook`.
-6. Set any `Title` and the `URL` to the one you copied in the previous step.
-7. In the Trigger section, select `Push Events`.
-8. Click on `Add Webhook`.
-10. Now you have automatic deployments enabled for the selected repository.
+1. In the service, go to **Settings → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
+2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
+3. In Bitbucket, open the repository.
+4. Go to **Repository settings → Webhooks**.
+5. Click **Add webhook**.
+6. Set any **Title**, and set **URL** to the webhook URL you copied.
+7. Under **Triggers**, select **Repository push**.
+8. Save the webhook.
 
+Now every push to the configured branch triggers a deployment. [Watch paths](/docs/core/watch-paths) are supported.
 
 ## Clarification on Automatic Deployments
 
-By default, Dokploy will automatically deploy your application on the Branch you have selected.
+Dokploy only deploys pushes to the branch you have selected in the service.
 
-eg. Let's suppose you have a `application` in this way:
+For example, suppose you have an application set up like this:
 
 Repository: `my-app`
 Branch: `feature`
 
-If you try to make a push on another branch eg. `main`, Dokploy will not automatically deploy your application, because 
-your application have selected `feature` as the Branch.
+If you push to another branch, e.g. `main`, Dokploy won't deploy your application, because the application has `feature` as its branch.
 
 <Callout>
-In the case you want to have multiple applications in the same repository, eg. (development, staging, production), you can create 3 `Applications` in Dokploy
-and select the branch in each of them.
-
-This is very usefull if you want to have multiple environments for the same application.
+If you want several environments from the same repository (e.g. development, staging and production), create one application per environment in Dokploy and select a different branch in each of them.
 </Callout>
+
+## Managing the provider
+
+You can share the provider with your organization and hide repositories from it. See [Managing Git providers](/docs/core/providers#managing-git-providers).

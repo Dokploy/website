@@ -10,21 +10,23 @@ Dokploy provides seamless integration with Docker Registry repositories, allowin
 
 ## Configuration Overview
 
-To connect a Docker Registry to your application:
+To deploy an application from a Docker image:
 
-1. Navigate to your application's **General** tab
-2. Select **Docker** as the source
+1. In your application, go to **Settings → Source**.
+2. Choose **Docker image** as the source.
 3. Configure the following settings:
 
 | Setting | Description |
 |---------|-------------|
-| **Docker Image** | Full name of the Docker image (e.g., `nginx:latest`, `myorg/myapp:v1.0`) |
-| **Docker Registry URL** | Registry URL (defaults to Docker Hub if not specified) |
-| **Docker Registry Username** | Username for registry authentication |
-| **Docker Registry Password** | Password or access token for authentication |
+| **Docker Image** | Full name of the Docker image (e.g., `nginx:latest`, `myorg/myapp:v1.0`, `registry.example.com/app:latest`). Include the registry unless it's a Docker Hub image. |
+| **Registry URL** | Registry used to log in (e.g., `ghcr.io`). It is only used to log in and isn't added to the image URL. |
+| **Username** | Username for registry authentication |
+| **Password** | Password or access token for authentication |
+
+4. Click **Save**, then click **Deploy**.
 
 <Callout type="info">
-    For private registries, authentication is required. For public images, you can leave the username and password fields empty.
+    For private registries, authentication is required. For public images, you can leave the username and password fields empty. You can also log in to a registry once in [Registry](/docs/core/registry) instead of entering credentials in each application.
 </Callout>
 
 ## Docker Hub Integration
@@ -52,7 +54,7 @@ Using access tokens is more secure and allows fine-grained permissions:
    - **Password**: Paste the generated access token
    - **Registry URL**: Leave empty (defaults to Docker Hub)
 
-3. **Deploy**: Click **Save** and then **Deploy** from the General tab
+3. **Deploy**: Click **Save**, then click **Deploy**.
 
 ## GitHub Container Registry (GHCR)
 
@@ -69,20 +71,16 @@ GHCR allows you to store container images alongside your GitHub repositories.
    - Go to [GitHub Settings](https://github.com/settings/tokens) → **Personal Access Tokens**
    - Click **Generate new token (classic)**
    - Set token name: `Dokploy-GHCR-Token`
-   - Select the following scopes:
-     - `repo` - Access to repositories
-     - `workflow` - Access to GitHub Actions
-     - `write:packages` - Upload packages
-     - `delete:packages` - Delete packages
+   - Select the `read:packages` scope. Dokploy only pulls images, so it doesn't need write or delete permissions. If the package inherits its access from a private repository, the classic token may also need the `repo` scope.
    - Click **Generate token**
 
 2. **Configure in Dokploy**:
    - **Docker Image**: `ghcr.io/username/repository:tag`
    - **Registry URL**: `ghcr.io`
    - **Username**: Your GitHub username
-   - **Password**: Paste the generated personal access token
+   - **Password**: Paste the generated personal access token (GHCR doesn't accept your GitHub password)
 
-3. **Deploy**: Click **Save** and then **Deploy** from the General tab
+3. **Deploy**: Click **Save**, then click **Deploy**.
 
 
 ### Public Images
@@ -90,9 +88,13 @@ GHCR allows you to store container images alongside your GitHub repositories.
 For public images from any registry:
 
 - **Docker Image**: Full image path (e.g., `quay.io/prometheus/prometheus:latest`)
-- **Registry URL**: Registry domain (if not Docker Hub)
+- **Registry URL**: Leave empty
 - **Username**: Leave empty
 - **Password**: Leave empty
+
+## Automatic Deployments
+
+Applications that use a Docker image can redeploy when a new image is pushed, from a Docker Hub or GHCR webhook. Turn on **Autodeploy** in **Settings → Source**, then copy the webhook URL from the **Deployments** tab (**⋯** menu → **Copy webhook URL**). See [Auto Deploy](/docs/core/auto-deploy#docker-hub-applications) for the steps for each registry.
 
 ## Best Practices
 
@@ -112,7 +114,3 @@ Common issues and solutions:
 - **Image Not Found**: Check the image name and tag spelling
 - **Pull Rate Limits**: Consider using authenticated requests or private registries
 - **Registry Timeout**: Verify the registry URL is accessible from your Dokploy instance
-
-
-
-

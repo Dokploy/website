@@ -5,42 +5,60 @@ description: Learn how to use providers in your application or docker compose.
 
 Dokploy offers several deployment methods, streamlining the process whether you're utilizing GitHub, any Git provider, Docker, or automated deployments.
 
+You choose the source of a service in its **Settings → Source**:
+
 1. GitHub
-2. Gitlab
+2. GitLab
 3. Bitbucket
 4. Gitea
-5. Git
-6. Docker (Only Applications)
-7. Drag and Drop .zip (Only Applications)
-8. Raw (Only Docker Compose)
+5. Azure DevOps
+6. Public Git URL
+7. Docker image (Only Applications)
+8. Upload a .zip (Only Applications)
+9. Raw (Only Docker Compose)
 
-## GitHub, Gitlab, Bitbucket, Gitea
+## GitHub, GitLab, Bitbucket, Gitea, Azure DevOps
 
-1.  [Github](/docs/core/github) Guide.
-2.  [Gitlab](/docs/core/gitlab) guide.
+Connect the provider first in **Settings → Git**, then select it in the service. Follow the guide for each provider:
+
+1.  [GitHub](/docs/core/github) guide.
+2.  [GitLab](/docs/core/gitlab) guide.
 3.  [Bitbucket](/docs/core/bitbucket) guide.
 4.  [Gitea](/docs/core/gitea) guide.
+5.  [Azure DevOps](/docs/core/azure-devops) guide.
 
-## Git
+## Managing Git providers
 
-For deployments from any Git repository, whether public or private, you can use either SSH or HTTPS:
+All Git providers are listed in **Settings → Git**. Click **Add provider** to connect a new one. Each provider in the list has these actions:
+
+- **Edit** (pencil icon): change the provider's settings. Most providers also have a **Test connection** button here.
+- **Shared** switch: share the provider with everyone in your organization ("Let everyone in the organization use it"). Only the user who added the provider sees this switch. Other members see a shared provider as **Shared with you** and can use its repositories in their services. When you delete a shared provider, every member loses access to it.
+- **Excluded repositories** (eye icon): pick repositories that can't be selected as the source of an application or compose. Services that already use an excluded repository keep deploying. This action needs a valid [Enterprise license](/docs/core/enterprise/license-keys) and is available for GitHub, GitLab, Bitbucket and Gitea providers, not for Azure DevOps.
+- **Delete** (trash icon): remove the provider.
+
+A provider that still needs a step shows **Action required** (for example, a GitHub App that isn't installed yet, or a GitLab application that isn't authorized). Bitbucket providers that still use an App Password show **Deprecated**; see [Migrating from App Passwords](/docs/core/bitbucket#migrating-from-app-passwords).
+
+## Public Git URL
+
+For deployments from any Git repository, whether public or private, use the **Public Git URL** source. Its fields are **Repository URL**, **SSH Key** (optional, for private repositories), **Branch** and **Build Path**.
 
 ### Public Repositories (HTTPS)
 
-1. Enter the repository URL in `HTTPS URL`.
-2. Type the branch name.
+1. Enter the repository URL in **Repository URL**, e.g. `https://github.com/user/repo.git`.
+2. Type the branch name in **Branch**.
 3. Click on `Save`.
 
 ### Private Repositories
 
-For private repositories, is required to first create an SSH Key The Steps are almost similar for all providers.
+For private repositories, you first need an SSH key. The steps are almost the same for all providers.
 
-1. Go to [SSH Keys Section](/docs/core/ssh-keys) and click on `Create SSH Key`.
-2. Click on `Generate RSA SSH Key` and copy the `Public Key`.
+1. Go to the [SSH Keys Section](/docs/core/ssh-keys) and click on **Add SSH key**.
+2. Next to **Private key**, click **Generate** → **RSA** or **ED25519**, and copy the **Public key**.
 3. Go to your Git Provider, either Github, Gitlab, Bitbucket, Gitea or any other.
 4. Go to `Settings` and search for `SSH Keys`.
 5. Click on `Add SSH Key`.
 6. Paste the SSH Key and click on `Add Key`.
+7. In the service, select the key in the **SSH Key** field of the **Public Git URL** source.
 
 
 You can then copy the SSH key and paste it into the settings of your account.
@@ -57,15 +75,19 @@ This is for Github, but the same applies for Gitlab, Bitbucket, Gitea, etc.
 This enables you to pull repositories from your private repository, a method consistent across nearly all providers,
 remember to use the SSH URL `git@github.com:user/repo.git` and not the HTTPS URL `https://github.com/user/repo.git`.
 
-## Docker (Applications)
+For automatic deployments, the **Public Git URL** source accepts push webhooks from GitHub, GitLab, Bitbucket, Gitea and Soft Serve. See [Auto Deploy](/docs/core/auto-deploy).
+
+## Docker image (Applications)
 
 For Docker deployments you have two options:
 
 1. Login to your registry using the [Registry Section](/docs/core/registry) and it automatically will pull the image from the registry in the case of a private registry.
-2. Provide the username and password directly in the application settings.
+2. Provide the credentials directly in the application's source settings: **Docker Image**, **Registry URL**, **Username** and **Password**.
+
+See [Docker Registry](/docs/core/Docker) for details.
 
 
-## Drag and Drop .zip (Applications)
+## Upload (Applications)
 
 You can upload a zip file directly from your computer and trigger a deployment.
 
@@ -74,3 +96,7 @@ You can upload a zip file directly from your computer and trigger a deployment.
 ## Raw (Docker Compose)
 
 You specify a docker compose file directly in the code editor and trigger a deployment.
+
+## Automatic deployments
+
+To deploy on each push, turn on the **Autodeploy** switch in the service's **Settings → Source**. GitHub services deploy through the GitHub App. For the other sources, copy the webhook URL from the **Deployments** tab (**⋯** menu → **Copy webhook URL**) and add it to your repository or registry. See [Auto Deploy](/docs/core/auto-deploy).
