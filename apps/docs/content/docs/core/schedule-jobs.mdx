@@ -19,6 +19,8 @@ Dokploy supports four types of scheduled jobs:
 
 For application and compose jobs, you can run single commands that will be executed inside the target container. Dokploy internally uses Docker exec to run these commands:
 
+<ImageZoom src="/assets/images/features/schedule-jobs-create-dialog.webp" alt="New schedule dialog for an application with name, cron schedule, timezone and command" width={1026} height={1084} className="rounded-lg"/>
+
 ```bash
 docker exec -it <container_id> <command>
 ```
@@ -43,6 +45,8 @@ For docker compose jobs, is required to not change the COMPOSE_PROJECT_NAME envi
 ### Server Jobs
 
 For remote servers, you can write bash scripts to perform various tasks. These scripts are executed directly on the host system and can use any command or tool available on the target server.
+
+<ImageZoom src="/assets/images/features/schedule-jobs-server-dialog.webp" alt="New schedule dialog for a server with name, cron schedule, timezone and a bash script editor" width={1282} height={1500} className="rounded-lg"/>
 
 ### Dokploy Server Jobs
 

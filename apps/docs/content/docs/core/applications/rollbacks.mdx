@@ -35,6 +35,8 @@ This method uses Docker Swarm's built-in rollback feature, which automatically r
 
 Let's suppose we have a NodeJS application that has a health check route `/health` that returns a 200 status code and running in the port 3000.
 
+<ImageZoom src="/assets/images/features/rollbacks-swarm-rollback-config.webp" alt="Rollback config dialog in Swarm settings with parallelism, max failure ratio, delay, monitor, failure action and order" width={1282} height={856} className="rounded-lg"/>
+
 1. In your application is necessary to have a `Path` or `Health Route` to be able to achieve zero downtime deployments eg. in the case of a NodeJS app you can have a route `/health` that returns a 200 status code.
 2. Go to `Advanced` Tab and go to Cluster Settings and enter to `Swarm Settings`
 3. There are a couple options that you can use, in this case we will focus on `Health Check` and `Update Config`.
@@ -105,6 +107,8 @@ To use registry-based rollbacks, you need:
 ### Enabling Registry-based Rollbacks
 
 To start saving deployment images to your registry for rollbacks:
+
+<ImageZoom src="/assets/images/features/rollbacks-registry-settings.webp" alt="Rollback settings dialog with the rollback toggle and registry selector" width={898} height={608} className="rounded-lg"/>
 
 1. Navigate to your application
 2. Go to **Deployments** → **Rollback Settings**

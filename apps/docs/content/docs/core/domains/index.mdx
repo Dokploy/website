@@ -29,6 +29,8 @@ Dokploy handles domains differently depending on whether you're using Applicatio
 
 For **Applications**, Dokploy creates a unique configuration file for each domain you create or update. These files are managed automatically and can be viewed in:
 
+<ImageZoom src="/assets/images/features/domains-service-card.webp" alt="Domains card in the application settings listing store.acme.com with HTTPS enabled" width={1600} height={275} className="rounded-lg"/>
+
 - **Traefik File System**: Accessible through the Dokploy UI
 - **Advanced Settings**: Scroll to the bottom of the Advanced tab to view the Traefik configuration
 
@@ -94,6 +96,8 @@ We recommend this if you want to have a HTTPS domain, you need to buy a domain f
 ### Add Domain
 
 Associate custom domains with your application to make it accessible over the internet.
+
+<ImageZoom src="/assets/images/features/domains-add-domain-dialog.webp" alt="Add domain dialog with host, path, container port, HTTPS and certificate provider fields" width={1154} height={1040} className="rounded-lg"/>
 
 - **Host**: The domain name that you want to link to your application (e.g., `api.dokploy.com`).
 - **Path**: The specific path within the domain where the application should be accessible.

@@ -14,6 +14,8 @@ but Dokploy allows you to configure zero downtime deployments.
 
 Let's suppose we have a NodeJS application that has a health check route `/health` that returns a 200 status code and running in the port 3000.
 
+<ImageZoom src="/assets/images/features/zero-downtime-health-check.webp" alt="Health check dialog in Swarm settings with a curl test command, interval, timeout, start period and retries" width={1282} height={1156} className="rounded-lg"/>
+
 1. In your application is necessary to have a `Path` or `Health Route` to be able to achieve zero downtime deployments eg. in the case of a NodeJS app you can have a route `/health` that returns a 200 status code.
 2. Go to `Advanced` Tab and go to Cluster Settings and enter to `Swarm Settings`
 3. There are a couple options that you can use, in this case we will focus on `Health Check`.

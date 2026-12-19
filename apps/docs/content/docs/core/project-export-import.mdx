@@ -30,6 +30,8 @@ To move the data itself, use [database backups](/docs/core/databases/backups) an
 3. Enter a **passphrase** of at least 12 characters and confirm it, or click **Generate**.
 4. Download the file. It is named after the project and the date, with the `.dokploy` extension.
 
+<ImageZoom src="/assets/images/features/project-export-dialog.webp" alt="Export project dialog with environment and service selection, passphrase and confirm passphrase fields" width={1282} height={1564} className="rounded-lg"/>
+
 <Callout type="warn">
   Keep the passphrase. The file is encrypted with it and cannot be imported without it.
 </Callout>
@@ -40,6 +42,8 @@ To move the data itself, use [database backups](/docs/core/databases/backups) an
 2. Select the `.dokploy` **Export file** and enter the **Passphrase**.
 3. Choose the **Server** the services will run on. On Dokploy Cloud a remote server is required.
 4. Review the preview and its warnings, then confirm.
+
+<ImageZoom src="/assets/images/features/project-import-dialog.webp" alt="Import project dialog with the export file picker and passphrase field" width={1282} height={644} className="rounded-lg"/>
 
 The import always creates a **new project**. Services are created but **not deployed**, so you can review them first.
 
