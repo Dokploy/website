@@ -12,20 +12,22 @@ Patches allow you to apply file-level modifications to your repository during th
 - Modify source code before building
 - Add files that shouldn't be committed to the repository
 
+Patches work for **Applications** and **Docker Compose** services that are built from a repository. The **Patches** section is hidden for applications whose source is a Docker image and for Compose services that use a **Raw** compose file, because there is no repository to patch.
+
 ## How It Works
 
-1. Navigate to the **Patches** section in your application settings
-2. Click **Create Patch** to add a new patch
+1. Open the application or Compose service and go to **Settings → Patches**
+2. Click **Create patch** to add a new patch
 3. Select a file from the repository tree to edit, or create a new file
 4. Make your modifications and click **Save Patch**
 
-Patches are applied in order every time a build is triggered, after the repository is cloned and before the build step runs.
+Enabled patches are applied in order every time a build is triggered, after the repository is cloned and before the build step runs.
 
 ## Creating a Patch
 
 ### Edit an Existing File
 
-1. Click **Create Patch**
+1. Click **Create patch**
 2. Browse the file tree and select the file you want to modify
 3. Edit the file content in the editor
 4. Click **Save Patch**
@@ -34,7 +36,7 @@ Patches are applied in order every time a build is triggered, after the reposito
 
 ### Create a New File
 
-1. Click **Create Patch**
+1. Click **Create patch**
 2. Navigate to the desired directory in the file tree
 3. Click **New file in root** or navigate to a subdirectory
 4. Enter the filename and content
@@ -42,7 +44,7 @@ Patches are applied in order every time a build is triggered, after the reposito
 
 ### Delete a File
 
-1. Click **Create Patch**
+1. Click **Create patch**
 2. Select the file you want to remove
 3. Click **Mark for deletion**
 4. Click **Save Patch**
@@ -53,10 +55,12 @@ Patches do not modify your original repository. They are only applied temporaril
 
 ## Managing Patches
 
-You can view all configured patches in the Patches section. Each patch shows the target file path and the type of operation (edit, create, or delete). You can edit or remove patches at any time.
+You can view all configured patches in the **Patches** section. Each patch shows the target file path and the type of operation (edit, create, or delete). You can edit a patch (pencil icon), delete it (trash icon), or turn it off with its switch.
 
-Patches are persistent and will be applied on every build. If you no longer need a patch, make sure to remove it to avoid unintended modifications in future builds.
+Only **enabled** patches are applied. Use the switch to disable a patch temporarily without losing its content, and enable it again when you need it.
+
+Patches are persistent and will be applied on every build. If you no longer need a patch, remove or disable it to avoid unintended modifications in future builds.
 
 <Callout>
-If a patch targets a file that doesn't exist in the repository (for edit operations), the build will fail. Make sure your patches reference valid file paths.
+If a patch edits a file that no longer exists in the repository, Dokploy creates the file (and any missing parent directories) with the patch content instead of failing the build. Deleting a file that doesn't exist does nothing. Check your patches after renaming or moving files in the repository.
 </Callout>

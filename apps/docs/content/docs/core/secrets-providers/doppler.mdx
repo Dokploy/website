@@ -19,13 +19,13 @@ Personal (`dp.pt.`) and CLI (`dp.ct.`) tokens also work, but since they are not 
 
 ## Configuration
 
-In **Settings → Secrets → Add Provider**, choose **Doppler** and fill in:
+In **Settings → Secrets → Add provider**, choose **Doppler** and fill in:
 
 - **Name**: the identifier used in references, e.g. `doppler-prd`.
 - **Token**: the Doppler token.
 - **Project / Config** (optional): only required for personal/CLI tokens — service tokens already carry them.
 
-Use **Test Connection** to validate the token before saving, then assign the projects/environments where the provider may be used.
+Use **Test connection** to validate the token before saving, then assign the projects/environments where the provider may be used.
 
 <Callout type="info">
   A provider points at a single Doppler config. For several configs (e.g. `dev` and `prd`), create one provider per config and assign each one to the matching Dokploy environments.

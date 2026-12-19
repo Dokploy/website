@@ -32,7 +32,7 @@ In **Settings → DNS Providers**, add a provider, choose **OVHcloud** and fill 
 - **Application Key / Application Secret / Consumer Key**: the three values from the previous step.
 - **Zone** (optional): restricts the provider to a single DNS zone, e.g. `example.com`. Dokploy then only lists and changes records in that zone, and the `GET /domain/zone` right is not needed.
 
-Use **Test Connection** to validate the credentials before saving.
+Use **Test** to validate the credentials before saving.
 
 <Callout type="info">
   The **Zone** restriction is enforced by Dokploy only. If you need a hard guarantee, also limit the OVH token itself to that zone.

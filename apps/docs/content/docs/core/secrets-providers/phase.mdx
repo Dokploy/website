@@ -14,12 +14,12 @@ import { Callout } from "fumadocs-ui/components/callout";
 3. Copy the App's **App ID** from its settings.
 
 <Callout type="warn">
-  The Phase App must have **Server-side Encryption (SSE)** enabled. Without it the REST secrets API cannot return values, and **Test Connection** fails with a message asking you to enable it.
+  The Phase App must have **Server-side Encryption (SSE)** enabled. Without it the REST secrets API cannot return values, and **Test connection** fails with a message asking you to enable it.
 </Callout>
 
 ## Configuration
 
-In **Settings → Secrets → Add Provider**, choose **Phase** and fill in:
+In **Settings → Secrets → Add provider**, choose **Phase** and fill in:
 
 - **Name**: the identifier used in references, e.g. `phase-prod`.
 - **Service Account REST API Token**: the token created above. Paste the token only, without the `ServiceAccount` prefix.
@@ -28,7 +28,7 @@ In **Settings → Secrets → Add Provider**, choose **Phase** and fill in:
 - **Secret Path**: the folder to read secrets from. Defaults to `/`.
 - **API URL**: defaults to `https://api.phase.dev`. For self-hosted Phase, use your instance's public API URL, which defaults to `${HTTP_PROTOCOL}${HOST}/service/public`.
 
-Use **Test Connection** to validate the credentials before saving, then assign the projects/environments where the provider may be used.
+Use **Test connection** to validate the credentials before saving, then assign the projects/environments where the provider may be used.
 
 ## Reference Format
 

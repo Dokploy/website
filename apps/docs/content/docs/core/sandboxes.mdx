@@ -18,10 +18,12 @@ Sandboxes run on the Dokploy server or on any [remote server](/docs/core/remote-
 
 <ImageZoom src="/assets/images/features/sandboxes-list.webp" alt="Sandboxes tab of the Dokploy server listing sandboxes with their image, CPU, memory and status" width={1600} height={775} className="rounded-lg"/>
 
-1. Go to **Sandboxes** in the sidebar
-2. Pick the server in the **Viewing server** selector at the top right
-3. Click **Create Sandbox**
-4. Choose a template or a custom image, set the resources and click **Create**
+1. Go to **Infrastructure** and open the server where the sandbox should run
+2. Open the **Sandboxes** tab
+3. Click **New sandbox**
+4. Choose a template or a custom image, set the resources and click **Create sandbox**
+
+The sandbox always runs on the server you are viewing.
 
 <ImageZoom src="/assets/images/features/sandboxes-new-dialog.webp" alt="Create sandbox dialog with name, Python template, CPU cores, memory, idle timeout and network fields" width={1154} height={1104} className="rounded-lg"/>
 
@@ -29,13 +31,12 @@ Sandboxes run on the Dokploy server or on any [remote server](/docs/core/remote-
 | ----- | ----------- | ------- |
 | **Name** | Label to recognize the sandbox | Generated |
 | **Template / Custom image** | Built-in template or any Docker image | |
-| **Server** | Where the container runs | Server being viewed |
 | **CPU cores** | CPU limit (0.1 to 64) | 1 |
 | **Memory (MB)** | Memory limit, swap disabled | 512 |
-| **Timeout (minutes)** | Inactivity time after which the sandbox is removed | 5 |
-| **Network** | `Isolated` (no network access) or `Internet` | Isolated |
-| **Runtime** | Docker runtime, for example `runsc` for gVisor | `runc` |
-| **Environment variables** | `KEY=value` lines available to every command | |
+| **Idle timeout (min)** | Inactivity time after which the sandbox is removed | 5 |
+| **Network** | **Isolated** (no network access) or **Internet access** | Isolated |
+| **Runtime** (under **Advanced**) | Docker runtime, for example `runsc` for gVisor | `runc` |
+| **Environment variables** (under **Advanced**) | `KEY=value` lines available to every command | |
 
 After creating it you land on the sandbox page, which shows its details and a **Console** where you can run commands and watch the output as it streams.
 
@@ -71,7 +72,7 @@ A sandbox is `running` from the moment it is created until it becomes `killed`. 
 - **Hard limit**: 24 hours after creation the sandbox is removed, even if it is in use.
 - **Kill**: you stop it from the dashboard or the API.
 
-Use **Extend timeout** on the sandbox page, or `sandbox.setTimeout` in the API, to change the inactivity timeout of a running sandbox.
+Use the **Timeout** button on the sandbox page (it opens **Edit timeout** with an **Idle timeout (minutes)** field), or `sandbox.setTimeout` in the API, to change the inactivity timeout of a running sandbox.
 
 <Callout type="warn">
 Everything inside a sandbox is lost when it stops. Read the files you need before the timeout expires.
@@ -81,7 +82,7 @@ The container enforces its own lifetime, so sandboxes expire on time even if Dok
 
 ## Using the API
 
-Every sandbox operation is available in the [Dokploy API](/docs/api). Generate an API key in **Settings → Profile → API/CLI** and send it in the `x-api-key` header.
+Every sandbox operation is available in the [Dokploy API](/docs/api). Generate an API key in **Settings → Profile** (the **API keys** card) and send it in the `x-api-key` header.
 
 ```bash
 export DOKPLOY_URL=https://dokploy.example.com
@@ -147,10 +148,6 @@ Paths must be absolute and parent directories are created automatically. For bin
 | `sandbox.setTimeout` | POST | Change the inactivity timeout (`timeoutMs`) |
 | `sandbox.kill` | POST | Stop the sandbox and keep the record |
 | `sandbox.remove` | POST | Stop the sandbox if needed and delete the record |
-
-### MCP
-
-The same operations are available as tools in the Dokploy MCP server: `sandbox-create`, `sandbox-exec`, `sandbox-writeFile`, `sandbox-readFile`, `sandbox-listFiles`, `sandbox-setTimeout`, `sandbox-kill`, `sandbox-remove`, `sandbox-list`, `sandbox-one` and `sandbox-templates`.
 
 ### Streaming Output
 

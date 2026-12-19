@@ -6,21 +6,24 @@ description: 'Configure your registry settings to store your images and artifact
 <IntegrationHero provider="registry" />
 
 
-Dokploy offers a UI to connect to any Docker Registry.
+Dokploy offers a UI to connect to any Docker Registry. Registries are used to pull private images and to push the images Dokploy builds.
 
+## Adding a Registry
 
+Go to **Settings → Registries** and click **Add registry**. Fill the form with the following details:
 
-## Registry Settings
+- **Name**: A name for your registry, e.g. `my-registry`.
+- **Registry host**: The hostname of your registry, without `https://` or a path, e.g. `ghcr.io` or `registry.example.com:5000`. Leave it **empty for Docker Hub**.
+- **Username**: The username used to connect to your registry.
+- **Password**: The password or access token used to connect to your registry.
 
-You need to fill the form with the following details:
+Under **Advanced**:
 
-- **Registry Name**: Enter a name for your registry eg. `My Registry`.
-- **Username**: Enter the username you want to use to connect to your registry.
-- **Password**: Enter the password you want to use to connect to your registry.
-- **Image Prefix(Optional)**: Useful when using Cluster feature, to tag your images with a prefix eg. `dokploy` will convert to `dokploy/my-app:latest`.
-- **Registry URL**: Enter the URL of your registry eg. `https://index.docker.io/v1`.
+- **Image prefix** (optional): Prepended to images pushed to this registry, e.g. `my-org` turns `my-app:latest` into `my-org/my-app:latest`. Useful when using the Cluster feature.
+- **Server** (self-hosted; on Dokploy Cloud this field is outside **Advanced**): The server where `docker login` runs. Defaults to the Dokploy server.
 
-This approach allows you to authenticate and store your credentials on the machine, 
-making it convenient when using multiple applications. You won't need to provide credentials 
-for each one individually. It also enables seamless login to remote servers. If no server is selected, 
-Dokploy will default to using its own server.
+Click **Test** to check the credentials, then **Add registry** to save it.
+
+This approach allows you to authenticate and store your credentials on the machine,
+making it convenient when using multiple applications. You won't need to provide credentials
+for each one individually. It also enables seamless login to remote servers.

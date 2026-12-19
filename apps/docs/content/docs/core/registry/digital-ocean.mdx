@@ -6,20 +6,19 @@ description: 'Configure a Digital Ocean Container Registry to store your images 
 <IntegrationHero provider="digital-ocean" />
 
 
-To configure a Digital Ocean Container Registry, you need to fill the form with the following details:
+To configure a DigitalOcean Container Registry:
 
-1. Insert the Registry Name eg. `My Registry`.
-2. Go to `https://cloud.digitalocean.com/registry/new` and click on `Create a Container Registry`.
-3. Insert a lowercase name eg. `dokploy-username`.
-4. Click on `Create Registry`.
-5. Click on `Actions` and then `Download Docker Credentials`.
-6. In Permissions select `Read` and `Write`.
-7. Open the downloaded file and copy the auth value and type as `Password` in Dokploy Modal.
-7. Go to `https://cloud.digitalocean.com/account/api/tokens` and click on `Generate New Token`.
-8. In permissions select `Registry`.
-7. Click on `Create`.
-8. Copy the `access token` and paste it in Dokploy Modal as a `Username` field.
-9. (Optional) If you pretend to use Cluster Feature, make sure to set a `Image Prefix`.
-10. Registry URL: set `registry.digitalocean.com`
-11. Click on `Test` to make sure everything is working.
-12. Click on `Create` to save the registry.
+1. Go to `https://cloud.digitalocean.com/registry/new` and click `Create a Container Registry` (skip this step if you already have one).
+2. Insert a lowercase name, e.g. `dokploy-username`, and click `Create Registry`.
+3. Go to `https://cloud.digitalocean.com/account/api/tokens` and click `Generate New Token`. Give the token access to the Container Registry (for example **Full Access**, or custom scopes on the `registry` resource).
+4. Copy the token.
+5. In Dokploy, go to **Settings → Registries** and click **Add registry**.
+6. **Name**: e.g. `My Registry`.
+7. **Registry host**: `registry.digitalocean.com`.
+8. **Username**: DigitalOcean only checks the password, so any value works. Your account email or the API token are common choices.
+9. **Password**: paste the API token.
+10. (Optional) If you intend to use the Cluster feature, set an **Image prefix** under **Advanced**, e.g. your registry name `dokploy-username`.
+11. Click `Test` to make sure everything is working.
+12. Click `Add registry` to save the registry.
+
+See DigitalOcean's [registry authentication guide](https://docs.digitalocean.com/products/container-registry/how-to/use-registry-docker-kubernetes/) for more details.

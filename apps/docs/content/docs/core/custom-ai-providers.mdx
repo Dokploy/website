@@ -10,9 +10,9 @@ By default, anyone who can configure the [AI Assistant](/docs/core/ai) picks a p
 ## Defining Providers
 
 1. Go to **Settings → AI**.
-2. Click **Custom Presets**.
-3. Add one entry per provider:
-   - **Name**: the label shown in the provider selector.
+2. Click **Presets**. The **Provider presets** dialog opens.
+3. Click **Add preset** once per provider and fill in:
+   - **Name**: the label shown in the **Preset** selector, e.g. `Internal LLM`.
    - **API URL**: the base URL of the provider's API, e.g. `https://llm.internal.company/v1`.
 4. Click **Save**.
 
@@ -22,13 +22,13 @@ Only organization **owners and admins** can define custom providers.
 
 As soon as at least one custom provider is defined:
 
-- The provider selector in the AI configuration form only offers your providers.
-- The **API URL** field is locked to the URL of the selected provider.
+- The **Preset** selector in the **Add AI provider** dialog only offers your providers.
+- The **API URL** field is locked to the URL of the selected preset, with the note "Your organization restricts providers to its presets."
 - The restriction is enforced on the server: saving an AI configuration whose API URL is not in the list is rejected.
 
 Each AI configuration still has its own API key and model, so different teams can use the same approved endpoint with their own credentials.
 
-To go back to the built-in provider list, remove every custom provider and save.
+To go back to the built-in provider list, remove every preset (trash icon) and click **Save**.
 
 <Callout type="info">
   Dokploy recognizes the well-known providers by their API URL. Any other URL is called through the OpenAI-compatible API, so an internal gateway needs to implement that API.

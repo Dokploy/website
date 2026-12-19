@@ -8,7 +8,7 @@ Volume backups are essential when your service doesn't fit the traditional datab
 Volume backups allow you to backup [Docker named volumes](https://docs.docker.com/engine/storage/volumes/) to S3 destinations, providing a comprehensive backup solution for any type of data stored in volumes.
 
 <Callout type="info">
-**Important:** Volume Backups only work with Docker named volumes, not with bind mounts (like the `../files` folder). If you're currently using bind mounts and need backup functionality, you'll need to migrate to named volumes. See the [Docker Compose guide](/docs/core/docker-compose#volumes) for a comparison of both methods and guidance on choosing the right approach for your needs.
+**Important:** Volume Backups only work with Docker named volumes, not with bind mounts (like the `../files` folder). If you're currently using bind mounts and need backup functionality, you'll need to migrate to named volumes. See the [Docker Compose guide](/docs/core/docker-compose#method-2-docker-named-volumes) for a comparison of both methods and guidance on choosing the right approach for your needs.
 </Callout>
 
 ## Supported Services
@@ -25,8 +25,8 @@ Volume Backups require Docker named volumes. If you're using bind mounts (like `
 ### For Applications
 
 1. Navigate to your application
-2. Go to **Advanced** → **Mounts**
-3. Create a new mount and select **Volume Mount** option
+2. Go to **Settings** → **Volumes**
+3. Click **Add volume** and select the **Volume** type
 
 ### For Docker Compose
 
@@ -43,7 +43,7 @@ volumes:
   my-volume:
 ```
 
-For more information on choosing between bind mounts and named volumes, see the [Docker Compose volumes section](/docs/core/docker-compose#volumes).
+For more information on choosing between bind mounts and named volumes, see the [Docker Compose volumes section](/docs/core/docker-compose#method-2-docker-named-volumes).
 
 ## Practical Example: N8N Backup
 
@@ -52,7 +52,6 @@ Let's walk through a common scenario using N8N, which runs on SQLite and stores 
 ### N8N Docker Compose Configuration
 
 ```yaml
-version: "3.8"
 services:
   n8n:
     image: docker.n8n.io/n8nio/n8n:1.83.2
@@ -81,26 +80,39 @@ Since N8N uses SQLite (stored in the `n8n_data` volume), we can't use Dokploy's 
 <ImageZoom src="/assets/images/features/volume-backups-create-dialog.webp" alt="New volume backup dialog with name, volume, cron schedule, S3 destination, prefix and keep fields" width={1026} height={1036} className="rounded-lg"/>
 
 1. Deploy your N8N template
-2. Navigate to **Volume Backups** section
-3. Create a new volume backup with these settings:
+2. Go to **Settings** → **Volume backups**
+3. Click **Add backup** and fill in the **New volume backup** dialog:
 
 | Setting | Value | Description |
 |---------|-------|-------------|
 | **Name** | `my-n8n-backup` | Unique identifier for your backup |
-| **Schedule** | `0 0 * * *` | Daily backup at midnight (cron format) |
-| **Destination** | Your S3 destination | Must be configured in your account. If it has [encryption](/docs/core/actions#encryption) enabled, backups are encrypted before upload |
-| **Service Name** | `n8n` | Auto-complete will suggest available services |
-| **Volume Name** | `n8n_data` | Auto-filled when service is selected |
-| **Backup Prefix** | Optional | Path in your bucket where backups are stored, each service gets its own folder inside it |
-| **Turn off Container** | Optional | See safety considerations below |
-| **Enabled** | ✓ | Enable the backup schedule |
+| **Service** | `n8n` | Docker Compose only. Pick the service that uses the volume; use the refresh button to load services from the repository |
+| **Volume** | `n8n_data` | Name of the Docker named volume to back up |
+| **Schedule** | `0 0 * * *` | Cron expression. Use the preset picker for common values (Every minute, Every 15 min, Hourly, Daily, Weekdays, Weekly, Monthly) |
+| **Destination** | Your S3 destination | Must be configured in your account. A lock icon shows when it has [encryption](/docs/core/actions#encryption) enabled; backups are then encrypted before upload |
+| **Prefix** | Optional, e.g. `dokploy/` | Path in your bucket where backups are stored, each service gets its own folder inside it |
+| **Keep** | Optional | Number of most recent backups to keep. Older ones are deleted. Leave empty to keep all |
+| **Stop service during backup** | Optional | See safety considerations below |
+| **Enabled** | ✓ | Run the backup on the schedule |
+
+4. Click **Create**.
+
+### Running and Monitoring Backups
+
+Each volume backup in the list has these actions:
+
+- **Runs** (clipboard icon): shows the history of runs with their logs.
+- **Run now** (play icon): starts a backup immediately, without waiting for the schedule.
+- **Edit** (pencil icon) and **Delete** (trash icon).
+
+Backups with **Enabled** turned off show a **Paused** badge.
 
 ### Safety Considerations
 
-**Turn off Container during backup** option provides two approaches:
+The **Stop service during backup** switch gives you two approaches:
 
-- **Container OFF** (Recommended): Safer option that prevents data corruption during backup, this will stop the container during the backup, and then start it again after the backup is done.
-- **Container ON**: Faster but may cause inconsistencies if the service is actively writing to the volume
+- **On** (Recommended): Safer option that avoids corrupted files. The service is stopped during the backup and started again when it is done, so it is down while the backup runs.
+- **Off**: Faster but may cause inconsistencies if the service is actively writing to the volume
 
 <Callout type="warning">
     When backing up with the container running, there's a risk of data corruption if the application is actively writing to the volume during backup.
@@ -112,11 +124,11 @@ Since N8N uses SQLite (stored in the `n8n_data` volume), we can't use Dokploy's 
 
 <ImageZoom src="/assets/images/features/volume-backups-restore-dialog.webp" alt="Restore volume backup dialog with destination, backup file and volume name fields" width={1026} height={840} className="rounded-lg"/>
 
-1. Navigate to **Volume Backups** section
-2. Select **Restore Volume** option
-3. Choose your S3 destination where the backup is stored
-4. Select the specific backup you want to restore
-5. Enter the target volume name for restoration
+1. Go to **Settings** → **Volume backups**
+2. Click **Restore**. The **Restore volume backup** dialog opens
+3. Choose the **Destination** where the backup is stored
+4. Select the **Backup file** you want to restore
+5. Enter the target **Volume name** for restoration
 
 Encrypted backups (files ending in `.bin`) are decrypted automatically during the restore.
 
@@ -147,10 +159,3 @@ For Docker Compose services, volume names follow a specific pattern:
 4. **For single applications**: Volume names are typically simpler and match your mount configuration
 
 This ensures your restored volume will be properly recognized and used by your Docker Compose services when they restart.
-
-
-
-
-
-
-

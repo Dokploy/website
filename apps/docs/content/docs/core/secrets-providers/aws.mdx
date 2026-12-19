@@ -28,14 +28,14 @@ Create an IAM user (or use an existing one) with programmatic access and a least
 
 ## Configuration
 
-In **Settings → Secrets → Add Provider**, choose **AWS Secrets Manager** and fill in:
+In **Settings → Secrets → Add provider**, choose **AWS Secrets Manager** and fill in:
 
 - **Name**: the identifier used in references, e.g. `aws-sm`.
 - **Region**: the region your secrets live in, e.g. `us-east-1`.
 - **Access Key ID / Secret Access Key**: the IAM credentials.
 - **Endpoint** (optional): a custom endpoint for VPC endpoints or API-compatible emulators (e.g. LocalStack). Leave empty for regular AWS.
 
-Use **Test Connection** to validate the credentials before saving, then assign the projects/environments where the provider may be used.
+Use **Test connection** to validate the credentials before saving, then assign the projects/environments where the provider may be used.
 
 ## Reference Format
 

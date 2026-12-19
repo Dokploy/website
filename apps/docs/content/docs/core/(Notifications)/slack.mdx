@@ -20,11 +20,11 @@ For start receiving slack notifications, you need to fill the form with the foll
 To Setup the slack notifications, follow these steps:
 
 
-1. Go to `https://dokploy.slack.com/marketplace/A0F7XDUAZ-webhooks-entrantes` and click on `Add To Slack`.
+1. Create an incoming webhook for your workspace by following Slack's [Sending messages using incoming webhooks](https://api.slack.com/messaging/webhooks) guide.
 2. Select the channel that you want to send the notifications to.
-3. Click on `Add webhook to channel`.
+3. Authorize the app to post to that channel.
 4. Copy the `Webhook URL`.
 5. Go to Dokploy `Notifications` and select `Slack` as the notification provider.
 6. Use the `Webhook URL` you copied in the previous step.
-7. In Channel section, select the channel that you want to send the notifications to.
-7. Click on `Create` to save the notification.
+7. In the Channel field, enter the channel that you want to send the notifications to, e.g. `#deployments`.
+8. Click on `Add notification` to save the notification.
