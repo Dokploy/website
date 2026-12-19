@@ -1,7 +1,9 @@
 "use client";
-import { cn } from "@/lib/utils";
-import { SectionHeading } from "./SectionHeading";
-import { Marquee } from "./ui/marquee";
+import {
+	LandingHeading,
+	LandingSection,
+	SectionBg,
+} from "./landing/primitives";
 
 const reviews = [
 	{
@@ -72,9 +74,6 @@ const reviews = [
 	},
 ];
 
-const firstRow = reviews.slice(0, reviews.length / 2);
-const secondRow = reviews.slice(reviews.length / 2);
-
 const ReviewCard = ({
 	img,
 	name,
@@ -87,60 +86,49 @@ const ReviewCard = ({
 	body: string;
 }) => {
 	return (
-		<figure
-			className={cn(
-				"relative w-72 overflow-hidden rounded-xl border border-border bg-card p-5 transition-colors hover:border-input",
-			)}
-		>
-			<div className="flex flex-row items-center gap-2">
+		<figure className="lp-lift mb-3 flex break-inside-avoid flex-col gap-5 border border-border bg-[#0a0a0a] p-6">
+			<blockquote className="text-[15px] leading-relaxed text-neutral-200">
+				{body}
+			</blockquote>
+			<div className="flex items-center gap-3">
 				<img
-					className="rounded-full border border-border"
+					className="size-8 rounded-full border border-border"
 					width="32"
 					height="32"
 					alt=""
 					src={img}
 				/>
 				<div className="flex flex-col">
-					<figcaption className="text-[13px] font-medium text-foreground">
-						{name}
+					<figcaption className="text-[13px] font-semibold text-foreground">
+						{username}
 					</figcaption>
-					<p className="text-xs text-muted-foreground">{username}</p>
+					<p className="text-xs text-muted-foreground">{name}</p>
 				</div>
 			</div>
-			<blockquote className="mt-3 text-sm leading-relaxed text-foreground/80">
-				{body}
-			</blockquote>
 		</figure>
 	);
 };
 
-export function Testimonials() {
+export function Testimonials({ index }: { index?: string }) {
 	return (
-		<section
+		<LandingSection
 			id="testimonials"
-			aria-label="What our customers are saying"
-			className="border-t border-border py-24 sm:py-32"
+			ariaLabel="What our customers are saying"
+			bg={<SectionBg pattern="dots" />}
 		>
-			<SectionHeading
-				className="px-4"
+			<LandingHeading
+				center
+				index={index}
+				label="Testimonials"
+				accent="#f472b6"
 				title="Why Developers Love Dokploy"
 				description="Think we’re bragging? Hear from the devs who once doubted too—until Dokploy made their lives (and deployments) surprisingly easier."
 			/>
-
-			<div className="relative mt-14 flex w-full flex-col items-center justify-center gap-1 overflow-hidden bg-background">
-				<Marquee pauseOnHover className="[--duration:40s]">
-					{firstRow.map((review) => (
-						<ReviewCard key={review.username} {...review} />
-					))}
-				</Marquee>
-				<Marquee reverse pauseOnHover className="[--duration:40s]">
-					{secondRow.map((review) => (
-						<ReviewCard key={review.username} {...review} />
-					))}
-				</Marquee>
-				<div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background" />
-				<div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-background" />
+			<div className="mt-14 columns-1 gap-3 sm:columns-2 lg:columns-3">
+				{reviews.map((review) => (
+					<ReviewCard key={review.username} {...review} />
+				))}
 			</div>
-		</section>
+		</LandingSection>
 	);
 }

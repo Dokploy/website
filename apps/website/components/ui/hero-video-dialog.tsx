@@ -19,8 +19,10 @@ type AnimationStyle =
 interface HeroVideoProps {
 	animationStyle?: AnimationStyle;
 	videoSrc: string;
-	thumbnailSrc: string;
+	thumbnailSrc?: string;
 	thumbnailAlt?: string;
+	/** "button" renders a compact trigger instead of a thumbnail. */
+	variant?: "thumbnail" | "button";
 	className?: string;
 }
 
@@ -72,6 +74,7 @@ export default function HeroVideoDialog({
 	videoSrc,
 	thumbnailSrc,
 	thumbnailAlt = "Video thumbnail",
+	variant = "thumbnail",
 	className,
 }: HeroVideoProps) {
 	const [isVideoOpen, setIsVideoOpen] = useState(false);
@@ -79,36 +82,49 @@ export default function HeroVideoDialog({
 
 	return (
 		<div className={cn("relative", className)}>
-			<div
-				className="group relative cursor-pointer"
-				onClick={() => setIsVideoOpen(true)}
-			>
-				<img
-					src={thumbnailSrc}
-					alt={thumbnailAlt}
-					width={1920}
-					height={1080}
-					className="w-full transition-all duration-300 ease-out group-hover:brightness-[0.7]"
-				/>
-				<div className="absolute inset-0 flex items-center justify-center">
-					<div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/60 py-2 pl-2 pr-4 text-sm font-medium text-white shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-md transition-all duration-200 ease-out group-hover:scale-[1.04] group-hover:bg-black/75">
-						<div
-							className={
-								"flex size-7 items-center justify-center rounded-full bg-white"
-							}
-						>
-							<Play
-								className="ml-0.5 size-3.5 fill-black text-black"
-								style={{
-									filter:
-										"drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06))",
-								}}
-							/>
+			{variant === "button" ? (
+				<button
+					type="button"
+					onClick={() => setIsVideoOpen(true)}
+					className="group ml-auto flex h-6 sm:ml-0 items-center gap-1.5 whitespace-nowrap border border-border bg-background pl-1 pr-2 text-[11px] font-medium text-muted-foreground transition-colors hover:border-input hover:text-foreground"
+				>
+					<span className="flex size-4 items-center justify-center rounded-full bg-foreground">
+						<Play className="ml-px size-2 fill-background text-background" />
+					</span>
+					Watch the demo
+				</button>
+			) : (
+				<div
+					className="group relative cursor-pointer"
+					onClick={() => setIsVideoOpen(true)}
+				>
+					<img
+						src={thumbnailSrc}
+						alt={thumbnailAlt}
+						width={1920}
+						height={1080}
+						className="w-full transition-all duration-300 ease-out group-hover:brightness-[0.7]"
+					/>
+					<div className="absolute inset-0 flex items-center justify-center">
+						<div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/60 py-2 pl-2 pr-4 text-sm font-medium text-white shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-md transition-all duration-200 ease-out group-hover:scale-[1.04] group-hover:bg-black/75">
+							<div
+								className={
+									"flex size-7 items-center justify-center rounded-full bg-white"
+								}
+							>
+								<Play
+									className="ml-0.5 size-3.5 fill-black text-black"
+									style={{
+										filter:
+											"drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06))",
+									}}
+								/>
+							</div>
+							Watch the demo
 						</div>
-						Watch the demo
 					</div>
 				</div>
-			</div>
+			)}
 			<AnimatePresence>
 				{isVideoOpen && (
 					<motion.div

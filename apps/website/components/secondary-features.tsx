@@ -4,7 +4,11 @@ import { Tab } from "@headlessui/react";
 import { motion } from "framer-motion";
 
 import { cn } from "@/lib/utils";
-import { SectionHeading } from "./SectionHeading";
+import {
+	LandingHeading,
+	LandingSection,
+	SectionBg,
+} from "./landing/primitives";
 
 const features = [
 	{
@@ -58,86 +62,93 @@ const features = [
 
 export function SecondaryFeaturesSections() {
 	return (
-		<section
+		<LandingSection
 			id="features"
-			aria-label="Dokploy features"
-			className="relative overflow-hidden border-t border-border bg-background py-24 sm:py-32"
+			ariaLabel="Dokploy features"
+			bg={<SectionBg pattern="dots" accent="#38bdf8" reverse />}
 		>
-			<div
-				aria-hidden
-				className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[480px] [mask-image:radial-gradient(ellipse_60%_80%_at_50%_0%,black,transparent)]"
+			<LandingHeading
+				index="09"
+				label="Dashboard"
+				accent="#38bdf8"
+				title="Comprehensive Control of Your Digital Ecosystem"
+				description="Simplify your project and data management, ensure robust monitoring, and secure your backups—all without the fuss over minute details."
 			/>
-			<div className="relative mx-auto max-w-6xl px-4">
-				<SectionHeading
-					title="Comprehensive Control of Your Digital Ecosystem"
-					description="Simplify your project and data management, ensure robust monitoring, and secure your backups—all without the fuss over minute details."
-				/>
-				<Tab.Group as="div" className="mt-12 flex flex-col items-center">
-					{({ selectedIndex }) => (
-						<>
-							<div className="-mx-4 flex max-w-[100vw] justify-start overflow-x-auto px-4 pb-1 sm:justify-center">
-								<Tab.List className="flex gap-0.5 whitespace-nowrap rounded-lg border border-border bg-card p-1">
-									{features.map((feature, featureIndex) => (
-										<Tab
-											key={feature.title}
-											className={cn(
-												"relative rounded-md px-3 py-1.5 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-												selectedIndex === featureIndex
-													? "text-foreground"
-													: "text-muted-foreground hover:text-foreground",
-											)}
-										>
-											{selectedIndex === featureIndex && (
-												<motion.span
-													layoutId="feature-tab"
-													className="absolute inset-0 rounded-md border border-input bg-accent"
-													transition={{
-														type: "spring",
-														bounce: 0.15,
-														duration: 0.4,
-													}}
-												/>
-											)}
-											<span className="relative">{feature.title}</span>
-										</Tab>
-									))}
-								</Tab.List>
-							</div>
-							<Tab.Panels className="mt-8 w-full">
-								{features.map((feature) => (
-									<Tab.Panel key={feature.title} className="outline-none">
-										<p className="mx-auto mb-8 max-w-2xl text-center text-sm text-muted-foreground sm:text-base">
-											{feature.description}
-										</p>
+			<Tab.Group as="div" className="mt-12">
+				{({ selectedIndex }) => (
+					<>
+						<div className="-mx-4 overflow-x-auto px-4 pb-1">
+							<Tab.List className="flex gap-1 whitespace-nowrap">
+								{features.map((feature, featureIndex) => (
+									<Tab
+										key={feature.title}
+										className={cn(
+											"border px-3.5 py-2 font-mono text-xs uppercase tracking-[0.08em] outline-none transition-colors focus-visible:ring-1 focus-visible:ring-ring",
+											selectedIndex === featureIndex
+												? "border-foreground bg-foreground text-background"
+												: "border-transparent text-muted-foreground hover:text-foreground",
+										)}
+									>
+										{feature.title}
+									</Tab>
+								))}
+							</Tab.List>
+						</div>
+						<Tab.Panels className="mt-6">
+							{features.map((feature, featureIndex) => (
+								<Tab.Panel
+									key={feature.title}
+									className="border border-border bg-[#0a0a0a] outline-none"
+								>
+									<div className="flex h-11 items-center gap-3 border-b border-border px-4 text-[13px]">
+										<div className="flex gap-1.5" aria-hidden>
+											<span className="size-2.5 rounded-full bg-neutral-800" />
+											<span className="size-2.5 rounded-full bg-neutral-800" />
+											<span className="size-2.5 rounded-full bg-neutral-800" />
+										</div>
+										<span className="text-muted-foreground">Dokploy</span>
+										<span className="text-neutral-600">/</span>
+										<span className="border border-border bg-background px-2 py-0.5 font-medium text-foreground">
+											{feature.title}
+										</span>
+										<span className="ml-auto font-mono text-xs text-muted-foreground">
+											{String(featureIndex + 1).padStart(2, "0")} /{" "}
+											{String(features.length).padStart(2, "0")}
+										</span>
+									</div>
+									<div className="grid lg:grid-cols-[1fr_300px]">
+										<motion.img
+											key={feature.image}
+											initial={{ opacity: 0 }}
+											animate={{ opacity: 1 }}
+											transition={{ duration: 0.4 }}
+											src={feature.image}
+											alt={feature.title}
+											className="block w-full border-border lg:border-r"
+										/>
 										<motion.div
 											initial={{ opacity: 0, y: 8 }}
 											animate={{ opacity: 1, y: 0 }}
 											transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-											className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]"
+											className="flex flex-col gap-3 border-t border-border p-6 lg:border-t-0"
 										>
-											<div className="flex h-10 items-center gap-3 border-b border-border px-3">
-												<div className="flex gap-1.5" aria-hidden>
-													<span className="size-2.5 rounded-full bg-border" />
-													<span className="size-2.5 rounded-full bg-border" />
-													<span className="size-2.5 rounded-full bg-border" />
-												</div>
-												<span className="text-xs text-muted-foreground">
-													{feature.title}
-												</span>
+											<div className="font-mono text-xs uppercase tracking-[0.1em] text-[#38bdf8]">
+												{String(featureIndex + 1).padStart(2, "0")}
 											</div>
-											<img
-												src={feature.image}
-												alt={feature.title}
-												className="block w-full"
-											/>
+											<div className="text-xl font-semibold tracking-[-0.02em] text-foreground">
+												{feature.title}
+											</div>
+											<p className="text-sm leading-relaxed text-muted-foreground">
+												{feature.description}
+											</p>
 										</motion.div>
-									</Tab.Panel>
-								))}
-							</Tab.Panels>
-						</>
-					)}
-				</Tab.Group>
-			</div>
-		</section>
+									</div>
+								</Tab.Panel>
+							))}
+						</Tab.Panels>
+					</>
+				)}
+			</Tab.Group>
+		</LandingSection>
 	);
 }

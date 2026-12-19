@@ -13,6 +13,7 @@ import type { BundledLanguage } from "shiki/bundle/web";
 import TurndownService from "turndown";
 // @ts-ignore
 import * as turndownPluginGfm from "turndown-plugin-gfm";
+import { BlogPostCard } from "../components/BlogPostCard";
 import { CodeBlock } from "./components/CodeBlock";
 import { H1, H2, H3 } from "./components/Headings";
 import { TableOfContents } from "./components/TableOfContents";
@@ -115,7 +116,23 @@ export default async function BlogPostPage({ params }: Props) {
 	const strikethrough = turndownPluginGfm.strikethrough;
 	turndownService.use([tables, strikethrough, gfm]);
 
-	const cleanedHtml = cleanHtml(post.html);
+	// Some posts have code pasted as paragraphs: <p>```lang</p><p><code>…</code></p>…<p>```</p>.
+	// Turn those runs into a real <pre><code> block so they render as code.
+	const fixPastedCodeFences = (html: string) =>
+		html.replace(
+			/<p>```([\w-]*)<\/p>([\s\S]*?)<p>```<\/p>/g,
+			(_, lang: string, body: string) => {
+				const lines = [...body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) =>
+					m[1]
+						.replace(/<\/?code>/g, "")
+						.replace(/<br\s*\/?>/g, "\n")
+						.replace(/&nbsp;/g, " "),
+				);
+				return `<pre><code class="language-${lang || "text"}">${lines.join("\n")}</code></pre>`;
+			},
+		);
+
+	const cleanedHtml = fixPastedCodeFences(cleanHtml(post.html));
 	const markdown = turndownService.turndown(cleanedHtml);
 
 	const formattedDate = new Date(post.published_at).toLocaleDateString("en", {
@@ -129,17 +146,14 @@ export default async function BlogPostPage({ params }: Props) {
 		h2: H2,
 		h3: H3,
 		p: ({ node, children, ...props }) => (
-			<p
-				className="mb-4 text-base leading-relaxed text-muted-foreground"
-				{...props}
-			>
+			<p className="mb-6 text-[17px] leading-[1.8] text-neutral-300" {...props}>
 				{children}
 			</p>
 		),
 		a: ({ node, href, ...props }) => (
 			<a
 				href={href}
-				className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
+				className="text-foreground underline decoration-neutral-600 underline-offset-4 transition-colors hover:decoration-foreground"
 				target="_blank"
 				rel="noopener noreferrer"
 				{...props}
@@ -147,33 +161,33 @@ export default async function BlogPostPage({ params }: Props) {
 		),
 		ul: ({ node, ...props }) => (
 			<ul
-				className="mb-4 list-disc space-y-1 pl-6 text-muted-foreground"
+				className="mb-6 list-disc space-y-2 pl-5 text-neutral-300 marker:text-neutral-600"
 				{...props}
 			/>
 		),
 		ol: ({ node, ...props }) => (
 			<ol
-				className="mb-4 list-decimal space-y-1 pl-6 text-muted-foreground"
+				className="mb-6 list-decimal space-y-2 pl-5 text-neutral-300 marker:font-mono marker:text-sm marker:text-neutral-500"
 				{...props}
 			/>
 		),
 		li: ({ node, ...props }) => (
-			<li className="ml-2 text-base leading-relaxed" {...props} />
+			<li className="pl-1.5 text-[17px] leading-[1.75]" {...props} />
 		),
 		blockquote: ({ node, ...props }) => (
 			<blockquote
-				className="my-6 border-l-2 border-border py-1 pl-4 text-muted-foreground"
+				className="my-8 border-l-2 border-white/40 bg-[#0a0a0a] py-4 pl-5 pr-5 text-[17px] text-neutral-200 [&_p]:mb-0"
 				{...props}
 			/>
 		),
 		table: ({ node, ...props }) => (
-			<div className="my-6 w-full overflow-x-auto rounded-xl border border-border">
+			<div className="my-8 w-full overflow-x-auto border border-border">
 				<table className="w-full border-collapse" {...props} />
 			</div>
 		),
 		thead: ({ node, ...props }) => (
 			<thead
-				className="border-b border-border bg-card text-[13px] text-muted-foreground"
+				className="border-b border-border bg-[#0a0a0a] font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground"
 				{...props}
 			/>
 		),
@@ -181,19 +195,22 @@ export default async function BlogPostPage({ params }: Props) {
 			<tbody className="divide-y divide-border" {...props} />
 		),
 		tr: ({ node, ...props }) => (
-			<tr className="transition-colors hover:bg-card/60" {...props} />
+			<tr className="transition-colors hover:bg-[#0a0a0a]" {...props} />
 		),
 		th: ({ node, ...props }) => (
 			<th className="px-4 py-3 text-left font-medium" {...props} />
 		),
 		td: ({ node, ...props }) => (
-			<td className="px-4 py-3 text-sm text-muted-foreground" {...props} />
+			<td
+				className="px-4 py-3 align-top text-sm leading-relaxed text-neutral-300"
+				{...props}
+			/>
 		),
 		img: ({ node, src, alt }) => (
 			<ZoomableImage
 				src={typeof src === "string" ? src : ""}
 				alt={alt || ""}
-				className="mx-auto my-6 h-auto w-full rounded-xl border border-border"
+				className="mx-auto my-8 h-auto w-full border border-border"
 			/>
 		),
 		code: ({
@@ -207,7 +224,7 @@ export default async function BlogPostPage({ params }: Props) {
 		}) => {
 			if (inline || !className || !/language-(\w+)/.test(className)) {
 				return (
-					<code className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-[13px] text-foreground">
+					<code className="border border-[#262626] bg-[#0a0a0a] px-1.5 py-0.5 font-mono text-[13px] text-foreground">
 						{children}
 					</code>
 				);
@@ -222,176 +239,188 @@ export default async function BlogPostPage({ params }: Props) {
 		},
 	};
 
-	return (
-		<article className="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 sm:pb-32 lg:px-8">
-			<Link
-				href="/blog"
-				className="mb-8 mt-20 inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
-			>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					className="mr-2 size-4"
-					viewBox="0 0 20 20"
-					fill="currentColor"
-				>
-					<path
-						fillRule="evenodd"
-						d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
-						clipRule="evenodd"
-					/>
-				</svg>
-				Back to Blog
-			</Link>
+	const author = post.primary_author;
+	const authorName = author?.name || "Unknown Author";
 
-			<div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_250px]">
-				<div className="min-w-0 rounded-xl border border-border bg-card/40 p-6 sm:p-10">
-					<header className="mb-8">
-						<h1 className="mb-6 text-balance text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl xl:text-5xl">
-							{post.title}
-						</h1>
-						<div className="mb-6 flex items-center">
-							{post.primary_author?.profile_image && (
-								<div className="relative mr-3 size-10 overflow-hidden rounded-full border border-border">
-									{post.primary_author.twitter ? (
-										<a
-											href={`https://twitter.com/${post.primary_author.twitter}`}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="block cursor-pointer transition-opacity hover:opacity-90"
-										>
-											<img
-												src={post.primary_author.profile_image}
-												alt={post.primary_author.name}
-												className="object-cover"
-											/>
-										</a>
-									) : (
-										<img
-											src={post.primary_author.profile_image}
-											alt={post.primary_author.name}
-											className="object-cover"
-										/>
-									)}
-								</div>
-							)}
-							<div>
-								<p className="text-sm font-medium text-foreground">
-									{post.primary_author?.twitter ? (
-										<a
-											href={`https://twitter.com/${post.primary_author.twitter}`}
-											target="_blank"
-											rel="noopener noreferrer"
-											className="transition-colors hover:text-muted-foreground"
-										>
-											{post.primary_author.name || "Unknown Author"}
-										</a>
-									) : (
-										post.primary_author?.name || "Unknown Author"
-									)}
-								</p>
-								<p className="text-[13px] text-muted-foreground">
-									{formattedDate} • {post.reading_time} min read
-								</p>
+	return (
+		<div className="relative">
+			<div
+				aria-hidden
+				className="lp-scan pointer-events-none absolute inset-x-0 top-0 h-[560px]"
+			/>
+			<article className="relative mx-auto w-full max-w-[1200px] px-4 pb-24 sm:px-8 sm:pb-32">
+				<nav className="flex items-center gap-2 pt-12 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground sm:pt-16">
+					<Link
+						href="/blog"
+						className="group inline-flex items-center gap-2 transition-colors hover:text-foreground"
+					>
+						<span className="transition-transform group-hover:-translate-x-0.5">
+							←
+						</span>
+						Blog
+					</Link>
+					{post.primary_tag && (
+						<>
+							<span className="text-neutral-700">/</span>
+							<Link
+								href={`/blog/tag/${post.primary_tag.slug}`}
+								className="text-neutral-300 transition-colors hover:text-foreground"
+							>
+								{post.primary_tag.name}
+							</Link>
+						</>
+					)}
+				</nav>
+
+				<div className="mt-10 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,760px)_minmax(0,1fr)]">
+					<div className="min-w-0">
+						<header className="flex flex-col gap-6 border-b border-border pb-10">
+							<div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
+								<time dateTime={post.published_at}>{formattedDate}</time>
+								<span className="text-neutral-700">·</span>
+								<span>{post.reading_time} min read</span>
 							</div>
-						</div>
+							<h1 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.045em] text-foreground sm:text-[46px]">
+								{post.title}
+							</h1>
+							{post.custom_excerpt && (
+								<p className="text-lg leading-relaxed text-muted-foreground">
+									{post.custom_excerpt}
+								</p>
+							)}
+							<div className="flex items-center gap-3 text-sm">
+								{author?.profile_image && (
+									<img
+										src={author.profile_image}
+										alt=""
+										className="size-9 rounded-full object-cover shadow-[0_0_0_1px_#262626]"
+									/>
+								)}
+								{author?.twitter ? (
+									<a
+										href={`https://twitter.com/${author.twitter}`}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="font-medium text-foreground transition-colors hover:text-muted-foreground"
+									>
+										{authorName}
+									</a>
+								) : (
+									<span className="font-medium text-foreground">
+										{authorName}
+									</span>
+								)}
+							</div>
+						</header>
+
 						{post.feature_image && (
-							<div className="relative mb-10 h-[400px] w-full">
+							<div className="my-10 aspect-[16/9] overflow-hidden border border-border bg-[#0a0a0a]">
 								<ZoomableImage
 									src={post.feature_image}
 									alt={post.title}
-									className="h-full w-full rounded-xl border border-border object-cover"
+									className="size-full object-cover"
 								/>
 							</div>
 						)}
-					</header>
 
-					<div className="prose prose-invert prose-lg max-w-none">
-						<ReactMarkdown
-							remarkPlugins={[
-								remarkGfm,
-								[remarkToc, { tight: true, maxDepth: 3 }],
-							]}
-							rehypePlugins={[rehypeRaw]}
-							components={components}
-						>
-							{markdown}
-						</ReactMarkdown>
-					</div>
-
-					{post.tags && post.tags.length > 0 && (
-						<div className="mt-12 border-t border-border pt-6">
-							<h2 className="app-label mb-4">Tags</h2>
-							<div className="flex flex-wrap gap-2">
-								{post.tags.map((tag) => (
-									<Link
-										key={tag.id}
-										href={`/blog/tag/${tag.slug}`}
-										className="rounded-full border border-border bg-card px-3 py-1 text-[13px] text-muted-foreground transition-colors hover:border-input hover:text-foreground"
-									>
-										{tag.name}
-									</Link>
-								))}
-							</div>
+						<div className="prose prose-invert prose-lg mt-10 max-w-none">
+							<ReactMarkdown
+								remarkPlugins={[
+									remarkGfm,
+									[remarkToc, { tight: true, maxDepth: 3 }],
+								]}
+								rehypePlugins={[rehypeRaw]}
+								components={components}
+							>
+								{markdown}
+							</ReactMarkdown>
 						</div>
-					)}
-				</div>
 
-				<div className="hidden max-w-[16rem] lg:block">
-					<div className="sticky top-24">
-						<TableOfContents />
+						<footer className="mt-16 flex flex-col gap-6 border-t border-border pt-8">
+							{post.tags && post.tags.length > 0 && (
+								<div className="flex flex-wrap items-center gap-2">
+									<span className="mr-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+										Tags
+									</span>
+									{post.tags.map((tag) => (
+										<Link
+											key={tag.id}
+											href={`/blog/tag/${tag.slug}`}
+											className="border border-[#262626] px-3 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-[#3a3a3a] hover:text-foreground"
+										>
+											{tag.name}
+										</Link>
+									))}
+								</div>
+							)}
+							<div className="flex items-center gap-4 border border-border bg-[#0a0a0a] p-5">
+								{author?.profile_image && (
+									<img
+										src={author.profile_image}
+										alt=""
+										className="size-12 rounded-full object-cover shadow-[0_0_0_1px_#262626]"
+									/>
+								)}
+								<div className="flex min-w-0 flex-col gap-1">
+									<span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+										Written by
+									</span>
+									<span className="font-medium text-foreground">
+										{authorName}
+									</span>
+									{author?.bio && (
+										<span className="text-sm text-muted-foreground">
+											{author.bio}
+										</span>
+									)}
+								</div>
+							</div>
+						</footer>
 					</div>
+
+					<aside className="hidden lg:block">
+						<div className="sticky top-24 flex max-h-[calc(100vh-8rem)] flex-col gap-8 overflow-y-auto pb-4 [scrollbar-width:none]">
+							<TableOfContents />
+							<Link
+								href="/blog"
+								className="border-t border-border pt-5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+							>
+								← All posts
+							</Link>
+						</div>
+					</aside>
 				</div>
-			</div>
 
-			{relatedPosts.length > 0 && (
-				<div className="mt-20">
-					<h2 className="mb-8 text-balance text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">
-						Related Posts
-					</h2>
-					<div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-						{relatedPosts.map((relatedPost) => {
-							const relatedPostDate = new Date(
-								relatedPost.published_at,
-							).toLocaleDateString("en", {
-								year: "numeric",
-								month: "long",
-								day: "numeric",
-							});
-
-							return (
-								<Link
-									key={relatedPost.id}
-									href={`/blog/${relatedPost.slug}`}
-									className="group block h-full"
-								>
-									<div className="h-full overflow-hidden rounded-xl border border-border bg-card transition-colors group-hover:border-input">
-										{relatedPost.feature_image && (
-											<div className="relative w-full border-b border-border">
-												<img
-													src={relatedPost.feature_image || "/og.png"}
-													alt={relatedPost.title}
-													className="w-full object-cover"
-												/>
-											</div>
-										)}
-										<div className="p-6">
-											<h3 className="line-clamp-2 text-[15px] font-medium tracking-[-0.01em] text-foreground">
-												{relatedPost.title}
-											</h3>
-											<p className="mt-1.5 text-[13px] text-muted-foreground">
-												{relatedPostDate} • {relatedPost.reading_time} min read
-											</p>
-											<p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-												{relatedPost.excerpt}
-											</p>
-										</div>
-									</div>
-								</Link>
-							);
-						})}
+				{relatedPosts.length > 0 && (
+					<div className="mt-24 flex flex-col gap-8">
+						<div className="flex items-end justify-between gap-4">
+							<h2 className="text-2xl font-medium tracking-[-0.035em] text-foreground sm:text-3xl">
+								Related Posts
+							</h2>
+							<Link
+								href="/blog"
+								className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+							>
+								All posts →
+							</Link>
+						</div>
+						<div className="grid gap-px border border-border bg-border md:grid-cols-3">
+							{relatedPosts.map((relatedPost) => (
+								<BlogPostCard key={relatedPost.id} post={relatedPost} />
+							))}
+							{Array.from(
+								{ length: (3 - (relatedPosts.length % 3)) % 3 },
+								(_, i) => (
+									<div
+										key={`filler-${i}`}
+										className="hidden bg-background md:block"
+									/>
+								),
+							)}
+						</div>
 					</div>
-				</div>
-			)}
-		</article>
+				)}
+			</article>
+		</div>
 	);
 }

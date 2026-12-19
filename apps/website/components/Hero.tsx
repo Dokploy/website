@@ -2,8 +2,6 @@
 import { Check, ChevronRight, Copy } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { HeroBackdrop } from "./HeroBackdrop";
-import { Button } from "./ui/button";
 import HeroVideoDialog from "./ui/hero-video-dialog";
 
 const INSTALL_COMMAND = "curl -sSL https://dokploy.com/install.sh | sh";
@@ -19,19 +17,20 @@ export function Hero() {
 	}, [isCopied]);
 
 	return (
-		<section className="relative overflow-hidden bg-background">
-			<div className="absolute inset-x-0 top-0 h-[820px]">
-				<HeroBackdrop />
-			</div>
-			<div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-16 pt-20 text-center sm:pt-28 lg:pt-36">
+		<section className="relative overflow-hidden bg-background px-4 sm:px-8">
+			<div
+				aria-hidden
+				className="lp-scan pointer-events-none absolute inset-x-0 top-0 h-[640px]"
+			/>
+			<div className="relative mx-auto flex max-w-5xl flex-col items-center gap-6 pb-16 pt-20 text-center sm:pt-24 lg:pt-28">
 				<a
 					href="https://app.dokploy.com/register"
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="Dokploy Cloud now includes managed servers"
-					className="hero-in group mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 py-1 pl-1 pr-3 text-[13px] text-muted-foreground backdrop-blur-md transition-colors hover:border-input hover:text-foreground"
+					className="lp-fu group inline-flex items-center gap-2 border border-white/10 bg-white/[0.03] py-1.5 pl-1.5 pr-3.5 text-[13px] text-neutral-300 transition-colors hover:border-white/25 hover:bg-neutral-900"
 				>
-					<span className="rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-foreground">
+					<span className="bg-foreground px-2 py-0.5 text-xs font-medium text-background">
 						New
 					</span>
 					Dokploy Cloud with the server included
@@ -39,61 +38,58 @@ export function Hero() {
 				</a>
 
 				<h1
-					className="hero-in mx-auto max-w-4xl text-balance text-5xl font-semibold tracking-[-0.045em] text-muted-foreground sm:text-7xl"
-					style={{ animationDelay: "60ms" }}
+					className="lp-fu mx-auto max-w-4xl text-balance text-5xl font-normal leading-[1.02] tracking-[-0.045em] text-foreground sm:text-7xl lg:text-[84px]"
+					style={{ animationDelay: "80ms" }}
 				>
-					Simplify{" "}
-					<span className="text-foreground">Application and Database</span>{" "}
-					Deployments
+					Simplify Application and Database Deployments
 				</h1>
 
 				<p
-					className="hero-in mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground"
-					style={{ animationDelay: "120ms" }}
+					className="lp-fu mx-auto max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground sm:text-xl"
+					style={{ animationDelay: "160ms" }}
 				>
 					Manage containerized deployments and AI-built apps across multiple
 					servers with ease, thanks to our all-in-one platform for developers.
 				</p>
 
 				<div
-					className="hero-in mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
-					style={{ animationDelay: "180ms" }}
+					className="lp-fu mt-2 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+					style={{ animationDelay: "240ms" }}
 				>
-					<Button size="lg" className="w-full sm:w-auto" asChild>
-						<Link
-							href="https://app.dokploy.com/register"
-							aria-label="Get Started with Dokploy"
-							target="_blank"
-							className="group"
-						>
-							Get Started
-							<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-						</Link>
-					</Button>
-					<Button
-						size="lg"
-						variant="outline"
-						className="w-full bg-background/60 backdrop-blur-md sm:w-auto"
-						asChild
+					<Link
+						href="https://app.dokploy.com/register"
+						aria-label="Get Started with Dokploy"
+						target="_blank"
+						className="group inline-flex h-12 w-full items-center justify-center gap-2 bg-foreground px-6 text-[15px] font-semibold text-background transition-colors hover:bg-neutral-300 sm:w-auto"
 					>
-						<Link href="/contact" aria-label="Contact Us">
-							Contact Us
-						</Link>
-					</Button>
+						Get Started
+						<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+					</Link>
+					<Link
+						href="/contact"
+						aria-label="Contact Us"
+						className="inline-flex h-12 w-full items-center justify-center border border-white/15 bg-white/[0.02] px-6 text-[15px] font-medium text-foreground transition-colors hover:border-white/25 hover:bg-neutral-900 sm:w-auto"
+					>
+						Contact Us
+					</Link>
 				</div>
 
 				<div
-					className="hero-in mt-6 flex max-w-full items-center gap-3 rounded-lg border border-border bg-card/85 py-1.5 pl-3.5 pr-1.5 font-mono text-[13px] text-muted-foreground backdrop-blur-md"
+					className="lp-fu flex max-w-full items-center gap-3 border border-border bg-card py-2.5 pl-4 pr-2.5 font-mono text-sm text-neutral-300"
 					style={{ animationDelay: "240ms" }}
 				>
-					<span aria-hidden className="select-none text-muted-foreground/50">
+					<span aria-hidden className="select-none text-neutral-500">
 						$
 					</span>
-					<code className="truncate text-foreground">{INSTALL_COMMAND}</code>
+					<code className="truncate">{INSTALL_COMMAND}</code>
+					<span
+						aria-hidden
+						className="lp-blink h-4 w-2 flex-none bg-foreground"
+					/>
 					<button
 						type="button"
 						aria-label="Copy install command"
-						className="flex size-7 flex-none items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+						className="flex size-8 flex-none items-center justify-center border border-border text-muted-foreground transition-colors hover:border-white/25 hover:bg-neutral-900 hover:text-foreground"
 						onClick={() =>
 							navigator.clipboard
 								.writeText(INSTALL_COMMAND)
@@ -102,36 +98,40 @@ export function Hero() {
 						}
 					>
 						{isCopied ? (
-							<Check className="size-3.5" />
+							<Check className="size-4" />
 						) : (
-							<Copy className="size-3.5" />
+							<Copy className="size-4" />
 						)}
 					</button>
 				</div>
 			</div>
 
 			<div
-				className="hero-in relative mx-auto max-w-5xl px-4 pb-24"
-				style={{ animationDelay: "320ms" }}
+				className="lp-fu relative mx-auto max-w-[1200px] pb-24"
+				style={{ animationDelay: "360ms" }}
 			>
-				<div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]">
-					<div className="flex h-10 items-center gap-3 border-b border-border px-3">
-						<div className="flex gap-1.5" aria-hidden>
-							<span className="size-2.5 rounded-full bg-border" />
-							<span className="size-2.5 rounded-full bg-border" />
-							<span className="size-2.5 rounded-full bg-border" />
+				<div className="overflow-hidden border border-border bg-card shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]">
+					<div className="flex h-11 items-center gap-3 border-b border-border px-4">
+						<div className="flex gap-1.5 sm:w-[118px]" aria-hidden>
+							<span className="size-2.5 rounded-full bg-neutral-800" />
+							<span className="size-2.5 rounded-full bg-neutral-800" />
+							<span className="size-2.5 rounded-full bg-neutral-800" />
 						</div>
-						<div className="mx-auto flex h-6 items-center rounded-md border border-border bg-background px-3 text-[11px] text-muted-foreground">
-							app.dokploy.com
+						<div className="mx-auto hidden h-6 items-center truncate border border-border bg-background px-3 font-mono text-[11px] text-muted-foreground sm:flex">
+							app.dokploy.com/projects/e-commerce
 						</div>
-						<div className="w-[42px]" aria-hidden />
+						<HeroVideoDialog
+							variant="button"
+							animationStyle="top-in-bottom-out"
+							videoSrc="https://www.youtube.com/embed/x2s_Y5ON-ms?si=i6gntgMmyPDLuPih"
+						/>
 					</div>
-					<HeroVideoDialog
+					<img
+						src="/hero-dashboard.webp"
+						alt="Dokploy dashboard showing a project with multiple running services"
+						width={1920}
+						height={1080}
 						className="block w-full"
-						animationStyle="top-in-bottom-out"
-						videoSrc="https://www.youtube.com/embed/x2s_Y5ON-ms?si=i6gntgMmyPDLuPih"
-						thumbnailSrc="/banner.webp"
-						thumbnailAlt="Hero Video"
 					/>
 				</div>
 			</div>

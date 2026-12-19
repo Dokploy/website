@@ -43,8 +43,10 @@ export function TableOfContents() {
 
 	return (
 		<nav className="space-y-2 text-sm">
-			<p className="app-label mb-4">Table of Contents</p>
-			<ul className="space-y-2 border-l border-border">
+			<p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+				On this page
+			</p>
+			<ul className="space-y-1 border-l border-border">
 				{headings.length > 0 ? (
 					headings.map((heading) => (
 						<li
@@ -61,7 +63,7 @@ export function TableOfContents() {
 										.getElementById(heading.id)
 										?.scrollIntoView({ behavior: "smooth" });
 								}}
-								className={`-ml-px block border-l py-0.5 pl-3 text-[13px] transition-colors hover:text-foreground ${activeId === heading.id ? "border-foreground text-foreground" : "border-transparent text-muted-foreground"}`}
+								className={`-ml-px block border-l py-1 pl-3 text-[13px] leading-snug transition-colors hover:text-foreground ${activeId === heading.id ? "border-foreground text-foreground" : "border-transparent text-muted-foreground"}`}
 							>
 								{heading.text}
 							</a>

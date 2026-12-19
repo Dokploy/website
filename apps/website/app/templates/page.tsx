@@ -46,41 +46,47 @@ export default async function TemplatesPage({
 	});
 
 	return (
-		<div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
-			<div className="mb-10">
-				<p className="app-label mb-3">TEMPLATES</p>
-				<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
-					Open Source Templates
-				</h1>
-				<p className="mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-					{templates.length}+ pre-configured open source templates you can
-					deploy on Dokploy with a single click.
-				</p>
-			</div>
-
-			<SearchAndFilter
-				tags={topTags.map((tag) => ({ id: tag, name: tag, slug: tag }))}
-				initialSearch={search}
-				initialTag={selectedTag}
-				searchPlaceholder="Search templates..."
-				allTagsText="All Tags"
+		<div className="relative">
+			<div
+				aria-hidden
+				className="lp-scan pointer-events-none absolute inset-x-0 top-0 h-[560px]"
 			/>
-
-			{filteredTemplates.length === 0 ? (
-				<div className="flex min-h-[20vh] items-center justify-center rounded-xl border border-dashed border-border py-12 text-center">
-					<p className="text-sm text-muted-foreground">
-						{search || selectedTag
-							? "No templates found matching your criteria"
-							: "No templates available"}
+			<div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
+				<div className="mb-10">
+					<p className="app-label mb-3">TEMPLATES</p>
+					<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
+						Open Source Templates
+					</h1>
+					<p className="mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
+						{templates.length}+ pre-configured open source templates you can
+						deploy on Dokploy with a single click.
 					</p>
 				</div>
-			) : (
-				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-					{filteredTemplates.map((template) => (
-						<TemplateCard key={template.id} template={template} />
-					))}
-				</div>
-			)}
+
+				<SearchAndFilter
+					tags={topTags.map((tag) => ({ id: tag, name: tag, slug: tag }))}
+					initialSearch={search}
+					initialTag={selectedTag}
+					searchPlaceholder="Search templates..."
+					allTagsText="All Tags"
+				/>
+
+				{filteredTemplates.length === 0 ? (
+					<div className="flex min-h-[20vh] items-center justify-center rounded-xl border border-dashed border-border py-12 text-center">
+						<p className="text-sm text-muted-foreground">
+							{search || selectedTag
+								? "No templates found matching your criteria"
+								: "No templates available"}
+						</p>
+					</div>
+				) : (
+					<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+						{filteredTemplates.map((template) => (
+							<TemplateCard key={template.id} template={template} />
+						))}
+					</div>
+				)}
+			</div>
 		</div>
 	);
 }

@@ -176,3 +176,91 @@ html {
     user-select: none;
   }
 }
+
+/* ---- Landing (home) ---- */
+.lp-fu { animation: lp-fu 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes lp-fu { from { opacity: 0; transform: translateY(12px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.lp-blink { animation: lp-blink 1.1s steps(1) infinite; }
+@keyframes lp-blink { 50% { opacity: 0; } }
+.lp-pulse { animation: lp-pulse 1.6s ease-in-out infinite; }
+@keyframes lp-pulse { 50% { opacity: 0.3; } }
+.lp-scan {
+  background-color: #050505;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 7px);
+  mask-image: radial-gradient(60% 70% at 50% 30%, #000, transparent 75%);
+  animation: lp-scan 6s linear infinite;
+}
+@keyframes lp-scan { to { background-position: 140px 0; } }
+.lp-lines {
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 7px);
+  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+  mask-size: 75% 115%;
+  mask-repeat: no-repeat;
+  animation: lp-scan 6s linear infinite, lp-spot 22s ease-in-out infinite alternate;
+}
+.lp-lines-r { animation-direction: normal, alternate-reverse; }
+.lp-spot {
+  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
+  mask-size: 70% 110%;
+  mask-repeat: no-repeat;
+  animation: lp-spot 22s ease-in-out infinite alternate;
+}
+.lp-spot-r { animation-direction: alternate-reverse; }
+@keyframes lp-spot { 0% { mask-position: 0% 20%; } 50% { mask-position: 60% 80%; } 100% { mask-position: 100% 30%; } }
+.lp-dots { background-image: radial-gradient(color-mix(in srgb, var(--a, #fff) 45%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
+.lp-grid { background-image: linear-gradient(color-mix(in srgb, var(--a, #fff) 16%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--a, #fff) 16%, transparent) 1px, transparent 1px); background-size: 56px 56px; }
+.lp-diag { background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--a, #fff) 18%, transparent) 0 1px, transparent 1px 11px); }
+.lp-hl { background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--a, #fff) 18%, transparent) 0 1px, transparent 1px 9px); }
+.lp-beam {
+  position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--a, #fff) 50%, transparent);
+  box-shadow: 0 0 28px 2px color-mix(in srgb, var(--a, #fff) 35%, transparent);
+  animation: lp-beam 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes lp-beam { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+.lp-lift { transition: border-color 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s; }
+.lp-lift:hover { border-color: color-mix(in srgb, var(--a, #fff) 55%, transparent); transform: translateY(-2px); }
+
+.lp-logl { animation: lp-login 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes lp-login { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+.lp-ag { opacity: 0; animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
+@keyframes lp-ag0 { 0%, 10.0% { opacity: 0; transform: translateY(6px); } 13.0%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+@keyframes lp-ag1 { 0%, 15.8% { opacity: 0; transform: translateY(6px); } 18.8%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+@keyframes lp-ag2 { 0%, 21.7% { opacity: 0; transform: translateY(6px); } 24.7%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+@keyframes lp-ag3 { 0%, 27.5% { opacity: 0; transform: translateY(6px); } 30.5%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+@keyframes lp-ag4 { 0%, 33.3% { opacity: 0; transform: translateY(6px); } 36.3%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+@keyframes lp-ag5 { 0%, 39.2% { opacity: 0; transform: translateY(6px); } 42.2%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+@keyframes lp-ag6 { 0%, 46.7% { opacity: 0; transform: translateY(6px); } 49.7%, 86% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: none; } }
+
+.lp-progress { animation: lp-progress linear both; }
+@keyframes lp-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* closing CTA sea */
+.lp-halftone { mask-image: radial-gradient(circle, #000 1.05px, transparent 1.35px); mask-size: 3px 3px; }
+.lp-wv { will-change: transform; }
+.lp-wv-a { animation: lp-wvm 22s linear infinite; }
+.lp-wv-b { animation: lp-wvm 15s linear infinite reverse; }
+.lp-wv-c { animation: lp-wvm 10s linear infinite; }
+@keyframes lp-wvm { to { transform: translateX(-50%); } }
+.lp-ship { left: -440px; animation: lp-sail 55s linear infinite; animation-delay: -18s; will-change: left; }
+@keyframes lp-sail { from { left: -440px; } to { left: calc(100% + 20px); } }
+.lp-bob { animation: lp-bob 4.5s ease-in-out infinite; }
+@keyframes lp-bob { 0%, 100% { transform: translateY(0) rotate(-0.8deg); } 50% { transform: translateY(-6px) rotate(0.8deg); } }
+.lp-box { animation: lp-drop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes lp-drop { from { transform: translateY(-220px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+.lp-wj { animation-name: lp-wj; animation-timing-function: ease-in-out; animation-iteration-count: infinite; transform: translateY(115%); }
+@keyframes lp-wj { 0%, 56% { transform: translateY(115%) rotate(0); } 64% { transform: translateY(-40%) rotate(-24deg); } 72% { transform: translateY(-55%) rotate(0deg); } 80% { transform: translateY(-20%) rotate(26deg); } 88%, 100% { transform: translateY(120%) rotate(30deg); } }
+.lp-puff { position: absolute; left: 47px; top: -2px; border-radius: 50%; background: #9aa3b5; opacity: 0; animation: lp-puff 3.6s ease-out infinite; pointer-events: none; }
+@keyframes lp-puff { 0% { transform: translate(0, 0) scale(0.4); opacity: 0; } 12% { opacity: 0.75; } 60% { opacity: 0.4; } 100% { transform: translate(-46px, -70px) scale(2.4); opacity: 0; } }
+@property --mx { syntax: "<length>"; inherits: true; initial-value: -600px; }
+@property --my { syntax: "<length>"; inherits: true; initial-value: -600px; }
+@property --lr { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.lp-cta { transition: --lr 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.lp-veil { background: radial-gradient(circle var(--lr) at var(--mx) var(--my), rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.64) 100%); }
+.lp-sea:focus-visible { box-shadow: inset 0 0 0 2px #fafafa; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="lp-"] { animation: none !important; transition: none !important; }
+  .lp-ship { left: 55%; }
+  .lp-ag { opacity: 1 !important; }
+}
