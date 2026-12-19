@@ -68,12 +68,22 @@ function RootComponent() {
 
 function RootDocument({ children }: { children: ReactNode }) {
 	return (
-		<html lang="en" suppressHydrationWarning>
+		<html lang="en" className="dark" suppressHydrationWarning>
 			<head>
 				<HeadContent />
 			</head>
-			<body className="flex flex-col min-h-screen">
-				<RootProvider search={{ SearchDialog }}>{children}</RootProvider>
+			<body className="flex min-h-screen flex-col bg-fd-background antialiased">
+				<RootProvider
+					search={{ SearchDialog }}
+					// dark only, like the website
+					theme={{
+						forcedTheme: "dark",
+						defaultTheme: "dark",
+						enableSystem: false,
+					}}
+				>
+					{children}
+				</RootProvider>
 				<Scripts />
 			</body>
 		</html>
