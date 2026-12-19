@@ -5,17 +5,17 @@ description: "Harden a remote server from Dokploy: Fail2ban, exposed ports, SSH 
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-The **Security** panel of a remote server lets you harden the server and review what is exposed and who is connecting to it, without opening a terminal. Changes are applied directly on the server over SSH.
+The **Security** tab of a remote server lets you harden the server and review what is exposed and who is connecting to it, without opening a terminal. Changes are applied directly on the server over SSH.
 
-It complements the read-only [Security audit](/docs/core/remote-servers/security), which only reports recommendations.
+For general hardening recommendations, see [Security](/docs/core/remote-servers/security).
 
-## Opening the Panel
+## Opening the Tab
 
-Go to **Settings → Remote Servers** and click the **Security** (shield) button on the server's row. The button is shown for servers that have an SSH key configured.
+Go to **Infrastructure**, pick the remote server in the server list and open the **Security** tab. It is only available for remote servers (not the Dokploy server), and Dokploy first checks that it can connect to the server over SSH.
 
-Viewing the panel requires `read` access to servers; applying changes requires the `create` permission on servers. Owners and admins have both.
+Viewing the tab requires `read` access to servers; applying changes requires the `create` permission on servers. Owners and admins have both.
 
-The panel has five tabs.
+The tab has five sub-tabs.
 
 ## Fail2ban
 

@@ -17,12 +17,12 @@ Dokploy does not install drivers. Before enabling GPU support, the server needs:
 - A user with sudo/administrative privileges.
 - CUDA support for GPU acceleration.
 
-A remote server must also have completed **Setup Server**, since GPU support is configured on its Swarm node.
+A remote server must also have completed **Setup server**, since GPU support is configured on its Swarm node.
 
 ## Where to Find It
 
-- **Dokploy server** (self-hosted): **Settings → Web Server**, open the **Server** actions menu and click **GPU Setup**.
-- **Remote server**: **Settings → Remote Servers**, open **Setup Server** for the server and go to the **GPU Setup** tab.
+- **Dokploy server** (self-hosted): **Infrastructure → Dokploy Server**, open the **Server** menu in the header and click **GPU Setup**.
+- **Remote server**: **Infrastructure → &lt;server&gt;**, open the ⋯ menu in the header and click **GPU setup**. It is only shown for active deploy servers with an SSH key, not for build servers.
 
 ## Checking the Status
 
@@ -41,7 +41,7 @@ Use the refresh button to re-check after changing something on the server.
 
 ## Enabling GPU Support
 
-Click the enable button and confirm. Dokploy then:
+Click **Enable GPU** (or **Reconfigure GPU** if it is already enabled) and confirm. Dokploy then:
 
 1. Verifies the prerequisites and stops with a clear error if the driver or the container runtime is missing.
 2. Writes `/etc/docker/daemon.json` so that `nvidia` is the default runtime and the node advertises its GPUs as a generic resource (`GPU=<count>`).
@@ -55,7 +55,7 @@ Click the enable button and confirm. Dokploy then:
 
 ## Using the GPU in a Service
 
-Once the node is configured, the NVIDIA runtime is the default, so containers on that server can see the GPUs. In a cluster with several nodes, pin GPU workloads to the right node with a placement constraint in the service's **Advanced → Swarm Settings**:
+Once the node is configured, the NVIDIA runtime is the default, so containers on that server can see the GPUs. In a cluster with several nodes, pin GPU workloads to the right node with a placement constraint in the service's **Deploy** tab → **Swarm** card → **Placement**:
 
 ```
 node.labels.gpu==true

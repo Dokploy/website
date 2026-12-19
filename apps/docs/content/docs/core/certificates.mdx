@@ -5,15 +5,18 @@ description: 'Configure your certificates to secure your applications.'
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Dokploy offers a UI to manage your certificates.
+Upload your own TLS certificates in **Settings → Certificates** (in the **Security** group). Use them for domains that don't get a certificate from Let's Encrypt.
 
+Click **Add certificate** and fill in:
 
-We expose a UI to create and delete the certificates, we ask two fields:
+1. **Name**: any name, for example `example.com wildcard`.
+2. **Server**: where Traefik should serve the certificate, either the **Dokploy server** or one of your remote servers. Only shown when you have remote servers, and only when creating.
+3. **Certificate**: the certificate in PEM format. You can paste a full chain.
+4. **Private key**: the private key in PEM format.
 
-1. **Name**: Enter a name for the certificate (this can be anything you choose).
-2. **Certificate Data**: Provide the certificate details.
-3. **Private Key**: Enter the private key.
-4. **(Optional) Server**: If you want to create a certificate for a server, you can select it here.
+The list shows the expiry of each certificate: **Expires** with the date, **Expires in N days** when 30 days or fewer remain, or **Expired on** with the date. Certificate chains are marked with the number of certificates in the chain.
+
+Each certificate can be edited, for example to replace it before it expires, or deleted. Domains using a deleted certificate fall back to Traefik's default certificate.
 
 <Callout type='info'>
     To use an uploaded certificate, set the domain's **Certificate Provider** to **None**. Traefik serves it for any domain whose name matches the certificate. Don't use **Custom Resolver** for uploaded certificates.

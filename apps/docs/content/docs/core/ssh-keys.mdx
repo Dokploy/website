@@ -5,7 +5,7 @@ description: 'Configure your SSH keys to access your servers or clone Private Re
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Dokploy provides a section exclusively for SSH keys, allowing you to manage your SSH keys in a centralized location.
+SSH keys are managed in one place: **Settings → SSH Keys** (in the **Security** group).
 
 SSH Keys can be used for two purposes:
 
@@ -13,26 +13,26 @@ SSH Keys can be used for two purposes:
 in your application or docker compose.
 - **Multi Server**: You can use SSH Keys, to access remotely to your servers via SSH.
 
-To create a SSH Key, is a very easy process, just click on `Create SSH Key`
+To add a key, click **Add SSH key** and enter a **Name** and an optional **Description**. Next to **Private key**, the **Generate** buttons create a new key pair:
 
-We offer two SSH Keys Generation types:
-
-1. **RSA Key**: This is the most commonly used key type, and generates a 2048-bit RSA key.
-2. **Ed25519 Key**: This is a newer key type that generates a 256-bit Ed25519 key.
+1. **RSA**: the most widely supported key type. Generates a 4096-bit RSA key.
+2. **ED25519**: a newer key type that generates a 256-bit Ed25519 key.
 
 <Callout>
-    You can also create or paste your own SSH Key, you can edit the `Private Key` and `Public Key` fields without restrictions,
+    You can also create or paste your own SSH Key, you can edit the **Private key** and **Public key** fields without restrictions,
     make sure to use the correct format for the key type you are using.
 </Callout>
 
 Once a key is created, only its name and description can be edited. Only owners and admins can view or download the private key.
+
+You can also create a key without leaving the New server dialog: click **New key** next to the **SSH key** field. See [Remote Servers](/docs/core/remote-servers/instructions).
 
 ## Encryption at Rest
 
 Private keys are encrypted in the database using `ENCRYPTION_KEY`, or `BETTER_AUTH_SECRET` if it isn't set.
 
 <Callout type='warn'>
-    If that secret changes or is lost (for example, restoring on a new server without it), encrypted keys stop working and must be created again.
+    If that secret changes or is lost (for example, restoring on a new server without it), encrypted keys stop working and must be created again. To avoid this, enable **Include encryption key** on the web server backup in **Settings → Web Server → Backups**: restoring that backup restores the key, so encrypted SSH keys keep working. Anyone with the backup file can then decrypt them, so store it safely.
 </Callout>
 
 Keys created before this change stay in plaintext and keep working. Create them again to encrypt them.

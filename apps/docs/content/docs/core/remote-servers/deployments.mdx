@@ -6,7 +6,7 @@ description: "Configure and set up your remote server deployment"
 import { ImageZoom } from "fumadocs-ui/components/image-zoom";
 import { Callout } from "fumadocs-ui/components/callout";
 
-To get started with remote servers, you'll need to configure the initial setup for your remote server.
+Before deploying to a remote server, Dokploy runs a setup script on it. If you connected the server with **Run a command** and left **Run setup on connect** on, this already happened. Otherwise, open the server in **Infrastructure**, open the ⋯ menu in the header, click **Setup server** and stay on the **1. Setup** tab.
 
 ## Server Setup
 
@@ -27,10 +27,12 @@ The server setup process prepares the necessary environment for securely and eff
   height={600}
 />
 
-We provide two main actions to configure your server:
+Under **Install Dokploy on the server** there are two buttons:
 
-- **Modify Script**: Allows you to view and customize the installation script that will be executed on your server. You can adjust it according to your specific needs.
-- **Setup Server**: Initiates the configuration process on the remote server. When clicked, it will open a modal window showing real-time logs of the script execution.
+- **Edit script**: opens the **Modify Script** dialog, where you can view and customize the installation script that will be executed on your server. **Reset** restores the default script.
+- **Setup server**: runs the script on the remote server. It installs Docker, joins Swarm and starts Traefik, and opens a window with real-time logs of the script execution.
+
+When it finishes, check the result in the **2. Check** tab. See [Validate](/docs/core/remote-servers/validate).
 
 Example of the server setup logs:
 

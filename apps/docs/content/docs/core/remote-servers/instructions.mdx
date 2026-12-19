@@ -1,31 +1,22 @@
 ---
 title: Deploy Server
-description: "Step-by-step guide to setup a remote server and deploy applications on a VPS."
+description: "Step-by-step guide to connect a remote server and deploy applications on a VPS."
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-Remote servers allows you to deploy your apps remotely to different servers without needing to build and run them where the Dokploy UI is installed.
+Remote servers let you deploy your apps to other machines, without building and running them where the Dokploy UI is installed.
 
 ## Requirements
 
-1. To install Dokploy UI, follow the [installation guide](en/docs/core/get-started/installation).
+1. Dokploy installed and running. Follow the [installation guide](/docs/core/installation).
+2. A server you can log in to as `root`, or as a user with passwordless `sudo`. Setup works best on Ubuntu 18.04–24.04, Debian 10–12, Fedora 40 and CentOS 8–9.
 
 <Callout type="warning">
   If your remote server is configured with a different shell (other than bash), you must configure bash as the default shell, as Dokploy has been developed and tested with bash.
 </Callout>
 
-2. Create an SSH key by going to `/dashboard/settings/ssh-keys` and add a new key. Be sure to copy the public key.
-
-   <ImageZoom
-     src="/assets/ssh-keys.webp"
-     alt="Architecture Diagram"
-     width={1000}
-     height={600}
-     className="rounded-lg"
-   />
-
-3. Decide which remote server to deploy your apps on. We recommend these reliable providers:
+If you don't have a server yet, these providers work well:
 
 - [Hostinger](https://www.hostinger.com/vps-hosting?ref=dokploy) Get 20% off with this [referral link](https://www.hostinger.com/vps-hosting?REFERRALCODE=1SIUMAURICI97).
 - [DigitalOcean](https://www.digitalocean.com/pricing/droplets#basic-droplets) Get $200 credits for free with this [referral link](https://m.do.co/c/7613f9ec4e85).
@@ -36,7 +27,40 @@ Remote servers allows you to deploy your apps remotely to different servers with
 - [Google Cloud](https://cloud.google.com/).
 - [AWS](https://aws.amazon.com/ec2/pricing/).
 
-4. When creating the server, it should ask for SSH keys. Ideally, use your computer's public key and the key you generated in the previous step. Here's how to add the public key in Hostinger:
+## Add the Server
+
+Go to **Infrastructure** and click **+** (Add server) in the server list. The **New server** dialog has two tabs.
+
+### Option A: Run a command (recommended)
+
+1. On the **Run a command** tab, enter a **Name**, an optional **Description**, the **Type** (**Deploy** or **Build**, see [Build Server](/docs/core/remote-servers/build-server)) and whether to enable **Docker cleanup**.
+2. Leave **Run setup on connect** on to install Docker, Traefik and the rest of the requirements automatically once the server connects.
+3. Click **Generate command**. Dokploy creates an ed25519 SSH key for the server and shows a `curl … | sudo bash` command.
+4. Log in to the server and run the command as root. It adds Dokploy's SSH key and registers the server. The command works once and expires in 1 hour. If it expires, click **Start over** to generate a new one.
+
+The dialog updates by itself when the server connects. The server is registered with the IP address Dokploy sees the request coming from, port `22` and user `root`. If the IP address is wrong, fix it with **Edit server** before running the setup.
+
+If **Run setup on connect** was off, click **Complete setup** to open [Setup server](#set-up-the-server).
+
+<Callout>
+  The server must be able to reach your Dokploy panel URL, since the command downloads its script from it.
+</Callout>
+
+### Option B: Manual (SSH)
+
+Use this when you want to choose the SSH key, port or user yourself.
+
+1. Create an SSH key in **Settings → SSH Keys** and copy the public key. See [SSH Keys](/docs/core/ssh-keys). You can also create one with the **New key** button in the New server dialog.
+
+   <ImageZoom
+     src="/assets/ssh-keys.webp"
+     alt="SSH keys settings"
+     width={1000}
+     height={600}
+     className="rounded-lg"
+   />
+
+2. Add the public key to the server. Most providers ask for an SSH key when you create the server. Here's how to add it in Hostinger:
 
    <ImageZoom
      src="/assets/hostinger-add-sshkey.webp"
@@ -46,9 +70,9 @@ Remote servers allows you to deploy your apps remotely to different servers with
      className="rounded-lg"
    />
 
-<Callout>The steps are similar across other providers.</Callout>
+   <Callout>The steps are similar across other providers.</Callout>
 
-5. Copy the server’s IP address and ensure you know the username (often `root`). Fill in all fields and click `Create`.
+3. On the **Manual (SSH)** tab, fill in **Name**, **Description**, **Type**, **SSH key**, **IP address**, **Port**, **Username** (often `root`) and **Docker cleanup**, then click **Create**.
 
    <ImageZoom
      src="/assets/multi-server-add-server.webp"
@@ -58,9 +82,13 @@ Remote servers allows you to deploy your apps remotely to different servers with
      className="rounded-lg"
    />
 
-6. To test connectivity, open the server dropdown and click `Enter Terminal`. If everything is correct, you should be able to interact with the remote server.
+## Set Up the Server
 
-7. Click `Setup Server` to proceed. There are two tabs: SSH Keys and Deployments. This guide explains the easy way, but you can follow the manual process via the Dokploy UI if you prefer.
+The new server appears in the **Infrastructure** server list. Open it and click **Open Terminal** to test the connection: if everything is correct, you can interact with the remote server.
+
+If the setup didn't run on connect, open the ⋯ menu in the server header and click **Setup server**. The dialog has two tabs:
+
+1. **1. Setup**: if the key is not on the server yet, paste it in your provider (**Paste this key in your provider**) or add it over SSH (**Or run this on the server**). Then, under **Install Dokploy on the server**, click **Setup server**. It installs Docker, joins Swarm and starts Traefik, and takes a few minutes. **Edit script** lets you review or change the script first. See [Deployments](/docs/core/remote-servers/deployments).
 
    <ImageZoom
      src="/assets/multi-server-setup-2.webp"
@@ -70,7 +98,7 @@ Remote servers allows you to deploy your apps remotely to different servers with
      className="rounded-lg"
    />
 
-8. Click `Deployments`, then `Setup Server`. If everything is correct, you should see output similar to this:
+   If everything is correct, you should see output similar to this:
 
    <ImageZoom
      src="/assets/multi-server-setup-3.webp"
@@ -80,12 +108,18 @@ Remote servers allows you to deploy your apps remotely to different servers with
      className="rounded-lg"
    />
 
+2. **2. Check**: verifies that everything is installed. See [Validate](/docs/core/remote-servers/validate).
+
 <Callout>
   You only need to run this setup once. If Dokploy updates later, check the
-  release notes to see if rerunning this command is required.
+  release notes to see if rerunning the setup is required.
 </Callout>
 
-9. You're ready to deploy your apps! Let's test it out:
+The ⋯ menu also has **GPU setup** (see [GPU Support](/docs/core/gpu-support)), **Edit server** to change the name, description, type, SSH key, IP address, port, username or Docker cleanup, and **Delete server**.
+
+## Deploy an App
+
+1. Create an application and pick the remote server in its **Server** field. If you leave it on **Dokploy**, the app runs on the Dokploy server.
 
    <ImageZoom
      src="/assets/multi-server-add-app.webp"
@@ -95,22 +129,22 @@ Remote servers allows you to deploy your apps remotely to different servers with
      className="rounded-lg"
    />
 
-10. To check which server an app belongs to, you’ll see the server name at the top. If no server is selected, it defaults to `Dokploy Server`. Click `Deploy` to start building your app on the remote server. You can check the `Logs` tab to see the build process. For this example, we’ll use a test repo:  
-    Repo: `https://github.com/Dokploy/examples.git`  
-    Branch: `main`  
-    Build Path: `/astro`
+2. Set the source. For this example, use a test repo:
+   - Repo: `https://github.com/Dokploy/examples.git`
+   - Branch: `main`
+   - Build Path: `/astro`
 
-    <ImageZoom
-      src="/assets/multi-server-setup-app.webp"
-      alt="App setup"
-      width={1000}
-      height={600}
-      className="rounded-lg"
-    />
+   Click **Deploy** to build the app on the remote server, and follow the build in the **Deployments** tab.
 
-11. Once the build is done, go to `Domains` and create a free domain. Just click `Create` and you’re good to go! 🎊
+   <ImageZoom
+     src="/assets/multi-server-setup-app.webp"
+     alt="App setup"
+     width={1000}
+     height={600}
+     className="rounded-lg"
+   />
 
-{" "}
+3. Once the build is done, go to **Networking**, add a domain and click **Generate sslip.io domain**. You're good to go! 🎊
 
 <ImageZoom
   src="/assets/multi-server-finish.webp"

@@ -5,17 +5,24 @@ description: "Manage the Dokploy server itself: Traefik ports, environment and v
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-**Settings → Web Server** groups the settings of the machine Dokploy is installed on: the panel domain, the Traefik instance in front of your services, Docker cleanups and Dokploy updates.
+The machine Dokploy is installed on is managed from two places:
+
+- **Settings → Web Server**: the panel domain, maintenance (version, server IP, daily Docker cleanup, updates) and backups of Dokploy itself.
+- **Infrastructure → Dokploy Server**: the **Server**, **Traefik** and **Space** menus in the page header, plus the server's tabs (Docker, Networks, Traefik, Requests…).
 
 <Callout type="info">
-  This page only exists on self-hosted instances. On Dokploy Cloud the panel is managed for you, and the equivalent actions for your own machines live under **Settings → Remote Servers**.
+  The settings page and the three menus are self-hosted only, and require permission to update the organization. Remote servers have their own **Traefik** and **Space** menus, and a ⋯ menu with setup, GPU, edit and delete actions, in **Infrastructure → &lt;server&gt;**. See [Remote Servers](/docs/core/remote-servers).
 </Callout>
-
-The actions are grouped in three menus — **Server**, **Traefik** and **Space** — next to the update controls.
 
 <ImageZoom src="/assets/images/features/web-server-settings.webp" alt="Web Server settings page with the server domain, HTTPS with Let's Encrypt, maintenance details and backups" width={1600} height={775} className="rounded-lg"/>
 
-## Server
+## Settings → Web Server
+
+- **Server Domain**: the **Domain** of the panel, the **Let's Encrypt Email**, and **HTTPS** with a certificate provider (**Let's Encrypt** or **No certificate**).
+- **Maintenance**: the Dokploy **Version**, the **Server IP**, the **Daily** Docker cleanup toggle and [updates](#updates).
+- **Backups**: scheduled backups of Dokploy itself. See [Backups](/docs/core/backups).
+
+## Server Menu
 
 - **Reload**: restarts the Dokploy service.
 - **Terminal** and **View Logs**: a shell on the server and the logs of the Dokploy service.
@@ -39,13 +46,14 @@ The Dokploy service restarts, which takes a few seconds. If you lose access, run
 docker service update --publish-add published=3000,target=3000,mode=host dokploy
 ```
 
-## Traefik
+## Traefik Menu
 
 - **Reload**: restarts Traefik.
 - **View Logs**
 - **Modify Environment**: edit the environment variables of the Traefik container, for example to configure a DNS challenge for Let's Encrypt.
 - **Enable / Disable Dashboard**: publishes the Traefik dashboard on port `8080`. The port must be free.
 - **Additional Port Mappings**: publish extra ports through Traefik, beyond 80 and 443. Each mapping has a **Target Port** (inside the container), a **Published Port** (on the host) and a protocol (`tcp`, `udp` or `sctp`). Use it together with custom entry points, for example for TCP or UDP services.
+- **Fix Certificate Conflicts**: only shown when Traefik is serving an old Let's Encrypt certificate instead of the one you chose for a domain. It removes the stale certificate for the affected hosts and restarts Traefik, so sites on the server are down until it is back up.
 - **Check Version**: see below.
 
 Saving **Modify Environment** or **Additional Port Mappings**, and toggling the dashboard, recreate the Traefik container in the background. Dokploy starts the new container, checks that it stays up, and puts the previous one back if it doesn't. Your applications may be unreachable for a few seconds while this happens.
@@ -62,35 +70,40 @@ Saving **Modify Environment** or **Additional Port Mappings**, and toggling the 
   Traefik is recreated from Dokploy's settings, not copied from the old container. Its configuration files and certificates live on the host, so they are kept. Changes made to the `dokploy-traefik` container outside Dokploy, such as extra volume mounts, labels, static IPs or ports bound to a specific host IP, are not carried over. This applies to updates and to the actions above that recreate the container.
 </Callout>
 
-## Space
+## Space Menu
 
-Manual Docker cleanups for the Dokploy server:
+Manual Docker cleanups for the server:
 
 - **Clean unused images**
 - **Clean unused volumes**
 - **Clean stopped containers**
 - **Clean Patch Caches**
 - **Clean Docker Builder & System**
-- **Clean Monitoring**
 - **Clean all**
 
 <Callout type="warn">
   Cleaning unused volumes deletes the data of any volume that is not attached to a container at that moment, including volumes of stopped services.
 </Callout>
 
-**Daily Docker Cleanup** runs a full cleanup every day: it prunes stopped containers, unused images, build cache and system resources. It can remove images built for Compose services that only run on demand, so leave it off if you rely on those.
+**Clean all** and the daily cleanup never remove volumes: volumes are only pruned when you run **Clean unused volumes** yourself. While `dokploy-traefik` is stopped, the container and system prune steps are skipped so Traefik can still be started.
+
+The **Daily** Docker cleanup (in **Settings → Web Server → Maintenance**) is **on by default**. It runs the same cleanup as **Clean all** every day: stopped containers, unused images, build cache and system resources. It can remove images built for Compose services that only run on demand, so turn it off if you rely on those.
+
+<Callout type="info">
+  If **Verify identity for sensitive actions** is enabled in **Settings → Members → Security**, destructive actions such as **Clean all** ask you to confirm with your password, a passkey or a new sign-in first.
+</Callout>
 
 ## Updates
 
 **Check for updates** looks for a new Dokploy release and lets you update from the panel. Review the release notes before updating.
 
-**Automatically check for new updates** makes the panel check on its own. The preference is stored in your browser, so it applies per browser rather than to the whole instance.
+**Auto-check for updates** makes the panel check on its own. The preference is stored in your browser, so it applies per browser rather than to the whole instance.
 
 ## Request Logs Cleanup
 
-When request logging is active on the **Requests** page, Traefik writes an access log that grows over time. There you can set the **cron schedule** of the cleanup job. At the scheduled time, the job keeps only the last 1000 entries in the access log file and signals Traefik to reopen its log files. The default schedule is daily at midnight (`0 0 * * *`).
+When request logging is active in **Infrastructure → Dokploy Server → Requests**, Traefik writes an access log that grows over time. There you can set the **cron schedule** of the cleanup job. At the scheduled time, the job keeps only the last 1000 entries in the access log file and signals Traefik to reopen its log files. The default schedule is daily at midnight (`0 0 * * *`).
 
 ## Related
 
 - [Backups](/docs/core/backups): back up and restore Dokploy itself.
-- [Concurrent Builds](/docs/core/concurrent-builds)
+- [Concurrent Builds](/docs/core/concurrent-builds): **Settings → Builds**.

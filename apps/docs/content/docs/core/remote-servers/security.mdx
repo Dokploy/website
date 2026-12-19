@@ -1,9 +1,15 @@
 ---
 title: Security
-description: "Security features of Dokploy"
+description: "Hardening recommendations for remote servers: firewall, SSH and Fail2ban."
 ---
 
-Dokploy provides comprehensive security recommendations to protect your remote server. Our security checks ensure your server follows best practices for a secure deployment environment.
+import { Callout } from "fumadocs-ui/components/callout";
+
+These are baseline recommendations to protect a remote server. To apply most of them from Dokploy, open **Infrastructure → &lt;remote server&gt; → Security**: it lets you install and configure Fail2ban, review exposed ports and the UFW status, change SSH settings, and check pending updates and login activity. See [Security Management](/docs/core/remote-servers/security-management).
+
+<Callout type="info">
+  Earlier versions had a read-only **Security** audit in the Setup Server dialog that checked these items. It is no longer shown: the **Security** tab replaces it.
+</Callout>
 
 ## Security Recommendations
 
@@ -54,9 +60,11 @@ Fail2Ban helps prevent brute force attacks by temporarily banning IPs that show 
 - ✅ SSH protection should be enabled
 - ✅ Use aggressive mode for enhanced security
 
-## Security Status Check
+In the Security tab, **Install & enable** on the **Fail2ban** tab installs it with SSH protection.
 
-Dokploy automatically validates these security configurations and provides recommendations:
+## Previous Security Audit
+
+For reference, this is the read-only audit shown by earlier versions:
 
 <ImageZoom
   src="/assets/images/server-security.webp"

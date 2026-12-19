@@ -14,13 +14,33 @@ Redis is no longer part of self-hosted Dokploy since v0.29.9. If you installed a
 
 <Steps>
 <Step>
-Remove the docker swarm services created by Dokploy:
+Stop the systemd timer that restarts Traefik every minute, and remove its units:
 
    ```bash
-   docker service remove dokploy dokploy-traefik dokploy-postgres
+   sudo systemctl disable --now dokploy-traefik.timer dokploy-traefik.service
+   sudo rm -f /etc/systemd/system/dokploy-traefik.service /etc/systemd/system/dokploy-traefik.timer
+   sudo systemctl daemon-reload
+   ```
+
+</Step>
+
+<Step>
+Remove the Docker Swarm services and the Traefik container created by Dokploy (Traefik runs as a plain container, not a service):
+
+   ```bash
+   docker service remove dokploy dokploy-postgres
    docker container remove -f dokploy-traefik
    ```
  
+</Step>
+
+<Step>
+Remove the Docker secrets created by the installer:
+
+   ```bash
+   docker secret remove dokploy_postgres_password dokploy_auth_secret
+   ```
+
 </Step>
  
 <Step>
@@ -88,3 +108,19 @@ Remove the dokploy files and directories from your server:
  
 </Step>
 </Steps>
+
+## Remote Servers
+
+Servers set up by Dokploy keep their own Traefik, Swarm and files. Deleting a server in Dokploy (**Infrastructure → &lt;server&gt; → ⋯ → Delete server**) doesn't clean it up. To remove them, run this on each remote server:
+
+```bash
+sudo systemctl disable --now dokploy-traefik.timer dokploy-traefik.service
+sudo rm -f /etc/systemd/system/dokploy-traefik.service /etc/systemd/system/dokploy-traefik.timer
+sudo systemctl daemon-reload
+docker container remove -f dokploy-traefik
+docker network remove dokploy-network
+docker swarm leave --force
+sudo rm -rf /etc/dokploy
+```
+
+Then run the Docker cleanup step above to remove the remaining containers, images and volumes.
