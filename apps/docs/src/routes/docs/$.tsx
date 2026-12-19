@@ -135,14 +135,6 @@ function Page() {
 					OpenAPIPage: (props) => (
 						<OpenAPIPage {...props} preloaded={openapiPreloaded} />
 					),
-					// older generated pages (content/docs/api/reference-*.mdx) still use `<APIPage hasHead />`
-					APIPage: ({ hasHead, ...props }) => (
-						<OpenAPIPage
-							showTitle={hasHead}
-							{...props}
-							preloaded={openapiPreloaded}
-						/>
-					),
 				}}
 			/>
 		</Suspense>

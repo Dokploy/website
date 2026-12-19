@@ -11,6 +11,9 @@ function getRedirect(pathname: string): string | undefined {
 			: pathname;
 
 	if (path === "/docs/cli/enviroment") return "/docs/cli/environment";
+	// old per-tag API pages (`/docs/api/reference-sshKey`) → regenerated pages (`/docs/api/sshkey`)
+	if (path.startsWith("/docs/api/reference-"))
+		return `/docs/api/${path.slice("/docs/api/reference-".length).toLowerCase()}`;
 	if (path === "/docs/templates") return "https://dokploy.com/templates";
 	if (path.startsWith("/docs/templates/"))
 		return `https://dokploy.com/templates/${path.slice("/docs/templates/".length)}`;

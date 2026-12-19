@@ -1,0 +1,153 @@
+---
+title: Pulumi
+description: "Manage Dokploy as code from TypeScript, Python, Go or .NET with the official Pulumi provider."
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+import { Tab, Tabs } from "fumadocs-ui/components/tabs";
+
+The official Pulumi provider for Dokploy manages your projects, applications, databases, domains and backups as code, from TypeScript/JavaScript, Python, Go or .NET. It works on a self-hosted Dokploy and on Dokploy Cloud.
+
+It is bridged from the [Terraform provider](/docs/core/terraform), so both support the same resources and behave the same way. The source lives in [Dokploy/pulumi-dokploy](https://github.com/Dokploy/pulumi-dokploy).
+
+<Callout type="info">
+The Pulumi provider is in preview. Until the packages are published, follow the [repository](https://github.com/Dokploy/pulumi-dokploy) for releases.
+</Callout>
+
+## What you can manage
+
+- **Projects and environments**, with shared variables and `${{project.X}}` references.
+- **Applications** from a Docker image, Git, GitHub, GitLab, Bitbucket or Gitea, with env, build args, build secrets, ports and mounts.
+- **Docker Compose** from a raw file or a Git provider, with isolated deployments and per-service domains.
+- **Databases**: PostgreSQL, MySQL, MariaDB, MongoDB and Redis, with password rotation.
+- **Domains** for applications and compose services, with HTTPS and certificates.
+- **Backups** of databases and volumes to any S3-compatible destination.
+- **Schedules**: cron jobs on applications, compose services, servers or Dokploy itself.
+- **Infrastructure**: remote servers, SSH keys and Docker registries.
+- **Deployments**: deploy on change, wait for the result, and redeploy on demand with `Deployment` triggers.
+
+Every resource except `Deployment` can be imported from an existing Dokploy instance.
+
+## Installation
+
+| Language | Package |
+|---|---|
+| TypeScript / JavaScript | `npm install @dokploy/pulumi` |
+| Python | `pip install dokploy-pulumi` |
+| Go | `go get github.com/Dokploy/pulumi-dokploy/sdk/go/dokploy` |
+| .NET | `dotnet add package Dokploy.Pulumi` |
+
+The provider plugin is downloaded automatically from the repository's GitHub releases. To install it by hand:
+
+```bash
+pulumi plugin install resource dokploy <version> --server github://api.github.com/Dokploy/pulumi-dokploy
+```
+
+## Configuration
+
+Create an API key in **Settings → Profile → API/CLI Keys** and set it on your stack:
+
+```bash
+pulumi config set dokploy:url https://dokploy.example.com
+pulumi config set --secret dokploy:apiKey <key>
+```
+
+| Key | Environment variable | Description |
+|---|---|---|
+| `dokploy:url` | `DOKPLOY_URL` | Dokploy URL, for example `https://dokploy.example.com`. For Dokploy Cloud use `https://app.dokploy.com`. |
+| `dokploy:apiKey` | `DOKPLOY_API_KEY` | API key. An owner or admin key is recommended. |
+| `dokploy:maxRequestsPerMinute` | | Client-side rate limit (240 by default on Dokploy Cloud). |
+
+One provider configuration manages one organization: the one the API key belongs to.
+
+## Example
+
+A project with a PostgreSQL database, an application connected to it and a domain with HTTPS:
+
+<Tabs items={["TypeScript", "Python"]}>
+<Tab value="TypeScript">
+
+```ts title="index.ts"
+import * as pulumi from "@pulumi/pulumi";
+import * as dokploy from "@dokploy/pulumi";
+
+const config = new pulumi.Config();
+
+const shop = new dokploy.Project("shop", { name: "shop" });
+
+const db = new dokploy.Postgres("db", {
+	name: "shop-db",
+	environmentId: shop.defaultEnvironmentId,
+	databaseName: "shop",
+	databaseUser: "shop",
+	databasePassword: config.requireSecret("dbPassword"),
+	dockerImage: "postgres:18.1",
+});
+
+const web = new dokploy.Application("web", {
+	name: "shop-web",
+	environmentId: shop.defaultEnvironmentId,
+	docker: { image: "traefik/whoami:v1.10.3" },
+	env: { DATABASE_URL: db.internalConnectionUrl },
+});
+
+new dokploy.Domain("web", {
+	applicationId: web.id,
+	host: "shop.example.com",
+	port: 80,
+	https: true,
+});
+```
+
+</Tab>
+<Tab value="Python">
+
+```python title="__main__.py"
+import pulumi
+import dokploy_pulumi as dokploy
+
+config = pulumi.Config()
+
+shop = dokploy.Project("shop", name="shop")
+
+db = dokploy.Postgres(
+    "db",
+    name="shop-db",
+    environment_id=shop.default_environment_id,
+    database_name="shop",
+    database_user="shop",
+    database_password=config.require_secret("dbPassword"),
+    docker_image="postgres:18.1",
+)
+
+web = dokploy.Application(
+    "web",
+    name="shop-web",
+    environment_id=shop.default_environment_id,
+    docker={"image": "traefik/whoami:v1.10.3"},
+    env={"DATABASE_URL": db.internal_connection_url},
+)
+
+dokploy.Domain("web", application_id=web.id, host="shop.example.com", port=80, https=True)
+```
+
+</Tab>
+</Tabs>
+
+Then run `pulumi up`.
+
+## Things to know
+
+<Callout type="warn">
+The state contains secrets such as environment variables, passwords and keys. Use a backend with encryption, such as Pulumi Cloud or a self-managed backend with a KMS or passphrase secrets provider.
+</Callout>
+
+- Dokploy references such as `${{project.X}}` are plain strings in Pulumi: no escaping needed.
+- Write-only attributes (`*Wo`) are still stored in the state, encrypted as secrets, and changing them shows no diff. Bump the matching `*WoVersion` to apply a new value.
+- `customTimeouts` has no effect on this provider. Use the `deployTimeout` attribute on resources that deploy.
+
+## Related
+
+- [Terraform & OpenTofu](/docs/core/terraform)
+- [TypeScript SDK](/docs/core/sdk)
+- [API reference](/docs/api)

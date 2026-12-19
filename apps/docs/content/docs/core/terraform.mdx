@@ -1,0 +1,141 @@
+---
+title: Terraform & OpenTofu
+description: "Manage Dokploy projects, applications, databases, domains and backups as code with the official Terraform and OpenTofu provider."
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+`dokploy/dokploy` is the official Terraform and OpenTofu provider for Dokploy. It manages your projects, applications, databases, domains and backups as code, on a self-hosted Dokploy or on Dokploy Cloud.
+
+The source lives in [Dokploy/terraform-provider-dokploy](https://github.com/Dokploy/terraform-provider-dokploy), and the provider is published on the [Terraform Registry](https://registry.terraform.io/providers/Dokploy/dokploy/latest).
+
+## What you can manage
+
+| Area | Resources |
+|---|---|
+| Projects | `dokploy_project`, `dokploy_environment` (including shared variables and `${{project.X}}` references) |
+| Applications | `dokploy_application` from a Docker image, Git, GitHub, GitLab, Bitbucket or Gitea, with env, build args, build secrets; `dokploy_port`, `dokploy_mount` |
+| Docker Compose | `dokploy_compose` from a raw file or a Git provider, with isolated deployments and per-service domains |
+| Databases | `dokploy_postgres`, `dokploy_mysql`, `dokploy_mariadb`, `dokploy_mongo`, `dokploy_redis`, with write-only passwords and password rotation |
+| Domains | `dokploy_domain`, for applications and compose services, with HTTPS and certificates |
+| Backups | `dokploy_destination`, `dokploy_database_backup`, `dokploy_volume_backup` to any S3-compatible storage |
+| Schedules | `dokploy_schedule`, cron jobs on applications, compose services, servers or Dokploy itself |
+| Infrastructure | `dokploy_server`, `dokploy_ssh_key`, `dokploy_registry` |
+| Deployments | `dokploy_deployment`, deploys on change and waits for the result |
+
+Data sources are available for projects, environments, organizations, servers, SSH keys, registries and GitHub providers.
+
+## Authentication
+
+Create an API key in **Settings → Profile → API/CLI Keys**, then export it together with the URL of your instance:
+
+```bash
+export DOKPLOY_URL=https://dokploy.example.com
+export DOKPLOY_API_KEY=your-api-key
+```
+
+You can also set them on the provider block:
+
+| Argument | Environment variable | Description |
+|---|---|---|
+| `url` | `DOKPLOY_URL` | Dokploy URL, for example `https://dokploy.example.com`. For Dokploy Cloud use `https://app.dokploy.com`. |
+| `api_key` | `DOKPLOY_API_KEY` | API key. An owner or admin key is recommended. |
+| `max_requests_per_minute` | | Client-side rate limit. Unlimited on self-hosted Dokploy, 240 on Dokploy Cloud. Set `0` to disable. |
+
+One provider configuration manages one organization: the one the API key belongs to.
+
+## Example
+
+A project with a PostgreSQL database, an application connected to it and a domain with HTTPS:
+
+```hcl title="main.tf"
+terraform {
+  required_providers {
+    dokploy = { source = "dokploy/dokploy" }
+  }
+}
+
+provider "dokploy" {}
+
+resource "dokploy_project" "shop" {
+  name = "shop"
+}
+
+resource "dokploy_postgres" "db" {
+  name              = "shop-db"
+  environment_id    = dokploy_project.shop.default_environment_id
+  database_name     = "shop"
+  database_user     = "shop"
+  database_password = var.db_password
+  docker_image      = "postgres:18.1"
+}
+
+resource "dokploy_application" "web" {
+  name           = "shop-web"
+  environment_id = dokploy_project.shop.default_environment_id
+
+  docker {
+    image = "traefik/whoami:v1.10.3"
+  }
+
+  env = {
+    DATABASE_URL = dokploy_postgres.db.internal_connection_url
+  }
+}
+
+resource "dokploy_domain" "web" {
+  application_id = dokploy_application.web.id
+  host           = "shop.example.com"
+  port           = 80
+  https          = true
+}
+```
+
+Then run:
+
+```bash
+terraform init
+terraform apply
+```
+
+With OpenTofu, use `tofu init` and `tofu apply` instead.
+
+## Redeploying on changes
+
+`dokploy_deployment` deploys a service when it is created and again whenever its `triggers` change, then waits for the result. Use it to redeploy a service when its children (domains, mounts, ports) change:
+
+```hcl
+resource "dokploy_deployment" "web" {
+  application_id = dokploy_application.web.id
+  triggers = {
+    domains = sha1(jsonencode([dokploy_domain.web]))
+  }
+  timeout = "15m"
+}
+```
+
+A failed deploy fails the apply, and the next apply retries it.
+
+## Importing existing resources
+
+Every resource except `dokploy_deployment` can be imported from an existing Dokploy instance, so you can bring what you already run under Terraform:
+
+```bash
+terraform import dokploy_project.shop <projectId>
+```
+
+## Things to know
+
+<Callout type="warn">
+The state contains secrets such as environment variables, passwords and keys. Use a remote backend with encryption.
+</Callout>
+
+- Dokploy references such as `${{project.X}}` must be escaped in HCL: write `"$${{project.X}}"`.
+- The provider requires Dokploy **v0.31.8 or newer**.
+- The full reference for every resource and data source is on the [Terraform Registry](https://registry.terraform.io/providers/Dokploy/dokploy/latest/docs).
+
+## Related
+
+- [Pulumi](/docs/core/pulumi): the same resources from TypeScript, Python, Go or .NET.
+- [TypeScript SDK](/docs/core/sdk)
+- [API reference](/docs/api)
