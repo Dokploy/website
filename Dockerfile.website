@@ -24,9 +24,8 @@ ENV NODE_ENV=production
 ENV PORT=3000
 ENV HOST=0.0.0.0
 
-# Copy only the necessary files
+# Copy the self-contained Nitro output
 COPY --from=build /usr/src/app/apps/website/.output ./.output
-COPY --from=build /usr/src/app/apps/website/package.json ./package.json
 
 EXPOSE 3000
-CMD ["pnpm", "start"]
+CMD ["node", ".output/server/index.mjs"]
