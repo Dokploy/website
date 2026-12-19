@@ -9,10 +9,16 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 You see the deployment succeeded, and logs are running, but the domain isn't working? Here's what to check:
 
+**Validate the DNS first**: in the service's **Networking** section, each domain in the list has a DNS status button (**Check DNS**). Click it to confirm the domain points to your server. **Wrong IP** means the record points somewhere else; **DNS error** means it doesn't resolve.
+
 1. **Correct Port Mapping**: Ensure the domain is using the correct port for your application. For example, if you're using Next.js, the port should be `3000`, or for Laravel, it should be `8000`. If you change the app port, update the domain to reflect that.
-2. **Avoid Using `Ports` in Advanced Settings**: Generally, there's no need to use the `Ports` feature unless you want to access your app via `IP:port`. Leaving this feature enabled may interfere with your domain.
+2. **Avoid Using `Ports` in the Networking Section**: Generally, there's no need to use the `Ports` feature unless you want to access your app via `IP:port`. Leaving this feature enabled may interfere with your domain.
 
 3. **Let's Encrypt Certificates**: It's crucial to point the domain to your server's IP **before** adding it in Dokploy. If the domain is added first, the certificate won't be generated, and you may need to recreate the domain or restart Traefik.
+
+   HTTPS is off by default for new domains. Turn on the **HTTPS** toggle in the domain dialog and pick a **Certificate** (for example **Let's Encrypt**) to get a certificate and the HTTP to HTTPS redirect.
+
+   If Dokploy warns that an old Let's Encrypt certificate is still served for a host, open **Infrastructure**, select the server, and use **Traefik → Fix Certificate Conflicts**.
 
 4. **Listen on 0.0.0.0, Not 127.0.0.1**: If your app is bound to `127.0.0.1` (which is common in Vite apps), switch it to `0.0.0.0` to allow external access.
 

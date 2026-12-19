@@ -69,7 +69,7 @@ The **Organization** is the top-level container in Dokploy. Everything — users
 
 ### Creating and editing organizations
 
-Switch organizations from the organization selector at the top of the sidebar. Owners and admins can click **Add organization** there to create a new one (on Dokploy Cloud, every user can, up to the organization limit of their plan). Organizations you own have buttons to edit and delete them.
+Switch organizations from the organization selector in the top bar. When you host Dokploy yourself, only the instance owner can click **Add organization** there to create a new one; on Dokploy Cloud, every user can, up to the organization limit of their plan. Organizations you own have buttons to edit and delete them.
 
 <ImageZoom src="/assets/images/features/multi-tenancy-organization-switcher.webp" alt="Organization selector open in the top bar, listing organizations with create, edit and delete actions" width={1520} height={800} className="rounded-lg"/>
 
@@ -194,7 +194,8 @@ Owner (full control)
   │
   ├── Member (limited, configurable permissions)
   │     ├── Can be granted access to specific Projects
-  │     ├── Can be granted access to specific Environments
+  │     ├── Can be granted access to specific Environments and Services
+  │     ├── Can be assigned specific Git providers and Servers (Enterprise)
   │     └── Permissions are configurable per resource type
   │
   └── Custom Role (Enterprise)
@@ -209,6 +210,7 @@ Owner (full control)
 | **Project** | Who can view/create/delete projects and their services |
 | **Environment** | Who can access specific environments (e.g., only production) |
 | **Service** | Who can deploy, view logs, manage environment variables |
+| **Git providers & Servers** | Which Git providers and servers a member can use (Enterprise) |
 
 <Callout type="info">
 For detailed permission configuration, see [Permissions](/docs/core/permissions). For enterprise custom roles, see [Custom Roles](/docs/core/enterprise/custom-roles).

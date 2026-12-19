@@ -7,8 +7,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 ## Mounts Are Causing My Application Not to Run?
 
-Docker Swarm won't run your application if there are invalid mounts, even if the deployment shows as successful. Double-check your mounts to ensure they are valid or check the General Swarm Section
-and find your application, and you will see the real error.
+Docker Swarm won't run your application if there are invalid mounts, even if the deployment shows as successful. Double-check your mounts in the service's **Volumes** section to ensure they are valid. To see the real error, open the service's **Logs** tab and switch the log mode to **Swarm**: the error of the failed task is shown above the logs. You can also check the Swarm tasks from a terminal with `docker service ps <appName> --no-trunc`.
 
 ## Volumes in Docker Compose Not Working?
 
@@ -48,11 +47,10 @@ volumes:
 - This causes mounted directories and files to be empty or missing inside the container
 
 **Solution:**
-1. Go to **Advanced** → **Mounts** in your Docker Compose application
-2. Create a new **File Mount** for each file or directory you need from your repository
-3. Copy the content from your repository files into the File Mount content field
-4. Specify the file path for your configuration
-5. Reference the file mount in your `docker-compose.yml` using the `../files/` path:
+1. Go to the **Volumes** section of your Docker Compose service and click **Add volume**
+2. Choose the **File** type for each file you need from your repository
+3. Set the **File name** and copy the content from your repository file into the **Content** field
+4. Reference the file mount in your `docker-compose.yml` using the `../files/` path:
 
 ```yaml
 volumes:
@@ -88,12 +86,11 @@ volumes:
 
 If you need to create configuration files before deploying your compose setup:
 
-1. Go to Advanced -> Mounts
-2. Create a new File Mount
-3. Add your configuration content in the content field
-4. Specify the file path for your configuration
+1. Go to the **Volumes** section of your service and click **Add volume**
+2. Choose the **File** type
+3. Set the **File name** and add your configuration content in the **Content** field
 
-Note: All File Mounts are automatically created in the `/files` directory. For example, if you create a file named `my-config.json`, it will be available at `/files/my-config.json`.
+Note: File mounts are created in the service's `files` folder, next to the `code` folder. For example, a file named `my-config.json` is referenced as `../files/my-config.json` from your `docker-compose.yml`.
 
 You can then reference this configuration file in your `docker-compose.yml`:
 
@@ -103,5 +100,5 @@ volumes:
 ```
 
 <Callout type="info">
-  **Important for AutoDeploy users:** If you have configuration files or directories in your repository that you need to mount into your containers, you must copy their content to Dokploy's File Mounts (via Advanced → Mounts) instead of mounting them directly from the repository. This ensures the files persist across deployments, as the repository directory is cleaned and re-cloned on each AutoDeploy.
+  **Important for AutoDeploy users:** If you have configuration files or directories in your repository that you need to mount into your containers, you must copy their content to Dokploy's File Mounts (via **Volumes → Add volume → File**) instead of mounting them directly from the repository. This ensures the files persist across deployments, as the repository directory is cleaned and re-cloned on each AutoDeploy.
 </Callout>

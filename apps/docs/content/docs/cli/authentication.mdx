@@ -7,13 +7,21 @@ The Dokploy CLI authenticates with an API key. You need the URL of your Dokploy 
 
 ## Creating an API Key
 
-To create an API key, first you need to have permissions, if you are admin you don't need permissions.
+Owners and admins can always create API keys. Members need the **API & CLI** permission (see [Permissions](/docs/core/permissions)); without it, the **API keys** block is hidden from their profile.
 
-By default, an API key never expires, but you can optionally set an expiration date when creating it — recommended if the key will be used by a script, CI job, or anything outside your own machine.
+Go to **Settings → Profile**, find the **API keys** block and click **Add API key**. The dialog has these fields:
 
-You can go to `dashboard/settings/profile` and click on the `Generate New Key` button in the **API/CLI Keys** section.
+| Field | Description |
+| --- | --- |
+| **Name** | A name to recognize the key. |
+| **Prefix** (optional) | A prefix added to the generated key. |
+| **Expires** | By default, a key never expires. Setting an expiration date is recommended if the key will be used by a script, CI job, or anything outside your own machine. |
+| **Organization** | The organization the key acts on. The CLI works on this organization's resources, so create one key per organization. |
+| **Advanced limits** (optional) | **Rate limit** (max requests per time window, self-hosted) and **Usage quota** (total requests, optionally refilled over time). Leave them empty for unlimited use. |
 
-<ImageZoom  src="/assets/cli/token.webp" width={800} height={630} alt='home og image' className="rounded-lg" />
+After you save, Dokploy shows the key once. Copy it and store it safely: treat it like a password.
+
+<ImageZoom  src="/assets/cli/token.webp" width={800} height={630} alt='API keys block in Settings → Profile' className="rounded-lg" />
 
 ## Authenticating
 
@@ -25,7 +33,9 @@ There are three ways to provide the server URL and the API key.
 dokploy auth -u https://panel.example.com -t YOUR_API_KEY
 ```
 
-The command validates the credentials against your server and, if they are valid, saves the URL and the API key in a `config.json` file inside the CLI installation directory. You only need to run it once.
+The command validates the credentials against your server and, if they are valid, saves the URL and the API key in a `config.json` file inside the CLI installation directory (the command prints the path). You only need to run it once.
+
+The key is stored in plain text. With a global npm install, writing this file may require write access to the global npm prefix.
 
 | Option | Description |
 | --- | --- |
@@ -39,7 +49,7 @@ export DOKPLOY_URL="https://panel.example.com"
 export DOKPLOY_API_KEY="YOUR_API_KEY"
 ```
 
-When both variables are set, they take priority over the credentials saved by the `auth` command. This is the recommended option for CI jobs and scripts.
+When both variables are set, they take priority over the credentials saved by the `auth` command. If only one of them is set, the CLI falls back to `config.json`. `DOKPLOY_AUTH_TOKEN` is still accepted as a legacy alias of `DOKPLOY_API_KEY`. This is the recommended option for CI jobs and scripts.
 
 ### Option 3: A `.env` file
 

@@ -20,7 +20,7 @@ Dokploy secures the application layer — authentication, authorization, TLS aut
 | Layer | Dokploy (the product) | You (the operator) |
 |---|---|---|
 | Access control | 2FA, passkeys, org-wide sign-in requirement, RBAC, custom roles, SSO/OIDC/SAML, SCIM (Enterprise) | Assigning least-privilege roles, offboarding users promptly |
-| API/CLI | Token-based auth scoped to your organization, optional expiration, `Access to API/CLI` permission | Who gets that permission, setting an expiration on every token, not sharing tokens across integrations |
+| API/CLI | Token-based auth scoped to your organization, optional expiration, **API & CLI** permission | Who gets that permission, setting an expiration on every token, not sharing tokens across integrations |
 | Secrets | Secrets Provider integration (Vault, Infisical, AWS SM, Doppler, Azure KV, Scaleway) — values never stored in the Dokploy DB when referenced this way | Operating the external vault, least-privilege vault credentials, not pasting raw secrets into env vars |
 | Reverse proxy / TLS | Traefik auto-config, automatic Let's Encrypt certs, HTTP→HTTPS redirect on every domain with HTTPS enabled | DNS records, custom Traefik middlewares (HSTS, rate limiting), keeping the Traefik dashboard closed |
 | Docker engine | None — Dokploy is a Docker/Swarm consumer, not a daemon hardener | `daemon.json` config, socket exposure, image provenance, host-level container isolation |
@@ -163,7 +163,7 @@ security_opt:
 - ⬜ **SSO/OIDC or SAML** if you have an IdP (Enterprise) — see [SSO](/docs/core/enterprise/sso). Enterprise lets you **force SSO** for the organization, disabling password-based sign-in so every member authenticates through your IdP (and inherits whatever MFA policy you enforce there). Combine with [SCIM Provisioning](/docs/core/enterprise/scim) to auto-deprovision users the moment they leave your IdP, rather than relying on someone remembering to remove them from Dokploy.
 - ⬜ **Least-privilege roles.** Use the built-in Member permissions (see [Permissions](/docs/core/permissions)) or, on Enterprise, [Custom Roles](/docs/core/enterprise/custom-roles) scoped per project/environment. Don't hand out Admin by default.
 - ⬜ **Secrets Providers** instead of raw values in env vars — see [Secrets Providers](/docs/core/secrets-providers). Values are fetched at deploy time and never stored in the Dokploy database; your vault stays the source of truth, and rotation there takes effect on the next deploy.
-- ⬜ **API/CLI tokens** — restrict the `Access to API/CLI` permission to who actually needs it. Tokens are scoped to your organization and can be created with an expiration — always set one instead of leaving a token to stand forever, issue a separate token per integration (CI, webhook, script) so you can revoke one without breaking the others, and regenerate immediately on offboarding or suspected exposure.
+- ⬜ **API/CLI tokens** — restrict the **API & CLI** permission to who actually needs it. Tokens are scoped to your organization and can be created with an expiration — always set one instead of leaving a token to stand forever, issue a separate token per integration (CI, webhook, script) so you can revoke one without breaking the others, and regenerate immediately on offboarding or suspected exposure.
 - ⬜ **Audit Logs** (Enterprise) covering logins, role changes, deployments, and infrastructure changes — see [Audit Logs](/docs/core/enterprise/audit-logs). This is usually the single most-requested control in a security review.
 
 <Callout type="info">

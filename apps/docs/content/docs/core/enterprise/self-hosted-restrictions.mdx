@@ -11,7 +11,7 @@ import { Callout } from "fumadocs-ui/components/callout";
   Both switches require a valid [Enterprise license](/docs/core/enterprise/license-keys) and are only available on **self-hosted** instances. They are not available on Dokploy Cloud.
 </Callout>
 
-You find them in **Settings → SSO**, in the **Self-hosted Restrictions** card.
+You find them in **Settings → SSO**, in the **Restrictions** section ("Limit where services deploy and how members sign in"), as the **Remote servers only** and **Enforce SSO** toggles.
 
 ## Enforce SSO
 
@@ -27,7 +27,7 @@ The restriction is enforced on the server, not only in the UI. With Enforce SSO 
   Enable Enforce SSO only after you have registered an [SSO provider](/docs/core/enterprise/sso) and confirmed that you can sign in with it. Otherwise nobody, including the owner, can sign in from the login page.
 </Callout>
 
-## Remote Servers Only
+## Remote servers only
 
 When enabled, all services — applications, databases and Docker Compose — must be deployed to a [remote server](/docs/core/remote-servers). Deploying directly to the machine that runs Dokploy is not allowed.
 

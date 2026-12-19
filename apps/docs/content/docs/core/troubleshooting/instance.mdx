@@ -9,6 +9,10 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 If you can't access your Dokploy UI instance, there could be several causes. While this issue won't occur with Dokploy Cloud (where our team manages the infrastructure), self-hosted instances might encounter configuration problems.
 
+<Callout type='info'>
+  If the UI still loads but behaves incorrectly, try the dashboard actions before using the terminal. Open **Infrastructure → Dokploy Server**: the **Server** menu has **Reload**, **Terminal**, **View Logs** and an option to clean the deployment queue, and the **Traefik** menu has **Reload**, **Modify Environment**, **Additional Port Mappings** and **Check Version**.
+</Callout>
+
 Let's go through the possible cases where your Dokploy UI instance might be inaccessible:
 
 ### 1. Insufficient Storage Space
@@ -34,7 +38,7 @@ You should see all three of these containers running:
 ```bash
 2a5b955c32b6   dokploy/dokploy:latest      "docker-entrypoint.s…"   4 days ago     Up 4 days     0.0.0.0:3000->3000/tcp, :::3000->3000/tcp                                                                             dokploy.1.4bkuszk98muz372kw5mvwkw0h
 5a989bf52bc6   postgres:16                 "docker-entrypoint.s…"   4 days ago     Up 4 days     5432/tcp                                                                                                              dokploy-postgres.1.9hvjaxrmby7ex2denjtwo0csf
-05be01c5612f   traefik:v3.8.0              "/entrypoint.sh trae…"   4 days ago     Up 4 days     0.0.0.0:80->80/tcp, :::80->80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp, 0.0.0.0:8080->8080/tcp, :::8080->8080/tcp   dokploy-traefik.1.2oktabjmfu558x2d2dy6czt8m
+05be01c5612f   traefik:v3.8.0              "/entrypoint.sh trae…"   4 days ago     Up 4 days     0.0.0.0:80->80/tcp, :::80->80/tcp, 0.0.0.0:443->443/tcp, :::443->443/tcp, 0.0.0.0:443->443/udp, :::443->443/udp   dokploy-traefik.1.2oktabjmfu558x2d2dy6czt8m
 ```
 
 <Callout type='info'>
@@ -56,7 +60,13 @@ journalctl -u docker -b | grep "failed to start swarm container"
 # ... network dokploy-network not found
 ```
 
-Recent Dokploy versions start Traefik automatically once Dokploy is up. On older versions, or on a remote server, start it yourself after the server has finished booting:
+The installer (and `install.sh update`) adds a systemd timer, `dokploy-traefik.timer`, that runs `dokploy-traefik.service` one minute after boot and then every minute. The service retries `docker start dokploy-traefik` until the container is running. Remote servers get the same timer during server setup. Check that it is active:
+
+```bash
+systemctl status dokploy-traefik.timer
+```
+
+If the timer doesn't exist (older installations, or servers without systemd), re-run the update script on the Dokploy server to install it (`curl -sSL https://dokploy.com/install.sh | sh -s update`), or re-run the setup on a remote server. Until then, start Traefik yourself after the server has finished booting:
 
 ```bash
 docker start dokploy-traefik
@@ -82,7 +92,7 @@ docker logs dokploy-traefik # Traefik
 A common case is when the Postgres container starts after the Dokploy container, preventing Dokploy from connecting to the database. You might see logs like this when running `docker service logs dokploy`:
 
 ```ts
-> dokploy@v0.22.3 start /app
+> dokploy@v0.31.13 start /app
 > node -r dotenv/config dist/server.mjs
 
 Default middlewares already exists
@@ -236,6 +246,7 @@ docker rm -f dokploy-traefik
 docker run -d \
     --name dokploy-traefik \
     --restart always \
+    --network dokploy-network \
     -v /etc/dokploy/traefik/traefik.yml:/etc/traefik/traefik.yml \
     -v /etc/dokploy/traefik/dynamic:/etc/dokploy/traefik/dynamic \
     -v /var/run/docker.sock:/var/run/docker.sock:ro \
@@ -243,8 +254,6 @@ docker run -d \
     -p 443:443/tcp \
     -p 443:443/udp \
     traefik:v3.8.0
-
-docker network connect dokploy-network dokploy-traefik
 
 # If you are using docker service traefik
 docker service rm dokploy-traefik
@@ -319,7 +328,7 @@ docker service create \
 
 ### Final Notes
 
-While the specific issues may vary, the general troubleshooting approach remains similar to what we've described above, and is the general way we always follow when correcting a problem related to the dokploy instance not starting.. If you still can't access the user interface:
+While the specific issues may vary, the general troubleshooting approach remains similar to what we've described above, and is the general way we always follow when correcting a problem related to the dokploy instance not starting. If you still can't access the user interface:
 1. Check that all containers are running properly
 2. Review the logs of each container for specific error messages
 3. Verify all configuration files

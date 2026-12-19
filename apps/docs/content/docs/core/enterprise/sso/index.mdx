@@ -17,9 +17,37 @@ Choose a provider below for step-by-step configuration:
 - **[Keycloak](/docs/core/enterprise/sso/keycloak)** — Open-source identity and access management
 - **[Zitadel](/docs/core/enterprise/sso/zitadel)** — Open-source identity and access management
 
-You can also use any other OIDC/SAML provider by configuring the endpoints and flow manually.
-
 For other OIDC/SAML providers, use the same endpoints and flow; [contact us](https://dokploy.com/contact) if you need help.
+
+## Adding a provider
+
+Go to **Settings → SSO** (Enterprise group, visible to members who can update the organization) and click **OIDC** or **SAML**. Each dialog asks for:
+
+- **Provider ID**: a unique name for the provider. It becomes part of the callback URL and can't be changed later.
+- **Issuer URL**, plus **Client ID** / **Client secret** (OIDC) or **IdP SSO URL** / **Signing certificate (X.509)** (SAML).
+- **Email domains**: the email domains whose members sign in with this provider, comma-separated. Each domain can belong to only one provider.
+- **Advanced**: **Scopes** and **Claim mapping** (User ID, Email, Email verified, Name, Image) for OIDC, or **IdP metadata XML** for SAML.
+
+Below the fields, the dialog shows the **Callback URL** to register in your identity provider:
+
+| Protocol | Callback URL |
+|---|---|
+| OIDC | `https://your-dokploy-domain.com/api/auth/sso/callback/<Provider ID>` |
+| SAML (ACS) | `https://your-dokploy-domain.com/api/auth/sso/saml2/callback/<Provider ID>` |
+
+To see a provider's settings again (issuer, domains, client ID, scopes, SSO URL and callback URL), click the **Details** button on its row.
+
+## How users sign in
+
+1. On the login page, the user clicks **SSO**.
+2. They enter their **Work email** and click **Continue with SSO**.
+3. Dokploy picks the provider whose **Email domains** match the email and redirects them to it.
+
+The first time a user signs in through SSO, they join the organization with its [default role](/docs/core/enterprise/custom-roles#default-role) (**Member** unless an owner changed it). On self-hosted instances, owners can also make SSO the only way to sign in with **Enforce SSO**; see [Self-hosted Restrictions](/docs/core/enterprise/self-hosted-restrictions).
+
+## Trusted origins
+
+The **Trusted origins** button in **Settings → SSO** manages the origins allowed to receive SSO callbacks (for example `https://example.com`). If you change the **Issuer URL** of an existing provider, add the new issuer's origin here first, otherwise the change is rejected.
 
 ## Application Authentication
 

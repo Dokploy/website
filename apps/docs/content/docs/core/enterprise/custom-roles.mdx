@@ -11,11 +11,11 @@ Custom Roles let Enterprise users go beyond the default **Owner**, **Admin**, an
 
 In the free version, Dokploy provides three built-in roles: **Owner**, **Admin**, and **Member**. Members have a limited, fixed set of permissions. With Enterprise, you can create **custom roles** that combine any of the available permissions below, then assign those roles to users in your organization.
 
-To manage custom roles, go to **Settings → Custom Roles**.
+To manage custom roles, go to **Settings → Members → Roles**. The tab is visible to the owner and admins.
 
 ## Available Permissions
 
-Custom roles are built by combining permissions from the following categories:
+Custom roles are built by combining permissions from the following categories. In the role dialog they appear as a matrix with **Read**, **Create**, **Update** and **Delete** columns, plus an **Other** column for actions such as Deploy, Cancel, Restore, Write and Terminal.
 
 ### Users
 
@@ -80,7 +80,7 @@ Access to the Traefik file system configuration.
 
 ### API / CLI
 
-Access to API keys and CLI usage.
+Access to API keys and CLI usage. Members need it to see the **API keys** block in their profile.
 
 - **Read** — View and use API keys and CLI.
 
@@ -100,21 +100,21 @@ Trigger, view, and cancel service deployments.
 - **Deploy** — Trigger new deployments.
 - **Cancel** — Cancel running deployments.
 
-### Service Environment Variables
+### Service Env Vars
 
 View and edit environment variables of services.
 
 - **Read** — View service environment variables.
 - **Write** — Edit service environment variables.
 
-### Project Shared Environment Variables
+### Project Shared Env Vars
 
 View and edit shared environment variables at the project level.
 
 - **Read** — View project-level shared environment variables.
 - **Write** — Edit project-level shared environment variables.
 
-### Environment Shared Environment Variables
+### Environment Shared Env Vars
 
 View and edit shared environment variables at the environment level.
 
@@ -128,6 +128,7 @@ Manage remote servers and nodes.
 - **Read** — View server details and status.
 - **Create** — Add new servers.
 - **Delete** — Remove servers.
+- **Terminal** — Open an SSH root shell on remote servers.
 
 ### Registries
 
@@ -142,7 +143,8 @@ Manage Docker image registries.
 Manage SSL/TLS certificates.
 
 - **Read** — View certificates.
-- **Create** — Add new certificates.
+- **Create** — Issue and configure new certificates.
+- **Update** — Edit existing certificates.
 - **Delete** — Remove certificates.
 
 ### Backups
@@ -230,6 +232,14 @@ View server and service metrics (CPU, RAM, disk).
 
 The host **Monitoring** page in the sidebar needs both **Monitoring → Read** and **Docker → Read**, because its data comes from Docker. A role with only Monitoring Read (such as the **Deployer** preset) still sees the Monitoring tab of each service, but not the host Monitoring page.
 
+### Logs & Metrics
+
+Manage the providers (Grafana Loki, Prometheus, Datadog, New Relic, etc.) that container logs and metrics are shipped to. See [Logs & Metrics](/docs/core/logs-and-metrics).
+
+- **Read** — View configured logs and metrics providers.
+- **Create** — Add new providers, test their connection and deploy the Vector agent.
+- **Delete** — Remove logs and metrics providers.
+
 ### Audit Logs
 
 View the audit log of actions performed in the organization.
@@ -267,18 +277,28 @@ Using AI features requires **Read**. Without it, the **AI Assistant** in the cre
 
 ## Creating a Custom Role
 
-1. Go to **Settings → Custom Roles**.
-2. Click **Create Role**.
-3. Enter a name for the role (e.g. `developer`, `viewer`, `deployer`).
-4. Select the permissions you want to assign to this role.
-5. Click **Save**.
+1. Go to **Settings → Members → Roles**.
+2. Click **Add role**.
+3. Enter a **Role name** (e.g. `developer`, `viewer`, `deployer`).
+4. Optionally, **Start from a preset**, then adjust the permissions:
+   - **Viewer**: read-only access across all resources.
+   - **Developer**: deploy services, manage env vars, domains, and view logs.
+   - **Deployer**: trigger and manage deployments only.
+   - **DevOps**: full infrastructure access: servers, registries, certs, backups, and deployments.
+5. Click **Add role**.
+
+To change a role later, click its edit button, update it and click **Save**.
+
+## Default Role
+
+The owner can choose the **Default role** at the top of the **Roles** tab: Member, Admin or any custom role. It is given to users who join through [SSO](/docs/core/enterprise/sso) or [SCIM](/docs/core/enterprise/scim), and is preselected when you invite a member. Pick a role and click **Save**.
 
 ## Domain Restrictions
 
 You can limit which domains members of a custom role can use.
 
-1. Go to **Settings → Custom Roles** and create or edit a role.
-2. Expand **Domain restrictions** and add one wildcard per line, e.g. `*.lab.example.com`.
+1. Go to **Settings → Members → Roles** and add or edit a role.
+2. Expand **Domain restrictions** and add one wildcard per line in **Allowed domains**, e.g. `*.lab.example.com`.
 3. Optionally enable **Require HTTPS**.
 4. Click **Save**.
 
@@ -301,10 +321,12 @@ Members of a restricted role:
 
 ## Assigning a Custom Role
 
-1. Go to **Settings → Users**.
-2. Select the user you want to update.
-3. Change their role to the custom role you created.
+1. Go to **Settings → Members**.
+2. Open the member's ⋯ menu and choose **Change role**.
+3. Pick the custom role you created.
 4. Click **Save**.
+
+You can also pick a custom role directly in the **Invite member** dialog.
 
 The user will immediately have access based on the permissions defined in their new role.
 

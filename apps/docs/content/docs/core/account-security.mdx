@@ -14,8 +14,8 @@ Passkeys are a passwordless sign-in method based on WebAuthn. Instead of typing 
 ### Registering a passkey
 
 1. Go to **Settings → Profile**.
-2. In the **Passkeys** section, click add and follow your browser's prompt (fingerprint, face, PIN, or security key).
-3. Give it a recognizable name — you can register several (e.g. laptop + phone) and remove them individually at any time.
+2. In the **Security** block, click **Manage passkeys** on the **Passkeys** row.
+3. Enter a **Passkey Name**, click **Add Passkey** and follow your browser's prompt (fingerprint, face, PIN, or security key). You can register several (e.g. laptop + phone) and remove them individually at any time.
 
 ### Signing in
 
@@ -32,8 +32,9 @@ On the login page, use the passkey option and pick the credential — no passwor
 ### Enabling 2FA
 
 1. Go to **Settings → Profile**.
-2. In the **2FA** section, click enable and scan the QR code with your authenticator app.
-3. Confirm with a generated code, and store the backup codes somewhere safe — they are the recovery path if you lose the authenticator.
+2. In the **Security** block, click **Enable 2FA** on the **Two-factor authentication** row.
+3. Enter your current **Password** and, optionally, an **Issuer** (the name shown in your authenticator app), then scan the QR code with your authenticator app.
+4. Confirm with a generated code, and store the backup codes somewhere safe — they are the recovery path if you lose the authenticator.
 
 Once enabled, password sign-ins require the current code from your app. The code field on the login page works with password manager autofill (for example Bitwarden) and submits automatically once all six digits are entered.
 
@@ -44,5 +45,29 @@ Once enabled, password sign-ins require the current code from your app. The code
 - Using both gives you a secure fallback chain: passkey for daily use, password + 2FA if a device is unavailable.
 
 <Callout type="info">
-  Organization owners on Dokploy Cloud and self-hosted instances with SSO can additionally enforce sign-in through their identity provider — see the SSO documentation.
+  Lost your authenticator? An administrator with server access can [reset 2FA](/docs/core/reset-password#reset-2fa).
 </Callout>
+
+## Organization Security Policies
+
+The organization owner can apply security rules to every member in **Settings → Members → Security**. These settings are available on self-hosted instances and Dokploy Cloud.
+
+### Sign-in requirement
+
+Choose which sign-in methods members must use to access the organization:
+
+| Option | Effect |
+|--------|--------|
+| **None** | Members can sign in with any method enabled on the server. |
+| **Two-factor authentication** | Members who have a password must set up 2FA before they can use the organization. Members without a password (SSO or social sign-in only) are not affected. |
+| **Passkey** | Members must sign in with a passkey or with the organization's SSO. Password and social sign-ins are blocked until they sign in again with a passkey. |
+
+Before applying a requirement, Dokploy shows which members don't meet it yet. Sessions that don't comply are blocked right away, including current ones. Existing API keys keep working, so revoke them if those members should lose access until they comply. The **Members** tab shows whether each member meets the requirement.
+
+### Verify identity for sensitive actions
+
+When enabled, members must confirm their identity with their password, a passkey, or a new sign-in before deleting resources or changing access. A confirmation lasts 5 minutes. Requests made with API keys are not affected.
+
+### Enforce SSO
+
+On self-hosted instances with an Enterprise license, the owner can also require every member to sign in through SSO. See [Self-hosted Restrictions](/docs/core/enterprise/self-hosted-restrictions). Enforce SSO also blocks passkey sign-in.

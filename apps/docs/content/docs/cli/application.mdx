@@ -21,6 +21,8 @@ You need to be [authenticated](/docs/cli/authentication) with the Dokploy CLI.
 | `dokploy application start --applicationId <id>` | Start an application. |
 | `dokploy application stop --applicationId <id>` | Stop a running application. |
 | `dokploy application kill-build --applicationId <id>` | Stop a build that is in progress. |
+| `dokploy application cancel-deployment --applicationId <id>` | Cancel a queued or running deployment. |
+| `dokploy application read-logs --applicationId <id>` | Read the application logs (optionally with `--tail`, `--since` and `--search`). |
 | `dokploy application update --applicationId <id>` | Update the settings of an application. |
 | `dokploy application move --applicationId <id> --targetEnvironmentId <id>` | Move an application to another environment. |
 | `dokploy application delete --applicationId <id>` | Delete an application. |
@@ -52,3 +54,5 @@ dokploy application save-environment \
   --buildSecrets "" \
   --createEnvFile
 ```
+
+`--createEnvFile` is a required flag, so it can't be set to `false` from the CLI.

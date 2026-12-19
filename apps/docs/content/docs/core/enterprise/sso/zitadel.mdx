@@ -32,16 +32,16 @@ Dokploy will automatically fetch the OpenID Connect discovery document from `{is
 
 ## 3. Configure Dokploy
 
-1. In Dokploy, go to **Settings** → **SSO** → **Register OIDC Provider**.
+1. In Dokploy, go to **Settings → SSO** (Enterprise group) and click **OIDC** to open the **Add OIDC provider** dialog.
 2. Enter:
    - **Provider ID**: `zitadel` (must match the `{providerId}` used in the Redirect URI above)
    - **Issuer URL**: your Zitadel base URL (e.g. `https://your-instance.zitadel.cloud`)
-   - **Domains**: email domain(s) of your users (e.g. `acme.com`)
+   - **Email domains**: email domain(s) of your users (e.g. `acme.com`; separate several with commas)
    - **Client ID**: the Client ID from Zitadel
-   - **Client Secret**: the Client Secret from Zitadel
-   - **Scopes**: leave empty (defaults to `openid email profile`)
+   - **Client secret**: the Client Secret from Zitadel
+   - **Scopes** (under **Advanced**): leave empty (defaults to `openid email profile`)
 3. Note the **Callback URL** shown by Dokploy (e.g. `https://your-dokploy-domain.com/api/auth/sso/callback/zitadel`).
-4. Save.
+4. Click **Add provider**.
 
 ## 4. Verify the Redirect URI in Zitadel
 

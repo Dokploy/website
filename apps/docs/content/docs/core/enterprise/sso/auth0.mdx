@@ -18,22 +18,23 @@ description: Configure SSO with Auth0 (OIDC or SAML)
 
 ## 2. Configure Dokploy
 
-1. In Dokploy, go to **Settings** (or **Organization** / **Security** in Enterprise).
-2. Enable **SSO** and choose **OpenID Connect**.
+1. In Dokploy, go to **Settings → SSO** (Enterprise group).
+2. Click **OIDC** to open the **Add OIDC provider** dialog.
 3. Enter:
-   - **Provider**: myorg-name-auth0 (Unique)
+   - **Provider ID**: myorg-name-auth0 (Unique)
    - **Issuer URL**: `https://YOUR_AUTH0_DOMAIN/` (Make sure add the trailing slash)
-   - **Domain**: the domain users use to authenticate via Auth0 (e.g. your organization domain like `acme.com`), not the Dokploy instance URL
+   - **Email domains**: the email domain(s) of the users who sign in via Auth0 (e.g. `acme.com`; separate several with commas), not the Dokploy instance URL
    - **Client ID**: from Auth0 application
-   - **Client Secret**: from Auth0 application
-   - **Scopes**: openid email profile
-4. Save.
+   - **Client secret**: from Auth0 application
+   - **Scopes** (under **Advanced**): leave empty to use the default `openid email profile`
+4. Copy the **Callback URL** the dialog shows below the client fields (`https://your-dokploy-domain.com/api/auth/sso/callback/<Provider ID>`). You'll need it in the next step.
+5. Click **Add provider**.
 
 ## 3. Configure Auth0
 
 1. In your application, go to **Settings**.
 2. Set **Allowed Callback URLs** to your Dokploy URL, for example:
-   - `https://your-dokploy-domain.com/api/auth/callback/myorg-name-auth0`
+   - `https://your-dokploy-domain.com/api/auth/sso/callback/myorg-name-auth0`
 3. Set **Allowed Logout URLs** to:
    - `https://your-dokploy-domain.com`
 4. Set **Allowed Origins** to:
@@ -59,26 +60,27 @@ description: Configure SSO with Auth0 (OIDC or SAML)
 
 ## 2. Configure Dokploy
 
-1. In Dokploy, go to **Settings** (or **Organization** / **Security** in Enterprise).
-2. Enable **SSO** and choose **SAML**.
+1. In Dokploy, go to **Settings → SSO** (Enterprise group).
+2. Click **SAML** to open the **Add SAML provider** dialog.
 3. Enter:
-   - **Provider**: myorg-name-auth0-saml (unique name for this provider)
+   - **Provider ID**: myorg-name-auth0-saml (unique name for this provider)
    - **Issuer URL**: the Auth0 SAML Entity ID / Issuer located in `Add Ons` tab called `SAML 2 Web App` called `Entity ID` (e.g. `urn:auth0:your-tenant:your-app`)
-   - **SSO URL**: the Auth0 SAML Single Sign-On URL located in `Add Ons` tab called `SAML 2 Web App` called `Single Sign-On URL` (e.g. `https://dev-ladsadb.us.auth0.com/samlp/wgJe9bWmwhVnuAC7eNtyUsiou4b6wxuf`)
-   - **Certificate**: download the certificate active (x509) from the `Add Ons` tab called `SAML 2 Web App` called `Identity Provider Certificate` and paste it in the `Certificate` field.
-   - **Federation Metadata XML**: copy the Identity Provider Metadata XML from the certificate active and paste it in the `Metadata XML` field.
-   - **Domain**: the domain users use to authenticate via Auth0 (e.g. your organization domain like `acme.com`), not the Dokploy instance URL
-4. Save.
+   - **IdP SSO URL**: the Auth0 SAML Single Sign-On URL located in `Add Ons` tab called `SAML 2 Web App` called `Single Sign-On URL` (e.g. `https://dev-ladsadb.us.auth0.com/samlp/wgJe9bWmwhVnuAC7eNtyUsiou4b6wxuf`)
+   - **Signing certificate (X.509)**: download the active certificate (x509) from the `Add Ons` tab → `SAML 2 Web App` → `Identity Provider Certificate` and paste it here.
+   - **IdP metadata XML** (optional, under **Advanced**): paste the Identity Provider Metadata XML from the same tab.
+   - **Email domains**: the email domain(s) of the users who sign in via Auth0 (e.g. `acme.com`; separate several with commas), not the Dokploy instance URL
+4. Copy the **Callback URL** the dialog shows (`https://your-dokploy-domain.com/api/auth/sso/saml2/callback/<Provider ID>`). This is the ACS URL your IdP needs.
+5. Click **Add provider**.
 
 ## 3. Configure Auth0 (SAML)
 
 1. In your Auth0 SAML application, set the **Application Callback URL** (ACS URL) to your Dokploy SAML ACS URL, for example:
    - `https://your-dokploy-domain.com/api/auth/sso/saml2/callback/myorg-name-auth0-saml`
-2. In the **SAML 2 Web App** add-on, open **Settings** and paste the following JSON in the **Settings** (Application Settings) field. Replace `https://your-dokploy-domain.com` with your Dokploy base URL and `myorg-name-auth0-saml` with the **exact same provider name** you entered in Dokploy in step 2 (the callback URL path must match), so Dokploy can read email, display name, and other attributes:
+2. In the **SAML 2 Web App** add-on, open **Settings** and paste the following JSON in the **Settings** (Application Settings) field. Replace `https://your-dokploy-domain.com` with your Dokploy base URL and `myorg-name-auth0-saml` with the **exact same Provider ID** you entered in Dokploy in step 2 (the callback URL path must match), so Dokploy can read email, display name, and other attributes:
 
 ```json
 {
-  "audience": "https://your-dokploy-domain.com/saml/metadata",
+  "audience": "https://your-dokploy-domain.com",
   "recipient": "https://your-dokploy-domain.com/api/auth/sso/saml2/callback/myorg-name-auth0-saml",
   "destination": "https://your-dokploy-domain.com/api/auth/sso/saml2/callback/myorg-name-auth0-saml",
   "signResponse": true,
@@ -96,7 +98,7 @@ description: Configure SSO with Auth0 (OIDC or SAML)
 }
 ```
 
-4. Save.
+3. Save.
 
 ## Troubleshooting (SAML)
 

@@ -11,14 +11,20 @@ By default, all Dokploy instances run in the standard edition. If you are intere
 
 ## Activating your license
 
-1. Go to **Settings** → **License** (or **Organization** → **License** in Enterprise).
-2. Enter your license key and click **Activate**.
+1. Go to **Settings → License** (in the Enterprise group). Only the organization owner can open it.
+2. If you see **Enterprise features are off**, click **Turn on**.
+3. Paste your license key and click **Activate**.
 
 Your instance will then have access to Enterprise features for the duration of the license.
 
+Once a key is active, the page shows it as **Active**:
+
+- **Validate** checks the key against the license server right away.
+- **Deactivate** removes the key after a confirmation. Enterprise features stop working until you activate a key again.
+
 ## How validation works
 
-- The license is validated **every day** against our servers to verify that it is still valid.
+- The license is validated **every 3 days** against our servers to verify that it is still valid.
 - The **only data** used for validation is the **IP address** of your server. We check it against our license server to confirm that the key is valid and active for that server.
 - No other data is sent or stored for license validation.
 

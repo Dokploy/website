@@ -3,11 +3,19 @@ title: Permissions
 description: 'Add permissions to your users to manage your applications and services.'
 ---
 
-Manage user roles and permissions within Dokploy. Dokploy handles three distinct roles with different levels of access and capabilities.
+Manage user roles and permissions within Dokploy. Everything on this page lives in **Settings → Members**, which has these tabs:
+
+| Tab | Who sees it | What it's for |
+|-----|-------------|---------------|
+| **Members** | Everyone who can open the page | Members, their role and status. Each row's ⋯ menu has **Change role**, **Edit permissions** and the remove action. |
+| **Invitations** | Users who can invite members | Pending and expired invitations. |
+| **Project access** | Owner and admins | Who each project, environment and service is assigned to. |
+| **Roles** | Owner and admins | [Custom roles](/docs/core/enterprise/custom-roles) and the default role (Enterprise). |
+| **Security** | Owner | [Organization security policies](/docs/core/account-security#organization-security-policies). |
 
 ## Roles
 
-Dokploy supports three roles for managing user access:
+Dokploy has three built-in roles. With an Enterprise license you can also create [custom roles](/docs/core/enterprise/custom-roles), which appear in the same role pickers.
 
 <ImageZoom src="/assets/images/features/permissions-members.webp" alt="Members settings page listing users with their Owner and Member roles" width={1600} height={775} className="rounded-lg"/>
 
@@ -31,38 +39,66 @@ The **Owner** is the creator of the organization, or the user it was transferred
 - **Limitations**: Cannot delete or edit the role of the owner
 - **Limitations**: Cannot create organizations or transfer ownership when you host Dokploy yourself
 
+Nobody can change their own role.
+
 ### Members
 
 **Members** are regular users who have access based on the permissions assigned to them. Members can be granted specific permissions to manage applications and services.
 
 #### Permissions
 
-The following permissions are available for **Members** to manage your users effectively:
+To change what a member can do, open their ⋯ menu in **Settings → Members** and choose **Edit permissions**. The **Permissions** dialog has four tabs:
 
-- **Create Projects**: Allow the user to create projects.
-- **Delete Projects**: Allow the user to delete projects.
-- **Create Services**: Allow the user to create services.
-- **Delete Services**: Allow the user to delete services.
-- **Create Environments**: Allow the user to create environments.
-- **Delete Environments**: Allow the user to delete environments.
-- **Access to Traefik Files**: Allow the user to access to the Traefik Tab Files.
-- **Access to Docker**: Allow the user to access to the Docker Tab. Also required to see the host **Monitoring** page, including Docker disk usage.
-- **Access to API/CLI**: Allow the user to access to the API/CLI.
-- **Access to SSH Keys**: Allow to users to access to the SSH Keys section.
-- **Access to Git Providers**: Allow to users to access to the Git Providers section.
+**Capabilities**
+
+- **Resources**: **Create** and **Delete** for **Projects**, **Environments** and **Services**.
+- **Access**:
+  - **Docker**: containers, images, volumes and networks. Also required to see the host **Monitoring** page, including Docker disk usage.
+  - **Traefik files**: read and edit the Traefik configuration.
+  - **API & CLI**: create API keys and use the CLI.
+  - **SSH keys**: manage the organization's SSH keys.
+  - **Git providers**: manage GitHub, GitLab, Bitbucket and Gitea connections.
+
+**Projects**: pick the projects, environments and services the member can access.
+
+**Git providers** (Enterprise): assign specific Git providers to the member.
+
+**Servers** (Enterprise): assign specific servers to the member.
 
 Members can't use [AI features](/docs/core/ai) (the AI Assistant and log analysis), and the AI buttons are hidden for them. With an Enterprise license, you can grant AI access through a custom role with the [AI Settings](/docs/core/enterprise/custom-roles#ai-settings) permission.
 
-You can also grant permissions to specific users for accessing particular projects or services.
+#### What members can do by default
 
-#### Project Permissions
+Inside the services they have access to, members can:
 
-Based on your projects and services, you can assign permissions to specific users to give them access to particular projects or services. You can also select specific environments within projects, allowing you to grant granular access control at the environment level.
+- Deploy and cancel deployments.
+- Read and edit environment variables (service, project and environment).
+- Manage domains, volumes, backups, volume backups and schedules.
+- Read logs and monitoring.
+
+Members can't manage servers, registries, certificates, S3 destinations or notifications.
+
+## Inviting Members
+
+On the **Members** tab, click **Invite member**. Enter the **Email** and pick a **Role** (Member, Admin or a custom role). When you host Dokploy yourself, choose how the user gets access:
+
+- **Invitation link**: Dokploy creates an invitation. Optionally pick an email provider in **Send by email**; otherwise share the link yourself. Click **Send invite**.
+- **Initial password**: Dokploy creates the user right away with the **Password** you set. Click **Create user** and share the credentials.
+
+On Dokploy Cloud, members are always invited by link.
+
+The **Invitations** tab lists pending and expired invitations. Use the row menu to **Copy invitation link** or **Cancel invitation**.
+
+## Project Access
+
+The **Project access** tab shows every project, environment and service with the user it is assigned to. Filter by user (including **Removed users** and **Unassigned**), status and type, then select items to **Reassign** them to another user, stop or start them, or delete them. The **View access** button on a project shows who can see it.
+
+When you remove a member, Dokploy lists what is assigned to them so you can handle it first. See [Removing a member](/docs/core/account-management#removing-a-member).
 
 ## Enterprise: Custom Roles & Additional Permissions
 
 With an **Enterprise** license, you can go beyond the default roles and create **Custom Roles** with granular permissions. This gives you full control over what each team member can do — covering areas like deployments, environment variables, servers, certificates, backups, monitoring, audit logs, and more.
 
-Enterprise permissions include over 25 permission categories with fine-grained actions (Read, Create, Update, Delete, Deploy, Cancel, Restore, Write) across all resources.
+Custom role permissions cover over 25 categories with fine-grained actions (Read, Create, Update, Delete, Deploy, Cancel, Restore, Write) across all resources.
 
 [Learn more about Custom Roles →](/docs/core/enterprise/custom-roles)
