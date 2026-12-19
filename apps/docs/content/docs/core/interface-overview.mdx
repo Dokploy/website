@@ -73,11 +73,51 @@ Custom commands, cluster settings, resources, and mounts:
 
 <ImageZoom src="/assets/images/ui/application-advanced.webp" alt="Application advanced settings" width={1600} height={775} className="rounded-lg"/>
 
+### Build Type & Build Server
+
+Pick how the image is built (Nixpacks, Railpack, Dockerfile, Heroku or Paketo Buildpacks, or Static) and, optionally, a dedicated build server so builds don't load your production nodes:
+
+<ImageZoom src="/assets/images/features/build-type-selector.webp" alt="Build type selector with Nixpacks selected" width={1882} height={612} className="rounded-lg"/>
+
+<ImageZoom src="/assets/images/features/build-server-selector.webp" alt="Build server and registry selector" width={1882} height={442} className="rounded-lg"/>
+
+### Rollbacks & Zero Downtime
+
+Keep previous images to roll back in one click, and use Swarm health checks and rollback settings for zero-downtime updates:
+
+<ImageZoom src="/assets/images/features/rollbacks-swarm-rollback-config.webp" alt="Swarm rollback configuration dialog" width={1282} height={856} className="rounded-lg"/>
+
+<ImageZoom src="/assets/images/features/zero-downtime-health-check.webp" alt="Health check settings for zero-downtime deployments" width={1282} height={1156} className="rounded-lg"/>
+
+### High Availability
+
+Run 2+ replicas across nodes with rolling updates. Dokploy checks the requirements for you:
+
+<ImageZoom src="/assets/images/features/high-availability-card.webp" alt="High availability card with requirement checks" width={1882} height={772} className="rounded-lg"/>
+
+### Networks
+
+Attach services to custom Docker networks or detach them from the shared `dokploy-network`:
+
+<ImageZoom src="/assets/images/features/networks-service-card.webp" alt="Service networks settings" width={1882} height={534} className="rounded-lg"/>
+
+### Volume Backups
+
+Back up named volumes on a schedule to S3, and restore them when needed:
+
+<ImageZoom src="/assets/images/features/volume-backups-create-dialog.webp" alt="Create volume backup dialog" width={1026} height={1036} className="rounded-lg"/>
+
+<ImageZoom src="/assets/images/features/volume-backups-restore-dialog.webp" alt="Restore volume backup dialog" width={1026} height={840} className="rounded-lg"/>
+
 ## Databases
 
 Deploy PostgreSQL, MySQL, MariaDB, MongoDB, Redis and libSQL with a few clicks:
 
 <ImageZoom src="/assets/images/ui/database-postgres.webp" alt="PostgreSQL database view" width={1600} height={775} className="rounded-lg"/>
+
+Connection details for internal and external access:
+
+<ImageZoom src="/assets/images/features/databases-connection-tab.webp" alt="Database connection tab with internal connection URL" width={1920} height={930} className="rounded-lg"/>
 
 ### Backups
 
@@ -86,6 +126,10 @@ Schedule automatic backups to any S3-compatible destination:
 <ImageZoom src="/assets/images/ui/database-backups.webp" alt="Scheduled database backups" width={1600} height={775} className="rounded-lg"/>
 
 <ImageZoom src="/assets/images/ui/create-backup.webp" alt="Create backup modal" width={1600} height={775} className="rounded-lg"/>
+
+Restore any backup into the database from the same panel:
+
+<ImageZoom src="/assets/images/features/databases-restore-dialog.webp" alt="Restore database backup dialog" width={1154} height={728} className="rounded-lg"/>
 
 ## Docker Compose
 
@@ -131,6 +175,20 @@ Run cron jobs against your services:
 
 <ImageZoom src="/assets/images/ui/schedules.webp" alt="Scheduled jobs" width={1600} height={775} className="rounded-lg"/>
 
+## Sandboxes
+
+Ephemeral, isolated containers for AI agents, code execution and automations. Create them from a template (Python, Node, Go, Bun) or a custom image, with CPU, memory, idle timeout and network limits:
+
+<ImageZoom src="/assets/images/features/sandboxes-list.webp" alt="Sandboxes list on the server view" width={1920} height={930} className="rounded-lg"/>
+
+<ImageZoom src="/assets/images/features/sandboxes-new-dialog.webp" alt="Create sandbox dialog with template, resources and network options" width={1154} height={1104} className="rounded-lg"/>
+
+## Networks
+
+Create Docker networks per server and attach services to them:
+
+<ImageZoom src="/assets/images/features/networks-create-dialog.webp" alt="Create network dialog" width={1154} height={856} className="rounded-lg"/>
+
 ## Settings
 
 ### Web Server
@@ -138,6 +196,10 @@ Run cron jobs against your services:
 Domain, certificates, and maintenance actions for the Dokploy panel itself:
 
 <ImageZoom src="/assets/images/ui/settings-web-server.webp" alt="Web server settings" width={1600} height={775} className="rounded-lg"/>
+
+Back up and restore the Dokploy instance itself:
+
+<ImageZoom src="/assets/images/features/backups-web-server-restore-dialog.webp" alt="Restore Dokploy web server backup dialog" width={1154} height={728} className="rounded-lg"/>
 
 ### Remote Servers
 
@@ -150,6 +212,10 @@ Deploy to any VPS over SSH:
 Invite team members and manage roles:
 
 <ImageZoom src="/assets/images/ui/settings-users.webp" alt="Users and roles" width={1600} height={775} className="rounded-lg"/>
+
+Members, invitations, project access and roles live in one place:
+
+<ImageZoom src="/assets/images/features/permissions-members.webp" alt="Organization members with roles" width={1920} height={930} className="rounded-lg"/>
 
 ### Audit Logs
 
@@ -188,6 +254,28 @@ Connect Slack, Discord, Telegram, email and more:
 Configure AI providers to enable AI-assisted features:
 
 <ImageZoom src="/assets/images/ui/settings-ai.webp" alt="AI settings" width={1600} height={775} className="rounded-lg"/>
+
+<ImageZoom src="/assets/images/features/ai-add-provider-dialog.webp" alt="Add AI provider dialog" width={1154} height={924} className="rounded-lg"/>
+
+### Secrets Providers
+
+Reference secrets from HashiCorp Vault, OpenBao, Infisical, Doppler, AWS, Azure, Scaleway and Phase in your environment variables:
+
+<ImageZoom src="/assets/images/features/secrets-providers-list.webp" alt="Secrets providers list" width={1920} height={930} className="rounded-lg"/>
+
+<ImageZoom src="/assets/images/features/secrets-providers-add-dialog.webp" alt="Add secrets provider dialog" width={1154} height={1576} className="rounded-lg"/>
+
+### DNS Providers
+
+Connect a DNS provider to manage records and wildcard certificates:
+
+<ImageZoom src="/assets/images/features/dns-providers-add-dialog.webp" alt="Add DNS provider dialog" width={1154} height={636} className="rounded-lg"/>
+
+### Logs & Metrics
+
+Ship logs and metrics to an external provider:
+
+<ImageZoom src="/assets/images/features/logs-and-metrics-add-provider-dialog.webp" alt="Add logs and metrics provider dialog" width={1154} height={576} className="rounded-lg"/>
 
 ## Enterprise
 
