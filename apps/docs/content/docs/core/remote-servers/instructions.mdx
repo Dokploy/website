@@ -33,6 +33,8 @@ Go to **Infrastructure** and click **+** (Add server) in the server list. The **
 
 ### Option A: Run a command (recommended)
 
+<ImageZoom src="/assets/images/features/remote-servers-new-server-dialog.webp" alt="New server dialog on the Run a command tab with Name, Description, Type, Docker cleanup, Run setup on connect and the Generate command button" width={1154} height={1068} className="rounded-lg mx-auto max-w-xl"/>
+
 1. On the **Run a command** tab, enter a **Name**, an optional **Description**, the **Type** (**Deploy** or **Build**, see [Build Server](/docs/core/remote-servers/build-server)) and whether to enable **Docker cleanup**.
 2. Leave **Run setup on connect** on to install Docker, Traefik and the rest of the requirements automatically once the server connects.
 3. Click **Generate command**. Dokploy creates an ed25519 SSH key for the server and shows a `curl … | sudo bash` command.
