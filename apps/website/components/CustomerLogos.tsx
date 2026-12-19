@@ -1,5 +1,5 @@
+import Image from "@/components/ui/image";
 import clsx from "clsx";
-import Image from "next/image";
 
 const logos = [
 	{

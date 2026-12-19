@@ -22,12 +22,12 @@ WORKDIR /app
 
 # Set production
 ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=3000
 
-# Copy standalone output (includes all traced dependencies)
-COPY --from=build /usr/src/app/apps/docs/.next/standalone ./
-# Copy static assets and public files
-COPY --from=build /usr/src/app/apps/docs/.next/static ./apps/docs/.next/static
-COPY --from=build /usr/src/app/apps/docs/public ./apps/docs/public
+# Copy the TanStack Start (Nitro node-server) output: server bundle with its
+# traced dependencies in .output/server and static assets + public files in .output/public
+COPY --from=build /usr/src/app/apps/docs/.output ./.output
 
 EXPOSE 3000
-CMD HOSTNAME=0.0.0.0 node apps/docs/server.js
+CMD ["node", ".output/server/index.mjs"]

@@ -1,7 +1,7 @@
 "use client";
 
+import Link from "@/components/ui/link";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type GithubStarsProps = {

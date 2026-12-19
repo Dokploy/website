@@ -1,8 +1,8 @@
 "use client";
+import Link from "@/components/ui/link";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { Check, ChevronRight, Copy } from "lucide-react";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import AnimatedGradientText from "./ui/animated-gradient-text";
 import AnimatedGridPattern from "./ui/animated-grid-pattern";

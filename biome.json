@@ -8,6 +8,10 @@
 			"drizzle/**",
 			".docker",
 			"dist",
+			"**/.output/**",
+			"**/.tanstack/**",
+			"**/.nitro/**",
+			"**/routeTree.gen.ts",
 			"apps/docs/public/openapi.json"
 		]
 	},

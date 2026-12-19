@@ -8,9 +8,9 @@ import {
 } from "@/components/ui/accordion";
 import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Button } from "@/components/ui/button";
+import Image from "@/components/ui/image";
+import Link from "@/components/ui/link";
 import { AlertTriangle, CheckCircle2, type LucideIcon } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
 
 export interface IndustryFeature {
 	icon: LucideIcon;
