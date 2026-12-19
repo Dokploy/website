@@ -11,20 +11,15 @@ export function CopyMarkdownButton({ markdown }: { markdown: string }) {
 	return (
 		<button
 			type="button"
-			className="inline-flex items-center gap-1.5 rounded-md border bg-fd-secondary px-3 py-1.5 text-xs font-medium text-fd-secondary-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground"
+			className="docs-page-action shrink-0"
+			data-checked={checked || undefined}
+			aria-live="polite"
 			onClick={onClick}
 		>
-			{checked ? (
-				<>
-					<Check className="size-3.5" />
-					Copied!
-				</>
-			) : (
-				<>
-					<Copy className="size-3.5" />
-					Copy as Markdown
-				</>
-			)}
+			{checked ? <Check aria-hidden /> : <Copy aria-hidden />}
+			<span className="max-sm:sr-only">
+				{checked ? "Copied" : "Copy as Markdown"}
+			</span>
 		</button>
 	);
 }

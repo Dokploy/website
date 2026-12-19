@@ -1,0 +1,628 @@
+/*
+ * Docs content: MDX components (code blocks, callouts, tabs, cards, steps,
+ * tables, images, headings) and the OpenAPI reference, in the style of the
+ * website redesign (near-black panels, hairline/dashed borders, mono labels).
+ *
+ * Unlayered on purpose: it has to win over the Fumadocs utility classes.
+ * Colors build on the `--color-fd-*` theme tokens from app.css.
+ */
+
+:root {
+  --docs-panel: hsl(0 0% 3.9%);
+  --docs-panel-header: hsl(0 0% 2.4%);
+  --docs-line: hsl(0 0% 12.2%);
+  --docs-line-strong: hsl(0 0% 18%);
+  --docs-radius: 0.5rem;
+  --docs-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+
+  /* callout + method accents (muted, readable on black) */
+  --color-fd-info: hsl(212 92% 64%);
+  --color-fd-warning: hsl(38 92% 56%);
+  --color-fd-error: hsl(357 90% 62%);
+  --color-fd-success: hsl(146 60% 50%);
+  --color-fd-idea: hsl(270 80% 72%);
+}
+
+/* ---------------------------------------------------------------------------
+ * Typography inside the page body
+ * ------------------------------------------------------------------------- */
+
+.prose {
+  --tw-prose-body: var(--color-fd-muted-foreground);
+  --tw-prose-headings: var(--color-fd-foreground);
+  --tw-prose-links: var(--color-fd-foreground);
+  --tw-prose-bold: var(--color-fd-foreground);
+  --tw-prose-counters: var(--color-fd-muted-foreground);
+  --tw-prose-bullets: hsl(0 0% 30%);
+  --tw-prose-hr: var(--docs-line);
+  --tw-prose-quotes: var(--color-fd-foreground);
+  --tw-prose-th-borders: var(--docs-line);
+  --tw-prose-td-borders: var(--docs-line);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.prose :where(p, li) {
+  line-height: 1.75;
+}
+
+/* Section headings: tight tracking, dashed rule above h2 like the website sections. */
+.prose > h2 {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px dashed var(--docs-line);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.prose > h2:first-child {
+  margin-top: 0.5rem;
+  padding-top: 0;
+  border-top: 0;
+}
+.prose :where(h3, h4):not(:where(.not-prose *)) {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.prose :where(h3):not(:where(.not-prose *)) {
+  font-size: 1.125rem;
+}
+.prose :where(h1, h2, h3, h4, h5, h6) svg {
+  color: hsl(0 0% 40%);
+}
+
+/* Links: underline with a soft hairline, solid on hover. */
+.prose :where(a):not(:where(.not-prose *, [data-card], h1 *, h2 *, h3 *, h4 *, h5 *, h6 *)) {
+  color: var(--color-fd-foreground);
+  font-weight: 450;
+  text-decoration-line: underline;
+  text-decoration-color: hsl(0 0% 98% / 0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+.prose :where(a):not(:where(.not-prose *, [data-card], h1 *, h2 *, h3 *, h4 *, h5 *, h6 *)):hover {
+  text-decoration-color: var(--color-fd-foreground);
+}
+
+.prose :where(strong):not(:where(.not-prose *)) {
+  color: var(--color-fd-foreground);
+  font-weight: 550;
+}
+
+.prose :where(ul > li)::marker {
+  color: hsl(0 0% 32%);
+}
+.prose :where(ol > li)::marker {
+  font-family: var(--docs-mono);
+  font-size: 0.8em;
+  color: hsl(0 0% 45%);
+}
+
+.prose :where(hr):not(:where(.not-prose *)) {
+  border-top: 1px dashed var(--docs-line);
+}
+
+/* Inline code: hairline chip, mono, same as the blog. */
+.prose :where(:not(pre) > code):not(:where(.not-prose *, [data-docs-code] *)) {
+  padding: 0.1em 0.4em;
+  border: 1px solid hsl(0 0% 15%);
+  border-radius: 0.25rem;
+  background: hsl(0 0% 4%);
+  color: var(--color-fd-foreground);
+  font-family: var(--docs-mono);
+  font-size: 0.84em;
+  font-weight: 400;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+.prose :where(:not(pre) > code):not(:where(.not-prose *))::before,
+.prose :where(:not(pre) > code):not(:where(.not-prose *))::after {
+  content: none;
+}
+
+/* Blockquote: left rule on a dark panel (blog style). */
+.prose :where(blockquote):not(:where(.not-prose *)) {
+  margin-block: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-inline-start: 2px solid hsl(0 0% 98% / 0.4);
+  background: var(--docs-panel);
+  color: hsl(0 0% 85%);
+  font-style: normal;
+}
+.prose :where(blockquote p):not(:where(.not-prose *))::before,
+.prose :where(blockquote p):not(:where(.not-prose *))::after {
+  content: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Code blocks (figure.shiki) — header bar with icon + language/file + copy
+ * ------------------------------------------------------------------------- */
+
+figure.shiki {
+  border-radius: var(--docs-radius);
+  border: 1px solid var(--docs-line);
+  background: hsl(0 0% 2.4%);
+  box-shadow: none;
+}
+.prose figure.shiki:not([data-docs-code] figure, [role="tabpanel"] figure) {
+  margin-block: 1.5rem;
+}
+figure.shiki > div:first-child:has(> figcaption) {
+  height: 2.5rem;
+  gap: 0.5rem;
+  padding-inline: 0.875rem 0.5rem;
+  border-bottom: 1px solid var(--docs-line);
+  background: var(--docs-panel);
+  color: var(--color-fd-muted-foreground);
+}
+figure.shiki figcaption {
+  font-family: var(--docs-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+/* file-name titles (```ts title="vite.config.ts") keep their case */
+figure.shiki[data-title] figcaption {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 12px;
+}
+.docs-code-icon {
+  display: inline-flex;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: hsl(0 0% 45%);
+}
+.docs-code-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* copy button: square hairline like the website CopyButton */
+figure.shiki button[aria-live="polite"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  color: var(--color-fd-muted-foreground);
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+figure.shiki button[aria-live="polite"]:hover {
+  border-color: var(--docs-line-strong);
+  background: hsl(0 0% 8%);
+  color: var(--color-fd-foreground);
+}
+figure.shiki button[aria-live="polite"][data-checked] {
+  color: var(--color-fd-success);
+  border-color: hsl(146 60% 50% / 0.35);
+}
+figure.shiki button[aria-live="polite"] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* code area */
+figure.shiki > div[tabindex="0"] {
+  padding-block: 0.875rem;
+  font-size: 13px;
+  line-height: 1.7;
+}
+figure.shiki pre,
+figure.shiki code {
+  font-family: var(--docs-mono);
+}
+figure.shiki .line {
+  padding-inline: 1rem;
+}
+figure.shiki .highlighted {
+  background: hsl(0 0% 98% / 0.05);
+  box-shadow: inset 2px 0 0 hsl(0 0% 98% / 0.5);
+}
+
+/* Code block tabs (```bash tab="npm") */
+div:has(> [role="tablist"]) > figure.shiki,
+[role="tabpanel"] > figure.shiki {
+  border-radius: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Callouts — panel with a colored rail, icon and mono type label
+ * ------------------------------------------------------------------------- */
+
+div[style*="--callout-color"] {
+  position: relative;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+  padding: 0.875rem 1rem 0.875rem 1rem;
+  border: 1px solid var(--docs-line);
+  border-radius: var(--docs-radius);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--callout-color) 7%, transparent), transparent 55%),
+    var(--docs-panel);
+  font-size: 14px;
+  line-height: 1.65;
+  overflow: hidden;
+}
+/* colored rail on the left edge */
+div[style*="--callout-color"] > div[role="none"] {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  border-radius: 0;
+  background: var(--callout-color);
+}
+div[style*="--callout-color"] > svg {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
+  margin-inline-end: 0;
+  flex-shrink: 0;
+  fill: none;
+  color: var(--callout-color);
+}
+div[style*="--callout-color"] > div:last-child {
+  gap: 0.375rem;
+}
+div[style*="--callout-color"] > div:last-child::before {
+  content: "Note";
+  font-family: var(--docs-mono);
+  font-size: 10.5px;
+  line-height: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--callout-color);
+  margin-top: 0.25rem;
+}
+div[style*="--color-fd-warning"] > div:last-child::before {
+  content: "Warning";
+}
+div[style*="--color-fd-error"] > div:last-child::before {
+  content: "Danger";
+}
+div[style*="--color-fd-success"] > div:last-child::before {
+  content: "Success";
+}
+div[style*="--color-fd-idea"] > div:last-child::before {
+  content: "Tip";
+}
+div[style*="--callout-color"] > div:last-child > p:first-child {
+  color: var(--color-fd-foreground);
+}
+div[style*="--callout-color"] :where(p, li) {
+  color: hsl(0 0% 72%);
+}
+div[style*="--callout-color"] figure.shiki {
+  margin-block: 0.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Tabs
+ * ------------------------------------------------------------------------- */
+
+.prose div:has(> [role="tablist"]):not(:has(> [role="tablist"] + [role="tabpanel"] > figure:only-child)),
+.prose div:has(> [role="tablist"]) {
+  border: 1px solid var(--docs-line);
+  border-radius: var(--docs-radius);
+  background: var(--docs-panel);
+  margin-block: 1.5rem;
+}
+.prose [role="tablist"] {
+  gap: 1.25rem;
+  padding-inline: 1rem;
+  border-bottom: 1px solid var(--docs-line);
+}
+.prose [role="tablist"] > button[role="tab"] {
+  margin-bottom: -1px;
+  padding-block: 0.625rem;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--color-fd-muted-foreground);
+}
+.prose [role="tablist"] > button[role="tab"]:hover {
+  color: var(--color-fd-foreground);
+}
+.prose [role="tablist"] > button[role="tab"][data-active],
+.prose [role="tablist"] > button[role="tab"][aria-selected="true"] {
+  color: var(--color-fd-foreground);
+  border-color: var(--color-fd-foreground);
+}
+.prose [role="tabpanel"] {
+  border-radius: 0 0 var(--docs-radius) var(--docs-radius);
+  background: hsl(0 0% 1.5%);
+  font-size: 14.5px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Cards
+ * ------------------------------------------------------------------------- */
+
+.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *),
+.prose div[data-card] {
+  position: relative;
+  border: 1px solid var(--docs-line);
+  border-radius: var(--docs-radius);
+  background: var(--docs-panel);
+  padding: 1rem 1.125rem;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *):hover {
+  border-color: var(--docs-line-strong);
+  background: hsl(0 0% 6%);
+}
+.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *)::after {
+  content: "→";
+  position: absolute;
+  top: 0.875rem;
+  right: 1rem;
+  font-family: var(--docs-mono);
+  font-size: 13px;
+  color: hsl(0 0% 40%);
+  transition: transform 0.15s, color 0.15s;
+}
+.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *):hover::after {
+  color: var(--color-fd-foreground);
+  transform: translateX(2px);
+}
+.prose [data-card] > div:first-child:has(svg) {
+  border-radius: 0.375rem;
+  border-color: var(--docs-line);
+  background: hsl(0 0% 7%);
+  box-shadow: none;
+}
+.prose [data-card] h3 {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-fd-foreground);
+}
+
+/* ---------------------------------------------------------------------------
+ * Steps — mono numbered squares on a dashed rail
+ * ------------------------------------------------------------------------- */
+
+.fd-steps {
+  border-inline-start: 1px dashed var(--docs-line-strong);
+}
+.fd-step::before {
+  content: counter(step, decimal-leading-zero);
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--docs-line-strong);
+  border-radius: 0.375rem;
+  background: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+  font-family: var(--docs-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+.fd-step > :where(h3, h4):first-child {
+  margin-top: 0;
+  padding-top: 0.25rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Tables (components/mdx.tsx wraps them in .docs-table)
+ * ------------------------------------------------------------------------- */
+
+.prose .docs-table {
+  margin-block: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--docs-line);
+  border-radius: var(--docs-radius);
+  background: var(--color-fd-background);
+}
+.prose .docs-table table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.prose .docs-table thead {
+  background: var(--docs-panel);
+  border-bottom: 1px solid var(--docs-line);
+}
+.prose .docs-table th {
+  padding: 0.625rem 1rem;
+  font-family: var(--docs-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: start;
+  color: var(--color-fd-muted-foreground);
+  border: 0;
+}
+.prose .docs-table td {
+  padding: 0.625rem 1rem;
+  vertical-align: top;
+  color: hsl(0 0% 78%);
+  border: 0;
+  border-top: 1px solid var(--docs-line);
+}
+.prose .docs-table tbody tr:first-child td {
+  border-top: 0;
+}
+.prose .docs-table tbody tr {
+  transition: background-color 0.15s;
+}
+.prose .docs-table tbody tr:hover {
+  background: hsl(0 0% 3%);
+}
+
+/* ---------------------------------------------------------------------------
+ * Images
+ * ------------------------------------------------------------------------- */
+
+.prose :where(img):not(:where(.not-prose *, [data-card] *)) {
+  border: 1px solid var(--docs-line);
+  border-radius: var(--docs-radius);
+  background: var(--docs-panel);
+}
+.prose :where(figure:not(.shiki)) {
+  margin-block: 1.75rem;
+}
+.prose :where(figcaption):not(:where(.shiki *)) {
+  font-family: var(--docs-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(0 0% 45%);
+}
+/* zoomed image overlay */
+[data-rmiz-modal-overlay="visible"] {
+  background: hsl(0 0% 0% / 0.9) !important;
+}
+[data-rmiz-modal-img] {
+  border-radius: var(--docs-radius);
+}
+
+/* ---------------------------------------------------------------------------
+ * Accordions (fumadocs-ui/components/accordion)
+ * ------------------------------------------------------------------------- */
+
+.prose [data-orientation="vertical"]:has(> [data-state]) {
+  border: 1px solid var(--docs-line);
+  border-radius: var(--docs-radius);
+  background: var(--docs-panel);
+}
+
+/* ---------------------------------------------------------------------------
+ * Copy as Markdown / page actions
+ * ------------------------------------------------------------------------- */
+
+.docs-page-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--docs-line);
+  border-radius: 0.375rem;
+  background: var(--docs-panel);
+  color: var(--color-fd-muted-foreground);
+  font-family: var(--docs-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+.docs-page-action:hover {
+  border-color: var(--docs-line-strong);
+  background: hsl(0 0% 7%);
+  color: var(--color-fd-foreground);
+}
+.docs-page-action[data-checked] {
+  color: var(--color-fd-success);
+  border-color: hsl(146 60% 50% / 0.35);
+}
+.docs-page-action svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* first heading inside a tab panel / step: no section rule */
+.prose :is([role="tabpanel"], .fd-step) > :where(h2, h3):first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * OpenAPI reference (fumadocs-openapi)
+ * ------------------------------------------------------------------------- */
+
+/* Same, tighter radius on every Fumadocs panel inside the page */
+#nd-page :is(.rounded-xl, .rounded-2xl):not(button) {
+  border-radius: var(--docs-radius);
+}
+
+/* HTTP method badges: compact mono pill tinted with the method color */
+#nd-page span.font-mono.font-medium:is(
+    .text-green-600,
+    .text-blue-600,
+    .text-yellow-600,
+    .text-red-600,
+    .text-orange-600,
+    .text-cyan-600
+  ) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.25rem;
+  height: 1.375rem;
+  padding-inline: 0.375rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+#nd-page .text-green-600 { color: hsl(146 60% 55%); }
+#nd-page .text-blue-600 { color: hsl(212 92% 66%); }
+#nd-page .text-yellow-600 { color: hsl(42 92% 58%); }
+#nd-page .text-orange-600 { color: hsl(24 92% 60%); }
+#nd-page .text-red-600 { color: hsl(357 90% 64%); }
+#nd-page .text-cyan-600 { color: hsl(186 80% 55%); }
+
+/* endpoint bar: method + path + "Try in Playground" */
+#nd-page .not-prose.min-h-11 {
+  border-color: var(--docs-line);
+  background: var(--docs-panel);
+  font-family: var(--docs-mono);
+}
+#nd-page .not-prose.min-h-11 > button[aria-haspopup="dialog"] {
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
+/* section headings inside an operation (Authorization, Request Body, Response Body…) */
+#nd-page .gap-24.\@container h3 {
+  font-family: var(--docs-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+}
+#nd-page .gap-24.\@container h3 a {
+  color: inherit;
+}
+
+/* operation separators: dashed rule between endpoints */
+#nd-page .gap-24.\@container {
+  gap: 4rem;
+}
+#nd-page .gap-24.\@container > div + div {
+  border-top: 1px dashed var(--docs-line);
+  padding-top: 4rem;
+}
+
+/* panels: schema tables, auth, code samples */
+#nd-page .not-prose :is(.bg-fd-card),
+#nd-page .prose-no-margin .bg-fd-card,
+#nd-page .\@container.bg-fd-card {
+  background: var(--docs-panel);
+  border-color: var(--docs-line);
+}
+#nd-page .h-9.border-b {
+  background: var(--docs-panel-header);
+}
+
+/* property rows */
+#nd-page .group\/property {
+  border-color: var(--docs-line);
+}
+#nd-page .group\/property code {
+  font-family: var(--docs-mono);
+}
+
+/* example request/response headers: mono labels */
+#nd-page .sticky figure.shiki > div:first-child,
+#nd-page [data-example-header] {
+  font-family: var(--docs-mono);
+}

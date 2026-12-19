@@ -1,9 +1,10 @@
 @import 'tailwindcss';
-@import 'fumadocs-ui/css/solar.css';
+@import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
 @import "tw-animate-css";
 @import "@fontsource-variable/inter";
+@import "./content.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -45,73 +46,69 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
+/*
+ * Dokploy v2 palette (same tokens as the website redesign): pure black canvas,
+ * neutral grays, hairline borders. The docs are dark-only, like the website,
+ * so `:root` and `.dark` share the same values.
+ */
+:root,
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+  color-scheme: dark;
+  --radius: 0.5rem;
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(0 0% 98%);
+  --card: hsl(0 0% 3.9%);
+  --card-foreground: hsl(0 0% 98%);
+  --popover: hsl(0 0% 3.9%);
+  --popover-foreground: hsl(0 0% 98%);
+  --primary: hsl(0 0% 98%);
+  --primary-foreground: hsl(0 0% 0%);
+  --secondary: hsl(0 0% 7.8%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(0 0% 6.7%);
+  --muted-foreground: hsl(0 0% 63.1%);
+  --accent: hsl(0 0% 7.8%);
+  --accent-foreground: hsl(0 0% 98%);
+  --destructive: hsl(357 96% 58%);
+  --border: hsl(0 0% 12.2%);
+  --input: hsl(0 0% 14.9%);
+  --ring: hsl(0 0% 32.2%);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --sidebar: hsl(0 0% 3.9%);
+  --sidebar-foreground: hsl(0 0% 98%);
+  --sidebar-primary: hsl(0 0% 98%);
+  --sidebar-primary-foreground: hsl(0 0% 0%);
+  --sidebar-accent: hsl(0 0% 7.8%);
+  --sidebar-accent-foreground: hsl(0 0% 98%);
+  --sidebar-border: hsl(0 0% 12.2%);
+  --sidebar-ring: hsl(0 0% 32.2%);
+
+  /* Fumadocs tokens mapped onto the same palette */
+  --color-fd-background: hsl(0 0% 0%);
+  --color-fd-foreground: hsl(0 0% 98%);
+  --color-fd-muted: hsl(0 0% 6.7%);
+  --color-fd-muted-foreground: hsl(0 0% 63.1%);
+  --color-fd-popover: hsl(0 0% 3.9%);
+  --color-fd-popover-foreground: hsl(0 0% 98%);
+  --color-fd-card: hsl(0 0% 3.9%);
+  --color-fd-card-foreground: hsl(0 0% 98%);
+  --color-fd-border: hsl(0 0% 12.2%);
+  --color-fd-primary: hsl(0 0% 98%);
+  --color-fd-primary-foreground: hsl(0 0% 0%);
+  --color-fd-secondary: hsl(0 0% 7.8%);
+  --color-fd-secondary-foreground: hsl(0 0% 98%);
+  --color-fd-accent: hsl(0 0% 9%);
+  --color-fd-accent-foreground: hsl(0 0% 98%);
+  --color-fd-ring: hsl(0 0% 32.2%);
+  --color-fd-overlay: hsl(0 0% 0% / 0.6);
+
+  /* the layout grid tops out wider than the default so the header spans */
+  --fd-layout-width: 90rem;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -120,6 +117,26 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: hsl(0 0% 98% / 0.18);
+  }
+  ::-webkit-scrollbar {
+    width: 0.3125rem;
+    height: 0.3125rem;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 0.3125rem;
   }
 }
 
@@ -127,3 +144,208 @@
 html {
   font-family: "Inter Variable", "Inter Variable Fallback", ui-sans-serif, system-ui, sans-serif;
 }
+
+/* ---------------------------------------------------------------------------
+ * Shared website primitives
+ * ------------------------------------------------------------------------- */
+
+/* Small mono uppercase eyebrow (website `Eyebrow`). */
+.docs-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+}
+
+/* Moving scan lines from the website hero, masked to a soft spotlight. */
+.docs-scan {
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 7px);
+  mask-image: radial-gradient(55% 90% at 30% 0%, #000, transparent 80%);
+  animation: docs-scan 6s linear infinite;
+}
+@keyframes docs-scan {
+  to {
+    background-position: 140px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-scan {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Layout shell (Fumadocs notebook layout)
+ * ------------------------------------------------------------------------- */
+
+/* Header: full-bleed hairline like the website header. */
+#nd-subnav {
+  background: hsl(0 0% 0% / 0.8);
+  backdrop-filter: blur(12px);
+}
+#nd-subnav [data-header-body],
+#nd-subnav [data-header-tabs] {
+  border-bottom: 0;
+  position: relative;
+}
+#nd-subnav [data-header-body]::after,
+#nd-subnav [data-header-tabs]::after {
+  content: "";
+  position: absolute;
+  inset: auto -100vmax -1px -100vmax;
+  height: 1px;
+  background: var(--color-fd-border);
+  pointer-events: none;
+}
+#nd-subnav [data-header-body]::before,
+#nd-subnav [data-header-tabs]::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  background: hsl(0 0% 0% / 0.8);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Section tabs (Core / CLI / API): dashboard-style underline tabs. */
+#nd-subnav [data-header-tabs] {
+  gap: 1.75rem;
+}
+#nd-subnav [data-header-tabs] > a {
+  height: 100%;
+  padding-bottom: 0;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+  color: var(--color-fd-muted-foreground);
+  border-bottom-width: 2px;
+}
+#nd-subnav [data-header-tabs] > a:hover {
+  color: var(--color-fd-foreground);
+}
+#nd-subnav [data-header-tabs] > a.border-fd-primary {
+  color: var(--color-fd-foreground);
+  border-color: var(--color-fd-foreground);
+}
+
+/* Search trigger: website input look */
+#nd-subnav button[data-search-full] {
+  border-radius: 0.375rem;
+  background: var(--color-fd-card);
+  border-color: var(--color-fd-border);
+  font-size: 13px;
+}
+
+/* Sidebar collapse toggle: plain ghost icon button */
+#nd-subnav [data-header-body] > div:last-child > div:last-child > button:last-child {
+  border-radius: 0.375rem;
+  background: transparent;
+}
+
+/* Sidebar: dashed rail, compact items, mono section headers. */
+#nd-sidebar {
+  border-inline-end: 1px dashed var(--color-fd-border);
+}
+#nd-sidebar a,
+#nd-sidebar button,
+#nd-sidebar-mobile a,
+#nd-sidebar-mobile button {
+  border-radius: 0.375rem;
+  padding-block: 0.375rem;
+  font-size: 13.5px;
+}
+#nd-sidebar a[data-active="true"],
+#nd-sidebar-mobile a[data-active="true"] {
+  background: var(--color-fd-accent);
+  color: var(--color-fd-foreground);
+  font-weight: 500;
+}
+#nd-sidebar a[data-active="true"]::before,
+#nd-sidebar-mobile a[data-active="true"]::before {
+  background: var(--color-fd-foreground);
+}
+/* section separators only, not the text inside the Core / CLI / API switcher */
+#nd-sidebar p:not(button p),
+#nd-sidebar-mobile p:not(button p) {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+}
+#nd-sidebar p:not(button p)::before,
+#nd-sidebar-mobile p:not(button p)::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  background: hsl(0 0% 98% / 0.35);
+}
+
+/* Page: scan-line header band behind the title, clean reading area below. */
+#nd-page {
+  position: relative;
+  isolation: isolate;
+}
+#nd-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 15rem;
+  z-index: -1;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 7px);
+  mask-image: radial-gradient(70% 100% at 20% 0%, #000, transparent 85%);
+  animation: docs-scan 6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  #nd-page::before {
+    animation: none;
+  }
+}
+#nd-page h1 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+/* Breadcrumb: mono small caps like the website labels. */
+.docs-breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Prev / next cards: square, hairline, mono label. */
+.docs-footer a {
+  border-radius: 0.5rem;
+  border-color: var(--color-fd-border);
+  background: var(--color-fd-card);
+}
+.docs-footer a:hover {
+  background: var(--color-fd-accent);
+  border-color: hsl(0 0% 20%);
+}
+
+/* TOC: left rail with a bright active segment. */
+#toc-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fd-muted-foreground);
+}
+#toc-title svg {
+  display: none;
+}
+#nd-toc a {
+  font-size: 13px;
+}
+#nd-toc a[data-active="true"] {
+  color: var(--color-fd-foreground);
+}
+

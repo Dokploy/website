@@ -1,109 +1,132 @@
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Menu } from "lucide-react";
-import {
-	Github,
-	Globe,
-	Heart,
-	LayoutGrid,
-	LogIn,
-	Rss,
-	UserPlus,
-} from "lucide-react";
+import type { LinkItemType } from "fumadocs-ui/layouts/shared";
+import { Github } from "lucide-react";
+import { useEffect, useState } from "react";
 
-export function NavLinks() {
-	const links = [
-		{
-			text: "Login",
-			url: "https://app.dokploy.com/",
-			icon: LogIn,
-		},
-		{
-			text: "Sign Up",
-			url: "https://app.dokploy.com/register",
-			icon: UserPlus,
-		},
-		{
-			text: "Website",
-			url: "https://dokploy.com",
-			icon: Globe,
-		},
-		{
-			text: "Templates",
-			url: "https://dokploy.com/templates",
-			icon: LayoutGrid,
-		},
-		{
-			text: "Discord",
-			url: "https://discord.com/invite/2tBnJ3jDJc",
-			icon: () => (
-				<svg
-					role="img"
-					className="size-4"
-					fill="currentColor"
-					viewBox="0 0 24 24"
-					xmlns="http://www.w3.org/2000/svg"
-				>
-					<path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z" />
-				</svg>
-			),
-		},
-		{
-			text: "Support",
-			url: "https://opencollective.com/dokploy",
-			icon: Heart,
-		},
-		{
-			text: "Github",
-			url: "https://github.com/dokploy/dokploy",
-			icon: Github,
-		},
-		{
-			text: "Blog",
-			url: "https://dokploy.com/blog",
-			icon: Rss,
-		},
-	];
+const REPO = "dokploy/dokploy";
+const STARS_CACHE_KEY = "dokploy-docs:gh-stars";
+const STARS_TTL = 1000 * 60 * 60 * 6;
+
+function formatStars(count: number) {
+	if (count >= 1000) return `${(count / 1000).toFixed(1)}k`;
+	return String(count);
+}
+
+/** GitHub "Star" pill from the website header, count fetched client side and cached. */
+export function GithubStars({ className }: { className?: string }) {
+	const [stars, setStars] = useState<string | null>(null);
+
+	useEffect(() => {
+		try {
+			const cached = JSON.parse(
+				localStorage.getItem(STARS_CACHE_KEY) ?? "null",
+			);
+			if (cached && Date.now() - cached.at < STARS_TTL) {
+				setStars(cached.value);
+				return;
+			}
+		} catch {}
+		const controller = new AbortController();
+		fetch(`https://api.github.com/repos/${REPO}`, { signal: controller.signal })
+			.then((res) => (res.ok ? res.json() : null))
+			.then((data: { stargazers_count?: number } | null) => {
+				if (typeof data?.stargazers_count !== "number") return;
+				const value = formatStars(data.stargazers_count);
+				setStars(value);
+				localStorage.setItem(
+					STARS_CACHE_KEY,
+					JSON.stringify({ value, at: Date.now() }),
+				);
+			})
+			.catch(() => {});
+		return () => controller.abort();
+	}, []);
 
 	return (
-		<DropdownMenu>
-			<DropdownMenuTrigger asChild>
-				<button
-					type="button"
-					className="inline-flex items-center justify-center rounded-md p-2 hover:bg-fd-accent hover:text-fd-accent-foreground transition-colors"
-					aria-label="Quick links menu"
-				>
-					<Menu className="size-4" />
-				</button>
-			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" className="w-56">
-				{links.map((link, index) => {
-					const IconComponent = link.icon;
-					const showSeparator = index === 3;
-
-					return (
-						<div key={link.text}>
-							<DropdownMenuItem asChild>
-								<a
-									href={link.url}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="flex items-center gap-3 cursor-pointer"
-								>
-									<IconComponent className="size-4 text-fd-muted-foreground" />
-									<span>{link.text}</span>
-								</a>
-							</DropdownMenuItem>
-							{showSeparator && <DropdownMenuSeparator />}
-						</div>
-					);
-				})}
-			</DropdownMenuContent>
-		</DropdownMenu>
+		<a
+			href={`https://github.com/${REPO}`}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={
+				stars
+					? `Star Dokploy on GitHub, ${stars} stars`
+					: "Star Dokploy on GitHub"
+			}
+			className={`inline-flex h-8 items-center gap-2 rounded-md border border-fd-border px-2.5 text-[13px] text-fd-foreground transition-colors hover:bg-fd-accent ${className ?? ""}`}
+		>
+			<Github className="size-3.5" aria-hidden />
+			<span>Star</span>
+			{stars && (
+				<span className="border-s border-fd-border ps-2 font-mono text-xs text-fd-muted-foreground tabular-nums">
+					{stars}
+				</span>
+			)}
+		</a>
 	);
 }
+
+function DiscordIcon() {
+	return (
+		<svg aria-hidden="true" className="size-4 fill-current" viewBox="0 0 24 24">
+			<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+		</svg>
+	);
+}
+
+/**
+ * Header / mobile-menu links, mirroring the website header: website sections as
+ * text links, community as icons, Sign In / Sign Up on the right.
+ */
+export const navLinks: LinkItemType[] = [
+	{ text: "Website", url: "https://dokploy.com", external: true },
+	{ text: "Pricing", url: "https://dokploy.com/pricing", external: true },
+	{ text: "Templates", url: "https://dokploy.com/templates", external: true },
+	{ text: "Blog", url: "https://dokploy.com/blog", external: true },
+	{
+		type: "icon",
+		text: "Discord",
+		label: "Join Dokploy on Discord",
+		url: "https://discord.gg/2tBnJ3jDJc",
+		external: true,
+		icon: <DiscordIcon />,
+	},
+	{
+		type: "icon",
+		on: "menu",
+		text: "GitHub",
+		label: "Dokploy on GitHub",
+		url: "https://github.com/dokploy/dokploy",
+		external: true,
+		icon: <Github />,
+	},
+	{
+		type: "custom",
+		on: "nav",
+		children: <GithubStars className="max-xl:hidden" />,
+	},
+	{
+		type: "custom",
+		on: "nav",
+		children: (
+			<a
+				href="https://app.dokploy.com/register"
+				target="_blank"
+				rel="noopener noreferrer"
+				className="inline-flex h-8 items-center whitespace-nowrap rounded-md bg-fd-primary px-3 text-[13px] font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+			>
+				Sign Up
+			</a>
+		),
+	},
+	{
+		text: "Sign In",
+		on: "menu",
+		url: "https://app.dokploy.com/",
+		external: true,
+	},
+	{
+		text: "Sign Up",
+		on: "menu",
+		url: "https://app.dokploy.com/register",
+		external: true,
+	},
+];

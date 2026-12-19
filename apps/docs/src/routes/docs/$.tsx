@@ -9,7 +9,7 @@ import {
 	DocsDescription,
 	DocsPage,
 	DocsTitle,
-} from "fumadocs-ui/layouts/docs/page";
+} from "fumadocs-ui/layouts/notebook/page";
 import type { MDXComponents } from "mdx/types";
 import { Suspense, lazy, use } from "react";
 
@@ -102,12 +102,21 @@ function Content({
 	const MDX = page.body;
 
 	return (
-		<DocsPage toc={toc} full={full}>
-			<div className="flex items-center justify-between">
-				<DocsTitle>{title}</DocsTitle>
-				<CopyMarkdownButton markdown={markdown} />
-			</div>
-			<DocsDescription>{description}</DocsDescription>
+		<DocsPage
+			toc={toc}
+			full={full}
+			breadcrumb={{ className: "docs-breadcrumb" }}
+			footer={{ className: "docs-footer" }}
+		>
+			<header className="flex flex-col gap-3 border-b border-dashed border-fd-border pb-6">
+				<div className="flex flex-wrap items-start justify-between gap-3">
+					<DocsTitle className="text-3xl sm:text-4xl">{title}</DocsTitle>
+					<CopyMarkdownButton markdown={markdown} />
+				</div>
+				<DocsDescription className="mb-0 text-base sm:text-lg">
+					{description}
+				</DocsDescription>
+			</header>
 			<DocsBody>
 				<MDX components={useMDXComponents(components)} />
 			</DocsBody>

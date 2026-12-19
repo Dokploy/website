@@ -24,15 +24,15 @@ export default function CustomSearchDialog(props: SharedProps) {
 
 	return (
 		<SearchDialog {...search} {...props}>
-			<SearchDialogOverlay />
-			<SearchDialogContent>
+			<SearchDialogOverlay className="bg-black/60 backdrop-blur-[2px]" />
+			<SearchDialogContent className="rounded-xl border-fd-border bg-fd-card shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)]">
 				<SearchDialogHeader>
 					<SearchDialogIcon />
-					<SearchDialogInput />
+					<SearchDialogInput className="text-base" />
 					<SearchDialogClose />
 				</SearchDialogHeader>
 				<SearchDialogList />
-				<SearchDialogFooter>
+				<SearchDialogFooter className="flex items-center justify-between gap-3 bg-transparent">
 					<TagsList tag={tag} onTagChange={setTag}>
 						<TagsListItem value="all">All</TagsListItem>
 						<TagsListItem value="core">Core</TagsListItem>
@@ -40,6 +40,7 @@ export default function CustomSearchDialog(props: SharedProps) {
 						<TagsListItem value="api">API</TagsListItem>
 						<TagsListItem value="templates">Templates</TagsListItem>
 					</TagsList>
+					<span className="docs-eyebrow max-sm:hidden">Dokploy Docs</span>
 				</SearchDialogFooter>
 			</SearchDialogContent>
 		</SearchDialog>
