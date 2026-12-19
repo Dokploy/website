@@ -3,15 +3,33 @@ title: 'Manual Installation'
 description: 'Learn how to manually install Dokploy on your server.'
 ---
 
-If you wish to customize the Dokploy installation on your server, you can modify several environment variables:
+If you wish to customize the Dokploy installation on your server, you can set several environment variables. Some are read by the installation script, others by the `dokploy` container itself (add them to the `docker service create` command, or later with `docker service update --env-add NAME=value dokploy`).
 
-1. **PORT** - Ideal for avoiding conflicts with other services.
-2. **TRAEFIK_SSL_PORT** - Set to another port if you want to use a different port for SSL.
-3. **TRAEFIK_PORT** - Set to another port if you want to use a different port for Traefik.
-4. **ADVERTISE_ADDR** - Set to another IP address if you want to use a different IP address for Swarm.
-5. **RELEASE_TAG** - Set to a dokploy docker hub tag(latest, canary, feature, etc)
-6. **DATABASE_URL** - Set to another database url if you want to use a different database.
-7. **TZ** - Set to another timezone if you want to use a different timezone.
+**Installation script**
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `ADVERTISE_ADDR` | Auto-detected | IP address the Docker Swarm manager advertises. |
+| `DOKPLOY_VERSION` | Latest stable | Version to install (`latest`, `canary`, or a release tag). |
+| `DOCKER_SWARM_INIT_ARGS` | — | Extra arguments for `docker swarm init`, e.g. a custom address pool. |
+| `ENDPOINT_MODE` | — | Set to `dnsrr` on kernels without IPVS support. |
+
+**Dokploy container**
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `3000` | Port the Dokploy web server listens on inside the container. Useful to avoid conflicts with other services. |
+| `HOST` | `0.0.0.0` | Address the Dokploy web server binds to. |
+| `RELEASE_TAG` | `latest` | Docker Hub tag of the Dokploy image (`latest`, `canary`, `feature`, etc.). |
+| `DATABASE_URL` | — | Connection string of the PostgreSQL database. When unset, Dokploy builds it from `POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_USER`, `POSTGRES_DB` and `POSTGRES_PASSWORD_FILE`. |
+| `BETTER_AUTH_SECRET` / `BETTER_AUTH_SECRET_FILE` | — | Secret used to sign sessions. The install script stores it as the `dokploy_auth_secret` Docker secret and passes `BETTER_AUTH_SECRET_FILE`. If neither is set, Dokploy falls back to an insecure built-in default. |
+| `ENCRYPTION_KEY` / `ENCRYPTION_KEY_FILE` | Derived from the auth secret | Dedicated key used to encrypt sensitive values stored in the database. |
+| `TRAEFIK_PORT` | `80` | HTTP port Dokploy publishes for Traefik. |
+| `TRAEFIK_SSL_PORT` | `443` | HTTPS port Dokploy publishes for Traefik. |
+| `TRAEFIK_VERSION` | `3.8.0` | Traefik image version Dokploy uses when it creates the Traefik container. |
+| `DOKPLOY_DOCKER_HOST` / `DOKPLOY_DOCKER_PORT` | Local Docker socket | Connect Dokploy to a Docker daemon over TCP instead of the local socket. |
+| `DOKPLOY_DOCKER_API_VERSION` | Auto-negotiated | Pin the Docker Engine API version Dokploy uses. |
+| `TZ` | — | Timezone of the Dokploy container. |
 
 ## Installation Script
 
@@ -139,7 +157,13 @@ install_dokploy() {
     # Store password as Docker Secret (encrypted and secure)
     echo "$POSTGRES_PASSWORD" | docker secret create dokploy_postgres_password - 2>/dev/null || true
     
-    echo "Generated secure database credentials (stored in Docker Secrets)"
+    # Generate secure auth secret for Better Auth
+    AUTH_SECRET=$(openssl rand -hex 32)
+
+    # Store auth secret as Docker Secret (encrypted and secure)
+    echo "$AUTH_SECRET" | docker secret create dokploy_auth_secret - 2>/dev/null || true
+
+    echo "Generated secure database credentials and auth secret (stored in Docker Secrets)"
 
     docker service create \
     --name dokploy-postgres \
@@ -161,11 +185,13 @@ install_dokploy() {
       --mount type=bind,source=/etc/dokploy,target=/etc/dokploy \
       --mount type=volume,source=dokploy,target=/root/.docker \
       --secret source=dokploy_postgres_password,target=/run/secrets/postgres_password \
+      --secret source=dokploy_auth_secret,target=/run/secrets/dokploy_auth_secret \
       --publish published=3000,target=3000,mode=host \
       --update-parallelism 1 \
       --update-order stop-first \
       --constraint 'node.role == manager' \
       -e POSTGRES_PASSWORD_FILE=/run/secrets/postgres_password \
+      -e BETTER_AUTH_SECRET_FILE=/run/secrets/dokploy_auth_secret \
       dokploy/dokploy:latest
 
 
@@ -428,8 +454,8 @@ Note: if you run the installer with `sudo`, pass the variable inline as shown ab
 
 Dokploy does not update the Traefik container automatically when you upgrade. This is intentional to avoid unexpected downtime for your services. Instead, you can check the Traefik version and update it from the dashboard:
 
-- **Dokploy server**: go to **Web Server**, open the **Traefik** menu and click **Check Version**.
-- **Remote servers**: go to **Remote Servers**, click **Web Server Actions** on the server, open the **Traefik** menu and click **Check Version**.
+- **Dokploy server**: go to **Infrastructure**, open the **Dokploy Server**, open the **Traefik** menu in the server header and click **Check Version**.
+- **Remote servers**: go to **Infrastructure**, open the server, open the **Traefik** menu in the server header and click **Check Version**.
 
 The dialog shows the running Traefik version and the version recommended by your Dokploy release. The recommended version is updated in new Dokploy releases. Updating is optional: when Traefik is older than the recommended version, you can click **Update**. Dokploy downloads the new image first, then recreates Traefik with the same environment variables, port mappings and networks, and puts the previous container back if the new one fails to start. Your applications may be unreachable for a few seconds during the update.
 

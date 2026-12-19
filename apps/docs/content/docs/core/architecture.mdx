@@ -10,18 +10,18 @@ Understanding the architecture of Dokploy is crucial for both deploying and scal
 
 ## Installation Process
 
-When Dokploy is installed, it automatically sets up the following components:
+When Dokploy is installed, it sets up the following components on a Docker Swarm manager node, all connected through the `dokploy-network` overlay network:
 
-1. **Next.js Application**: Serves as the frontend interface. Utilizing Next.js allows for an integrated server-side rendering experience, streamlining the UI and backend into a single cohesive application.
-2. **PostgreSQL Database**: Acts as the primary database for Dokploy, chosen for its robustness and widespread adoption. It stores all the configuration and operational data.
-3. **Traefik**: Used as a reverse proxy and load balancer. Traefik facilitates dynamic routing and service discovery which simplifies the configuration process by allowing declarative setup through the UI.
+1. **Dokploy (`dokploy` service)**: A single Node.js server that serves both the web interface and the API on port `3000`. The interface is a React application built with **TanStack Start** and **Vite**; the API is exposed through tRPC and REST (OpenAPI) endpoints.
+2. **PostgreSQL (`dokploy-postgres` service)**: The primary database (`postgres:16`). It stores all the configuration and operational data.
+3. **Traefik (`dokploy-traefik` container)**: The reverse proxy and load balancer, listening on ports `80` and `443`. It routes traffic to your services based on the domains you configure in the UI.
+
+Dokploy doesn't need Redis: deployments are queued in memory inside the Dokploy service.
+
+Optionally, you can deploy the **monitoring agent** (`dokploy-agent` service) on each server to collect server and container metrics. See [Monitoring](/docs/core/monitoring).
 
 ## Purpose and Functionality
 
-Each component in the Dokploy architecture plays a vital role:
-
-- **Next.js**: Provides a scalable and easy-to-manage frontend framework, encapsulating both server and client-side logic in one platform. This simplifies deployment and development workflows.
-- **PostgreSQL**: Delivers reliable and secure data storage capabilities. Its use within Dokploy ensures consistency and high performance for all database operations.
-- **Traefik**: Enhances Docker integration. Its ability to read from and write to Docker configurations declaratively allows Dokploy to automate and streamline network traffic management and service discovery.
-
-This structure ensures that Dokploy is not only efficient in deploying applications but also robust in handling traffic and data at scale.
+- **Dokploy service**: Hosts the UI, the API, the deployment queue and scheduled jobs in one process. It talks to Docker through the Docker socket, or over SSH for [remote servers](/docs/core/remote-servers), to build and run your services.
+- **PostgreSQL**: Delivers reliable and consistent storage for all of Dokploy's data.
+- **Traefik**: Reads its routing configuration declaratively, so Dokploy can manage domains, certificates and service discovery without manual proxy setup.

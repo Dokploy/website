@@ -14,91 +14,71 @@ Dokploy supports two primary methods for deploying applications:
 
 ### Applications Management
 
-Manage your applications through a range of features:
-
-**Basic Operations**:
-  1. Deploy, stop, and delete applications.
-  2. Open a terminal directly in the application container.
-
-**Source and Build Configuration**:
-  1. Choose source providers (GitHub, GitLab, Bitbucket, Gitea, Git, Docker, Drop).
+**Source and Build**:
+  1. Choose source providers (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps, Git, Docker, Drop).
   2. Select build types (Dockerfile, Railpack, Nixpacks, Heroku Buildpacks, Paketo Buildpacks, Static).
 
-
-**Environment Management**:
-  1. Add and manage environment variables.
-
-**Monitoring Tools**:
-  1. Monitor CPU, memory, disk, and network usage.
-
-**Logs**:
-  1. Access real-time logs.
-
 **Deployments**:
-  1. View and manage deployments, you can see the logs of the building application.
-  2. Cancel queued deployments in case you have a lot of deployments in the queue, the most common is when you push a lot of times in your repository.
-  3. Stop a build that is already running with the `Kill Build` button.
+  1. Deploy, stop, and delete applications, and open a terminal in the application container.
+  2. View the build logs of every deployment, cancel queued deployments and stop a running build with **Kill build**.
+  3. [Rollbacks](/docs/core/applications/rollbacks) to a previous deployment.
+  4. [Preview deployments](/docs/core/applications/preview-deployments) for pull requests.
 
-**Domain Management**:
-  1. Add, delete, and generate domains.
+**Environment, Logs and Monitoring**:
+  1. Add and manage environment variables.
+  2. Access real-time logs.
+  3. Monitor CPU, memory, disk, and network usage with the [monitoring agent](/docs/core/monitoring).
 
-**Advanced Settings**:
-  1. Customize initial commands and cluster settings.
-  2. Set resource limits and manage volumes for data persistence.
-  3. Configure redirects, security headers, and port settings.
-  4. Detailed Traefik configuration for specific needs.
+**Networking**:
+  1. Add domains with automatic HTTPS, or generate one.
+  2. Configure ports, redirects, basic authentication, networks and custom Traefik configuration.
+
+**Deploy settings**:
+  1. Customize the start command, resource limits and Docker Swarm settings.
+  2. [High availability](/docs/core/applications/high-availability) with multiple replicas.
+
+**More**:
+  1. Volumes for data persistence and [volume backups](/docs/core/volume-backups).
+  2. [Scheduled jobs](/docs/core/schedule-jobs).
+  3. [Patches](/docs/core/patches) applied to the source code before each build.
 
 ### Docker Compose Management
 
-Enhance your Docker Compose experience with these advanced functionalities:
+**Source**:
+  1. Choose source providers (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps, Git, Raw).
 
-**Lifecycle Management**:
-  1. Deploy, stop, and delete Docker Compose setups.
-  2. Open a terminal with service selection capability.
+**Deployments and Containers**:
+  1. Deploy, stop, and delete Docker Compose setups, and open a terminal with service selection.
+  2. View the build logs of every deployment, cancel queued deployments and stop a running build with **Kill build**.
+  3. Manage each container of the stack from the **Containers** tab.
 
-**Source Configuration**:
-  1. Choose source providers (GitHub, GitLab, Bitbucket, Gitea, Git, Raw).
-
-**Environment Management**:
+**Environment, Logs and Monitoring**:
   1. Add and manage environment variables.
+  2. View real-time logs and monitor CPU, memory, disk, and network usage of each service.
 
-**Monitoring Tools**:
-  1. Monitor CPU, memory, disk, and network usage of each service.
+**Deploy settings**:
+  1. Custom command: by default Dokploy uses an internal command to deploy the compose file, but you can override it with your own. The custom command fully replaces the default one (the default command is shown in the UI as a reference, and the command always starts with `docker`).
+  2. Isolated deployments and template import.
 
-**Logs**:
-  1. View real-time logs of each service.
-
-**Deployments**:
-  1. View and manage deployments, you can see the logs of the building application.
-  2. Cancel queued deployments in case you have a lot of deployments in the queue, the most common is when you push a lot of times in your repository.
-  3. Stop a build that is already running with the `Kill Build` button.
-
-**Advanced Settings**:
-  1. Custom command, by default we use an internal command to build the docker compose, however you can override it with your own command. Note that the custom command fully replaces the default one (the default command is shown in the UI as a reference, and the command always starts with `docker`).
-  2. Manage volumes and mounts.
+**More**:
+  1. Domains, volumes, backups, volume backups, scheduled jobs and patches.
 
 ## Database Deployment
-
-Deploy and manage a variety of databases:
-
 
 **Supported Databases**:
   1. MySQL, PostgreSQL, MongoDB, Redis, MariaDB, libSQL.
 
-**General Management**:
-  1. Deploy, stop, and delete databases.
-  2. Open a terminal within the database container.
+**Management**:
+  1. Deploy, stop, and delete databases, and open a terminal within the database container.
+  2. Manage environment variables, view real-time logs and monitor resource usage.
+  3. Use custom Docker images and commands, and configure volumes, resource limits and Swarm settings.
+  4. Configure manual and scheduled backups (available for every database except Redis).
 
-**Environment and Monitoring**:
-  1. Manage environment variables.
-  2. Monitor CPU, memory, disk, and network usage.
+## Platform
 
-**Backups and Logs**:
-  1. Configure manual and scheduled backups (available for every database except Redis).
-  2. View real-time logs.
-
-**Advanced Configuration**:
-  1. Use custom Docker images and initial commands.
-  2. Configure volumes and resource limits.
+1. **Infrastructure**: manage the Dokploy server and [remote servers](/docs/core/remote-servers) from one place, with monitoring, Docker, networks, Traefik, schedules and [sandboxes](/docs/core/sandboxes) per server.
+2. **Monitoring**: a free [monitoring agent](/docs/core/monitoring) for servers and containers, on self-hosted and Cloud.
+3. **Infrastructure as code**: official [Terraform](/docs/core/terraform) and [Pulumi](/docs/core/pulumi) providers.
+4. **AI**: [AI assistant](/docs/core/ai) and an official [MCP server](/docs/core/mcp).
 
 These features are designed to offer flexibility and control over your deployment environments, ensuring that Dokploy meets the diverse needs of modern application deployment and management.

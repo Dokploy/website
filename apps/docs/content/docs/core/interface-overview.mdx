@@ -5,19 +5,27 @@ description: 'A visual tour of the Dokploy dashboard — screenshots of every ma
 
 This page is a visual tour of the Dokploy dashboard. Use it to get familiar with each section of the panel before diving into the feature guides. Click any image to zoom in.
 
-## Home
+## Navigation
 
-The home dashboard summarizes your organization at a glance: projects, services, recent deployments and their status.
+The top bar has three areas:
 
-<ImageZoom src="/assets/images/ui/home.webp" alt="Dokploy home dashboard with projects, services and recent deployments" width={1600} height={775} className="rounded-lg"/>
+- **Projects**: your projects and their services. This is the page you land on after signing in.
+- **Infrastructure**: the Dokploy server and your remote servers, with server-level tools such as monitoring, Docker, Traefik and sandboxes.
+- **Settings**: your account, organization, integrations and platform settings.
+
+### Command palette
+
+Press `⌘J` (macOS) or `Ctrl+J` (Windows/Linux), or click **Search or jump to…** in the top bar, to open the command palette. Search services, projects or settings pages and jump straight to them, or go to **Projects**, **Deployments**, **Infrastructure** or **Settings**.
 
 ## Projects
 
-Projects group your services. Each project can hold applications, databases and Docker Compose services, organized per environment.
+Projects group your services. Each project can hold applications, databases and Docker Compose services, organized per environment. The **Projects** page lists them, together with your **Recent deployments**:
+
+<ImageZoom src="/assets/images/ui/home.webp" alt="Dokploy home dashboard with projects, services and recent deployments" width={1600} height={775} className="rounded-lg"/>
 
 <ImageZoom src="/assets/images/ui/projects.webp" alt="Projects list" width={1600} height={775} className="rounded-lg"/>
 
-Inside a project you see every service with its live status:
+Inside a project, the **Canvas** view shows every service with its live status. The **Variables** view holds the shared variables, and **Settings** holds the project settings. Click a service to open its panel, and use **Create** to add a new application, database, Docker Compose service or template.
 
 <ImageZoom src="/assets/images/ui/project-services.webp" alt="Project services grid" width={1600} height={775} className="rounded-lg"/>
 
@@ -27,13 +35,17 @@ Every project supports multiple environments (for example `production` and `stag
 
 <ImageZoom src="/assets/images/ui/environments.webp" alt="Environment selector with production and staging" width={1600} height={775} className="rounded-lg"/>
 
+### Deployments
+
+The [Deployments](/docs/core/services-overview) page lists the deployments of every service in your organization, with **All**, **Building**, **Failed** and **Queue** views. Open it with **View all** next to **Recent deployments**, or from the command palette.
+
 ## Applications
 
-The application view centralizes everything about a deployed app.
+The application panel centralizes everything about a deployed app. It has **Deployments**, **Logs**, **Monitoring** and **Environment** tabs, plus settings sections: **Source**, **Build**, **Networking**, **Deploy**, **Volumes**, **Preview deployments**, **Schedules**, **Volume backups** and **Patches**.
 
-### General & Providers
+### Source
 
-Connect GitHub, GitLab, Bitbucket, Gitea, any Git URL, a Docker image, or drop files directly:
+Connect GitHub, GitLab, Bitbucket, Gitea, Azure DevOps, any Git URL, a Docker image, or drop files directly:
 
 <ImageZoom src="/assets/images/ui/application-general.webp" alt="Application general tab with provider configuration" width={1600} height={775} className="rounded-lg"/>
 
@@ -43,7 +55,7 @@ Connect GitHub, GitLab, Bitbucket, Gitea, any Git URL, a Docker image, or drop f
 
 ### Domains
 
-Add domains with automatic HTTPS via Let's Encrypt:
+Add domains with automatic HTTPS via Let's Encrypt from the **Networking** section:
 
 <ImageZoom src="/assets/images/ui/application-domains.webp" alt="Application domains with automatic HTTPS" width={1600} height={775} className="rounded-lg"/>
 
@@ -67,13 +79,13 @@ Per-service CPU, memory, network and disk metrics:
 
 <ImageZoom src="/assets/images/ui/application-monitoring.webp" alt="Per-service monitoring" width={1600} height={775} className="rounded-lg"/>
 
-### Advanced
+### Deploy & Volumes
 
-Custom commands, cluster settings, resources, and mounts:
+Start command, resources, high availability and Swarm settings live in the **Deploy** section; mounts live in **Volumes**:
 
 <ImageZoom src="/assets/images/ui/application-advanced.webp" alt="Application advanced settings" width={1600} height={775} className="rounded-lg"/>
 
-### Build Type & Build Server
+### Build
 
 Pick how the image is built (Nixpacks, Railpack, Dockerfile, Heroku or Paketo Buildpacks, or Static) and, optionally, a dedicated build server so builds don't load your production nodes:
 
@@ -143,39 +155,51 @@ Deploy hundreds of open-source apps with one click:
 
 <ImageZoom src="/assets/images/ui/templates.webp" alt="Open source templates gallery" width={1600} height={775} className="rounded-lg"/>
 
-## Monitoring
+## Infrastructure
 
-Server-level metrics: CPU, memory, disk and Docker usage:
+**Infrastructure** lists the Dokploy server and your [remote servers](/docs/core/remote-servers). Deploy to any VPS over SSH by adding it here:
+
+<ImageZoom src="/assets/images/ui/settings-remote-servers.webp" alt="Remote servers" width={1600} height={775} className="rounded-lg"/>
+
+Open a server to see its sections. The server header holds the server actions (for the Dokploy server: the **Server**, **Traefik** and **Space** menus). The sections you see depend on the server type and your permissions:
+
+- **Monitoring**, **Docker**, **Networks**, **Traefik**, **Schedules** and **Sandboxes**
+- **Security**: remote servers only
+- **Requests**: Dokploy server only, on self-hosted instances
+
+### Monitoring
+
+Server-level metrics: CPU, memory, disk, network and per-container usage, collected by the [monitoring agent](/docs/core/monitoring):
 
 <ImageZoom src="/assets/images/ui/server-monitoring.webp" alt="Server monitoring dashboard" width={1600} height={775} className="rounded-lg"/>
 
-## Traefik File System
+### Traefik
 
-Edit the Traefik configuration directly from the panel:
+Edit the Traefik configuration files directly from the panel:
 
 <ImageZoom src="/assets/images/ui/traefik-file-system.webp" alt="Traefik file system editor" width={1600} height={775} className="rounded-lg"/>
 
-## Docker & Swarm
+### Docker
 
-Inspect containers, images and Swarm nodes:
+Inspect containers, Swarm nodes and images in the **Containers**, **Swarm** and **Images** tabs:
 
 <ImageZoom src="/assets/images/ui/docker.webp" alt="Docker containers view" width={1600} height={775} className="rounded-lg"/>
 
 <ImageZoom src="/assets/images/ui/swarm.webp" alt="Docker Swarm nodes" width={1600} height={775} className="rounded-lg"/>
 
-## Requests
+### Requests
 
 Analyze incoming HTTP requests handled by Traefik:
 
 <ImageZoom src="/assets/images/ui/requests.webp" alt="Requests analytics" width={1600} height={775} className="rounded-lg"/>
 
-## Schedules
+### Schedules
 
-Run cron jobs against your services:
+Run cron jobs on the server:
 
 <ImageZoom src="/assets/images/ui/schedules.webp" alt="Scheduled jobs" width={1600} height={775} className="rounded-lg"/>
 
-## Sandboxes
+### Sandboxes
 
 Ephemeral, isolated containers for AI agents, code execution and automations. Create them from a template (Python, Node, Go, Bun) or a custom image, with CPU, memory, idle timeout and network limits:
 
@@ -183,13 +207,15 @@ Ephemeral, isolated containers for AI agents, code execution and automations. Cr
 
 <ImageZoom src="/assets/images/features/sandboxes-new-dialog.webp" alt="Create sandbox dialog with template, resources and network options" width={1154} height={1104} className="rounded-lg"/>
 
-## Networks
+### Networks
 
 Create Docker networks per server and attach services to them:
 
 <ImageZoom src="/assets/images/features/networks-create-dialog.webp" alt="Create network dialog" width={1154} height={856} className="rounded-lg"/>
 
 ## Settings
+
+Settings are grouped into **Account** (Profile, Sessions), **Organization** (Members, Tags), **Integrations** (Git, Registries, DNS Providers, S3 Destinations, Notifications, AI, Logs & Metrics), **Security** (Secrets, SSH Keys, Certificates), **Platform** (Web Server, Builds), **Billing** (Cloud only) and **Enterprise** (License, SSO, Audit Logs, Whitelabeling). The sections you see depend on your role and on whether you use Cloud or self-hosted.
 
 ### Web Server
 
@@ -201,19 +227,13 @@ Back up and restore the Dokploy instance itself:
 
 <ImageZoom src="/assets/images/features/backups-web-server-restore-dialog.webp" alt="Restore Dokploy web server backup dialog" width={1154} height={728} className="rounded-lg"/>
 
-### Remote Servers
-
-Deploy to any VPS over SSH:
-
-<ImageZoom src="/assets/images/ui/settings-remote-servers.webp" alt="Remote servers" width={1600} height={775} className="rounded-lg"/>
-
-### Users
+### Members
 
 Invite team members and manage roles:
 
 <ImageZoom src="/assets/images/ui/settings-users.webp" alt="Users and roles" width={1600} height={775} className="rounded-lg"/>
 
-Members, invitations, project access and roles live in one place:
+The **Members**, **Invitations**, **Project access**, **Roles** and **Security** tabs keep everything about your team in one place:
 
 <ImageZoom src="/assets/images/features/permissions-members.webp" alt="Organization members with roles" width={1920} height={930} className="rounded-lg"/>
 
@@ -227,11 +247,11 @@ Track every action performed in your organization:
 
 <ImageZoom src="/assets/images/ui/settings-ssh-keys.webp" alt="SSH keys" width={1600} height={775} className="rounded-lg"/>
 
-### Git Providers
+### Git
 
 <ImageZoom src="/assets/images/ui/settings-git.webp" alt="Git providers" width={1600} height={775} className="rounded-lg"/>
 
-### Registry
+### Registries
 
 <ImageZoom src="/assets/images/ui/settings-registry.webp" alt="Docker registry settings" width={1600} height={775} className="rounded-lg"/>
 
@@ -257,7 +277,7 @@ Configure AI providers to enable AI-assisted features:
 
 <ImageZoom src="/assets/images/features/ai-add-provider-dialog.webp" alt="Add AI provider dialog" width={1154} height={924} className="rounded-lg"/>
 
-### Secrets Providers
+### Secrets
 
 Reference secrets from HashiCorp Vault, OpenBao, Infisical, Doppler, AWS, Azure, Scaleway and Phase in your environment variables:
 

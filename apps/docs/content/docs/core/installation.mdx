@@ -77,6 +77,10 @@ Dokploy utilizes Docker, so it is essential to have Docker installed on your ser
 curl -sSL https://dokploy.com/install.sh | sh
 ```
 
+<Callout type='info'>
+  The script must run as `root`. If you are logged in as another user, pipe it to `sudo sh` instead: `curl -sSL https://dokploy.com/install.sh | sudo sh`.
+</Callout>
+
 See [Manual Installation](/docs/core/manual-installation) if you want to customize your Dokploy installation.
 
 
@@ -200,7 +204,7 @@ To enhance security, it's advisable to restrict access to Dokploy via the server
     **Important:** Before disabling IP:port access, make sure you have configured a domain with HTTPS working properly. Otherwise, you will lose access to your Dokploy installation. See the [Domains](/docs/core/domains) section to set this up first.
 </Callout>
 
-Once you have verified that your domain is working correctly, open **Web Server** in the settings, click the `Server` dropdown and select `Disable Port 3000`. You need to be accessing the panel through its domain to do this. Dokploy restarts and shows you a recovery command to re-enable the port in case you lose access.
+Once you have verified that your domain is working correctly, go to **Infrastructure**, open the **Dokploy Server**, click the `Server` dropdown in the server header and select `Disable Port 3000`. You need to be accessing the panel through its domain to do this. Dokploy restarts and shows you a recovery command to re-enable the port in case you lose access.
 
 You can also do it manually by running this command on the server:
 
