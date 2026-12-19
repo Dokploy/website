@@ -73,14 +73,25 @@ function DiscordIcon() {
 }
 
 /**
- * Header / mobile-menu links, mirroring the website header: website sections as
- * text links, community as icons, Sign In / Sign Up on the right.
+ * Header links, mirroring the website header: website sections as text links,
+ * community as icons, Sign Up on the right. The sidebar/mobile menu only keeps
+ * the community icons, so it stays focused on the docs themselves.
  */
 export const navLinks: LinkItemType[] = [
-	{ text: "Website", url: "https://dokploy.com", external: true },
-	{ text: "Pricing", url: "https://dokploy.com/pricing", external: true },
-	{ text: "Templates", url: "https://dokploy.com/templates", external: true },
-	{ text: "Blog", url: "https://dokploy.com/blog", external: true },
+	{ text: "Website", on: "nav", url: "https://dokploy.com", external: true },
+	{
+		text: "Pricing",
+		on: "nav",
+		url: "https://dokploy.com/pricing",
+		external: true,
+	},
+	{
+		text: "Templates",
+		on: "nav",
+		url: "https://dokploy.com/templates",
+		external: true,
+	},
+	{ text: "Blog", on: "nav", url: "https://dokploy.com/blog", external: true },
 	{
 		type: "icon",
 		text: "Discord",
@@ -116,17 +127,5 @@ export const navLinks: LinkItemType[] = [
 				Sign Up
 			</a>
 		),
-	},
-	{
-		text: "Sign In",
-		on: "menu",
-		url: "https://app.dokploy.com/",
-		external: true,
-	},
-	{
-		text: "Sign Up",
-		on: "menu",
-		url: "https://app.dokploy.com/register",
-		external: true,
 	},
 ];
