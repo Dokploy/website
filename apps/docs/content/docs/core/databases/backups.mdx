@@ -9,31 +9,36 @@ Scheduled backups are available for **Postgres**, **MySQL**, **MariaDB**, **Mong
 
 ## Backing Up Your Database
 
-To configure database backups, navigate to the `Backups` tab of your database. Here's what you'll need to set up:
+To configure database backups, go to the **Backups** tab of your database and click **Add backup**. Here's what you'll need to set up:
 
-- **Destination**: Specify where your backups will be stored. Buckets can be configured in the `/dashboard/settings/destinations` route. Destinations with [encryption](/docs/core/actions#encryption) enabled show an `Encrypted` badge, and their backups are encrypted before upload.
+- **Destination**: Specify where your backups will be stored. Buckets can be configured in **Settings → S3 Destinations**. Destinations with [encryption](/docs/core/actions#encryption) enabled show an `Encrypted` badge, and their backups are encrypted before upload.
 - **Database**: Enter the name of the database you want to backup.
 - **Schedule**: Define the schedule for your backups using cron syntax.
-- **Prefix Destination**: The path in your bucket where backups are stored. Each service gets its own folder inside it, so a prefix of `dokploy` stores them in `dokploy/<service>/`. Leave it as `/` to store them in a folder named after the service.
-- **Custom File Name** (optional): A name that is added before the automatically generated timestamp of each backup file.
-- **Keep the latest** (optional): Only keeps the latest N files of this backup. Other backups in the same prefix are not affected. If left empty, all backups are kept.
+- **Prefix**: The path in your bucket where backups are stored. Each service gets its own folder inside it, so a prefix of `dokploy` stores them in `dokploy/<service>/`. Leave it as `/` to store them in a folder named after the service.
+- **File name** (optional): A name that is added before the automatically generated timestamp of each backup file.
+- **Keep latest** (optional): Only keeps the latest N files of this backup. Other backups in the same prefix are not affected. If left empty, all backups are kept.
 - **Enabled**: Toggle whether backups are active. The default setting is enabled.
 
 ## Backing Up Databases in Docker Compose
 
 Databases that run inside a Docker Compose service can be backed up from the `Backups` tab of the compose. In addition to the fields above, you need to set:
 
-- **Database Type**: PostgreSQL, MariaDB, MySQL or MongoDB.
-- **Service Name**: The service of your compose file that runs the database.
+- **Database type**: PostgreSQL, MariaDB, MySQL or MongoDB.
+- **Service**: The service of your compose file that runs the database.
+- **Credentials** of the database, depending on its type: **User** for PostgreSQL, **User** and **Password** for MariaDB and MongoDB, and **Root password** for MySQL.
 
 ### Testing Your Backup Configuration
 
 To ensure your backup settings are correctly configured:
 
-1. Click the `Run Manual Backup` button (play icon) next to the backup.
+1. Click the **Run now** button (play icon) next to the backup.
 2. This will initiate a backup to the S3 bucket you selected.
 3. Check the bucket to see the result of the backup.
 
 This feature provides peace of mind by verifying that your backup process is set up correctly before relying on it for operational backups.
+
+## Downloading Backups
+
+Click the **Backup Files** button of a backup to list its files in the bucket. Click the download icon next to a file to download it.
 
 To restore a backup, see [Restore](/docs/core/databases/restore).

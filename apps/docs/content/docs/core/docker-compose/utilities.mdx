@@ -7,7 +7,9 @@ Dokploy provides a set of utilities to enhance your Docker Compose application d
 
 ## Isolated Deployments
 
-All open source templates come with this feature enabled by default.
+<Callout type="warn">
+  **Deprecated.** Isolated Deployments is no longer offered for new services. The **Isolated deployment** card (in **Settings → Deploy**) only appears for compose services that already have it enabled. Use the **Networks** card in **Settings → Networking** to attach networks per service instead, and turn Isolated Deployments off once you have migrated. See [Networks](/docs/core/networks).
+</Callout>
 
 This feature allows you to deploy your application in a separate network, isolated from other applications. This isolation is particularly useful when you need to deploy multiple instances of the same application.
 
@@ -50,16 +52,10 @@ When using this feature, you don't need to explicitly define dokploy-network in 
   **Recommended Approach**: If you use the **official installation** or **manual installation with the standalone Traefik container**, you won't experience these issues. Your services should start normally after a system restart without requiring manual intervention.
 </Callout>
 
+## Deploy with Fresh Volumes
 
+For services deployed with Docker Compose (not Stack), the **Danger zone** section of the **Settings** tab has **Deploy with fresh volumes**. It stops the compose, deletes all its volumes and their data, and redeploys it from a clean state. Type the compose name to confirm. This can't be undone, and it isn't available while a deployment is running.
 
+## Import Template
 
-
-
-
-
-
-
-
-
-
-
+In **Settings → Deploy**, the **Import template** card lets you import a template from its **Base64 configuration**. Paste it, click **Load** to review the template information (compose file, domains and mounts), and confirm to import it into the service.

@@ -8,13 +8,13 @@ import { Callout } from 'fumadocs-ui/components/callout';
 Dokploy Provide 2 ways to add a domain to your service:
 
 1. **Free Domains** from sslip.io
-2. **Buy a domain** from one of the providers above
+2. **Buy a domain** from one of the providers listed [below](#requirements-optional)
 
 <Callout type="warn">
    `sslip.io` domains are free, but they are limited to HTTP only. The HTTPS and certificate options have no effect on them.
 </Callout>
 
-If you don't have a domain, you can use our integrated free domains from sslip.io in the Dokploy panel, without doing any configuration however is only for HTTP, if you want to have a HTTPS domain you need to buy a domain from one of the providers above.
+If you don't have a domain, you can use our integrated free domains from sslip.io in the Dokploy panel, without doing any configuration however is only for HTTP, if you want to have a HTTPS domain you need to buy a domain from one of the providers listed below.
 
 Domains are supported for:
 
@@ -31,8 +31,8 @@ For **Applications**, Dokploy creates a unique configuration file for each domai
 
 <ImageZoom src="/assets/images/features/domains-service-card.webp" alt="Domains card in the application settings listing store.acme.com with HTTPS enabled" width={1600} height={275} className="rounded-lg"/>
 
-- **Traefik File System**: Accessible through the Dokploy UI
-- **Advanced Settings**: Scroll to the bottom of the Advanced tab to view the Traefik configuration
+- **Traefik File System**: **Infrastructure** → server → **Traefik**
+- **Application settings**: In the application's **Settings** tab, the **Traefik** card at the bottom of the **Networking** section shows the Traefik configuration
 
 Each domain configuration follows this structure:
 
@@ -84,7 +84,7 @@ For **Docker Compose**, domains are managed using [Traefik Docker Labels](https:
 
 ## Requirements (Optional)
 
-We recommend this if you want to have a HTTPS domain, you need to buy a domain from one of the providers above.
+We recommend this if you want to have a HTTPS domain, you need to buy a domain from one of these providers:
 
 - [Cloudflare](https://www.cloudflare.com/)
 - [Porkbun](https://porkbun.com/)
@@ -97,21 +97,38 @@ We recommend this if you want to have a HTTPS domain, you need to buy a domain f
 
 Associate custom domains with your application to make it accessible over the internet.
 
+Open the service, go to the **Settings** tab and, in the **Networking** section, click **Add domain** in the **Domains** card. Fill in the dialog and click **Add domain**.
+
 <ImageZoom src="/assets/images/features/domains-add-domain-dialog.webp" alt="Add domain dialog with host, path, container port, HTTPS and certificate provider fields" width={1154} height={1040} className="rounded-lg"/>
 
-- **Host**: The domain name that you want to link to your application (e.g., `api.dokploy.com`).
+- **Service** (Docker Compose only): The compose service the domain routes to.
+- **Host**: The domain name that you want to link to your application (e.g., `api.dokploy.com`). Click the dice button (**Generate sslip.io domain**) next to the field to generate a free sslip.io domain.
 - **Path**: The specific path within the domain where the application should be accessible.
-- **Internal Path**: The internal path where your application expects to receive requests.
-- **Strip Path**: Removes the **Path** from the request before forwarding to the application.
-- **Container Port**: The port on the container that the domain should route to.
-- **Custom Entrypoint**: Allows you to set manual entrypoint for Traefik configuration. Usage of Custom entrypoint is an advanced feature. For further details read "Understanding Custom Entrypoint"
+- **Container port**: The port on the container that the domain should route to.
 - **HTTPS**: Toggle this on to enable HTTPS for your domain, providing secure, encrypted connections.
-- **Certificate Provider**:
-  - **None**: uses a certificate you uploaded in [Certificates](/docs/core/certificates) whose name matches the host.
+- **Certificate**:
   - **Let's Encrypt**: issues and renews a free certificate automatically.
-  - **Custom Resolver**: uses a cert resolver you added to Traefik's static configuration (`traefik.yml`), e.g. `myresolver`. Not for uploaded certificates.
+  - **Uploaded certificate**: uses a certificate you uploaded in [Certificates](/docs/core/certificates) whose name matches the host.
+  - **Custom resolver**: uses a cert resolver you added to Traefik's static configuration (`traefik.yml`), e.g. `myresolver`. Not for uploaded certificates.
 
-For how **Internal Path** and **Strip Path** work using Traefik middlewares, see the note below.
+The **Advanced** part of the dialog has:
+
+- **Internal path**: The internal path where your application expects to receive requests.
+- **Strip path**: Removes the **Path** from the request before forwarding to the application.
+- **Custom entrypoint**: Allows you to set manual entrypoint for Traefik configuration. Usage of Custom entrypoint is an advanced feature. For further details read "Understanding Custom Entrypoint"
+- **Middlewares**: Extra Traefik middlewares to attach to the domain's router, for example `rate-limit@file`. Type a name and press Enter to add it. The middleware must already exist in Traefik (for example in a file of the Traefik File System, under **Infrastructure** → server → **Traefik**). They run after Dokploy's own middlewares (redirects, basic auth and SSO).
+
+For how **Internal path** and **Strip path** work using Traefik middlewares, see the note below.
+
+### Manage Domains
+
+Each domain in the **Domains** card has these controls:
+
+- **DNS status**: Click **Check DNS** to check that the host resolves to the server's IP. The result shows **DNS ok**, **Via** a CDN (for example Cloudflare), **Wrong IP** or **DNS error**. Hover the badge to see the details.
+- **DNS helper**: For custom domains (not sslip.io), shows the `A` record you need to create at your DNS provider.
+- **SSO authentication** (Applications only, Enterprise): protect the domain with your identity provider. See [Application Authentication](/docs/core/enterprise/sso/application-authentication).
+- **Edit** and **Delete**.
+- **Enable/disable switch**: turns the domain off without deleting it. Dokploy removes its Traefik router, and adds it back when you enable it again. For Docker Compose, redeploy to apply the change.
 
 ### Note
 
@@ -232,7 +249,7 @@ Here, `external-secure` could be exposed to the public internet, while `internal
 
 ### Important Clarification on Container Ports
 
-The "Container Port" specified in the domain settings is exclusively for routing traffic to the correct application container through Traefik, and does not expose the port directly to the internet. This is fundamentally different from the port settings in the "Advanced -> Ports" section, which are used to directly expose application ports. The container port in the domain settings ensures that Traefik can internally direct traffic to the specified port within the container based on the domain configuration.
+The "Container Port" specified in the domain settings is exclusively for routing traffic to the correct application container through Traefik, and does not expose the port directly to the internet. This is fundamentally different from the port settings in the **Settings → Networking → Ports** section, which are used to directly expose application ports. The container port in the domain settings ensures that Traefik can internally direct traffic to the specified port within the container based on the domain configuration.
 
 ## Static Build Type
 
@@ -251,6 +268,6 @@ For example, if your domain is `example.com`, you can add a CNAME record to your
 
 Create the domain in dokploy, using the host `www.example.com`
 
-Now in dokploy, you can go to application -> advanced -> redirects (Select the preset www to non-www) and click on save.
+Now in dokploy, go to the application's **Settings → Networking → Redirects**, add a redirect with the **Redirect to non-www** preset and click on save.
 
 now everytime you access `www.example.com` it will redirect to `example.com`

@@ -5,29 +5,28 @@ description: "Learn how to connect to your database using Dokploy."
 
 This section explains how to configure database access for applications in Dokploy, including both internal connections within your network and external connections accessible over the internet.
 
-### Internal Credentials
+Open the database. The **Connection** tab has two cards.
 
- Used for connecting to the database from within the same network, without exposing the database to the internet.
+### Internal connection
 
-- **User**: Username for the database access.
-- **Password**: Secure password for database access.
-- **Database Name**: The name of the database to connect to.
-- **Internal Host**: The hostname or internal identifier for the database within the network.
-- **Internal Port (Container)**: The port used within the container to connect to the database.
-- **Internal Connection URL**: The full connection string used internally to connect to the database.
+Used for connecting to the database from other services in Dokploy, without exposing the database to the internet.
 
-### External Credentials
+- **Host**: The internal hostname of the database (its app name).
+- **Port**: The port inside the container.
+- **User**, **Database** and **Password**.
+- **URL**: The full connection string to use from other services.
 
-Enables the database to be reachable from the internet, necessary for remote management or external applications.
+### Public access
 
-- **External Port (Internet)**: Assign a port that is not currently used by another service to expose the database externally.
-  
-#### Steps to Configure External Access
-1. Ensure the external port is available and not in conflict with other services.
-2. Enter the external port you wish to use to expose your database.
-3. The system will automatically generate an external connection URL, which can be used to access the database from any database management tool over the internet, like phpMyAdmin, MySQL Workbench, PgAdmin, etc.
+Makes the database reachable from the internet, for remote management or external applications.
+
+1. Enter a **Port** that isn't used by another service on the server.
+2. Click **Save**.
+3. Dokploy shows the public **URL**, which you can use from any database management tool, like phpMyAdmin, MySQL Workbench, PgAdmin, etc.
+
+Clear the port and save to stop exposing the database.
 
 ### Important Note
 
-For security reasons, internal credentials should be used for applications running within the same network or environment to prevent unauthorized access. External credentials should only be used when necessary and with proper security measures in place, such as VPNs or IP whitelisting.
+For security reasons, the internal connection should be used for applications running within the same network or environment to prevent unauthorized access. Public access should only be used when necessary and with proper security measures in place, such as VPNs or IP whitelisting.
 

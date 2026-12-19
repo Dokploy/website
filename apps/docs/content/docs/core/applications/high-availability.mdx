@@ -7,7 +7,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 High availability runs your application as at least 2 replicas spread across the nodes of your Docker Swarm cluster. If a container crashes or a worker node goes down, the other replicas keep serving traffic while Swarm starts a replacement on a healthy node.
 
-It's available for **applications** deployed on a cluster with 2 or more nodes. You turn it on from the **Advanced** tab of the application.
+It's available for **applications** deployed on a cluster with 2 or more nodes. You turn it on from the **High availability** card in the **Deploy** section of the application's **Settings** tab.
 
 ## What it protects against
 
@@ -43,32 +43,31 @@ Swarm balances per connection, not per request. Traefik keeps connections to the
 Dokploy checks every requirement before it lets you enable high availability. All of them must pass.
 
 1. **No volumes or file mounts.** Mounts live on the disk of a single node, so a replica on another node would start with empty data. Store files in a database or object storage (S3) instead.
-2. **The image can be pulled by every node.** Applications deployed from a Docker image already meet this. Applications built by Dokploy (Git, Dockerfile, Nixpacks, etc.) need a registry selected in **Cluster Settings**, so the image is pushed and the other nodes can pull it. See [Cluster](/docs/core/cluster) to configure one.
-3. **At least 2 nodes available.** Nodes must be `Ready` and `Active`. With **Run replicas only on worker nodes** enabled, you need at least 2 worker nodes.
+2. **The image can be pulled by every node.** Applications deployed from a Docker image already meet this. Applications built by Dokploy (Git, Dockerfile, Nixpacks, etc.) need a **Registry** selected in the **Swarm** card (Settings → Deploy), so the image is pushed and the other nodes can pull it. See [Cluster](/docs/core/cluster) to configure one.
+3. **At least 2 nodes available.** Nodes must be `Ready` and `Active`. With **Workers only** enabled, you need at least 2 worker nodes.
 4. **A health check.** Without a health check, Swarm sends traffic to a new container as soon as it starts, before the application is ready, and it can't detect a broken deploy to roll it back.
-5. **No ports in host mode.** A port published in host mode can only be used by one replica per node. Use ingress mode, or route the application through a domain.
+5. **Replicated mode.** If the **Mode** Swarm setting is set to global, switch it back to replicated.
+6. **No ports in host mode.** A port published in host mode can only be used by one replica per node. Use ingress mode, or route the application through a domain.
 
 ## Add a health check
 
-Go to **Advanced** → **Cluster Settings** → **Swarm Settings** → **Health Check** and set a command that succeeds only when the application is ready to serve requests. For example, for an application listening on port 3000 with a `/health` route:
+Open the application's **Settings** tab, go to the **Deploy** section and, in the **Swarm** card, click **Health check**. Set a command that succeeds only when the application is ready to serve requests. For example, for an application listening on port 3000 with a `/health` route:
 
-```json
-{
-  "Test": ["CMD-SHELL", "curl -f http://localhost:3000/health || exit 1"],
-  "Interval": 10000000000,
-  "Timeout": 5000000000,
-  "StartPeriod": 10000000000,
-  "Retries": 3
-}
-```
+| Field | Value |
+| --- | --- |
+| **Test** | `CMD-SHELL` and `curl -f http://localhost:3000/health \|\| exit 1` (one argument per row) |
+| **Interval** | `10` |
+| **Timeout** | `5` |
+| **Start period** | `10` |
+| **Retries** | `3` |
 
-The command runs inside the container, so the tool it uses (`curl`, `wget`, etc.) must exist in the image. Times are in nanoseconds: `10000000000` is 10 seconds.
+The command runs inside the container, so the tool it uses (`curl`, `wget`, etc.) must exist in the image. Times are entered in seconds; Dokploy converts them to the nanoseconds Docker expects.
 
 ## Enable high availability
 
-1. Open the application and go to the **Advanced** tab.
-2. In the **High Availability** card, check that every requirement shows a green check. Fix the ones in red.
-3. Optional: turn on **Run replicas only on worker nodes** (see below).
+1. Open the application, go to the **Settings** tab and scroll to the **Deploy** section.
+2. In the **High availability** card, check that every requirement shows a green check. Fix the ones in red.
+3. Optional: turn on **Workers only** (see below).
 4. Click **Enable**.
 5. Click **Deploy** to apply the changes.
 
@@ -77,8 +76,8 @@ The command runs inside the container, so the tool it uses (`curl`, `wget`, etc.
 When you enable it, Dokploy sets these Swarm settings for the application:
 
 - **Replicas**: at least 2.
-- **Placement**: a spread preference on `node.id`, so replicas go to different nodes. With **Run replicas only on worker nodes**, also the constraint `node.role==worker`.
-- **Update Config** and **Rollback Config**: one replica at a time (`Parallelism: 1`), stopping the old container before starting the new one (`Order: stop-first`), and rolling back when the update fails (`FailureAction: rollback`).
+- **Placement**: a spread preference on `node.id`, so replicas go to different nodes. With **Workers only**, also the constraint `node.role==worker`.
+- **Update config** and **Rollback config**: one replica at a time (`Parallelism: 1`), stopping the old container before starting the new one (`Order: stop-first`), and rolling back when the update fails (`FailureAction: rollback`).
 
 <Callout type="info">
   With 2 or more replicas, updating one replica at a time with `stop-first` keeps the application responding: the other replicas serve traffic while one is replaced. The `start-first` order isn't used because it makes Swarm place the new replica next to the old ones, so the replicas can end up on the same node.
@@ -86,11 +85,11 @@ When you enable it, Dokploy sets these Swarm settings for the application:
 
 To turn it off, click **Disable** and deploy again. The application goes back to 1 replica and the spread preference and worker constraint are removed.
 
-## Run replicas only on worker nodes
+## Run replicas only on worker nodes (Workers only)
 
 All traffic enters through Traefik on the manager. If replicas also run on the manager, the application competes with Traefik for CPU and network, and a busy application can slow down routing for every other application.
 
-With **Run replicas only on worker nodes** enabled, replicas run only on worker nodes and the manager only routes traffic. This requires at least 2 worker nodes. If a worker goes down, its replicas move to the other workers, never to the manager.
+With **Workers only** enabled, replicas run only on worker nodes and the manager only routes traffic. This requires at least 2 worker nodes. If a worker goes down, its replicas move to the other workers, never to the manager.
 
 We also recommend using a [build server](/docs/core/remote-servers/build-server), so builds don't use the CPU of the node that routes traffic.
 
@@ -112,7 +111,7 @@ Rebalance doesn't build or deploy a new version: it uses the same image and sett
 
 ## Set up a domain
 
-Nothing changes compared to a regular application. Create an `A` record that points the domain to the IP address of the manager node and add the domain in the **Domains** tab. Let's Encrypt certificates work as usual.
+Nothing changes compared to a regular application. Create an `A` record that points the domain to the IP address of the manager node and add the domain in **Settings → Networking → Domains**. Let's Encrypt certificates work as usual.
 
 ## What to expect when something fails
 

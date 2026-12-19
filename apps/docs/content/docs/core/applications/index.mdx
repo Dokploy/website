@@ -5,11 +5,41 @@ description: "Explore the multiple deployment methods available in Dokploy, incl
 
 Applications in Dokploy are treated as a single service, entity or container, making it easy and intuitive for users to work with each application in its own workspace.
 
-We offer multiple functionalities that you can use to manage your applications, such as:
+When you click an application on the project canvas, Dokploy opens its service panel. The header shows the service name and status, a terminal button, a **More actions** menu (Redeploy, Reload, Start, Stop, Move to…, Duplicate…, Delete service) and the **Deploy** button. Press `Esc` to close the panel.
 
-## General
+The panel has these tabs:
 
-Configure the source of your code, the way your application is built, and also manage actions like deploying, updating, and deleting your application, and stopping it.
+- **Deployments**
+- **Logs**
+- **Monitoring**
+- **Environment**
+- **Settings**, split into sections: Source, Build, Networking, Deploy, Volumes, Preview deployments, Schedules, Volume backups and Patches.
+
+Some tabs and sections are hidden if your role doesn't have the matching permission.
+
+## Deployments
+
+You can view the last 10 deployments of your application. When you deploy your application in real time, a new deployment record will be created and it will gradually show you how your application is being built.
+
+The deployment options menu (`...`) lets you:
+
+- **Copy webhook URL** and **Regenerate webhook**, so you can trigger your own deployments by pushing to your Git provider or Docker registry. See [Auto Deploy](/docs/core/auto-deploy).
+- Open **Rollback settings**. See [Rollbacks](/docs/core/applications/rollbacks).
+- **Kill build** to stop a build that is already in progress.
+- **Cancel queued deployments**.
+- **Clear deployments** to delete the deployment history.
+
+## Logs
+
+If you want to see any important logs from your application that is running, you can do so here and determine if your application is displaying any errors or not.
+
+## Monitoring
+
+Four graphs will be displayed for the use of memory, CPU, disk, and network. Note that the information is only updated if you are viewing the current page, otherwise it will not be updated.
+
+<Callout type="info">
+  On self-hosted Dokploy, the Monitoring tab isn't shown for services that run on a remote server.
+</Callout>
 
 ## Environment
 
@@ -17,72 +47,68 @@ If you need to assign environment variables to your application, you can do so h
 
 In case you need to use a multiline variable, you can wrap it in double quotes just like this `'"here_is_my_private_key"'`.
 
-## Monitoring
+For Dockerfile builds this tab also has **Build arguments**, **Build secrets** and a **Create .env file** switch. See [Build Type](/docs/core/applications/build-type#dockerfile).
 
-Four graphs will be displayed for the use of memory, CPU, disk, and network. Note that the information is only updated if you are viewing the current page, otherwise it will not be updated.
+## Settings
 
-## Logs
+All the configuration of the application lives in the **Settings** tab. Use the **Filter settings…** box at the top to find a setting quickly.
 
-If you want to see any important logs from your application that is running, you can do so here and determine if your application is displaying any errors or not.
+### Source
 
-## Patches
+Choose where the code comes from (see [Providers](/docs/core/providers)), and toggle **Autodeploy** and **Clean cache**.
 
-Apply file-level changes on top of your repository at build time without modifying the source repository. See [Patches](/docs/core/patches).
+### Build
+
+Choose the build type (see [Build Type](/docs/core/applications/build-type)) and, optionally, a **Build server**.
+
+### Networking
+
+- **Domains**: assign a domain so that your application can be accessed from the internet. You can use your own domain or generate a free `sslip.io` domain. See [Domains](/docs/core/domains).
+- **Ports**: publish ports of the container on the host.
+- **Redirects**: redirect requests based on regex rules.
+- **Security**: add basic authentication.
+- **Networks**: attach the application to custom networks. See [Networks](/docs/core/networks).
+- **Traefik**: edit the Traefik configuration of the application.
+
+### Deploy
+
+- **Start command**: override the container's command and arguments.
+- **Resources**: memory and CPU limits and reservations, shared memory and ulimits.
+- **High availability**: run a stateless application on several nodes. See [High Availability](/docs/core/applications/high-availability).
+- **Swarm**: number of replicas, registry, and the Docker Swarm settings (health check, restart policy, update config and more).
+
+### Volumes
+
+Configure storage for your application to keep data across deployments. You can create bind mounts, volumes and file mounts.
+
+### Preview deployments
+
+Deploy a preview of each pull request. See [Preview Deployments](/docs/core/applications/preview-deployments).
+
+### Schedules
+
+Run commands in your application's container on a schedule. See [Schedule Jobs](/docs/core/schedule-jobs).
+
+### Volume backups
+
+Back up the named volumes of your application. See [Volume Backups](/docs/core/volume-backups).
+
+### Patches
+
+Apply file-level changes on top of your repository at build time without modifying the source repository. See [Patches](/docs/core/patches). This section isn't available for applications that use a Docker image as source.
+
+See [Advanced](/docs/core/applications/advanced) for the details of each setting.
 
 ## File Explorer
 
-To browse the file system of your application's running container, go to **Docker → Containers**, open the actions menu of the container and click `Browse Files`. You can navigate directories, preview and edit text files, download or delete files, and use `Upload File` to add new ones. Named volumes can be browsed the same way from **Docker → Volumes**.
+To browse the file system of your application's running container, go to **Infrastructure**, open the server, then **Docker → Containers**. Open the actions menu of the container and click `Browse Files`. You can navigate directories, preview and edit text files, download or delete files, and use `Upload File` to add new ones. Named volumes can be browsed the same way from **Docker → Volumes**.
 
 Files outside persistent volumes are usually ephemeral and can disappear after a restart or a new deployment. The file explorer requires access to the Docker section.
 
-## Deployments
+## Search
 
-You can view the last 10 deployments of your application. When you deploy your application in real time, a new deployment record will be created and it will gradually show you how your application is being built.
-
-We also offer a button to cancel deployments that are in queue, and a `Kill Build` button to stop a build that is already in progress.
-
-We provide a webhook so that you can trigger your own deployments by pushing to your GitHub, Gitea, GitLab, Bitbucket, DockerHub repository.
-
-## Domains
-
-This is where you will assign your domain so that your application can be accessed from the internet.
-
-There are two ways to assign a domain:
-
-1. Create a custom domain.
-2. Use a generated domain, we use sslip.io to generate free domains.
-
-## Advanced Settings
-
-This section provides advanced configuration options for experienced users. It includes tools for custom commands within the container, managing Docker Swarm settings, and adjusting cluster settings such as replicas and registry selection. These tools are typically not required for standard application deployment and are intended for complex management and troubleshooting tasks.
-
-- **Run Command**: Execute custom commands directly in the container, after the application has been build & running.
-- **Cluster Settings**: Configure the number of replicas and select the Docker registry for your deployment to manage how your application scales and where it pulls images from.
-- **Swarm Settings**: Access additional Docker Swarm configurations for detailed orchestration and scaling across multiple nodes.
-- **Resources**: Adjust the CPU and memory allocation for your application.
-- **Volumes**: To ensure data persistence across deployments, configure storage volumes for your application, you can create Volumes, Binds, File Mounts.
-- **Ports**: Expose your application to the internet by configuring network ports.
-- **Traefik**: Modify Traefik settings to manage HTTP request handling for your application.
-
-## Keyboard Shortcuts
-
-To help speed up navigating there are some built in keyboard shortcuts for
-navigating tabs on application pages. Similar to GitHub these are all prefixed
-with the `g` key so to use them press `g` and then the shortcut key.
-
-| Key | Tab                 |
-| --- | ------------------- |
-| `g` | General             |
-| `e` | Environment         |
-| `u` | Domains             |
-| `p` | Preview Deployments |
-| `s` | Schedules           |
-| `v` | Volume Backups      |
-| `d` | Deployments         |
-| `l` | Logs                |
-| `m` | Monitoring          |
-| `a` | Advanced            |
+There are no per-tab keyboard shortcuts. Press `Cmd + J` (macOS) or `Ctrl + J` (Windows/Linux) to open the search, where you can jump to any service, project or page.
 
 ### Note
 
-Adjust these settings carefully as incorrect configurations can significantly impact your application’s functionality and availability.
+Adjust these settings carefully as incorrect configurations can significantly impact your application's functionality and availability.

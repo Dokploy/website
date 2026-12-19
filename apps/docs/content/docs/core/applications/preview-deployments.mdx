@@ -13,7 +13,27 @@ We recommend not using preview deployments for public repositories, since extern
 
 ## Configuration
 
-By default, Dokploy generates dynamic domains using sslip.io domains, which are free and require no additional configuration. The default port is 3000, but you can adjust this based on your application's requirements. You can also limit the number of  preview deployments per application (default is 3).
+Open the application, go to **Settings → Preview deployments** and click **Configure**. The **Preview deployments** dialog has these settings:
+
+| Setting | Description |
+| :------ | :---------- |
+| **Enabled** | Deploy a preview for every pull request. Off by default. |
+| **Collaborators only** | Only pull requests from users with admin, maintain or write access to the repository create previews. On by default. |
+| **Protect with SSO** | Visitors log in through your identity provider. Enterprise only, see [SSO Protection](#sso-protection). |
+| **Wildcard domain** | The domain pattern for previews. Defaults to `*.sslip.io`. |
+| **Path** | The path of the preview domain. Defaults to `/`. |
+| **Container port** | The port your application listens on. Defaults to `3000`. |
+| **Max previews** | The maximum number of preview deployments for the application. Defaults to `3`. |
+| **Trigger labels** | Only pull requests with one of these labels create previews. See [Filtering labels](#filtering-labels). |
+| **HTTPS** | Provision a certificate for each preview. Then pick a **Certificate**: None, Let's Encrypt or Custom resolver (with its **Resolver** name). sslip.io doesn't support HTTPS, so use your own wildcard domain. |
+| **Environment** | Environment variables for the previews. |
+| **Build arguments** / **Build secrets** | Only for Dockerfile builds. Build arguments and secrets for the previews. |
+
+By default, Dokploy generates dynamic domains using sslip.io domains, which are free and require no additional configuration.
+
+<Callout type="warn">
+  Previews use the **Environment** and **Build arguments** set in this dialog instead of the application's own variables. Add every variable the preview needs here. Dokploy also adds `DOKPLOY_DEPLOY_URL` with the preview domain.
+</Callout>
 
 ### Custom Domains
 
@@ -48,7 +68,7 @@ Note: Pull requests to branches other than your configured target branch will no
 
 ### Filtering labels
 
-If you only want pull requests with a specific label to create preview deployments, you can specify one or multiple in the preview settings.
+If you only want pull requests with a specific label to create preview deployments, you can specify one or multiple in **Trigger labels**.
 Dokploy will check that at least one of the labels is present on the pull request. If you leave the settings field empty, Dokploy will create
 preview deployments for all pull requests, regardless of labels.
 
@@ -95,8 +115,8 @@ You can protect preview deployments behind your identity provider so that only a
 
 ### Enabling SSO on Previews
 
-1. Go to **Application → Preview Deployments → Settings**.
-2. Toggle **Protect previews with SSO**.
+1. Open the application and go to **Settings → Preview deployments**, then click **Configure**.
+2. Toggle **Protect with SSO**.
 
 Existing previews are updated immediately. New previews inherit the setting when they are created.
 
