@@ -9,6 +9,7 @@ import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bell, Check, LayoutDashboard, Users, X, Zap } from "lucide-react";
+import { Fragment } from "react";
 
 const metadata: Metadata = {
 	title: "Dokploy vs. CapRover Comparison",
@@ -293,7 +294,7 @@ function DokployVsCapRoverPage() {
 							</thead>
 							<tbody>
 								{featureComparisonRows.map((row) => (
-									<>
+									<Fragment key={row.feature}>
 										{row.section && (
 											<tr
 												key={`section-${row.section}`}
@@ -321,7 +322,7 @@ function DokployVsCapRoverPage() {
 												<FeatureCell value={row.caprover} />
 											</td>
 										</tr>
-									</>
+									</Fragment>
 								))}
 							</tbody>
 						</table>

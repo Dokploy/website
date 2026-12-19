@@ -9,6 +9,7 @@ import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Bell, Check, Globe, Users, X, Zap } from "lucide-react";
+import { Fragment } from "react";
 
 const metadata: Metadata = {
 	title: "Dokploy vs. Portainer Comparison",
@@ -298,7 +299,7 @@ function DokployVsPortainerPage() {
 							</thead>
 							<tbody>
 								{featureComparisonRows.map((row) => (
-									<>
+									<Fragment key={row.feature}>
 										{row.section && (
 											<tr
 												key={`section-${row.section}`}
@@ -326,7 +327,7 @@ function DokployVsPortainerPage() {
 												<FeatureCell value={row.portainer} />
 											</td>
 										</tr>
-									</>
+									</Fragment>
 								))}
 							</tbody>
 						</table>

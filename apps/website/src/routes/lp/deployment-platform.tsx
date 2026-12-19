@@ -432,7 +432,7 @@ function DeploymentPlatformLandingPage() {
 										</th>
 										{row.values.map((value, i) => (
 											<td
-												key={`${row.point}-${competitors[i + 1] ?? competitors[i]}`}
+												key={`${row.point}-${competitors[i]}`}
 												className={
 													i === 0
 														? "bg-card/60 px-4 py-3 text-muted-foreground"
