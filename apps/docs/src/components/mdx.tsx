@@ -10,6 +10,7 @@ import {
 	type ReactNode,
 	isValidElement,
 } from "react";
+import { Video, VideoGrid } from "./videos";
 
 const LANGUAGE_LABELS: Record<string, string> = {
 	sh: "bash",
@@ -103,6 +104,8 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 		Callout,
 		Tab,
 		Tabs,
+		Video,
+		VideoGrid,
 		pre: DocsCodeBlock,
 		table: Table,
 		...components,
