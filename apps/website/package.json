@@ -16,7 +16,6 @@
 		"@fontsource-variable/lexend": "^5.3.1",
 		"@headlessui/react": "^2.2.0",
 		"@headlessui/tailwindcss": "^0.2.0",
-		"@prettier/plugin-xml": "^3.4.1",
 		"@radix-ui/react-accordion": "^1.2.1",
 		"@radix-ui/react-avatar": "^1.1.1",
 		"@radix-ui/react-dialog": "1.1.15",
@@ -34,7 +33,6 @@
 		"@types/node": "20.4.6",
 		"@types/turndown": "^5.0.5",
 		"autoprefixer": "^10.4.12",
-		"axios": "^1.20.0",
 		"class-variance-authority": "^0.7.0",
 		"clsx": "^2.1.0",
 		"framer-motion": "^11.18.2",
@@ -63,10 +61,6 @@
 		"typescript": "7.0.2"
 	},
 	"devDependencies": {
-		"@babel/core": "^7.26.9",
-		"@babel/parser": "^7.26.9",
-		"@babel/plugin-syntax-typescript": "^7.25.9",
-		"@biomejs/biome": "1.7.0",
 		"@types/react": "^19.2.2",
 		"@types/react-dom": "^19.2.2",
 		"@vitejs/plugin-react": "^6.3.1",
