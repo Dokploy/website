@@ -27,27 +27,27 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
 	return (
 		<Link
 			href={`/blog/${post.slug}`}
-			className="group block rounded-lg border border-border p-4 hover:bg-muted"
+			className="group block rounded-xl border border-border bg-card p-4 transition-colors hover:border-input"
 		>
-			<article className="flex items-start items-center gap-6 max-sm:flex-col">
-				<div className="relative  mx-auto flex shrink-0 items-center justify-center">
+			<article className="flex items-center gap-6 max-sm:flex-col">
+				<div className="relative mx-auto flex shrink-0 items-center justify-center">
 					<img
 						src={post.feature_image || "/og.png"}
 						alt={post.feature_image ? post.title : "Default Image"}
-						className="mx-auto h-32 w-64 self-center rounded-lg object-cover object-center sm:h-24 sm:w-32"
+						className="mx-auto h-32 w-64 self-center rounded-md border border-border object-cover object-center sm:h-24 sm:w-36"
 					/>
 				</div>
-				<div className="flex w-full flex-wrap">
-					<h2 className="mb-2 text-xl font-semibold group-hover:text-primary">
+				<div className="flex w-full min-w-0 flex-col">
+					<h2 className="text-[17px] font-medium tracking-[-0.015em] text-foreground">
 						{post.title}
 					</h2>
-					<p className="mb-4 line-clamp-2 text-muted-foreground">
+					<p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
 						{post.custom_excerpt || post.excerpt}
 					</p>
-					<div className="flex flex-wrap items-center text-sm text-muted-foreground">
+					<div className="mt-4 flex flex-wrap items-center text-[13px] text-muted-foreground">
 						<div className="flex items-center">
 							{post.primary_author?.profile_image && (
-								<div className="relative mr-2 h-6 w-6 overflow-hidden rounded-full">
+								<div className="relative mr-2 size-5 overflow-hidden rounded-full border border-border">
 									{post.primary_author.twitter ? (
 										<button
 											className="block cursor-pointer transition-opacity hover:opacity-90"
@@ -71,7 +71,7 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
 							)}
 							{post.primary_author?.twitter ? (
 								<button
-									className="transition-colors hover:text-primary"
+									className="transition-colors hover:text-foreground"
 									onClick={handleTwitterClick}
 									type="button"
 								>
@@ -81,11 +81,11 @@ export function BlogPostCard({ post }: BlogPostCardProps) {
 								<span>{post.primary_author?.name || "Unknown Author"}</span>
 							)}
 						</div>
-						<span className="mx-2">in</span>
+						<span className="mx-1.5">in</span>
 						<span>{post.primary_tag?.name || "General"}</span>
-						<span className="mx-2">•</span>
+						<span className="mx-2 text-muted-foreground/40">•</span>
 						<span>{post.reading_time} min read</span>
-						<span className="mx-2">•</span>
+						<span className="mx-2 text-muted-foreground/40">•</span>
 						<span>{formattedDate}</span>
 					</div>
 				</div>

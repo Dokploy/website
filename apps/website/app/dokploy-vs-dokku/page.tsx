@@ -1,8 +1,8 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Testimonials } from "@/components/Testimonials";
 import { ComparisonStats } from "@/components/comparison-stats";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Button } from "@/components/ui/button";
 import { Bell, Check, Globe, Shield, Users, X, Zap } from "lucide-react";
 import type { Metadata } from "next";
@@ -177,50 +177,52 @@ const integrationRows = [
 
 function FeatureCell({ value }: { value: FeatureValue }) {
 	if (value === true)
-		return <Check className="mx-auto h-5 w-5 text-green-500" />;
+		return <Check className="mx-auto size-4 text-emerald-500" />;
 	if (value === "limited")
-		return <span className="text-xs text-amber-500">Limited</span>;
-	return <X className="mx-auto h-5 w-5 text-muted-foreground/50" />;
+		return (
+			<span className="rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-amber-500/90">
+				Limited
+			</span>
+		);
+	return <X className="mx-auto size-4 text-muted-foreground/60" />;
 }
 
 export default function DokployVsDokkuPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
 				<Container className="relative z-10">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Dokploy vs. Dokku
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-6 text-pretty text-lg text-muted-foreground">
 							Both platforms let you self-host applications on your own server.
 							But they take fundamentally different approaches—GUI-first vs.
 							CLI-first—and that shapes everything about the experience.
 						</p>
 
-						<div className="mt-16 grid gap-8 sm:grid-cols-2">
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Dokploy</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+						<div className="mt-12 grid gap-4 sm:grid-cols-2">
+							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Dokploy
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									For teams that want a visual, full-featured deployment
 									platform with a polished UI, built-in monitoring, database
 									management, multi-server support, and team
 									collaboration—choose Dokploy.
 								</p>
 							</div>
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Dokku</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Dokku
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									For experienced developers who prefer a CLI-driven,
 									Heroku-like PaaS that's minimal and scriptable, with a plugin
 									ecosystem for extending functionality—choose Dokku. Trade-offs
@@ -230,7 +232,7 @@ export default function DokployVsDokkuPage() {
 						</div>
 
 						<div className="mt-16">
-							<h2 className="text-xl font-semibold text-white sm:text-2xl">
+							<h2 className="text-xl font-semibold tracking-[-0.025em] text-foreground sm:text-2xl">
 								A Dokploy vs. Dokku comparison for growing teams
 							</h2>
 							<p className="mt-4 text-muted-foreground">
@@ -240,7 +242,7 @@ export default function DokployVsDokkuPage() {
 							</p>
 						</div>
 
-						<Button className="mt-10 rounded-full" asChild>
+						<Button size="lg" className="mt-10" asChild>
 							<Link
 								href="https://app.dokploy.com/register"
 								target="_blank"
@@ -254,27 +256,25 @@ export default function DokployVsDokkuPage() {
 			</section>
 
 			{/* Dokploy vs Dokku at a glance */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Dokploy vs. Dokku at a glance
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Read our comprehensive Dokploy vs. Dokku comparison before you
 							make your decision.
 						</p>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">Feature</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Dokploy
-									</th>
-									<th className="px-4 py-4 text-center font-semibold">Dokku</th>
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium">Feature</th>
+									<th className="px-4 py-3 text-center font-medium">Dokploy</th>
+									<th className="px-4 py-3 text-center font-medium">Dokku</th>
 								</tr>
 							</thead>
 							<tbody>
@@ -283,11 +283,11 @@ export default function DokployVsDokkuPage() {
 										{row.section && (
 											<tr
 												key={`section-${row.section}`}
-												className="border-b border-border bg-muted/20"
+												className="border-t border-border bg-card"
 											>
 												<td
 													colSpan={3}
-													className="px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+													className="app-label px-4 py-2 font-medium"
 												>
 													{row.section}
 												</td>
@@ -295,9 +295,11 @@ export default function DokployVsDokkuPage() {
 										)}
 										<tr
 											key={row.feature}
-											className="border-b border-border/50 hover:bg-muted/30"
+											className="border-t border-border transition-colors hover:bg-card/60"
 										>
-											<td className="px-4 py-3 text-sm">{row.feature}</td>
+											<td className="px-4 py-3 text-sm text-foreground">
+												{row.feature}
+											</td>
 											<td className="px-4 py-3 text-center">
 												<FeatureCell value={row.dokploy} />
 											</td>
@@ -314,10 +316,10 @@ export default function DokployVsDokkuPage() {
 			</section>
 
 			{/* Why you should go with Dokploy */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Why you should go with Dokploy
 						</h2>
 					</div>
@@ -331,18 +333,18 @@ export default function DokployVsDokkuPage() {
 								}`}
 							>
 								<div className="flex-1">
-									<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-										<item.icon className="h-6 w-6" />
+									<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
+										<item.icon className="size-4" />
 									</div>
-									<h3 className="text-xl font-semibold text-white">
+									<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
 										{item.title}
 									</h3>
-									<p className="mt-3 text-muted-foreground">
+									<p className="mt-3 leading-relaxed text-muted-foreground">
 										{item.description}
 									</p>
 								</div>
 								<div className="flex-1">
-									<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+									<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 										<Image
 											src={item.image.src}
 											alt={item.image.alt}
@@ -359,33 +361,33 @@ export default function DokployVsDokkuPage() {
 			</section>
 
 			{/* Dokploy integrates with the leading solutions */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Dokploy integrates with the leading solutions
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							When it comes to a Dokploy vs. Dokku comparison, you want the
 							self-hosted PaaS that syncs with the tools in your workflow.
 						</p>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">
-										Category
-									</th>
-									<th className="px-4 py-4 text-left font-semibold">Dokploy</th>
-									<th className="px-4 py-4 text-left font-semibold">Dokku</th>
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium">Category</th>
+									<th className="px-4 py-3 text-left font-medium">Dokploy</th>
+									<th className="px-4 py-3 text-left font-medium">Dokku</th>
 								</tr>
 							</thead>
 							<tbody>
 								{integrationRows.map((row) => (
-									<tr key={row.category} className="border-b border-border/50">
-										<td className="px-4 py-3 font-medium">{row.category}</td>
+									<tr key={row.category} className="border-t border-border">
+										<td className="px-4 py-3 text-sm font-medium text-foreground">
+											{row.category}
+										</td>
 										<td className="px-4 py-3 text-sm text-muted-foreground">
 											{row.dokploy}
 										</td>
@@ -401,13 +403,13 @@ export default function DokployVsDokkuPage() {
 			</section>
 
 			{/* Why Dokploy is perfect for teams */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-3xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Why Dokploy is perfect for teams of any size
 						</h2>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-6 text-pretty text-lg text-muted-foreground">
 							Whether you've outgrown Dokku's CLI-only workflow or you're
 							choosing your first self-hosted PaaS, Dokploy gives you the visual
 							interface, team features, Docker Compose support, and built-in

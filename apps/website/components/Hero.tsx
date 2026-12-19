@@ -1,13 +1,12 @@
 "use client";
-import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
 import { Check, ChevronRight, Copy } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import AnimatedGradientText from "./ui/animated-gradient-text";
-import AnimatedGridPattern from "./ui/animated-grid-pattern";
+import { HeroBackdrop } from "./HeroBackdrop";
 import { Button } from "./ui/button";
 import HeroVideoDialog from "./ui/hero-video-dialog";
+
+const INSTALL_COMMAND = "curl -sSL https://dokploy.com/install.sh | sh";
 
 export function Hero() {
 	const [isCopied, setIsCopied] = useState(false);
@@ -18,154 +17,124 @@ export function Hero() {
 		}, 2000);
 		return () => clearTimeout(timer);
 	}, [isCopied]);
-	return (
-		<div className="h-[1100px] bg-black pt-20 sm:h-[1100px] lg:pt-32">
-			<div className=" bottom-0 flex w-full items-center justify-center overflow-hidden rounded-lg  bg-background md:shadow-xl">
-				<div className="relative px-4">
-					<div className="text-center">
-						<motion.div
-							className="relative z-10 mb-4 inline-block"
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.3 }}
-						>
-							<a
-								href="https://app.dokploy.com/register"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Dokploy Cloud now includes managed servers"
-							>
-								<div className="z-10 flex items-center justify-center">
-									<AnimatedGradientText>
-										🎉 <hr className="mx-2 h-4 w-px shrink-0 bg-gray-300" />{" "}
-										<span
-											className={cn(
-												"inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent",
-											)}
-										>
-											New: Dokploy Cloud with the server included
-										</span>
-										<ChevronRight className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
-									</AnimatedGradientText>
-								</div>
-							</a>
-						</motion.div>
 
-						<motion.h1
-							className="mx-auto max-w-4xl font-display text-5xl font-medium tracking-tight text-muted-foreground sm:text-7xl"
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.3 }}
-						>
-							Simplify{" "}
-							<span className="relative whitespace-normal lg:whitespace-nowrap text-primary">
-								<svg
-									aria-hidden="true"
-									viewBox="0 0 418 42"
-									className="absolute left-0 top-2/3 h-[0.58em] w-full fill-primary"
-									preserveAspectRatio="none"
-								>
-									<path d="M203.371.916c-26.013-2.078-76.686 1.963-124.73 9.946L67.3 12.749C35.421 18.062 18.2 21.766 6.004 25.934 1.244 27.561.828 27.778.874 28.61c.07 1.214.828 1.121 9.595-1.176 9.072-2.377 17.15-3.92 39.246-7.496C123.565 7.986 157.869 4.492 195.942 5.046c7.461.108 19.25 1.696 19.17 2.582-.107 1.183-7.874 4.31-25.75 10.366-21.992 7.45-35.43 12.534-36.701 13.884-2.173 2.308-.202 4.407 4.442 4.734 2.654.187 3.263.157 15.593-.78 35.401-2.686 57.944-3.488 88.365-3.143 46.327.526 75.721 2.23 130.788 7.584 19.787 1.924 20.814 1.98 24.557 1.332l.066-.011c1.201-.203 1.53-1.825.399-2.335-2.911-1.31-4.893-1.604-22.048-3.261-57.509-5.556-87.871-7.36-132.059-7.842-23.239-.254-33.617-.116-50.627.674-11.629.54-42.371 2.494-46.696 2.967-2.359.259 8.133-3.625 26.504-9.81 23.239-7.825 27.934-10.149 28.304-14.005.417-4.348-3.529-6-16.878-7.066Z" />
-								</svg>
-								<span className="relative">Application and Database</span>
-							</span>{" "}
-							Deployments
-						</motion.h1>
-						<motion.p
-							className="mx-auto mt-6 max-w-2xl text-lg tracking-tight text-muted-foreground"
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.3, delay: 0.2 }}
-						>
-							Manage containerized deployments and AI-built apps across multiple
-							servers with ease, thanks to our all-in-one platform for
-							developers.
-						</motion.p>
-						<motion.div
-							className="flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-x-4 sm:space-y-0"
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.3, delay: 0.4 }}
-						>
-							<div className="flex flex-col gap-6">
-								<div className="mx-auto mt-6 flex w-full max-w-sm flex-wrap items-center justify-center gap-3 md:flex-nowrap">
-									<Button className="w-full rounded-full" asChild>
-										<Link
-											href="https://app.dokploy.com/register"
-											aria-label="Get Started with Dokploy"
-											target="_blank"
-										>
-											Get Started
-										</Link>
-									</Button>
-									<Button
-										className="w-full rounded-full bg-[#5965F2]  hover:bg-[#4A55E0]"
-										asChild
-									>
-										<Link
-											href="/contact"
-											aria-label="Contact Us"
-											className="text-white"
-										>
-											Contact Us
-										</Link>
-									</Button>
-								</div>
-								<div className="flex flex-wrap items-center justify-center gap-6 md:flex-nowrap">
-									<code className="flex flex-row items-center gap-4 rounded-xl border p-3 font-sans">
-										curl -sSL https://dokploy.com/install.sh | sh
-										<button
-											type="button"
-											onClick={() =>
-												navigator.clipboard
-													.writeText(
-														"curl -sSL https://dokploy.com/install.sh | sh",
-													)
-													.then(() => setIsCopied(true))
-													.catch(() => setIsCopied(false))
-											}
-										>
-											{isCopied ? (
-												<Check className="h-4 w-4 text-muted-foreground" />
-											) : (
-												<Copy className="h-4 w-4 text-muted-foreground" />
-											)}
-										</button>
-									</code>
-								</div>
-							</div>
-						</motion.div>
-					</div>
-					<motion.div
-						className="mx-auto mt-10 max-w-2xl"
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ duration: 0.3, delay: 0.6 }}
-					>
-						<div className="mt-10 flex flex-row justify-center gap-x-8 rounded-lg sm:gap-x-0  sm:gap-y-10 xl:gap-x-12 xl:gap-y-0">
-							<HeroVideoDialog
-								className="block w-full max-w-md rounded-xl"
-								animationStyle="top-in-bottom-out"
-								videoSrc="https://www.youtube.com/embed/x2s_Y5ON-ms?si=i6gntgMmyPDLuPih"
-								thumbnailSrc="/banner.webp"
-								thumbnailAlt="Hero Video"
-							/>
-						</div>
-					</motion.div>
-				</div>
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className={cn(
-						"[mask-image:radial-gradient(800px_circle_at_center,white,transparent)]",
-						"absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12",
-					)}
-				/>
+	return (
+		<section className="relative overflow-hidden bg-background">
+			<div className="absolute inset-x-0 top-0 h-[820px]">
+				<HeroBackdrop />
 			</div>
-		</div>
+			<div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-16 pt-20 text-center sm:pt-28 lg:pt-36">
+				<a
+					href="https://app.dokploy.com/register"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Dokploy Cloud now includes managed servers"
+					className="hero-in group mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 py-1 pl-1 pr-3 text-[13px] text-muted-foreground backdrop-blur-md transition-colors hover:border-input hover:text-foreground"
+				>
+					<span className="rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-foreground">
+						New
+					</span>
+					Dokploy Cloud with the server included
+					<ChevronRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+				</a>
+
+				<h1
+					className="hero-in mx-auto max-w-4xl text-balance text-5xl font-semibold tracking-[-0.045em] text-muted-foreground sm:text-7xl"
+					style={{ animationDelay: "60ms" }}
+				>
+					Simplify{" "}
+					<span className="text-foreground">Application and Database</span>{" "}
+					Deployments
+				</h1>
+
+				<p
+					className="hero-in mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground"
+					style={{ animationDelay: "120ms" }}
+				>
+					Manage containerized deployments and AI-built apps across multiple
+					servers with ease, thanks to our all-in-one platform for developers.
+				</p>
+
+				<div
+					className="hero-in mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
+					style={{ animationDelay: "180ms" }}
+				>
+					<Button size="lg" className="w-full sm:w-auto" asChild>
+						<Link
+							href="https://app.dokploy.com/register"
+							aria-label="Get Started with Dokploy"
+							target="_blank"
+							className="group"
+						>
+							Get Started
+							<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+						</Link>
+					</Button>
+					<Button
+						size="lg"
+						variant="outline"
+						className="w-full bg-background/60 backdrop-blur-md sm:w-auto"
+						asChild
+					>
+						<Link href="/contact" aria-label="Contact Us">
+							Contact Us
+						</Link>
+					</Button>
+				</div>
+
+				<div
+					className="hero-in mt-6 flex max-w-full items-center gap-3 rounded-lg border border-border bg-card/85 py-1.5 pl-3.5 pr-1.5 font-mono text-[13px] text-muted-foreground backdrop-blur-md"
+					style={{ animationDelay: "240ms" }}
+				>
+					<span aria-hidden className="select-none text-muted-foreground/50">
+						$
+					</span>
+					<code className="truncate text-foreground">{INSTALL_COMMAND}</code>
+					<button
+						type="button"
+						aria-label="Copy install command"
+						className="flex size-7 flex-none items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+						onClick={() =>
+							navigator.clipboard
+								.writeText(INSTALL_COMMAND)
+								.then(() => setIsCopied(true))
+								.catch(() => setIsCopied(false))
+						}
+					>
+						{isCopied ? (
+							<Check className="size-3.5" />
+						) : (
+							<Copy className="size-3.5" />
+						)}
+					</button>
+				</div>
+			</div>
+
+			<div
+				className="hero-in relative mx-auto max-w-5xl px-4 pb-24"
+				style={{ animationDelay: "320ms" }}
+			>
+				<div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]">
+					<div className="flex h-10 items-center gap-3 border-b border-border px-3">
+						<div className="flex gap-1.5" aria-hidden>
+							<span className="size-2.5 rounded-full bg-border" />
+							<span className="size-2.5 rounded-full bg-border" />
+							<span className="size-2.5 rounded-full bg-border" />
+						</div>
+						<div className="mx-auto flex h-6 items-center rounded-md border border-border bg-background px-3 text-[11px] text-muted-foreground">
+							app.dokploy.com
+						</div>
+						<div className="w-[42px]" aria-hidden />
+					</div>
+					<HeroVideoDialog
+						className="block w-full"
+						animationStyle="top-in-bottom-out"
+						videoSrc="https://www.youtube.com/embed/x2s_Y5ON-ms?si=i6gntgMmyPDLuPih"
+						thumbnailSrc="/banner.webp"
+						thumbnailAlt="Hero Video"
+					/>
+				</div>
+			</div>
+		</section>
 	);
 }

@@ -28,19 +28,19 @@ export function CodeBlock({ code, lang, initial }: CodeBlockProps) {
 
 	if (!nodes) {
 		return (
-			<div className="group relative">
-				<div className="animate-pulse overflow-auto rounded-lg bg-[#18191F] p-4 text-sm">
-					<div className="mb-2 h-4 w-3/4 rounded bg-gray-700" />
-					<div className="h-4 w-1/2 rounded bg-gray-700" />
+			<div className="group relative my-6">
+				<div className="animate-pulse overflow-auto rounded-lg border border-border bg-card p-4 font-mono text-[13px]">
+					<div className="mb-2 h-4 w-3/4 rounded bg-muted" />
+					<div className="h-4 w-1/2 rounded bg-muted" />
 				</div>
 			</div>
 		);
 	}
 
 	return (
-		<div className="group relative">
+		<div className="group relative my-6">
 			<CopyButton text={code} />
-			<div className="overflow-auto rounded-lg bg-[#18191F] p-4 text-sm">
+			<div className="overflow-auto rounded-lg border border-border bg-card p-4 font-mono text-[13px] [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0">
 				{nodes}
 			</div>
 		</div>

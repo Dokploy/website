@@ -1,5 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
+import { SectionHeading } from "./SectionHeading";
 import { Marquee } from "./ui/marquee";
 
 const reviews = [
@@ -88,23 +89,27 @@ const ReviewCard = ({
 	return (
 		<figure
 			className={cn(
-				"relative w-64 cursor-pointer overflow-hidden rounded-xl border p-4",
-				// light styles
-				// "border-gray-950/[.1] bg-gray-950/[.01] hover:bg-gray-950/[.05]",
-				// dark styles
-				"hover:bg-gray-50/[.15]",
+				"relative w-72 overflow-hidden rounded-xl border border-border bg-card p-5 transition-colors hover:border-input",
 			)}
 		>
 			<div className="flex flex-row items-center gap-2">
-				<img className="rounded-full" width="32" height="32" alt="" src={img} />
+				<img
+					className="rounded-full border border-border"
+					width="32"
+					height="32"
+					alt=""
+					src={img}
+				/>
 				<div className="flex flex-col">
-					<figcaption className="text-sm font-medium text-white">
+					<figcaption className="text-[13px] font-medium text-foreground">
 						{name}
 					</figcaption>
-					<p className="text-xs font-medium text-white/40">{username}</p>
+					<p className="text-xs text-muted-foreground">{username}</p>
 				</div>
 			</div>
-			<blockquote className="mt-2 text-sm">{body}</blockquote>
+			<blockquote className="mt-3 text-sm leading-relaxed text-foreground/80">
+				{body}
+			</blockquote>
 		</figure>
 	);
 };
@@ -114,31 +119,27 @@ export function Testimonials() {
 		<section
 			id="testimonials"
 			aria-label="What our customers are saying"
-			className=" py-20 sm:py-32"
+			className="border-t border-border py-24 sm:py-32"
 		>
-			<div className="mx-auto max-w-2xl px-4 md:text-center">
-				<h2 className="text-center font-display text-3xl  tracking-tight sm:text-4xl">
-					Why Developers Love Dokploy
-				</h2>
-				<p className="mt-4 text-center text-lg tracking-tight text-muted-foreground">
-					Think we’re bragging? Hear from the devs who once doubted too—until
-					Dokploy made their lives (and deployments) surprisingly easier.
-				</p>
-			</div>
+			<SectionHeading
+				className="px-4"
+				title="Why Developers Love Dokploy"
+				description="Think we’re bragging? Hear from the devs who once doubted too—until Dokploy made their lives (and deployments) surprisingly easier."
+			/>
 
-			<div className="relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden  bg-background md:shadow-xl">
-				<Marquee pauseOnHover className="[--duration:20s]">
+			<div className="relative mt-14 flex w-full flex-col items-center justify-center gap-1 overflow-hidden bg-background">
+				<Marquee pauseOnHover className="[--duration:40s]">
 					{firstRow.map((review) => (
 						<ReviewCard key={review.username} {...review} />
 					))}
 				</Marquee>
-				<Marquee reverse pauseOnHover className="[--duration:20s]">
+				<Marquee reverse pauseOnHover className="[--duration:40s]">
 					{secondRow.map((review) => (
 						<ReviewCard key={review.username} {...review} />
 					))}
 				</Marquee>
-				<div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r  from-background" />
-				<div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l  from-background" />
+				<div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-background" />
+				<div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-background" />
 			</div>
 		</section>
 	);

@@ -8,13 +8,15 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
 	return (
-		<div className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-4 py-12">
-			<h1 className="mb-6 text-center text-3xl font-bold">
+		<div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-24 text-[15px] leading-relaxed text-muted-foreground sm:py-32 [&_li]:marker:text-muted-foreground/50 [&_strong]:font-medium [&_strong]:text-foreground">
+			<h1 className="mb-2 text-balance text-center text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
 				Dokploy Privacy Policy
 			</h1>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Introduction</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Introduction
+				</h2>
 				<p>
 					At Dokploy, we are committed to protecting your privacy. This Privacy
 					Policy explains how we collect, use and safeguard your personal
@@ -27,10 +29,12 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">1. Information We Collect</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					1. Information We Collect
+				</h2>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 						Website and documentation analytics
 					</h3>
 					<p>
@@ -45,14 +49,16 @@ export default function PrivacyPage() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">Application analytics</h3>
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+						Application analytics
+					</h3>
 					<p>
 						Our hosted platform (app.dokploy.com) uses{" "}
 						<a
 							href="https://legal.hubspot.com/privacy-policy"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-blue-500 hover:underline"
+							className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 						>
 							HubSpot analytics
 						</a>{" "}
@@ -65,7 +71,7 @@ export default function PrivacyPage() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 						Contact and account information
 					</h3>
 					<p>
@@ -78,7 +84,9 @@ export default function PrivacyPage() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">Payment and subscription data</h3>
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+						Payment and subscription data
+					</h3>
 					<p>
 						When you subscribe to Dokploy Cloud, we use Stripe to process
 						payments and ProfitWell to analyse subscription metrics. Stripe
@@ -91,7 +99,7 @@ export default function PrivacyPage() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 						Server metrics and deployment data
 					</h3>
 					<p>
@@ -107,7 +115,7 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					2. How We Use the Information
 				</h2>
 				<p>We use the information we collect to:</p>
@@ -136,7 +144,7 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					3. Cookies and Tracking Technologies
 				</h2>
 				<p>
@@ -155,7 +163,9 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">4. Third‑Party Services</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					4. Third‑Party Services
+				</h2>
 				<p>
 					We work with a small number of trusted third parties to operate our
 					platform:
@@ -193,7 +203,9 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">5. Data Retention</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					5. Data Retention
+				</h2>
 				<ul className="list-inside list-disc space-y-2">
 					<li>
 						Analytics data is stored by Google and HubSpot according to their
@@ -220,7 +232,9 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">6. Data Security</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					6. Data Security
+				</h2>
 				<p>
 					We take reasonable technical and organisational measures to protect
 					your data from loss, misuse and unauthorised access. This includes
@@ -232,7 +246,9 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">7. Your Rights and Choices</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					7. Your Rights and Choices
+				</h2>
 				<p>
 					If you are located in the European Economic Area (EEA), United Kingdom
 					or Switzerland, you have rights under the General Data Protection
@@ -258,7 +274,7 @@ export default function PrivacyPage() {
 					cookies, please contact us at{" "}
 					<a
 						href="mailto:support@dokploy.com"
-						className="text-blue-500 hover:underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						support@dokploy.com
 					</a>
@@ -268,7 +284,7 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					8. Changes to This Privacy Policy
 				</h2>
 				<p>
@@ -280,7 +296,9 @@ export default function PrivacyPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">9. Contact Information</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					9. Contact Information
+				</h2>
 				<p>
 					If you have any questions or concerns regarding this Privacy Policy or
 					wish to exercise your privacy rights, please contact us at:
@@ -289,7 +307,7 @@ export default function PrivacyPage() {
 					Email:{" "}
 					<a
 						href="mailto:support@dokploy.com"
-						className="text-blue-500 hover:underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						support@dokploy.com
 					</a>

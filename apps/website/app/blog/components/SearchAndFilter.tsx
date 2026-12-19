@@ -70,17 +70,17 @@ export function SearchAndFilter({
 	);
 
 	return (
-		<div className="mb-8 flex flex-col gap-4 md:flex-row">
+		<div className="mb-6 flex flex-col gap-3 md:flex-row">
 			<div className="relative flex-1">
 				<div className="pointer-events-none absolute inset-y-0 left-3 flex items-center">
-					<Search className="h-5 w-5 text-gray-400" />
+					<Search className="size-4 text-muted-foreground" />
 				</div>
 				<input
 					type="text"
 					defaultValue={initialSearch}
 					onChange={handleSearch}
 					placeholder={searchPlaceholder}
-					className="w-full rounded-md border border-border bg-background py-2 pl-10 pr-4 ring-offset-background placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+					className="h-9 w-full rounded-md border border-input bg-background pl-9 pr-4 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
 				/>
 			</div>
 			<div className="w-full md:w-64">
@@ -88,7 +88,7 @@ export function SearchAndFilter({
 					defaultValue={initialTag || ALL_TAGS_VALUE}
 					onValueChange={handleTagChange}
 				>
-					<SelectTrigger>
+					<SelectTrigger className="h-9">
 						<SelectValue placeholder={allTagsText} />
 					</SelectTrigger>
 					<SelectContent>

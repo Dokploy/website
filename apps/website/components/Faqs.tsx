@@ -5,6 +5,7 @@ import {
 	AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Container } from "./Container";
+import { SectionHeading } from "./SectionHeading";
 
 const faqs = [
 	{
@@ -105,26 +106,19 @@ export function Faqs() {
 		<section
 			id="faqs"
 			aria-labelledby="faq-title"
-			className="relative overflow-hidden bg-black py-20 sm:py-32"
+			className="relative overflow-hidden border-t border-border bg-background py-24 sm:py-32"
 		>
 			<Container className="relative flex flex-col gap-10">
-				<div className="mx-auto w-full justify-center lg:mx-0">
-					<h2
-						id="faq-title"
-						className="text-center font-display text-3xl tracking-tight text-primary sm:text-4xl"
-					>
-						Frequently asked questions
-					</h2>
-					<p className="mt-4 text-center text-lg tracking-tight text-muted-foreground">
-						If you can't find what you're looking for, please submit an issue
-						through our GitHub repository or ask questions on our Discord.
-					</p>
-				</div>
+				<SectionHeading
+					id="faq-title"
+					title="Frequently asked questions"
+					description="If you can't find what you're looking for, please submit an issue through our GitHub repository or ask questions on our Discord."
+				/>
 
 				<Accordion
 					type="single"
 					collapsible
-					className="mx-auto  w-full max-w-3xl"
+					className="mx-auto w-full max-w-3xl border-t border-border"
 				>
 					{faqs.map((faq, columnIndex) => (
 						<AccordionItem value={`${columnIndex}`} key={columnIndex}>

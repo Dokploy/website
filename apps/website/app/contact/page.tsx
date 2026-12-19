@@ -2,8 +2,8 @@
 
 import { ContactForm } from "@/components/ContactForm";
 import { Container } from "@/components/Container";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
-import { cn } from "@/lib/utils";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
 export default function ContactPage() {
@@ -11,62 +11,60 @@ export default function ContactPage() {
 
 	if (isSubmitted) {
 		return (
-			<div className="bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+			<section className="relative overflow-hidden bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
+				<Container className="relative">
+					<div className="mx-auto max-w-2xl rounded-xl border border-border bg-card p-8 text-center sm:p-12">
+						<h1 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Thank you for contacting us!
 						</h1>
-						<p className="mt-6 text-lg leading-8 text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							We've received your message and will get back to you as soon as
 							possible.
 						</p>
-						<div className="mt-10">
-							<button
+						<div className="mt-8">
+							<Button
 								type="button"
+								variant="outline"
 								onClick={() => setIsSubmitted(false)}
-								className="rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground hover:bg-accent hover:text-accent-foreground"
 							>
 								Send Another Message
-							</button>
+							</Button>
 						</div>
 					</div>
 				</Container>
-			</div>
+			</section>
 		);
 	}
 
 	return (
-		<div className="relative bg-background py-24 sm:py-32">
-			<AnimatedGridPattern
-				numSquares={30}
-				maxOpacity={0.1}
-				height={40}
-				width={40}
-				duration={3}
-				repeatDelay={1}
-				className={cn(
-					"[mask-image:radial-gradient(800px_circle_at_center,white,transparent)]",
-					"absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12",
-				)}
-			/>
-			<Container>
-				<div className="relative z-10 mx-auto max-w-3xl rounded-lg border border-border bg-black p-8">
-					<div className="text-center">
-						<h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-							Contact Us
-						</h1>
-						<p className="mt-6 text-lg leading-8 text-muted-foreground">
-							Get in touch with our team. We're here to help with any questions
-							about Dokploy.
-						</p>
-					</div>
+		<section className="relative overflow-hidden bg-background py-24 sm:py-32">
+			<div className="absolute inset-x-0 top-0 h-[720px]">
+				<HeroBackdrop />
+			</div>
+			<Container className="relative">
+				<div className="mx-auto max-w-2xl text-center">
+					<h1 className="hero-in text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
+						Contact Us
+					</h1>
+					<p
+						className="hero-in mt-6 text-balance text-lg text-muted-foreground"
+						style={{ animationDelay: "60ms" }}
+					>
+						Get in touch with our team. We're here to help with any questions
+						about Dokploy.
+					</p>
+				</div>
 
-					<div className="mt-16">
-						<ContactForm onSuccess={() => setIsSubmitted(true)} />
-					</div>
+				<div
+					className="hero-in mx-auto mt-12 max-w-3xl rounded-xl border border-border bg-card p-6 shadow-[0_40px_120px_-40px_rgba(0,0,0,1)] sm:p-8"
+					style={{ animationDelay: "120ms" }}
+				>
+					<ContactForm onSuccess={() => setIsSubmitted(true)} />
 				</div>
 			</Container>
-		</div>
+		</section>
 	);
 }

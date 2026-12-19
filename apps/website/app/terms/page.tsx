@@ -8,8 +8,8 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
 	return (
-		<div className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-4 py-12">
-			<h1 className="mb-6 text-center text-3xl font-bold">
+		<div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-24 text-[15px] leading-relaxed text-muted-foreground sm:py-32 [&_li]:marker:text-muted-foreground/50 [&_strong]:font-medium [&_strong]:text-foreground">
+			<h1 className="mb-2 text-balance text-center text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
 				Terms and Conditions
 			</h1>
 
@@ -23,12 +23,14 @@ export default function TermsPage() {
 					following terms. If you do not agree with these terms, please do not
 					use our website or services.
 				</p>
-				<h2 className="mb-4 text-2xl font-semibold">1. Definitions</h2>
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					1. Definitions
+				</h2>
 				<p className="">
 					Website: Refers to the website of Dokploy (
 					<a
 						href="https://dokploy.com"
-						className="text-blue-500 hover:underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						https://dokploy.com
 					</a>
@@ -47,7 +49,9 @@ export default function TermsPage() {
 			</section>
 
 			<section className="">
-				<h2 className="mb-4 text-2xl font-semibold">2. Service Description</h2>
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					2. Service Description
+				</h2>
 				<p className="mb-4">
 					Dokploy is a platform that allows users to deploy and manage web
 					applications on their own servers using custom builders and Docker
@@ -58,7 +62,7 @@ export default function TermsPage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-4 text-2xl font-semibold">
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					3. User Responsibilities
 				</h2>
 				<p className="">
@@ -77,7 +81,7 @@ export default function TermsPage() {
 			</section>
 
 			<section className="">
-				<h2 className="mb-4 text-2xl font-semibold">
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					4. Subscription and Payment
 				</h2>
 				<ul className="mb-4 list-inside list-disc">
@@ -93,7 +97,9 @@ export default function TermsPage() {
 			</section>
 
 			<section className="">
-				<h2 className="mb-4 text-2xl font-semibold">5. Refund Policy</h2>
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					5. Refund Policy
+				</h2>
 				<p className="mb-4">
 					Due to the nature of our digital services, Dokploy operates on a
 					no-refund policy for any paid subscriptions, except where required by
@@ -105,7 +111,7 @@ export default function TermsPage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-4 text-2xl font-semibold">
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					6. Limitations of Liability
 				</h2>
 				<p className="">
@@ -129,7 +135,7 @@ export default function TermsPage() {
 			</section>
 
 			<section className="">
-				<h2 className="mb-4 text-2xl font-semibold">
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					7. Service Modifications and Downtime
 				</h2>
 				<p className="mb-4">
@@ -141,7 +147,7 @@ export default function TermsPage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-4 text-2xl font-semibold">
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					8. Intellectual Property
 				</h2>
 				<p className="">
@@ -159,7 +165,9 @@ export default function TermsPage() {
 			</section>
 
 			<section className="">
-				<h2 className="mb-4 text-2xl font-semibold">9. Termination</h2>
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					9. Termination
+				</h2>
 				<p className="mb-4">
 					Dokploy reserves the right to suspend or terminate access to the
 					platform for users who violate these terms or engage in harmful
@@ -173,7 +181,9 @@ export default function TermsPage() {
 			</section>
 
 			<section className="">
-				<h2 className="mb-4 text-2xl font-semibold">10. Changes to Terms</h2>
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					10. Changes to Terms
+				</h2>
 				<p className="mb-4">
 					Dokploy reserves the right to update these Terms & Conditions at any
 					time. Changes will be effective immediately upon posting on the
@@ -183,7 +193,9 @@ export default function TermsPage() {
 			</section>
 
 			<section className="">
-				<h2 className="mb-4 text-2xl font-semibold">11. Governing Law</h2>
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					11. Governing Law
+				</h2>
 				<p className="mb-4">
 					These Terms & Conditions are governed by applicable laws based on the
 					user's location. Any disputes arising under these terms will be
@@ -193,7 +205,9 @@ export default function TermsPage() {
 			</section>
 
 			<section className="">
-				<h2 className="mb-4 text-2xl font-semibold">12. Contact Information</h2>
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					12. Contact Information
+				</h2>
 				<p className="mb-4">
 					If you have any questions or concerns regarding these Terms, you can
 					reach us at:
@@ -202,7 +216,7 @@ export default function TermsPage() {
 					Email:{" "}
 					<a
 						href="mailto:support@dokploy.com"
-						className="text-blue-500 hover:underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						support@dokploy.com
 					</a>

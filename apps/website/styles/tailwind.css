@@ -8,38 +8,41 @@ html {
 } */
 
 @layer base {
+  /* Dokploy v2 palette: pure black canvas, neutral grays, hairline borders. */
   :root {
     --background: 0 0% 0%;
     --foreground: 0 0% 98%;
 
-    --card: 240 4% 10%;
+    --card: 0 0% 3.9%;
     --card-foreground: 0 0% 98%;
 
-    --popover: 240 10% 3.9%;
+    --popover: 0 0% 3.9%;
     --popover-foreground: 0 0% 98%;
 
     --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
+    --primary-foreground: 0 0% 0%;
 
-    --secondary: 240 3.7% 15.9%;
+    --secondary: 0 0% 7.8%;
     --secondary-foreground: 0 0% 98%;
 
-    --muted: 240 4% 10%;
-    --muted-foreground: 240 5% 64.9%;
+    --muted: 0 0% 6.7%;
+    --muted-foreground: 0 0% 63.1%;
 
-    --accent: 240 3.7% 15.9%;
+    --accent: 0 0% 7.8%;
     --accent-foreground: 0 0% 98%;
 
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 357 96% 58%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 3.7% 15.9%;
-    --input: 240 4% 10%;
-    --ring: 240 4.9% 83.9%;
+    --border: 0 0% 12.2%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 32.2%;
 
     --radius: 0.5rem;
-  }
+    --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
 
+    color-scheme: dark;
+  }
 }
 
 @layer base {
@@ -48,6 +51,105 @@ html {
   }
   body {
     @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: hsl(0 0% 98% / 0.18);
+  }
+  ::-webkit-scrollbar {
+    width: 0.3125rem;
+    height: 0.3125rem;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 0.3125rem;
+  }
+}
+
+@layer components {
+  /* Headings: Inter, semibold, tight tracking — same type as the v2 dashboard. */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  /* Small uppercase eyebrow label used above section titles. */
+  .app-label {
+    font-size: 11px;
+    line-height: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Faint blueprint grid used behind sections. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(0 0% 98% / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 98% / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+/* Hero backdrop: service graph that draws itself in and drifts slowly. */
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-drift {
+  50% {
+    transform: translate(8px, -6px);
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.hero-graph {
+  animation: hero-drift 30s ease-in-out infinite;
+}
+
+.hero-node {
+  animation: hero-fade 1.2s ease-out both;
+}
+
+.hero-edge {
+  animation: hero-draw 2s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.hero-in {
+  animation: hero-in 0.6s var(--ease-smooth-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-graph,
+  .hero-node,
+  .hero-edge,
+  .hero-in {
+    animation: none;
   }
 }
 

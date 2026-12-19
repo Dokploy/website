@@ -24,7 +24,7 @@ export function NavLink({
 					})
 				}
 				target={target}
-				className="inline-block self-center rounded-lg px-2.5 py-1.5 text-sm font-medium  text-popover-foreground transition-colors hover:bg-secondary hover:text-primary"
+				className="inline-block text-[13px] text-muted-foreground transition-colors hover:text-foreground"
 			>
 				{children}
 			</Link>

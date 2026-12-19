@@ -8,14 +8,18 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
 	return (
-		<div className="mx-auto flex w-full max-w-4xl flex-col gap-4 px-4 py-12">
-			<h1 className="mb-6 text-center text-3xl font-bold">Terms of Service</h1>
+		<div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-24 text-[15px] leading-relaxed text-muted-foreground sm:py-32 [&_li]:marker:text-muted-foreground/50 [&_strong]:font-medium [&_strong]:text-foreground">
+			<h1 className="mb-2 text-balance text-center text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
+				Terms of Service
+			</h1>
 			<p className="text-center text-sm text-muted-foreground">
 				Dokploy.com · Last Updated: November 2026
 			</p>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">Overview</h2>
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Overview
+				</h2>
 				<p>
 					This website and platform are operated by Dokploy Technologies, Inc.
 					(&quot;Dokploy&quot;, &quot;we&quot;, &quot;us&quot;, or
@@ -39,7 +43,9 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">Section 1 – Definitions</h2>
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Section 1 – Definitions
+				</h2>
 				<ul className="list-inside list-disc space-y-1">
 					<li>
 						<strong>&quot;Authorized Users&quot;</strong> means individuals
@@ -90,10 +96,12 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 2 – Services Description
 				</h2>
-				<h3 className="text-xl font-medium">2.1 Cloud Services</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					2.1 Cloud Services
+				</h3>
 				<p>
 					The Cloud Services provide a managed deployment and hosting platform
 					accessible via the internet. We are responsible for infrastructure
@@ -102,7 +110,9 @@ export default function TermsOfServicePage() {
 					are permitted to be used by businesses and individuals over the age of
 					18 years.
 				</p>
-				<h3 className="text-xl font-medium">2.2 On-Premise Software</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					2.2 On-Premise Software
+				</h3>
 				<p>
 					The On-Premise Software is licensed for installation on
 					Customer&apos;s own infrastructure. Customer is solely responsible for
@@ -112,7 +122,9 @@ export default function TermsOfServicePage() {
 					apply to On-Premise Software. The services provided are permitted to
 					be used by businesses and individuals over the age of 18 years.
 				</p>
-				<h3 className="text-xl font-medium">2.3 Modifications to Services</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					2.3 Modifications to Services
+				</h3>
 				<p>
 					We reserve the right to modify, update, or discontinue features of the
 					Services at any time. For material changes that negatively affect
@@ -124,16 +136,20 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 3 – Account Registration and Responsibilities
 				</h2>
-				<h3 className="text-xl font-medium">3.1 Eligibility</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					3.1 Eligibility
+				</h3>
 				<p>
 					You must be at least 18 years of age and capable of forming a binding
 					contract to use the Services. By using the Services, you represent
 					that you meet these requirements.
 				</p>
-				<h3 className="text-xl font-medium">3.2 Account Security</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					3.2 Account Security
+				</h3>
 				<p>
 					You are responsible for maintaining the confidentiality of your
 					account credentials and for all activities that occur under your
@@ -141,7 +157,9 @@ export default function TermsOfServicePage() {
 					your account or any other breach of security. We are not liable for
 					any loss arising from unauthorized use of your account.
 				</p>
-				<h3 className="text-xl font-medium">3.3 Account Information</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					3.3 Account Information
+				</h3>
 				<p>
 					You agree to provide accurate, current, and complete information
 					during registration and to update such information to keep it
@@ -151,17 +169,21 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 4 – License Grant
 				</h2>
-				<h3 className="text-xl font-medium">4.1 Cloud Services License</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					4.1 Cloud Services License
+				</h3>
 				<p>
 					Subject to these Terms and payment of applicable fees, we grant you a
 					limited, non-exclusive, non-transferable, non-sublicensable right to
 					access and use the Cloud Services during the Subscription Term for
 					your internal business purposes.
 				</p>
-				<h3 className="text-xl font-medium">4.2 On-Premise Software License</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					4.2 On-Premise Software License
+				</h3>
 				<p>
 					Subject to these Terms and payment of applicable fees, we grant you a
 					limited, non-exclusive, non-transferable, non-sublicensable license to
@@ -174,12 +196,16 @@ export default function TermsOfServicePage() {
 					On-Premise Software available to any third party without our prior
 					written consent.
 				</p>
-				<h3 className="text-xl font-medium">4.3 Documentation License</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					4.3 Documentation License
+				</h3>
 				<p>
 					We grant you a limited, non-exclusive license to use the Documentation
 					solely in connection with your authorized use of the Services.
 				</p>
-				<h3 className="text-xl font-medium">4.4 Restrictions</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					4.4 Restrictions
+				</h3>
 				<p>
 					You shall not: (a) sublicense, sell, resell, transfer, assign, or
 					distribute the Services; (b) modify or make derivative works based
@@ -189,7 +215,9 @@ export default function TermsOfServicePage() {
 					features, functions, or graphics of the Services; or (f) use the
 					Services in violation of applicable laws.
 				</p>
-				<h3 className="text-xl font-medium">4.5 Usage Verification</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					4.5 Usage Verification
+				</h3>
 				<p>
 					We may, upon reasonable prior notice and not more than once annually,
 					audit Customer&apos;s use of the On-Premise Software solely to verify
@@ -200,10 +228,12 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 5 – Acceptable Use Policy
 				</h2>
-				<h3 className="text-xl font-medium">5.1 General Prohibitions</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					5.1 General Prohibitions
+				</h3>
 				<p>
 					You agree not to use the Services to: (a) violate any applicable law,
 					regulation, or third-party rights; (b) upload, transmit, or store any
@@ -224,7 +254,7 @@ export default function TermsOfServicePage() {
 					(twenty-four) hours of the discovery to{" "}
 					<a
 						href="mailto:contact@dokploy.com"
-						className="text-primary underline hover:no-underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						contact@dokploy.com
 					</a>{" "}
@@ -232,7 +262,7 @@ export default function TermsOfServicePage() {
 					the date and time of the violation and any identifying information
 					regarding the violator including e-mail or IP address, if available.
 				</p>
-				<h3 className="text-xl font-medium">
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 					5.2 Hosting-Specific Prohibitions
 				</h3>
 				<p>The following activities are strictly prohibited on our platform:</p>
@@ -269,14 +299,18 @@ export default function TermsOfServicePage() {
 						or sanctions.
 					</li>
 				</ul>
-				<h3 className="text-xl font-medium">5.3 Resource Usage</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					5.3 Resource Usage
+				</h3>
 				<p>
 					Your use of computational resources must be consistent with your
 					subscription plan. We reserve the right to throttle, suspend, or
 					terminate access if your usage materially exceeds normal patterns or
 					negatively impacts other customers.
 				</p>
-				<h3 className="text-xl font-medium">5.4 Enforcement</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					5.4 Enforcement
+				</h3>
 				<p>
 					Violation of this Acceptable Use policy (hereinafter &quot;AUP&quot;)
 					may lead to suspension or termination of your account and legal
@@ -288,37 +322,47 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 6 – Fees and Payment
 				</h2>
-				<h3 className="text-xl font-medium">6.1 Subscription Fees</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					6.1 Subscription Fees
+				</h3>
 				<p>
 					You agree to pay all fees specified in your subscription plan or Order
 					Form. Fees are charged in advance on a monthly or annual basis as
 					stated in the subscription plan or Order Form and are non-refundable
 					except as expressly provided in these Terms.
 				</p>
-				<h3 className="text-xl font-medium">6.2 Payment Terms</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					6.2 Payment Terms
+				</h3>
 				<p>
 					Payment is due upon invoice or at the start of each billing period.
 					You authorize us to charge your designated payment method for all
 					applicable fees. If payment fails, we may suspend access to the
 					Services until payment is received.
 				</p>
-				<h3 className="text-xl font-medium">6.3 Taxes</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					6.3 Taxes
+				</h3>
 				<p>
 					All fees are exclusive of taxes. You are responsible for paying all
 					applicable taxes, except for taxes based on our net income. If we are
 					required to collect or pay taxes, those taxes will be invoiced to you.
 				</p>
-				<h3 className="text-xl font-medium">6.4 Price Changes</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					6.4 Price Changes
+				</h3>
 				<p>
 					We may change our pricing at any time. Price changes will take effect
 					at the start of your next Subscription Term following thirty [30]
 					days&apos; notice. Continued use after price changes constitutes
 					acceptance of the new pricing.
 				</p>
-				<h3 className="text-xl font-medium">6.5 Refunds</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					6.5 Refunds
+				</h3>
 				<p>
 					All fees paid pursuant to these Terms of Service are non-refundable
 					except as expressly stated in these Terms or required by applicable
@@ -326,7 +370,9 @@ export default function TermsOfServicePage() {
 					Customer&apos;s sole and exclusive remedy for any failure to meet
 					uptime commitments and are not cash refunds.
 				</p>
-				<h3 className="text-xl font-medium">6.6 Cloud Servers</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					6.6 Cloud Servers
+				</h3>
 				<p>
 					Cloud Servers are virtual servers that we provision and bill for you
 					as part of the Cloud Services. Each Cloud Server is a separate monthly
@@ -356,7 +402,7 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 7 – Service Level Agreement (Cloud Services Only)
 				</h2>
 				<p>
@@ -364,13 +410,17 @@ export default function TermsOfServicePage() {
 					customers are solely responsible for availability and performance of
 					their self-hosted installations.
 				</p>
-				<h3 className="text-xl font-medium">7.1 Uptime Commitment</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					7.1 Uptime Commitment
+				</h3>
 				<p>
 					We commit to [99.9%] monthly uptime for the Cloud Services, measured
 					as: ((Total Minutes in Month - Downtime Minutes) / Total Minutes in
 					Month) × 100.
 				</p>
-				<h3 className="text-xl font-medium">7.2 Exclusions</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					7.2 Exclusions
+				</h3>
 				<p>
 					The following are excluded from Downtime calculations: (a) Scheduled
 					Maintenance; (b) outages caused by factors outside our reasonable
@@ -379,7 +429,9 @@ export default function TermsOfServicePage() {
 					Customer actions or inactions, including misconfiguration; (d) outages
 					during beta or preview features.
 				</p>
-				<h3 className="text-xl font-medium">7.3 Service Credits</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					7.3 Service Credits
+				</h3>
 				<p>
 					If we fail to meet our uptime commitment, you may request service
 					credits as follows:
@@ -398,22 +450,26 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 8 – Support and Maintenance
 				</h2>
-				<h3 className="text-xl font-medium">8.1 Cloud Services Support</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					8.1 Cloud Services Support
+				</h3>
 				<p>
 					We provide technical support for Cloud Services via{" "}
 					<a
 						href="mailto:support@dokploy.com"
-						className="text-primary underline hover:no-underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						support@dokploy.com
 					</a>{" "}
 					or chat during Monday-Friday, 9am-6pm EST. Response times vary by plan
 					tier as specified in your subscription agreement.
 				</p>
-				<h3 className="text-xl font-medium">8.2 On-Premise Software Support</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					8.2 On-Premise Software Support
+				</h3>
 				<p>
 					Support for On-Premise Software is limited to software defects and
 					installation guidance. We do not provide support for Customer&apos;s
@@ -421,7 +477,9 @@ export default function TermsOfServicePage() {
 					Customer modifications to the software unless otherwise agreed upon
 					with Dokploy.
 				</p>
-				<h3 className="text-xl font-medium">8.3 Updates and Upgrades</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					8.3 Updates and Upgrades
+				</h3>
 				<p>
 					For Cloud Services, we apply updates and patches automatically. For
 					On-Premise Software, we make updates available for download, and
@@ -431,16 +489,20 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 9 – Customer Data
 				</h2>
-				<h3 className="text-xl font-medium">9.1 Ownership</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					9.1 Ownership
+				</h3>
 				<p>
 					You retain all rights, title, and interest in and to your Customer
 					Data. Our use and possession thereof is solely on Customer&apos;s
 					behalf and we claim no ownership over Customer Data.
 				</p>
-				<h3 className="text-xl font-medium">9.2 License to Customer Data</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					9.2 License to Customer Data
+				</h3>
 				<p>
 					You grant us a limited, non-exclusive license to access, use, and
 					process Customer Data solely as necessary to provide the Services,
@@ -451,7 +513,7 @@ export default function TermsOfServicePage() {
 					troubleshooting. Any such processing will be performed in accordance
 					with the DPA incorporated herein.
 				</p>
-				<h3 className="text-xl font-medium">
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 					9.3 Data Security (Cloud Services)
 				</h3>
 				<p>
@@ -463,13 +525,13 @@ export default function TermsOfServicePage() {
 						href="https://docs.dokploy.com/docs/core/remote-servers/security"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="text-primary underline hover:no-underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						docs.dokploy.com/docs/core/remote-servers/security
 					</a>
 					.
 				</p>
-				<h3 className="text-xl font-medium">
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 					9.4 Data Security (On-Premise Software)
 				</h3>
 				<p>
@@ -478,20 +540,26 @@ export default function TermsOfServicePage() {
 					access controls, network security, and compliance with applicable data
 					protection regulations.
 				</p>
-				<h3 className="text-xl font-medium">9.5 Backups</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					9.5 Backups
+				</h3>
 				<p>
 					For Cloud Services, we perform daily backups and retain them for one
 					hundred (100) days. For On-Premise Software, Customer is solely
 					responsible for implementing backup procedures.
 				</p>
-				<h3 className="text-xl font-medium">9.6 Data Portability</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					9.6 Data Portability
+				</h3>
 				<p>
 					Upon termination, you may export your Customer Data for thirty (30)
 					days following termination. After this period, we may delete your
 					Customer Data. We are not obligated to retain Customer Data after the
 					export period.
 				</p>
-				<h3 className="text-xl font-medium">9.7 Data Processing</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					9.7 Data Processing
+				</h3>
 				<p>
 					Our processing of personal data is governed by our Privacy Policy and,
 					where applicable, the Data Processing Agreement (hereinafter
@@ -504,10 +572,12 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 10 – Intellectual Property
 				</h2>
-				<h3 className="text-xl font-medium">10.1 Our Intellectual Property</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					10.1 Our Intellectual Property
+				</h3>
 				<p>
 					The Services, including all software, designs, text, graphics, and
 					other content (excluding Customer Data), are owned by us or our
@@ -515,20 +585,28 @@ export default function TermsOfServicePage() {
 					do not grant you any rights to our trademarks, service marks, or
 					logos.
 				</p>
-				<h3 className="text-xl font-medium">10.2 Feedback</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					10.2 Feedback
+				</h3>
 				<p>
 					If you provide suggestions, ideas, or feedback about the Services
 					(&quot;Feedback&quot;), you grant us a perpetual, irrevocable,
 					royalty-free, worldwide license to use, modify, and incorporate such
 					Feedback into the Services without obligation to you.
 				</p>
-				<h3 className="text-xl font-medium">10.3 Customer Applications</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					10.3 Customer Applications
+				</h3>
 				<p>
 					You retain all intellectual property rights in applications, code, and
 					content you develop or deploy using the Services.
 				</p>
-				<h3 className="text-xl font-medium">10.4 Marketing Rights</h3>
-				<h4 className="text-lg font-medium">10.4.1 Customer Logo and Name</h4>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					10.4 Marketing Rights
+				</h3>
+				<h4 className="text-base font-medium text-foreground">
+					10.4.1 Customer Logo and Name
+				</h4>
 				<p>
 					By accepting these Terms, you grant Dokploy a limited, non-exclusive,
 					royalty-free, worldwide license to use your company name, logo, and
@@ -537,7 +615,9 @@ export default function TermsOfServicePage() {
 					a &quot;customers&quot; or &quot;trusted by&quot; page), press
 					releases, and investor presentations (&quot;Marketing Use&quot;).
 				</p>
-				<h4 className="text-lg font-medium">10.4.2 Restrictions</h4>
+				<h4 className="text-base font-medium text-foreground">
+					10.4.2 Restrictions
+				</h4>
 				<p>
 					Dokploy&apos;s Marketing Use of your name and logo is subject to the
 					following conditions: (a) Dokploy shall use your logo only in the form
@@ -549,7 +629,9 @@ export default function TermsOfServicePage() {
 					disparaging, misleading, or otherwise harmful to your brand or
 					reputation.
 				</p>
-				<h4 className="text-lg font-medium">10.4.3 No Further Rights</h4>
+				<h4 className="text-base font-medium text-foreground">
+					10.4.3 No Further Rights
+				</h4>
 				<p>
 					Except as expressly set forth in this Section 10.4, nothing in these
 					Terms grants either party any rights in the other party&apos;s
@@ -558,17 +640,21 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 11 – Confidentiality
 				</h2>
-				<h3 className="text-xl font-medium">11.1 Definition</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					11.1 Definition
+				</h3>
 				<p>
 					&quot;Confidential Information&quot; means any non-public information
 					disclosed by one party to the other that is designated as confidential
 					or that a reasonable person would understand to be confidential,
 					including pricing, business plans, technical data, and Customer Data.
 				</p>
-				<h3 className="text-xl font-medium">11.2 Obligations</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					11.2 Obligations
+				</h3>
 				<p>
 					Each party agrees to: (a) protect the other party&apos;s Confidential
 					Information using at least the same degree of care it uses to protect
@@ -594,7 +680,9 @@ export default function TermsOfServicePage() {
 					aware of any authorized access, use, or disclosure of Confidential
 					Information.
 				</p>
-				<h3 className="text-xl font-medium">11.3 Exceptions</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					11.3 Exceptions
+				</h3>
 				<p>
 					Confidentiality obligations do not apply to information that: (a) is
 					or becomes publicly available without breach; (b) was known prior to
@@ -605,7 +693,7 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 12 – Third-Party Services
 				</h2>
 				<p>
@@ -619,10 +707,12 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 13 – Term and Termination
 				</h2>
-				<h3 className="text-xl font-medium">13.1 Term</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					13.1 Term
+				</h3>
 				<p>
 					These Terms commence upon your first use of the Services and continue
 					until terminated. Subscription Terms automatically renew for
@@ -630,7 +720,7 @@ export default function TermsOfServicePage() {
 					written notice of non-renewal at least thirty [30] days before the end
 					of the current term.
 				</p>
-				<h3 className="text-xl font-medium">
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 					13.2 Termination for Convenience
 				</h3>
 				<p>
@@ -641,7 +731,9 @@ export default function TermsOfServicePage() {
 					refunds are provided for unused portions of prepaid fees except as
 					expressly stated in Section 6.5.
 				</p>
-				<h3 className="text-xl font-medium">13.3 Termination for Cause</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					13.3 Termination for Cause
+				</h3>
 				<p>
 					Either party may terminate this Agreement for the other&apos;s
 					material breach by written notice specifying, in detail, the nature of
@@ -655,14 +747,18 @@ export default function TermsOfServicePage() {
 					the event that the other party becomes insolvent, files for
 					bankruptcy, or ceases business operations.
 				</p>
-				<h3 className="text-xl font-medium">13.4 Suspension</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					13.4 Suspension
+				</h3>
 				<p>
 					We may suspend your access to the Services immediately without notice
 					if: (a) you violate the Acceptable Use Policy; (b) your use poses a
 					security risk to the Services or other customers; (c) you fail to pay
 					fees when due; or (d) we are required to do so by law.
 				</p>
-				<h3 className="text-xl font-medium">13.5 Effect of Termination</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					13.5 Effect of Termination
+				</h3>
 				<p>
 					Upon termination: (a) your license to use the Services immediately
 					terminates; (b) you must cease all use of the Services and uninstall
@@ -676,17 +772,21 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 14 – Warranties and Disclaimers
 				</h2>
-				<h3 className="text-xl font-medium">14.1 Our Warranties</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					14.1 Our Warranties
+				</h3>
 				<p>
 					We warrant that: (a) we have the authority to enter into these Terms;
 					(b) the Services will perform materially in accordance with the
 					Documentation; and (c) we will not knowingly introduce viruses or
 					malicious code into the Services.
 				</p>
-				<h3 className="text-xl font-medium">14.2 Disclaimer</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					14.2 Disclaimer
+				</h3>
 				<p className="uppercase">
 					Except as expressly provided in Section 14.1, the Services are
 					provided &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; with no
@@ -701,7 +801,9 @@ export default function TermsOfServicePage() {
 					to product liability or infringement of intellectual property rights,
 					unless this Agreement specifically provides for such an indemnity.
 				</p>
-				<h3 className="text-xl font-medium">14.3 Beta Features</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					14.3 Beta Features
+				</h3>
 				<p>
 					Beta, preview, or experimental features are provided &quot;as is&quot;
 					without any warranty. We may modify or discontinue beta features at
@@ -710,10 +812,12 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 15 – Limitation of Liability
 				</h2>
-				<h3 className="text-xl font-medium">15.1 Exclusion of Damages</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					15.1 Exclusion of Damages
+				</h3>
 				<p className="uppercase">
 					To the maximum extent permitted by law, neither party shall be liable
 					for any indirect, incidental, special, consequential, or punitive
@@ -721,7 +825,9 @@ export default function TermsOfServicePage() {
 					interruption, regardless of the theory of liability and even if
 					advised of the possibility of such damages.
 				</p>
-				<h3 className="text-xl font-medium">15.2 Liability Cap</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					15.2 Liability Cap
+				</h3>
 				<p className="uppercase">
 					Our total cumulative liability under these Terms shall not exceed the
 					greater of: (A) the amounts paid by you to us in the twelve [12]
@@ -730,7 +836,9 @@ export default function TermsOfServicePage() {
 					the form of action, whether in contract, tort, strict liability, or
 					otherwise.
 				</p>
-				<h3 className="text-xl font-medium">15.3 Exceptions</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					15.3 Exceptions
+				</h3>
 				<p>
 					The limitations in this Section 15 do not apply to: (a) your payment
 					obligations; (b) either party&apos;s indemnification obligations; (c)
@@ -741,10 +849,12 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 16 – Indemnification
 				</h2>
-				<h3 className="text-xl font-medium">16.1 Your Indemnification</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					16.1 Your Indemnification
+				</h3>
 				<p>
 					You agree to indemnify, defend, and hold harmless, at your own cost,
 					Dokploy and its officers, directors, employees, and agents from any
@@ -754,7 +864,9 @@ export default function TermsOfServicePage() {
 					violation of any third-party rights; or (e) applications or content
 					you deploy using the Services.
 				</p>
-				<h3 className="text-xl font-medium">16.2 Our Indemnification</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					16.2 Our Indemnification
+				</h3>
 				<p>
 					We will indemnify and defend you, at our own cost, from third-party
 					claims alleging that your authorized use of the Services infringes a
@@ -765,16 +877,20 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 17 – Governing Law and Dispute Resolution
 				</h2>
-				<h3 className="text-xl font-medium">17.1 Governing Law</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					17.1 Governing Law
+				</h3>
 				<p>
 					These Terms shall be governed by and construed in accordance with the
 					laws of the State of Delaware, United States, without regard to its
 					conflict of law principles.
 				</p>
-				<h3 className="text-xl font-medium">17.2 Dispute Resolution</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					17.2 Dispute Resolution
+				</h3>
 				<p>
 					[OPTION 1 - ARBITRATION: Any dispute arising from these Terms shall be
 					resolved by binding arbitration administered by AAA in accordance with
@@ -782,7 +898,9 @@ export default function TermsOfServicePage() {
 					in the State of Delaware. The arbitrator&apos;s decision shall be
 					final and binding.]
 				</p>
-				<h3 className="text-xl font-medium">17.3 Waiver of Jury Trial</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					17.3 Waiver of Jury Trial
+				</h3>
 				<p className="uppercase">
 					Each party waives its right to a jury trial for any dispute arising
 					from these Terms.
@@ -790,7 +908,7 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 19 – Changes to Terms
 				</h2>
 				<p>
@@ -804,10 +922,12 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 20 – General Provisions
 				</h2>
-				<h3 className="text-xl font-medium">20.1 Entire Agreement</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					20.1 Entire Agreement
+				</h3>
 				<p>
 					This Agreement is the parties&apos; entire agreement regarding its
 					subject matter and supersedes any prior or contemporaneous agreements
@@ -824,7 +944,9 @@ export default function TermsOfServicePage() {
 					commercial terms, including amendments to these Terms, are available
 					under Dokploy&apos;s Enterprise plan.
 				</p>
-				<h3 className="text-xl font-medium">20.2 Waivers and Severability</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					20.2 Waivers and Severability
+				</h3>
 				<p>
 					Waivers must be signed by the waiving party&apos;s authorized
 					representative and cannot be implied from conduct. If any provision of
@@ -832,7 +954,9 @@ export default function TermsOfServicePage() {
 					limited to the minimum extent necessary so the rest of this Agreement
 					remains in effect.
 				</p>
-				<h3 className="text-xl font-medium">20.4 Assignment</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					20.4 Assignment
+				</h3>
 				<p>
 					Neither party may assign this Agreement without the prior consent of
 					the other party, except that either party may assign this Agreement,
@@ -842,7 +966,9 @@ export default function TermsOfServicePage() {
 					non-permitted assignment is void. This Agreement will bind and inure
 					to the benefit of each party&apos;s permitted successors and assigns.
 				</p>
-				<h3 className="text-xl font-medium">20.5 Notices</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					20.5 Notices
+				</h3>
 				<p>
 					A. Except as set out in this Agreement, notices, requests and
 					approvals under this Agreement must be in writing to the addresses on
@@ -856,7 +982,9 @@ export default function TermsOfServicePage() {
 					B. Provider may also send operational notices through the Cloud
 					Service.
 				</p>
-				<h3 className="text-xl font-medium">20.6 Force Majeure</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					20.6 Force Majeure
+				</h3>
 				<p>
 					Neither party is liable for a delay or failure to perform this
 					Agreement due to a Force Majeure. If a Force Majeure materially
@@ -866,7 +994,9 @@ export default function TermsOfServicePage() {
 					for the terminated portion of the Subscription Term. However, this
 					Section does not limit Customer&apos;s obligations to pay fees owed.
 				</p>
-				<h3 className="text-xl font-medium">20.7 Independent Contractors</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					20.7 Independent Contractors
+				</h3>
 				<p>
 					The parties are independent contractors. Nothing in these Terms
 					creates a partnership, joint venture, agency, or employment
@@ -875,7 +1005,7 @@ export default function TermsOfServicePage() {
 			</section>
 
 			<section className="flex flex-col gap-2">
-				<h2 className="mb-2 text-2xl font-semibold">
+				<h2 className="mb-2 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Section 21 – Contact Information
 				</h2>
 				<p>
@@ -888,15 +1018,15 @@ export default function TermsOfServicePage() {
 					Email:{" "}
 					<a
 						href="mailto:contact@dokploy.com"
-						className="text-primary underline hover:no-underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						contact@dokploy.com
 					</a>
 				</p>
 			</section>
 
-			<section className="flex flex-col gap-2 border-t pt-8">
-				<h2 className="mb-4 text-2xl font-semibold">
+			<section className="flex flex-col gap-2 border-t border-border pt-8">
+				<h2 className="mb-4 text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
 					Appendix I - Data Processing Addendum
 				</h2>
 				<p>
@@ -906,7 +1036,9 @@ export default function TermsOfServicePage() {
 					not defined in this DPA are defined in the Terms of Service or DPA
 					Setup Page.
 				</p>
-				<h3 className="text-xl font-medium">Definitions</h3>
+				<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+					Definitions
+				</h3>
 				<ul className="list-inside list-disc space-y-1">
 					<li>
 						&quot;Agreement&quot; means the Agreement between Customer and
@@ -1020,7 +1152,7 @@ export default function TermsOfServicePage() {
 					contact{" "}
 					<a
 						href="mailto:support@dokploy.com"
-						className="text-primary underline hover:no-underline"
+						className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 					>
 						support@dokploy.com
 					</a>

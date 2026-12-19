@@ -1,7 +1,7 @@
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import clsx from "clsx";
 import type { Metadata } from "next";
-import { Inter, Lexend } from "next/font/google";
+import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
 import "@/styles/tailwind.css";
 import "react-photo-view/dist/react-photo-view.css";
@@ -42,22 +42,13 @@ const inter = Inter({
 	variable: "--font-inter",
 });
 
-const lexend = Lexend({
-	subsets: ["latin"],
-	display: "swap",
-	variable: "--font-lexend",
-});
 // Since we have a `not-found.tsx` page on the root, a layout file
 // is required, even if it's just passing children through.
 export default function RootLayout({ children }: { children: ReactNode }) {
 	return (
 		<html
 			lang="en"
-			className={clsx(
-				"h-full scroll-smooth antialiased",
-				inter.variable,
-				lexend.variable,
-			)}
+			className={clsx("h-full scroll-smooth antialiased", inter.variable)}
 		>
 			<GoogleTagManager gtmId="GTM-PWBFB2V2" />
 			<head>
@@ -69,7 +60,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 					src="//js-eu1.hs-scripts.com/147033433.js"
 				/>
 			</head>
-			<body>
+			<body className="bg-background">
 				<GoogleAnalytics gaId="G-0RTZ5EPB26" />
 				<div className="flex h-full flex-col">
 					<Header />

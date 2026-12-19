@@ -34,9 +34,11 @@ function ExternalLink({
 
 export default function SecurityPage() {
 	return (
-		<div className="mx-auto flex w-full max-w-4xl flex-col gap-8 px-4 py-12">
-			<header className="flex flex-col gap-2 text-center">
-				<h1 className="text-3xl font-bold">Security at Dokploy</h1>
+		<div className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-24 text-[15px] leading-relaxed text-muted-foreground sm:py-32 [&_li]:marker:text-muted-foreground/50 [&_strong]:font-medium [&_strong]:text-foreground">
+			<header className="mb-2 flex flex-col gap-4 text-center">
+				<h1 className="text-balance text-center text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
+					Security at Dokploy
+				</h1>
 				<p className="text-muted-foreground">Last updated: November 19, 2026</p>
 			</header>
 
@@ -58,7 +60,9 @@ export default function SecurityPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Architecture and scope</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Architecture and scope
+				</h2>
 				<p>
 					Dokploy is available as self-hosted software and as a managed service,
 					Dokploy Cloud.
@@ -82,10 +86,14 @@ export default function SecurityPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Data protection</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Data protection
+				</h2>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">Encryption in transit</h3>
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+						Encryption in transit
+					</h3>
 					<p>
 						All traffic to dokploy.com and app.dokploy.com is served over HTTPS
 						with TLS. Communication between Dokploy Cloud and your servers uses
@@ -94,7 +102,9 @@ export default function SecurityPage() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">Encryption at rest</h3>
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+						Encryption at rest
+					</h3>
 					<p>
 						Sensitive values are encrypted at the application layer with
 						AES-256-GCM before they are written to the database, so they are not
@@ -107,7 +117,9 @@ export default function SecurityPage() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">Backups</h3>
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+						Backups
+					</h3>
 					<p>
 						Dokploy Cloud data is backed up automatically twice a day and
 						backups are retained for 30 days. Deleted data is permanently purged
@@ -116,7 +128,9 @@ export default function SecurityPage() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">Payment data</h3>
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+						Payment data
+					</h3>
 					<p>
 						Payments are processed by Stripe. Dokploy never receives or stores
 						credit card numbers; we only keep the Stripe customer and
@@ -126,10 +140,14 @@ export default function SecurityPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Access control</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Access control
+				</h2>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">Internal access</h3>
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+						Internal access
+					</h3>
 					<p>
 						Access to Dokploy Cloud production infrastructure is restricted to
 						two members of the engineering team, on a least-privilege basis.
@@ -139,7 +157,9 @@ export default function SecurityPage() {
 				</div>
 
 				<div className="flex flex-col gap-2">
-					<h3 className="text-xl font-medium">Customer account security</h3>
+					<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+						Customer account security
+					</h3>
 					<ul className="list-inside list-disc space-y-1">
 						<li>Email verification is required to sign up on Dokploy Cloud.</li>
 						<li>
@@ -174,7 +194,9 @@ export default function SecurityPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Secure development</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Secure development
+				</h2>
 				<p>
 					Dokploy is open source and developed in public on{" "}
 					<ExternalLink href="https://github.com/Dokploy/dokploy">
@@ -205,7 +227,9 @@ export default function SecurityPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Vulnerability disclosure</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Vulnerability disclosure
+				</h2>
 				<p>
 					We welcome reports from security researchers. Please report
 					vulnerabilities privately through{" "}
@@ -231,7 +255,9 @@ export default function SecurityPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Incident response</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Incident response
+				</h2>
 				<p>When we become aware of a security incident, we:</p>
 				<ol className="list-inside list-decimal space-y-1">
 					<li>Investigate the report and contain the issue.</li>
@@ -262,7 +288,9 @@ export default function SecurityPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Compliance and privacy</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Compliance and privacy
+				</h2>
 				<ul className="list-inside list-disc space-y-2">
 					<li>
 						<strong>SOC 2.</strong> We are working toward SOC 2 compliance.
@@ -299,7 +327,9 @@ export default function SecurityPage() {
 			</section>
 
 			<section className="flex flex-col gap-4">
-				<h2 className="text-2xl font-semibold">Related resources</h2>
+				<h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground sm:text-2xl">
+					Related resources
+				</h2>
 				<ul className="list-inside list-disc space-y-1">
 					<li>
 						<Link href="/privacy" className={linkClass}>

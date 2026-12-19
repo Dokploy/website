@@ -139,7 +139,7 @@ export default async function BlogPostPage({ params }: Props) {
 		a: ({ node, href, ...props }) => (
 			<a
 				href={href}
-				className="text-blue-500 transition-colors hover:text-blue-500/80"
+				className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 				target="_blank"
 				rel="noopener noreferrer"
 				{...props}
@@ -162,35 +162,38 @@ export default async function BlogPostPage({ params }: Props) {
 		),
 		blockquote: ({ node, ...props }) => (
 			<blockquote
-				className="my-4 border-l-4 border-primary bg-muted/50 py-2 pl-4"
+				className="my-6 border-l-2 border-border py-1 pl-4 text-muted-foreground"
 				{...props}
 			/>
 		),
 		table: ({ node, ...props }) => (
-			<div className="my-6 w-full overflow-x-auto rounded-lg border">
+			<div className="my-6 w-full overflow-x-auto rounded-xl border border-border">
 				<table className="w-full border-collapse" {...props} />
 			</div>
 		),
 		thead: ({ node, ...props }) => (
-			<thead className="border-b border-border bg-muted" {...props} />
+			<thead
+				className="border-b border-border bg-card text-[13px] text-muted-foreground"
+				{...props}
+			/>
 		),
 		tbody: ({ node, ...props }) => (
 			<tbody className="divide-y divide-border" {...props} />
 		),
 		tr: ({ node, ...props }) => (
-			<tr className="transition-colors hover:bg-muted/50" {...props} />
+			<tr className="transition-colors hover:bg-card/60" {...props} />
 		),
 		th: ({ node, ...props }) => (
-			<th className="p-4 text-left font-semibold" {...props} />
+			<th className="px-4 py-3 text-left font-medium" {...props} />
 		),
 		td: ({ node, ...props }) => (
-			<td className="p-4 text-muted-foreground" {...props} />
+			<td className="px-4 py-3 text-sm text-muted-foreground" {...props} />
 		),
 		img: ({ node, src, alt }) => (
 			<ZoomableImage
 				src={typeof src === "string" ? src : ""}
 				alt={alt || ""}
-				className="mx-auto h-auto w-full rounded-lg border border-border"
+				className="mx-auto my-6 h-auto w-full rounded-xl border border-border"
 			/>
 		),
 		code: ({
@@ -204,7 +207,7 @@ export default async function BlogPostPage({ params }: Props) {
 		}) => {
 			if (inline || !className || !/language-(\w+)/.test(className)) {
 				return (
-					<code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
+					<code className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-[13px] text-foreground">
 						{children}
 					</code>
 				);
@@ -220,14 +223,14 @@ export default async function BlogPostPage({ params }: Props) {
 	};
 
 	return (
-		<article className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+		<article className="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 sm:pb-32 lg:px-8">
 			<Link
 				href="/blog"
-				className="mb-8 inline-flex items-center text-primary transition-colors hover:text-primary/80 mt-20"
+				className="mb-8 mt-20 inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
-					className="mr-2 h-5 w-5"
+					className="mr-2 size-4"
 					viewBox="0 0 20 20"
 					fill="currentColor"
 				>
@@ -240,15 +243,15 @@ export default async function BlogPostPage({ params }: Props) {
 				Back to Blog
 			</Link>
 
-			<div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_250px]">
-				<div className="rounded-lg border border-border p-8 shadow-lg">
+			<div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_250px]">
+				<div className="min-w-0 rounded-xl border border-border bg-card/40 p-6 sm:p-10">
 					<header className="mb-8">
-						<h1 className="mb-4 text-xl font-bold md:text-2xl xl:text-3xl">
+						<h1 className="mb-6 text-balance text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl xl:text-5xl">
 							{post.title}
 						</h1>
 						<div className="mb-6 flex items-center">
 							{post.primary_author?.profile_image && (
-								<div className="relative mr-4 h-12 w-12 overflow-hidden rounded-full">
+								<div className="relative mr-3 size-10 overflow-hidden rounded-full border border-border">
 									{post.primary_author.twitter ? (
 										<a
 											href={`https://twitter.com/${post.primary_author.twitter}`}
@@ -272,13 +275,13 @@ export default async function BlogPostPage({ params }: Props) {
 								</div>
 							)}
 							<div>
-								<p className="font-medium">
+								<p className="text-sm font-medium text-foreground">
 									{post.primary_author?.twitter ? (
 										<a
 											href={`https://twitter.com/${post.primary_author.twitter}`}
 											target="_blank"
 											rel="noopener noreferrer"
-											className="transition-colors hover:text-primary"
+											className="transition-colors hover:text-muted-foreground"
 										>
 											{post.primary_author.name || "Unknown Author"}
 										</a>
@@ -286,23 +289,23 @@ export default async function BlogPostPage({ params }: Props) {
 										post.primary_author?.name || "Unknown Author"
 									)}
 								</p>
-								<p className="text-sm text-muted-foreground">
+								<p className="text-[13px] text-muted-foreground">
 									{formattedDate} • {post.reading_time} min read
 								</p>
 							</div>
 						</div>
 						{post.feature_image && (
-							<div className="relative mb-8  h-[400px] w-full">
+							<div className="relative mb-10 h-[400px] w-full">
 								<ZoomableImage
 									src={post.feature_image}
 									alt={post.title}
-									className="h-full w-full rounded-lg object-cover"
+									className="h-full w-full rounded-xl border border-border object-cover"
 								/>
 							</div>
 						)}
 					</header>
 
-					<div className="prose prose-lg max-w-none">
+					<div className="prose prose-invert prose-lg max-w-none">
 						<ReactMarkdown
 							remarkPlugins={[
 								remarkGfm,
@@ -317,13 +320,13 @@ export default async function BlogPostPage({ params }: Props) {
 
 					{post.tags && post.tags.length > 0 && (
 						<div className="mt-12 border-t border-border pt-6">
-							<h2 className="mb-4 text-xl font-semibold">Tags</h2>
+							<h2 className="app-label mb-4">Tags</h2>
 							<div className="flex flex-wrap gap-2">
 								{post.tags.map((tag) => (
 									<Link
 										key={tag.id}
 										href={`/blog/tag/${tag.slug}`}
-										className="rounded-full bg-muted px-4 py-2 text-sm transition-colors hover:bg-muted/80"
+										className="rounded-full border border-border bg-card px-3 py-1 text-[13px] text-muted-foreground transition-colors hover:border-input hover:text-foreground"
 									>
 										{tag.name}
 									</Link>
@@ -334,16 +337,18 @@ export default async function BlogPostPage({ params }: Props) {
 				</div>
 
 				<div className="hidden max-w-[16rem] lg:block">
-					<div className="sticky top-4">
+					<div className="sticky top-24">
 						<TableOfContents />
 					</div>
 				</div>
 			</div>
 
 			{relatedPosts.length > 0 && (
-				<div className="mt-12">
-					<h2 className="mb-6 text-2xl font-bold">Related Posts</h2>
-					<div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+				<div className="mt-20">
+					<h2 className="mb-8 text-balance text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">
+						Related Posts
+					</h2>
+					<div className="grid grid-cols-1 gap-4 md:grid-cols-3">
 						{relatedPosts.map((relatedPost) => {
 							const relatedPostDate = new Date(
 								relatedPost.published_at,
@@ -357,26 +362,26 @@ export default async function BlogPostPage({ params }: Props) {
 								<Link
 									key={relatedPost.id}
 									href={`/blog/${relatedPost.slug}`}
-									className="group"
+									className="group block h-full"
 								>
-									<div className="h-full overflow-hidden rounded-lg border border-border bg-card shadow-lg transition-all duration-300 hover:shadow-xl">
+									<div className="h-full overflow-hidden rounded-xl border border-border bg-card transition-colors group-hover:border-input">
 										{relatedPost.feature_image && (
-											<div className="relative  w-full">
+											<div className="relative w-full border-b border-border">
 												<img
 													src={relatedPost.feature_image || "/og.png"}
 													alt={relatedPost.title}
-													className="object-cover "
+													className="w-full object-cover"
 												/>
 											</div>
 										)}
 										<div className="p-6">
-											<h3 className="mb-2 line-clamp-2 text-lg font-semibold transition-colors group-hover:text-primary">
+											<h3 className="line-clamp-2 text-[15px] font-medium tracking-[-0.01em] text-foreground">
 												{relatedPost.title}
 											</h3>
-											<p className="mb-4 text-sm text-muted-foreground">
+											<p className="mt-1.5 text-[13px] text-muted-foreground">
 												{relatedPostDate} • {relatedPost.reading_time} min read
 											</p>
-											<p className="line-clamp-2 text-muted-foreground">
+											<p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
 												{relatedPost.excerpt}
 											</p>
 										</div>

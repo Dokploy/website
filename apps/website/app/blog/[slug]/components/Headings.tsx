@@ -12,7 +12,7 @@ type HeadingProps = DetailedHTMLProps<
 function LinkIcon() {
 	return (
 		<svg
-			className="ml-2 inline-block h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100"
+			className="ml-2 inline-block size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100"
 			fill="none"
 			viewBox="0 0 24 24"
 			stroke="currentColor"
@@ -40,7 +40,7 @@ export function H1({ children, ...props }: HeadingProps) {
 		<h1
 			id={id}
 			onClick={handleClick}
-			className="group mb-4 mt-8 cursor-pointer text-xl font-bold text-primary transition-colors hover:text-primary/80 md:text-2xl xl:text-3xl"
+			className="group mb-4 mt-10 cursor-pointer scroll-mt-24 text-2xl font-semibold tracking-[-0.035em] text-foreground md:text-3xl"
 			{...props}
 		>
 			{children}
@@ -62,7 +62,7 @@ export function H2({ children, ...props }: HeadingProps) {
 		<h2
 			id={id}
 			onClick={handleClick}
-			className="group mb-3 mt-6 cursor-pointer text-2xl font-semibold text-primary/90 transition-colors hover:text-primary/80"
+			className="group mb-3 mt-10 cursor-pointer scroll-mt-24 text-2xl font-semibold tracking-[-0.03em] text-foreground"
 			{...props}
 		>
 			{children}
@@ -84,7 +84,7 @@ export function H3({ children, ...props }: HeadingProps) {
 		<h3
 			id={id}
 			onClick={handleClick}
-			className="group mb-2 mt-4 cursor-pointer text-xl font-semibold text-primary/90 transition-colors hover:text-primary/80"
+			className="group mb-2 mt-8 cursor-pointer scroll-mt-24 text-lg font-semibold tracking-[-0.02em] text-foreground"
 			{...props}
 		>
 			{children}

@@ -122,7 +122,7 @@ export default async function TemplatePage({ params }: Props) {
 	};
 
 	return (
-		<div className="container mx-auto max-w-5xl px-4 py-12 mt-14">
+		<div className="mx-auto max-w-5xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
 			<script
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -132,7 +132,7 @@ export default async function TemplatePage({ params }: Props) {
 				href="/templates"
 				className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
 			>
-				<ArrowLeft className="h-4 w-4" />
+				<ArrowLeft className="size-4" />
 				Back to Templates
 			</Link>
 
@@ -143,14 +143,16 @@ export default async function TemplatePage({ params }: Props) {
 						alt={`${template.name} logo`}
 						width={64}
 						height={64}
-						className="h-16 w-16 shrink-0 rounded-xl border border-border object-contain p-1"
+						className="size-16 shrink-0 rounded-xl border border-border bg-card object-contain p-2"
 					/>
 					<div>
 						<div className="flex flex-wrap items-center gap-3">
-							<h1 className="text-3xl font-bold">{template.name}</h1>
+							<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground">
+								{template.name}
+							</h1>
 							<Badge variant="secondary">v{template.version}</Badge>
 						</div>
-						<p className="mt-2 max-w-2xl text-muted-foreground">
+						<p className="mt-3 max-w-2xl text-balance text-base text-muted-foreground">
 							{template.description}
 						</p>
 						<div className="mt-3 flex flex-wrap gap-1.5">
@@ -158,7 +160,7 @@ export default async function TemplatePage({ params }: Props) {
 								<Link
 									key={tag}
 									href={`/templates?tag=${encodeURIComponent(tag)}`}
-									className="rounded-full border border-border bg-muted px-2 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+									className="rounded-full border border-border bg-card px-2 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-input hover:text-foreground"
 								>
 									{tag}
 								</Link>
@@ -166,12 +168,12 @@ export default async function TemplatePage({ params }: Props) {
 						</div>
 					</div>
 				</div>
-				<a href="#deploy" className={`${primaryButtonClasses} h-11 px-8`}>
+				<a href="#deploy" className={`${primaryButtonClasses} h-10 px-6`}>
 					Deploy on Dokploy
 				</a>
 			</div>
 
-			<div className="mt-4 flex flex-wrap gap-3">
+			<div className="mt-6 flex flex-wrap gap-4">
 				{template.links.website && (
 					<a
 						href={template.links.website}
@@ -204,17 +206,17 @@ export default async function TemplatePage({ params }: Props) {
 				)}
 			</div>
 
-			<section id="deploy" className="mt-12 scroll-mt-24">
-				<h2 className="text-2xl font-semibold">
+			<section id="deploy" className="mt-16 scroll-mt-24">
+				<h2 className="text-balance text-2xl font-semibold tracking-[-0.035em] text-foreground">
 					Deploy {template.name} on Dokploy
 				</h2>
-				<ol className="mt-4 list-decimal space-y-2 pl-6 text-muted-foreground">
+				<ol className="mt-4 list-decimal space-y-2 pl-6 text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground">
 					<li>
 						<a
 							href="https://docs.dokploy.com/docs/core/installation"
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-blue-500 hover:text-blue-500/80"
+							className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 						>
 							Install Dokploy
 						</a>{" "}
@@ -230,27 +232,31 @@ export default async function TemplatePage({ params }: Props) {
 						variables, and volumes for you.
 					</li>
 				</ol>
-				<p className="mt-4 text-muted-foreground">
+				<p className="mt-4 text-muted-foreground [&_strong]:font-medium [&_strong]:text-foreground">
 					Alternatively, create a <strong>Compose</strong> service, go to{" "}
 					<strong>Advanced → Import from Base64</strong>, and paste this
 					payload:
 				</p>
-				<div className="mt-3 overflow-hidden rounded-xl border border-white/10 bg-[#17191E] shadow-lg">
-					<div className="flex items-center gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-2">
+				<div className="mt-3 overflow-hidden rounded-xl border border-border bg-card">
+					<div className="flex h-10 items-center gap-3 border-b border-border px-4">
 						<TrafficLights />
-						<span className="font-mono text-xs text-zinc-500">base64</span>
+						<span className="font-mono text-xs text-muted-foreground">
+							base64
+						</span>
 						<div className="ml-auto">
 							<EditorCopyButton text={base64} />
 						</div>
 					</div>
-					<pre className="max-h-40 overflow-auto whitespace-pre-wrap break-all p-4 font-mono text-xs text-zinc-500">
+					<pre className="max-h-40 overflow-auto whitespace-pre-wrap break-all p-4 font-mono text-xs text-muted-foreground">
 						{base64}
 					</pre>
 				</div>
 			</section>
 
-			<section className="mt-12">
-				<h2 className="text-2xl font-semibold">Configuration</h2>
+			<section className="mt-16">
+				<h2 className="text-balance text-2xl font-semibold tracking-[-0.035em] text-foreground">
+					Configuration
+				</h2>
 				<p className="mt-2 text-muted-foreground">
 					{template.newConfig
 						? `The exact ${template.name} Docker Compose and template configuration this template deploys.`
@@ -263,8 +269,10 @@ export default async function TemplatePage({ params }: Props) {
 			</section>
 
 			{files.instructions && (
-				<section className="mt-12">
-					<h2 className="text-2xl font-semibold">Instructions</h2>
+				<section className="mt-16">
+					<h2 className="text-balance text-2xl font-semibold tracking-[-0.035em] text-foreground">
+						Instructions
+					</h2>
 					<div className="mt-4">
 						<TemplateMarkdown content={files.instructions} />
 					</div>
@@ -272,8 +280,10 @@ export default async function TemplatePage({ params }: Props) {
 			)}
 
 			{relatedTemplates.length > 0 && (
-				<section className="mt-12">
-					<h2 className="text-2xl font-semibold">Related Templates</h2>
+				<section className="mt-16">
+					<h2 className="text-balance text-2xl font-semibold tracking-[-0.035em] text-foreground">
+						Related Templates
+					</h2>
 					<div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{relatedTemplates.map((related) => (
 							<TemplateCard key={related.id} template={related} />
@@ -282,8 +292,8 @@ export default async function TemplatePage({ params }: Props) {
 				</section>
 			)}
 
-			<section className="mt-12 flex flex-col items-start gap-3 rounded-lg border border-border bg-muted/30 p-6">
-				<h2 className="text-xl font-semibold">
+			<section className="mt-16 flex flex-col items-start gap-3 rounded-xl border border-border bg-card p-6 sm:p-8">
+				<h2 className="text-balance text-xl font-semibold tracking-[-0.03em] text-foreground">
 					Self-host {template.name} in minutes
 				</h2>
 				<p className="text-muted-foreground">
@@ -291,7 +301,7 @@ export default async function TemplatePage({ params }: Props) {
 					{template.name} and {templates.length - 1}+ other templates on your
 					own infrastructure with a single click.
 				</p>
-				<div className="flex flex-wrap gap-3">
+				<div className="mt-2 flex flex-wrap gap-3">
 					<a
 						href="https://docs.dokploy.com/docs/core/installation"
 						target="_blank"

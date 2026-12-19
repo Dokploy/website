@@ -49,19 +49,19 @@ export default async function BlogPage({
 	});
 
 	return (
-		<div className="container mx-auto max-w-5xl px-4 py-12">
-			<div className="mb-8 flex items-center justify-between">
+		<div className="mx-auto max-w-5xl px-4 py-24 sm:py-32">
+			<div className="mb-10 flex items-end justify-between gap-6">
 				<div>
-					<p className="mb-2 text-sm uppercase tracking-wider text-muted-foreground">
-						BLOG
-					</p>
-					<h1 className="text-4xl font-bold">Dokploy Latest News & Updates</h1>
+					<p className="app-label mb-3">BLOG</p>
+					<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
+						Dokploy Latest News & Updates
+					</h1>
 				</div>
 				<Link
 					href="/rss.xml"
-					className="text-muted-foreground hover:text-foreground"
+					className="flex size-9 flex-none items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-input hover:text-foreground"
 				>
-					<RssIcon className="h-5 w-5" />
+					<RssIcon className="size-4" />
 				</Link>
 			</div>
 
@@ -74,15 +74,15 @@ export default async function BlogPage({
 			/>
 
 			{filteredPosts.length === 0 ? (
-				<div className="flex min-h-[20vh] items-center justify-center py-12 text-center">
-					<p className="text-xl text-muted-foreground">
+				<div className="flex min-h-[20vh] items-center justify-center rounded-xl border border-dashed border-border py-12 text-center">
+					<p className="text-sm text-muted-foreground">
 						{search || selectedTag
 							? "No posts found matching your criteria"
 							: "No posts available"}
 					</p>
 				</div>
 			) : (
-				<div className="space-y-8">
+				<div className="space-y-3">
 					{filteredPosts.map((post: Post) => (
 						<BlogPostCard key={post.id} post={post} />
 					))}

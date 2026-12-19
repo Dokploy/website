@@ -34,6 +34,9 @@ interface ContactFormProps {
 	hideInquiryType?: boolean;
 }
 
+const INPUT_CLASS =
+	"h-9 border border-input bg-background focus-visible:ring-1 focus-visible:ring-offset-0";
+
 export function ContactForm({
 	defaultInquiryType = "",
 	onSuccess,
@@ -176,10 +179,10 @@ export function ContactForm({
 	if (isSubmitted) {
 		return (
 			<div className="text-center">
-				<h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+				<h2 className="text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">
 					Thank you for contacting us!
 				</h2>
-				<p className="mt-4 text-lg leading-8 text-muted-foreground">
+				<p className="mt-4 text-balance text-base text-muted-foreground">
 					We've received your message and will get back to you as soon as
 					possible.
 				</p>
@@ -195,15 +198,15 @@ export function ContactForm({
 	}
 
 	return (
-		<form onSubmit={handleSubmit} className="space-y-6">
+		<form onSubmit={handleSubmit} className="space-y-5">
 			{!hideInquiryType && (
-				<div className="space-y-2">
+				<div className="space-y-1.5">
 					<label
 						htmlFor="inquiryType"
-						className="block text-sm font-medium text-foreground"
+						className="block text-[13px] font-medium text-foreground"
 					>
 						What can we help you with today?{" "}
-						<span className="text-red-500">*</span>
+						<span className="text-destructive">*</span>
 					</label>
 					<Select
 						value={formData.inquiryType}
@@ -211,7 +214,7 @@ export function ContactForm({
 							handleInputChange("inquiryType", value as "support" | "sales")
 						}
 					>
-						<SelectTrigger className="bg-input">
+						<SelectTrigger className="h-9 focus:ring-1 focus:ring-offset-0">
 							<SelectValue placeholder="Select an option" />
 						</SelectTrigger>
 						<SelectContent>
@@ -220,19 +223,19 @@ export function ContactForm({
 						</SelectContent>
 					</Select>
 					{errors.inquiryType && (
-						<p className="text-sm text-red-600">{errors.inquiryType}</p>
+						<p className="text-xs text-destructive">{errors.inquiryType}</p>
 					)}
 				</div>
 			)}
 
 			{formData.inquiryType === "support" && (
-				<div className="space-y-2">
+				<div className="space-y-1.5">
 					<label
 						htmlFor="deploymentType"
-						className="block text-sm font-medium text-foreground"
+						className="block text-[13px] font-medium text-foreground"
 					>
 						What version of Dokploy are you using?{" "}
-						<span className="text-red-500">*</span>
+						<span className="text-destructive">*</span>
 					</label>
 					<Select
 						value={formData.deploymentType}
@@ -243,7 +246,7 @@ export function ContactForm({
 							)
 						}
 					>
-						<SelectTrigger className="bg-input">
+						<SelectTrigger className="h-9 focus:ring-1 focus:ring-offset-0">
 							<SelectValue placeholder="Select deployment type" />
 						</SelectTrigger>
 						<SelectContent>
@@ -252,12 +255,12 @@ export function ContactForm({
 						</SelectContent>
 					</Select>
 					{errors.deploymentType && (
-						<p className="text-sm text-red-600">{errors.deploymentType}</p>
+						<p className="text-xs text-destructive">{errors.deploymentType}</p>
 					)}
 
 					{formData.deploymentType === "self-hosted" && (
-						<div className="mt-4 rounded-lg border border-amber-500/50 bg-amber-500/10 p-4">
-							<h3 className="mb-2 text-sm font-semibold text-amber-500">
+						<div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/5 p-4">
+							<h3 className="mb-2 text-sm font-medium text-amber-500">
 								Self-Hosted Support
 							</h3>
 							<p className="mb-3 text-sm text-muted-foreground">
@@ -277,7 +280,7 @@ export function ContactForm({
 											href="https://discord.gg/2tBnJ3jDJc"
 											target="_blank"
 											rel="noopener noreferrer"
-											className="text-primary underline hover:text-primary/80"
+											className="text-foreground underline underline-offset-4 hover:text-foreground/80"
 										>
 											Discord community
 										</a>{" "}
@@ -289,7 +292,7 @@ export function ContactForm({
 											href="https://github.com/Dokploy/dokploy/discussions"
 											target="_blank"
 											rel="noopener noreferrer"
-											className="text-primary underline hover:text-primary/80"
+											className="text-foreground underline underline-offset-4 hover:text-foreground/80"
 										>
 											GitHub Discussions
 										</a>
@@ -302,19 +305,19 @@ export function ContactForm({
 			)}
 
 			{formData.inquiryType === "sales" && (
-				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-					<div className="space-y-2">
+				<div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+					<div className="space-y-1.5">
 						<label
 							htmlFor="teamSize"
-							className="block text-sm font-medium text-foreground"
+							className="block text-[13px] font-medium text-foreground"
 						>
-							Number of Employees <span className="text-red-500">*</span>
+							Number of Employees <span className="text-destructive">*</span>
 						</label>
 						<Select
 							value={formData.teamSize}
 							onValueChange={(value) => handleInputChange("teamSize", value)}
 						>
-							<SelectTrigger className="bg-input">
+							<SelectTrigger className="h-9 focus:ring-1 focus:ring-offset-0">
 								<SelectValue placeholder="Select range" />
 							</SelectTrigger>
 							<SelectContent>
@@ -327,14 +330,14 @@ export function ContactForm({
 							</SelectContent>
 						</Select>
 						{errors.teamSize && (
-							<p className="text-sm text-red-600">{errors.teamSize}</p>
+							<p className="text-xs text-destructive">{errors.teamSize}</p>
 						)}
 					</div>
 
-					<div className="space-y-2">
+					<div className="space-y-1.5">
 						<label
 							htmlFor="serverCount"
-							className="block text-sm font-medium text-foreground"
+							className="block text-[13px] font-medium text-foreground"
 						>
 							Number of Servers
 						</label>
@@ -342,7 +345,7 @@ export function ContactForm({
 							value={formData.serverCount}
 							onValueChange={(value) => handleInputChange("serverCount", value)}
 						>
-							<SelectTrigger className="bg-input">
+							<SelectTrigger className="h-9 focus:ring-1 focus:ring-offset-0">
 								<SelectValue placeholder="Select range" />
 							</SelectTrigger>
 							<SelectContent>
@@ -354,21 +357,22 @@ export function ContactForm({
 							</SelectContent>
 						</Select>
 						{errors.serverCount && (
-							<p className="text-sm text-red-600">{errors.serverCount}</p>
+							<p className="text-xs text-destructive">{errors.serverCount}</p>
 						)}
 					</div>
 				</div>
 			)}
 
-			<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-				<div className="space-y-2">
+			<div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+				<div className="space-y-1.5">
 					<label
 						htmlFor="firstName"
-						className="block text-sm font-medium text-foreground"
+						className="block text-[13px] font-medium text-foreground"
 					>
-						First Name <span className="text-red-500">*</span>
+						First Name <span className="text-destructive">*</span>
 					</label>
 					<Input
+						className={INPUT_CLASS}
 						id="firstName"
 						type="text"
 						value={formData.firstName}
@@ -376,18 +380,19 @@ export function ContactForm({
 						placeholder="Your first name"
 					/>
 					{errors.firstName && (
-						<p className="text-sm text-red-600">{errors.firstName}</p>
+						<p className="text-xs text-destructive">{errors.firstName}</p>
 					)}
 				</div>
 
-				<div className="space-y-2">
+				<div className="space-y-1.5">
 					<label
 						htmlFor="lastName"
-						className="block text-sm font-medium text-foreground"
+						className="block text-[13px] font-medium text-foreground"
 					>
-						Last Name <span className="text-red-500">*</span>
+						Last Name <span className="text-destructive">*</span>
 					</label>
 					<Input
+						className={INPUT_CLASS}
 						id="lastName"
 						type="text"
 						value={formData.lastName}
@@ -395,36 +400,40 @@ export function ContactForm({
 						placeholder="Your last name"
 					/>
 					{errors.lastName && (
-						<p className="text-sm text-red-600">{errors.lastName}</p>
+						<p className="text-xs text-destructive">{errors.lastName}</p>
 					)}
 				</div>
 			</div>
 
-			<div className="space-y-2">
+			<div className="space-y-1.5">
 				<label
 					htmlFor="email"
-					className="block text-sm font-medium text-foreground"
+					className="block text-[13px] font-medium text-foreground"
 				>
-					Email <span className="text-red-500">*</span>
+					Email <span className="text-destructive">*</span>
 				</label>
 				<Input
+					className={INPUT_CLASS}
 					id="email"
 					type="email"
 					value={formData.email}
 					onChange={(e) => handleInputChange("email", e.target.value)}
 					placeholder="your.email@company.com"
 				/>
-				{errors.email && <p className="text-sm text-red-600">{errors.email}</p>}
+				{errors.email && (
+					<p className="text-xs text-destructive">{errors.email}</p>
+				)}
 			</div>
 
-			<div className="space-y-2">
+			<div className="space-y-1.5">
 				<label
 					htmlFor="company"
-					className="block text-sm font-medium text-foreground"
+					className="block text-[13px] font-medium text-foreground"
 				>
-					Company Name <span className="text-red-500">*</span>
+					Company Name <span className="text-destructive">*</span>
 				</label>
 				<Input
+					className={INPUT_CLASS}
 					id="company"
 					type="text"
 					value={formData.company}
@@ -432,16 +441,16 @@ export function ContactForm({
 					placeholder="Your company name"
 				/>
 				{errors.company && (
-					<p className="text-sm text-red-600">{errors.company}</p>
+					<p className="text-xs text-destructive">{errors.company}</p>
 				)}
 			</div>
 
-			<div className="space-y-2">
+			<div className="space-y-1.5">
 				<label
 					htmlFor="message"
-					className="block text-sm font-medium text-foreground"
+					className="block text-[13px] font-medium text-foreground"
 				>
-					How can we help? <span className="text-red-500">*</span>
+					How can we help? <span className="text-destructive">*</span>
 				</label>
 				<textarea
 					id="message"
@@ -449,10 +458,10 @@ export function ContactForm({
 					onChange={(e) => handleInputChange("message", e.target.value)}
 					placeholder="Tell us more about your inquiry..."
 					rows={6}
-					className="flex w-full resize-none rounded-md border border-input bg-background bg-input px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+					className="flex w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
 				/>
 				{errors.message && (
-					<p className="text-sm text-red-600">{errors.message}</p>
+					<p className="text-xs text-destructive">{errors.message}</p>
 				)}
 			</div>
 

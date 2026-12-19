@@ -3,6 +3,7 @@
 import { HandCoins, Users } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useId } from "react";
+import { SectionHeading } from "./SectionHeading";
 import NumberTicker from "./ui/number-ticker";
 
 const defaultStats = {
@@ -47,38 +48,33 @@ export function StatsSection() {
 	}, []);
 
 	return (
-		<div className="flex flex-col gap-10 px-4 py-20 lg:py-40 ">
-			<div className="mx-auto max-w-2xl md:text-center">
-				<h2 className="text-center font-display text-3xl  tracking-tight sm:text-4xl">
-					Stats You Didn't Ask For (But Secretly Love to See)
-				</h2>
-				<p className="mt-4 text-center text-lg tracking-tight text-muted-foreground">
-					Just a few numbers to show we're not *completely* making this up.
-					Turns out, Dokploy has actually helped a few people—who knew?
-				</p>
-			</div>
-			<div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-2 lg:grid-cols-4">
+		<section className="border-t border-border px-4 py-24 sm:py-32">
+			<SectionHeading
+				title="Stats You Didn't Ask For (But Secretly Love to See)"
+				description="Just a few numbers to show we're not *completely* making this up. Turns out, Dokploy has actually helped a few people—who knew?"
+			/>
+			<div className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
 				{getGrid({ githubStars, dockerDownloads, contributors }).map(
-					(feature, index) => (
+					(feature) => (
 						<div
 							key={feature.title}
-							className="relative overflow-hidden rounded-3xl bg-gradient-to-b  from-neutral-900 to-neutral-950 p-6"
+							className="relative flex flex-col bg-background p-6 transition-colors hover:bg-card"
 						>
-							<Grid size={20} seed={index + 1} />
-
-							<p className="relative z-20 flex flex-row items-center gap-4 text-base font-bold text-white">
-								{feature.title}
-								{feature.icon}
-							</p>
-							<p className="relative z-20 mt-4 text-base font-normal text-neutral-400">
+							<div className="flex items-center justify-between">
+								<p className="app-label">{feature.title}</p>
+								<span className="text-muted-foreground [&_svg]:size-4 [&_svg]:fill-current [&_svg]:stroke-current">
+									{feature.icon}
+								</span>
+							</div>
+							{feature.component}
+							<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
 								{feature.description}
 							</p>
-							{feature.component}
 						</div>
 					),
 				)}
 			</div>
-		</div>
+		</section>
 	);
 }
 
@@ -101,7 +97,7 @@ function getGrid({
 				</svg>
 			),
 			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold  tracking-tighter">
+				<p className="mt-6 whitespace-nowrap text-3xl font-semibold tabular-nums tracking-[-0.04em] text-foreground">
 					<NumberTicker value={githubStars} />+
 				</p>
 			),
@@ -122,7 +118,7 @@ function getGrid({
 				</svg>
 			),
 			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold  tracking-tighter">
+				<p className="mt-6 whitespace-nowrap text-3xl font-semibold tabular-nums tracking-[-0.04em] text-foreground">
 					<NumberTicker value={dockerDownloads} />+
 				</p>
 			),
@@ -130,9 +126,9 @@ function getGrid({
 		{
 			title: "Community Contributors",
 			description: `Thanks to our growing base of over ${contributors} contributors, Dokploy continues to thrive, with valuable contributions from developers around the world.`,
-			icon: <Users className="h-6 w-6 stroke-white" />,
+			icon: <Users className="h-6 w-6 !fill-none" />,
 			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl !font-semibold  tracking-tighter">
+				<p className="mt-6 whitespace-nowrap text-3xl font-semibold tabular-nums tracking-[-0.04em] text-foreground">
 					<NumberTicker value={contributors} />+
 				</p>
 			),
@@ -140,9 +136,9 @@ function getGrid({
 		{
 			title: "Sponsors",
 			description: `More than ${defaultStats.sponsors} companies/individuals have sponsored Dokploy, ensuring a steady flow of support and resources. Join our community!`,
-			icon: <HandCoins className="h-6 w-6 stroke-white" />,
+			icon: <HandCoins className="h-6 w-6 !fill-none" />,
 			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold tracking-tighter">
+				<p className="mt-6 whitespace-nowrap text-3xl font-semibold tabular-nums tracking-[-0.04em] text-foreground">
 					<NumberTicker value={defaultStats.sponsors} />+
 				</p>
 			),

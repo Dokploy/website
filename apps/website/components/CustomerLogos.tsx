@@ -89,7 +89,7 @@ function LogoGroup({ duplicate = false }: { duplicate?: boolean }) {
 				<li
 					key={logo.name}
 					className={clsx(
-						"flex h-[67px] min-w-[105px] max-w-[230px] shrink-0 items-center justify-center opacity-[0.71] transition-opacity duration-200 hover:opacity-100 sm:h-[76px] sm:min-w-[130px]",
+						"flex h-[67px] min-w-[105px] max-w-[230px] shrink-0 items-center justify-center opacity-60 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0 sm:h-[76px] sm:min-w-[130px]",
 						logo.item,
 					)}
 				>
@@ -115,21 +115,21 @@ export function CustomerLogos({ className }: { className?: string }) {
 		<section
 			aria-label="Trusted by teams"
 			className={clsx(
-				"relative w-full overflow-hidden bg-black pb-[27px] pt-[19px] sm:pb-9 sm:pt-[26px]",
+				"relative w-full overflow-hidden border-y border-border bg-background py-8 sm:py-10",
 				className,
 			)}
 		>
 			<div className="mx-auto max-w-[1440px]">
-				<p className="mx-auto mb-5 max-w-[360px] px-[18px] text-center text-[13px] font-medium leading-normal tracking-[-0.015em] text-[#999aa5] sm:mb-7 sm:max-w-none sm:text-[15px]">
+				<p className="mx-auto mb-5 max-w-[360px] px-[18px] text-center text-[13px] leading-normal text-muted-foreground sm:mb-7 sm:max-w-none sm:text-sm">
 					Trusted by{" "}
-					<strong className="font-semibold text-[#e1e2e9]">1,500+ teams</strong>
-					, from solo devs to global enterprises.
+					<strong className="font-medium text-foreground">1,500+ teams</strong>,
+					from solo devs to global enterprises.
 				</p>
 				<div className="group relative flex w-full overflow-hidden [--duration:47s] [--gap:43px] [gap:var(--gap)] motion-reduce:overflow-x-auto sm:[--duration:54s] sm:[--gap:74px]">
 					<LogoGroup />
 					<LogoGroup duplicate />
-					<div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[clamp(38px,7vw,125px)] bg-gradient-to-r from-black to-transparent motion-reduce:hidden" />
-					<div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[clamp(38px,7vw,125px)] bg-gradient-to-l from-black to-transparent motion-reduce:hidden" />
+					<div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[clamp(38px,7vw,125px)] bg-gradient-to-r from-background to-transparent motion-reduce:hidden" />
+					<div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-[clamp(38px,7vw,125px)] bg-gradient-to-l from-background to-transparent motion-reduce:hidden" />
 				</div>
 			</div>
 		</section>

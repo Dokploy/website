@@ -11,6 +11,7 @@ import {
 	yearlyPrice,
 } from "@/lib/pricing-plans";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
 import {
 	ArrowDownUp,
 	Check,
@@ -23,6 +24,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { ContactFormModal } from "./ContactFormModal";
 import { Container } from "./Container";
+import { HeroBackdrop } from "./HeroBackdrop";
+import { SectionHeading } from "./SectionHeading";
 import { PricingFeatureTable } from "./pricing/PricingFeatureTable";
 import {
 	Accordion,
@@ -30,8 +33,6 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "./ui/accordion";
-import AnimatedGridPattern from "./ui/animated-grid-pattern";
-import { Badge } from "./ui/badge";
 import { Button, buttonVariants } from "./ui/button";
 
 const CLOUD_APP_URL = "https://app.dokploy.com";
@@ -111,10 +112,34 @@ const formatPrice = (value: number) =>
 	Number.isInteger(value) ? `$${value}` : `$${value.toFixed(2)}`;
 
 const CheckItem = ({ children }: { children: React.ReactNode }) => (
-	<li className="flex items-start gap-2 text-sm text-muted-foreground">
-		<Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+	<li className="flex items-start gap-2.5 text-sm text-muted-foreground">
+		<Check className="mt-0.5 size-4 shrink-0 text-emerald-500" />
 		{children}
 	</li>
+);
+
+const RecommendedBadge = () => (
+	<span className="rounded-full bg-foreground px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-background">
+		Recommended
+	</span>
+);
+
+const cardClass = (highlighted?: boolean) =>
+	cn(
+		"flex flex-col rounded-xl border bg-card p-6 transition-colors",
+		highlighted ? "border-foreground/30" : "border-border hover:border-input",
+	);
+
+const PlanName = ({ children }: { children: React.ReactNode }) => (
+	<span className="flex items-center gap-2 text-[15px] font-medium tracking-[-0.01em] text-foreground">
+		{children}
+	</span>
+);
+
+const PlanPrice = ({ children }: { children: React.ReactNode }) => (
+	<span className="text-3xl font-semibold tracking-[-0.035em] text-foreground">
+		{children}
+	</span>
 );
 
 export function Pricing() {
@@ -127,39 +152,28 @@ export function Pricing() {
 		<section
 			id="pricing"
 			aria-label="Pricing"
-			className="relative border-t border-border/30 bg-black py-20 sm:py-32 overflow-hidden"
+			className="relative overflow-hidden bg-background py-24 sm:py-32"
 		>
+			<div className="absolute inset-x-0 top-0 h-[640px]">
+				<HeroBackdrop />
+			</div>
 			<Container className="relative">
-				<div className="relative text-center overflow-hidden py-8 -my-8">
-					<AnimatedGridPattern
-						numSquares={20}
-						maxOpacity={0.1}
-						height={40}
-						width={40}
-						duration={3}
-						repeatDelay={1}
-						className={cn(
-							"[mask-image:radial-gradient(600px_circle_at_50%_50%,white,transparent)]",
-							"absolute inset-0",
-						)}
-					/>
-					<p className="relative text-xs uppercase tracking-widest text-muted-foreground">
-						Pricing
-					</p>
-					<h2 className="relative mt-2 font-display text-3xl tracking-tight text-white sm:text-4xl">
+				<div className="mx-auto max-w-3xl text-center">
+					<p className="app-label">Pricing</p>
+					<h2 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 						Simple pricing, wherever your apps run
 					</h2>
-					<p className="relative mt-4 text-lg text-muted-foreground">
+					<p className="mt-6 text-balance text-lg text-muted-foreground">
 						Let us run the servers, connect your own, or run Dokploy on your
 						infrastructure.
 					</p>
 				</div>
 
-				<div className="mx-auto mt-12 flex max-w-6xl flex-col gap-6">
+				<div className="mx-auto mt-14 flex max-w-6xl flex-col gap-4">
 					<div
 						role="tablist"
 						aria-label="How you run Dokploy"
-						className="mx-auto flex w-full max-w-3xl gap-1 rounded-xl border border-border/50 bg-zinc-900/60 p-1"
+						className="mx-auto flex w-full max-w-3xl flex-col gap-1 rounded-lg border border-border bg-card p-1 backdrop-blur-md sm:flex-row"
 					>
 						{TABS.map((item) => (
 							<button
@@ -169,31 +183,36 @@ export function Pricing() {
 								aria-selected={tab === item.id}
 								onClick={() => setTab(item.id)}
 								className={cn(
-									"flex-1 rounded-lg px-3 py-2.5 text-center transition-colors",
+									"relative flex-1 rounded-md px-3 py-2.5 text-center outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
 									tab === item.id
-										? "bg-zinc-800 text-white ring-1 ring-zinc-700"
-										: "text-muted-foreground hover:text-white",
+										? "text-foreground"
+										: "text-muted-foreground hover:text-foreground",
 								)}
 							>
-								<span className="inline-flex items-center gap-1.5 text-sm font-semibold">
+								{tab === item.id && (
+									<motion.span
+										layoutId="pricing-tab"
+										className="absolute inset-0 rounded-md border border-input bg-accent"
+										transition={{ type: "spring", bounce: 0.15, duration: 0.4 }}
+									/>
+								)}
+								<span className="relative inline-flex items-center gap-1.5 text-sm font-medium">
 									{item.label}
 									{item.recommended && (
-										<span className="rounded-full bg-emerald-900 px-2 py-0.5 text-[10px] font-medium text-emerald-200">
+										<span className="rounded-full border border-border bg-background px-1.5 py-px text-[10px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
 											Recommended
 										</span>
 									)}
 								</span>
-								<span className="mt-0.5 block text-xs text-muted-foreground">
+								<span className="relative mt-0.5 block text-xs text-muted-foreground">
 									{item.sub}
 								</span>
 							</button>
 						))}
 					</div>
 
-					<div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-border/50 bg-zinc-950 px-4 py-3">
-						<span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-							How it works
-						</span>
+					<div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-border bg-card px-4 py-3">
+						<span className="app-label">How it works</span>
 						<span className="flex-1 basis-80 text-sm text-muted-foreground">
 							{TAB_INTRO[tab]}
 						</span>
@@ -201,7 +220,7 @@ export function Pricing() {
 							<div
 								role="radiogroup"
 								aria-label="Billing period"
-								className="flex gap-1 rounded-lg border border-border/50 bg-black p-1"
+								className="flex gap-0.5 rounded-lg border border-border bg-background p-1"
 							>
 								{[
 									{ annual: false, label: "Monthly" },
@@ -214,10 +233,10 @@ export function Pricing() {
 										aria-checked={isAnnual === option.annual}
 										onClick={() => setIsAnnual(option.annual)}
 										className={cn(
-											"h-8 rounded-md px-3 text-sm font-medium transition-colors",
+											"h-7 rounded-md border px-3 text-[13px] font-medium transition-colors",
 											isAnnual === option.annual
-												? "bg-white text-black"
-												: "text-muted-foreground hover:text-white",
+												? "border-input bg-accent text-foreground"
+												: "border-transparent text-muted-foreground hover:text-foreground",
 										)}
 									>
 										{option.label}
@@ -233,45 +252,34 @@ export function Pricing() {
 								{CLOUD_SIZES.map((size) => (
 									<div
 										key={size.name}
-										className={cn(
-											"flex flex-col gap-4 rounded-2xl border bg-zinc-950 p-6",
-											size.recommended
-												? "border-white ring-1 ring-white"
-												: "border-border/50",
-										)}
+										className={cn(cardClass(size.recommended), "gap-5")}
 									>
 										<div className="flex items-center justify-between gap-2">
-											<span className="text-lg font-semibold text-white">
-												Cloud {size.name}
-											</span>
-											{size.recommended && (
-												<Badge className="bg-white text-black">
-													Recommended
-												</Badge>
-											)}
+											<PlanName>Cloud {size.name}</PlanName>
+											{size.recommended && <RecommendedBadge />}
 										</div>
-										<span className="text-3xl font-semibold tracking-tight text-white">
+										<PlanPrice>
 											{formatPrice(size.price)}
-											<span className="text-sm font-normal text-muted-foreground">
+											<span className="text-sm font-normal tracking-normal text-muted-foreground">
 												{" "}
 												a month
 											</span>
-										</span>
-										<ul className="flex flex-col gap-1.5 text-sm text-zinc-300">
-											<li className="flex items-center gap-2">
-												<Cpu className="h-3.5 w-3.5" />
+										</PlanPrice>
+										<ul className="flex flex-col gap-2 border-t border-border pt-5 text-sm text-foreground/90">
+											<li className="flex items-center gap-2.5">
+												<Cpu className="size-4 text-muted-foreground" />
 												{size.cpus} vCPU
 											</li>
-											<li className="flex items-center gap-2">
-												<MemoryStick className="h-3.5 w-3.5" />
+											<li className="flex items-center gap-2.5">
+												<MemoryStick className="size-4 text-muted-foreground" />
 												{size.memoryGb} GB RAM
 											</li>
-											<li className="flex items-center gap-2">
-												<HardDrive className="h-3.5 w-3.5" />
+											<li className="flex items-center gap-2.5">
+												<HardDrive className="size-4 text-muted-foreground" />
 												{size.storageGb} GB disk
 											</li>
-											<li className="flex items-center gap-2">
-												<ArrowDownUp className="h-3.5 w-3.5" />
+											<li className="flex items-center gap-2.5">
+												<ArrowDownUp className="size-4 text-muted-foreground" />
 												{size.transferTb} TB transfer
 											</li>
 										</ul>
@@ -292,21 +300,24 @@ export function Pricing() {
 								))}
 							</div>
 
-							<div className="flex flex-wrap gap-x-6 gap-y-2 rounded-xl border border-border/50 bg-zinc-950 px-5 py-4 text-sm text-zinc-300">
-								<span className="font-semibold text-white">
+							<div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-border bg-card px-5 py-4 text-sm text-muted-foreground">
+								<span className="font-medium text-foreground">
 									Every Cloud plan includes
 								</span>
 								{CLOUD_INCLUDES.map((item) => (
-									<span key={item}>✓ {item}</span>
+									<span key={item} className="inline-flex items-center gap-1.5">
+										<Check className="size-3.5 text-emerald-500" />
+										{item}
+									</span>
 								))}
 							</div>
 
-							<div className="flex flex-wrap items-center gap-6 rounded-xl border border-zinc-600 bg-gradient-to-br from-zinc-900 to-zinc-950 px-6 py-5">
-								<span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-700 bg-zinc-800">
-									<ShieldCheck className="h-5 w-5 text-white" />
+							<div className="flex flex-wrap items-center gap-6 rounded-xl border border-border bg-card px-6 py-5">
+								<span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground">
+									<ShieldCheck className="size-5" />
 								</span>
 								<div className="flex flex-1 basis-96 flex-col gap-1">
-									<span className="text-lg font-semibold text-white">
+									<span className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 										Enterprise on Dokploy Cloud
 									</span>
 									<span className="text-sm text-muted-foreground">
@@ -315,7 +326,7 @@ export function Pricing() {
 										priority support.
 									</span>
 								</div>
-								<div className="flex flex-col items-end gap-1">
+								<div className="flex flex-col items-end gap-1.5">
 									<Button
 										variant="outline"
 										onClick={() => setOpenContactModal(true)}
@@ -325,7 +336,7 @@ export function Pricing() {
 									<button
 										type="button"
 										onClick={() => setTab("self")}
-										className="text-xs text-muted-foreground underline hover:text-white"
+										className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
 									>
 										Need it on your own infrastructure?
 									</button>
@@ -338,34 +349,24 @@ export function Pricing() {
 						<div className="flex flex-col gap-6">
 							<div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-3">
 								{CONNECT_PLANS.map((plan) => (
-									<div
-										key={plan.name}
-										className={cn(
-											"flex flex-col rounded-2xl border bg-zinc-950 p-6",
-											plan.recommended
-												? "border-white ring-1 ring-white"
-												: "border-border/50",
-										)}
-									>
-										<span className="flex items-center gap-2 text-lg font-semibold text-white">
+									<div key={plan.name} className={cardClass(plan.recommended)}>
+										<PlanName>
 											{plan.name}
-											{plan.recommended && (
-												<Badge className="bg-white text-black">
-													Recommended
-												</Badge>
-											)}
-										</span>
-										<span className="mt-1 min-h-10 text-sm text-muted-foreground">
+											{plan.recommended && <RecommendedBadge />}
+										</PlanName>
+										<span className="mt-1.5 min-h-10 text-sm text-muted-foreground">
 											{plan.who}
 										</span>
-										<span className="mt-3 text-3xl font-semibold tracking-tight text-white">
-											{formatPrice(
-												isAnnual ? yearlyPrice(plan.monthly) : plan.monthly,
-											)}
-											<span className="text-sm font-normal text-muted-foreground">
-												{" "}
-												{plan.unit}
-											</span>
+										<span className="mt-4">
+											<PlanPrice>
+												{formatPrice(
+													isAnnual ? yearlyPrice(plan.monthly) : plan.monthly,
+												)}
+												<span className="text-sm font-normal tracking-normal text-muted-foreground">
+													{" "}
+													{plan.unit}
+												</span>
+											</PlanPrice>
 										</span>
 										<span className="mt-1 text-xs text-muted-foreground">
 											{isAnnual ? "Billed yearly. " : ""}
@@ -378,7 +379,7 @@ export function Pricing() {
 												),
 											)}
 										</span>
-										<ul className="mt-5 flex flex-1 flex-col gap-2">
+										<ul className="mt-5 flex flex-1 flex-col gap-2.5 border-t border-border pt-5">
 											{plan.features.map((feature) => (
 												<CheckItem key={feature}>{feature}</CheckItem>
 											))}
@@ -396,22 +397,20 @@ export function Pricing() {
 									</div>
 								))}
 
-								<div className="flex flex-col rounded-2xl border border-border/50 bg-zinc-950 p-6">
-									<span className="text-lg font-semibold text-white">
-										Enterprise
-									</span>
-									<span className="mt-1 min-h-10 text-sm text-muted-foreground">
+								<div className={cardClass()}>
+									<PlanName>Enterprise</PlanName>
+									<span className="mt-1.5 min-h-10 text-sm text-muted-foreground">
 										For teams that need security reviews, compliance and a
 										contract.
 									</span>
-									<span className="mt-3 text-3xl font-semibold tracking-tight text-white">
-										Custom
+									<span className="mt-4">
+										<PlanPrice>Custom</PlanPrice>
 									</span>
 									<span className="mt-1 text-xs text-muted-foreground">
 										Contact sales.
 									</span>
-									<ul className="mt-5 flex flex-1 flex-col gap-2">
-										<li className="text-sm text-muted-foreground">
+									<ul className="mt-5 flex flex-1 flex-col gap-2.5 border-t border-border pt-5">
+										<li className="text-sm text-foreground/90">
 											Everything in Startup, plus…
 										</li>
 										{ENTERPRISE_CONNECT.map((feature) => (
@@ -436,20 +435,18 @@ export function Pricing() {
 
 					{tab === "self" && (
 						<div className="mx-auto grid w-full max-w-4xl gap-4 md:grid-cols-2">
-							<div className="flex flex-col rounded-2xl border border-border/50 bg-zinc-950 p-6">
-								<span className="text-lg font-semibold text-white">
-									Open source
-								</span>
-								<span className="mt-1 text-sm text-muted-foreground">
+							<div className={cardClass()}>
+								<PlanName>Open source</PlanName>
+								<span className="mt-1.5 text-sm text-muted-foreground">
 									Install Dokploy on your own server with one command.
 								</span>
-								<span className="mt-3 text-3xl font-semibold tracking-tight text-white">
-									Free
+								<span className="mt-4">
+									<PlanPrice>Free</PlanPrice>
 								</span>
 								<span className="mt-1 text-xs text-muted-foreground">
 									Forever. Apache 2.0 license.
 								</span>
-								<ul className="mt-5 flex flex-1 flex-col gap-2">
+								<ul className="mt-5 flex flex-1 flex-col gap-2.5 border-t border-border pt-5">
 									{OPEN_SOURCE_FEATURES.map((feature) => (
 										<CheckItem key={feature}>{feature}</CheckItem>
 									))}
@@ -465,30 +462,28 @@ export function Pricing() {
 									Install Dokploy
 								</Link>
 							</div>
-							<div className="flex flex-col rounded-2xl border border-white bg-zinc-950 p-6 ring-1 ring-white">
-								<span className="text-lg font-semibold text-white">
-									Enterprise
-								</span>
-								<span className="mt-1 text-sm text-muted-foreground">
+							<div className={cardClass(true)}>
+								<PlanName>Enterprise</PlanName>
+								<span className="mt-1.5 text-sm text-muted-foreground">
 									Run Dokploy on your own infrastructure, with enterprise
 									controls and support.
 								</span>
-								<span className="mt-3 text-3xl font-semibold tracking-tight text-white">
-									Contact sales
+								<span className="mt-4">
+									<PlanPrice>Contact sales</PlanPrice>
 								</span>
 								<span className="mt-1 text-xs text-muted-foreground">
 									Priced on users and instances.
 								</span>
-								<ul className="mt-5 flex flex-col gap-2">
-									<li className="text-sm text-muted-foreground">
+								<ul className="mt-5 flex flex-col gap-2.5 border-t border-border pt-5">
+									<li className="text-sm text-foreground/90">
 										Everything in open source, plus…
 									</li>
 									{ENTERPRISE_SELF.map((feature) => (
 										<CheckItem key={feature}>{feature}</CheckItem>
 									))}
 								</ul>
-								<div className="mt-5 rounded-lg border border-border/50 bg-zinc-900 px-3 py-2.5 text-xs text-muted-foreground">
-									<span className="font-semibold text-white">
+								<div className="mt-5 rounded-lg border border-border bg-background px-3 py-2.5 text-xs text-muted-foreground">
+									<span className="font-medium text-foreground">
 										Already running open source?
 									</span>{" "}
 									Add a license key. Nothing to migrate.
@@ -503,12 +498,12 @@ export function Pricing() {
 						</div>
 					)}
 
-					<p className="text-center text-sm text-muted-foreground">
+					<p className="mt-4 text-center text-sm text-muted-foreground">
 						Agency or certified partner?{" "}
 						<button
 							type="button"
 							onClick={() => setOpenPartnerModal(true)}
-							className="text-white underline underline-offset-4"
+							className="text-foreground underline underline-offset-4 transition-colors hover:text-foreground/80"
 						>
 							Contact the partner team
 						</button>
@@ -516,21 +511,21 @@ export function Pricing() {
 				</div>
 
 				{tab === "connect" && (
-					<div className="mx-auto mt-24 max-w-6xl">
-						<h3 className="text-center font-display text-3xl tracking-tight text-white">
-							Feature breakdown by plan
-						</h3>
-						<div className="mt-8">
+					<div className="mx-auto mt-24 max-w-6xl sm:mt-32">
+						<SectionHeading title="Feature breakdown by plan" />
+						<div className="mt-10">
 							<PricingFeatureTable />
 						</div>
 					</div>
 				)}
 
-				<div className="mx-auto mt-24 max-w-3xl">
-					<h3 className="text-center font-display text-3xl tracking-tight text-white">
-						Questions
-					</h3>
-					<Accordion type="single" collapsible className="mt-8 w-full">
+				<div className="mx-auto mt-24 max-w-3xl sm:mt-32">
+					<SectionHeading title="Questions" />
+					<Accordion
+						type="single"
+						collapsible
+						className="mt-10 w-full border-t border-border"
+					>
 						{FAQS.map((faq) => (
 							<AccordionItem value={faq.question} key={faq.question}>
 								<AccordionTrigger className="text-left">
