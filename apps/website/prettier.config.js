@@ -1,5 +1,5 @@
 /** @type {import('prettier').Options} */
-module.exports = {
+export default {
 	singleQuote: true,
 	semi: false,
 	tabWidth: 4,

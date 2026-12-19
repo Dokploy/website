@@ -1,0 +1,29 @@
+/* Inter and Lexend (variable weight), self-hosted via @fontsource-variable.
+   Same setup next/font/google produced: each variable font plus a metric-
+   matched Arial fallback, exposed as --font-inter / --font-lexend for
+   tailwind's font-sans / font-display. */
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/lexend/index.css";
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local(Arial);
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+@font-face {
+  font-family: "Lexend Fallback";
+  src: local(Arial);
+  ascent-override: 90.98%;
+  descent-override: 22.74%;
+  line-gap-override: 0%;
+  size-adjust: 109.91%;
+}
+
+:root {
+  --font-inter: "Inter Variable", "Inter Fallback";
+  --font-lexend: "Lexend Variable", "Lexend Fallback";
+}

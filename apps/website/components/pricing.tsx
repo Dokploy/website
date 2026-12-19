@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/ui/link";
 import {
 	CLOUD_INCLUDES,
 	CLOUD_SIZES,
@@ -19,7 +20,6 @@ import {
 	MemoryStick,
 	ShieldCheck,
 } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { ContactFormModal } from "./ContactFormModal";
 import { Container } from "./Container";
