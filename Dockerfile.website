@@ -10,25 +10,22 @@ WORKDIR /usr/src/app
 # Install dependencies
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --filter=./apps/website --frozen-lockfile
 
-# Deploy only the dokploy app
-
+# Build the website (TanStack Start + Nitro). The output in apps/website/.output
+# is self-contained: the server bundle plus the node_modules it traced
+# (sharp, satori) in .output/server, and static assets in .output/public.
 ENV NODE_ENV=production
 RUN pnpm --filter=./apps/website run build
-RUN pnpm --filter=./apps/website --prod deploy --legacy /prod/website
-
-RUN cp -R /usr/src/app/apps/website/.next /prod/website/.next
 
 FROM base AS dokploy
 WORKDIR /app
 
 # Set production
 ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOST=0.0.0.0
 
-# Copy only the necessary files
-COPY --from=build /prod/website/.next ./.next
-COPY --from=build /prod/website/public ./public
-COPY --from=build /prod/website/package.json ./package.json
-COPY --from=build /prod/website/node_modules ./node_modules
+# Copy the self-contained Nitro output
+COPY --from=build /usr/src/app/apps/website/.output ./.output
 
 EXPOSE 3000
-CMD HOSTNAME=0.0.0.0 && pnpm start
+CMD ["node", ".output/server/index.mjs"]

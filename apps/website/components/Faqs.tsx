@@ -4,7 +4,7 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import { LandingHeading, LandingSection } from "./landing/primitives";
+import { Container } from "./Container";
 
 const faqs = [
 	{
@@ -102,21 +102,29 @@ const faqs = [
 
 export function Faqs() {
 	return (
-		<LandingSection id="faqs">
-			<div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-				<div className="lg:sticky lg:top-24 lg:self-start" id="faq-title">
-					<LandingHeading
-						index="12"
-						label="FAQ"
-						accent="#818cf8"
-						title="Frequently asked questions"
-						description="If you can't find what you're looking for, please submit an issue through our GitHub repository or ask questions on our Discord."
-					/>
+		<section
+			id="faqs"
+			aria-labelledby="faq-title"
+			className="relative overflow-hidden bg-black py-20 sm:py-32"
+		>
+			<Container className="relative flex flex-col gap-10">
+				<div className="mx-auto w-full justify-center lg:mx-0">
+					<h2
+						id="faq-title"
+						className="text-center font-display text-3xl tracking-tight text-primary sm:text-4xl"
+					>
+						Frequently asked questions
+					</h2>
+					<p className="mt-4 text-center text-lg tracking-tight text-muted-foreground">
+						If you can't find what you're looking for, please submit an issue
+						through our GitHub repository or ask questions on our Discord.
+					</p>
 				</div>
+
 				<Accordion
 					type="single"
 					collapsible
-					className="w-full border-t border-border"
+					className="mx-auto  w-full max-w-3xl"
 				>
 					{faqs.map((faq, columnIndex) => (
 						<AccordionItem value={`${columnIndex}`} key={columnIndex}>
@@ -127,7 +135,7 @@ export function Faqs() {
 						</AccordionItem>
 					))}
 				</Accordion>
-			</div>
-		</LandingSection>
+			</Container>
+		</section>
 	);
 }

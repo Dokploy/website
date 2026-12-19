@@ -76,7 +76,7 @@ const config = {
 			},
 			fontFamily: {
 				sans: "var(--font-inter)",
-				display: "var(--font-inter)",
+				display: "var(--font-lexend)",
 			},
 			keyframes: {
 				marquee: {

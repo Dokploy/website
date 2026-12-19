@@ -3,10 +3,17 @@
 import { trackGAEvent } from "@/components/analitycs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import clsx from "clsx";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
+import freeEmailDomains from "free-email-domains";
 import { useState } from "react";
 
-const FREE_EMAIL_DOMAINS: Set<string> = new Set(require("free-email-domains"));
+const FREE_EMAIL_DOMAINS: Set<string> = new Set(freeEmailDomains);
 
 interface ContactFormData {
 	inquiryType: "" | "support" | "sales" | "other";
@@ -27,9 +34,6 @@ interface ContactFormProps {
 	showCancelButton?: boolean;
 	hideInquiryType?: boolean;
 }
-
-const INPUT_CLASS =
-	"h-10 rounded-none border-[#262626] bg-[#050505] transition-colors placeholder:text-neutral-600 hover:border-[#333] focus-visible:border-neutral-500 focus-visible:ring-0 focus-visible:ring-offset-0";
 
 export function ContactForm({
 	defaultInquiryType = "",
@@ -173,10 +177,10 @@ export function ContactForm({
 	if (isSubmitted) {
 		return (
 			<div className="text-center">
-				<h2 className="text-2xl font-semibold tracking-[-0.035em] text-foreground sm:text-3xl">
+				<h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
 					Thank you for contacting us!
 				</h2>
-				<p className="mt-4 text-balance text-base text-muted-foreground">
+				<p className="mt-4 text-lg leading-8 text-muted-foreground">
 					We've received your message and will get back to you as soon as
 					possible.
 				</p>
@@ -191,317 +195,291 @@ export function ContactForm({
 		);
 	}
 
-	const err = (field: string) =>
-		errors[field] && <p className="text-xs text-red-400">{errors[field]}</p>;
-
 	return (
-		<form onSubmit={handleSubmit} className="space-y-6" noValidate>
+		<form onSubmit={handleSubmit} className="space-y-6">
 			{!hideInquiryType && (
-				<Field label="What can we help you with today?" required>
-					<ChoiceGroup
-						name="inquiryType"
+				<div className="space-y-2">
+					<label
+						htmlFor="inquiryType"
+						className="block text-sm font-medium text-foreground"
+					>
+						What can we help you with today?{" "}
+						<span className="text-red-500">*</span>
+					</label>
+					<Select
 						value={formData.inquiryType}
-						onChange={(v) => handleInputChange("inquiryType", v)}
-						columns={2}
-						options={[
-							{
-								value: "sales",
-								label: "Sales",
-								hint: "Enterprise, licensing and pricing",
-							},
-							{
-								value: "support",
-								label: "Support",
-								hint: "Questions about your Dokploy setup",
-							},
-						]}
-					/>
-					{err("inquiryType")}
-				</Field>
+						onValueChange={(value) =>
+							handleInputChange("inquiryType", value as "support" | "sales")
+						}
+					>
+						<SelectTrigger className="bg-input">
+							<SelectValue placeholder="Select an option" />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value="support">Support</SelectItem>
+							<SelectItem value="sales">Sales</SelectItem>
+						</SelectContent>
+					</Select>
+					{errors.inquiryType && (
+						<p className="text-sm text-red-600">{errors.inquiryType}</p>
+					)}
+				</div>
 			)}
 
 			{formData.inquiryType === "support" && (
-				<Field label="What version of Dokploy are you using?" required>
-					<ChoiceGroup
-						name="deploymentType"
+				<div className="space-y-2">
+					<label
+						htmlFor="deploymentType"
+						className="block text-sm font-medium text-foreground"
+					>
+						What version of Dokploy are you using?{" "}
+						<span className="text-red-500">*</span>
+					</label>
+					<Select
 						value={formData.deploymentType}
-						onChange={(v) => handleInputChange("deploymentType", v)}
-						columns={2}
-						options={[
-							{ value: "cloud", label: "Cloud Version" },
-							{ value: "self-hosted", label: "Self Hosted" },
-						]}
-					/>
-					{err("deploymentType")}
+						onValueChange={(value) =>
+							handleInputChange(
+								"deploymentType",
+								value as "cloud" | "self-hosted",
+							)
+						}
+					>
+						<SelectTrigger className="bg-input">
+							<SelectValue placeholder="Select deployment type" />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value="cloud">Cloud Version</SelectItem>
+							<SelectItem value="self-hosted">Self Hosted</SelectItem>
+						</SelectContent>
+					</Select>
+					{errors.deploymentType && (
+						<p className="text-sm text-red-600">{errors.deploymentType}</p>
+					)}
 
 					{formData.deploymentType === "self-hosted" && (
-						<div className="mt-3 border border-amber-500/25 bg-amber-500/[0.04] p-4">
-							<h3 className="text-sm font-medium text-amber-400">
+						<div className="mt-4 rounded-lg border border-amber-500/50 bg-amber-500/10 p-4">
+							<h3 className="mb-2 text-sm font-semibold text-amber-500">
 								Self-Hosted Support
 							</h3>
-							<p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+							<p className="mb-3 text-sm text-muted-foreground">
 								We don't provide direct support for self-hosted deployments
 								through this form. Enterprise customers can use their dedicated
 								support channel, and our community is here to help everyone
 								else!
 							</p>
-							<div className="mt-3 flex flex-wrap gap-2">
-								<a
-									href="https://discord.gg/2tBnJ3jDJc"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="inline-flex h-8 items-center gap-1.5 border border-white/10 px-3 text-[13px] text-neutral-200 transition-colors hover:border-white/25 hover:bg-neutral-900"
-								>
-									Discord community →
-								</a>
-								<a
-									href="https://github.com/Dokploy/dokploy/discussions"
-									target="_blank"
-									rel="noopener noreferrer"
-									className="inline-flex h-8 items-center gap-1.5 border border-white/10 px-3 text-[13px] text-neutral-200 transition-colors hover:border-white/25 hover:bg-neutral-900"
-								>
-									GitHub Discussions →
-								</a>
+							<div className="space-y-2 text-sm">
+								<p className="text-muted-foreground">
+									Please use one of these channels to get assistance:
+								</p>
+								<ul className="ml-4 list-disc space-y-1 text-muted-foreground">
+									<li>
+										Join our{" "}
+										<a
+											href="https://discord.gg/2tBnJ3jDJc"
+											target="_blank"
+											rel="noopener noreferrer"
+											className="text-primary underline hover:text-primary/80"
+										>
+											Discord community
+										</a>{" "}
+										for real-time help
+									</li>
+									<li>
+										Open a discussion on{" "}
+										<a
+											href="https://github.com/Dokploy/dokploy/discussions"
+											target="_blank"
+											rel="noopener noreferrer"
+											className="text-primary underline hover:text-primary/80"
+										>
+											GitHub Discussions
+										</a>
+									</li>
+								</ul>
 							</div>
 						</div>
 					)}
-				</Field>
+				</div>
 			)}
 
 			{formData.inquiryType === "sales" && (
-				<>
-					<Field label="Number of Employees" required>
-						<ChoiceGroup
-							name="teamSize"
+				<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+					<div className="space-y-2">
+						<label
+							htmlFor="teamSize"
+							className="block text-sm font-medium text-foreground"
+						>
+							Number of Employees <span className="text-red-500">*</span>
+						</label>
+						<Select
 							value={formData.teamSize}
-							onChange={(v) => handleInputChange("teamSize", v)}
-							compact
-							options={[
-								{ value: "1-10", label: "1–10" },
-								{ value: "11-50", label: "11–50" },
-								{ value: "51-200", label: "51–200" },
-								{ value: "201-500", label: "201–500" },
-								{ value: "501-1000", label: "501–1,000" },
-								{ value: "1000+", label: "1,000+" },
-							]}
-						/>
-						{err("teamSize")}
-					</Field>
-					<Field label="Number of Servers">
-						<ChoiceGroup
-							name="serverCount"
+							onValueChange={(value) => handleInputChange("teamSize", value)}
+						>
+							<SelectTrigger className="bg-input">
+								<SelectValue placeholder="Select range" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="1-10">1–10</SelectItem>
+								<SelectItem value="11-50">11–50</SelectItem>
+								<SelectItem value="51-200">51–200</SelectItem>
+								<SelectItem value="201-500">201–500</SelectItem>
+								<SelectItem value="501-1000">501–1,000</SelectItem>
+								<SelectItem value="1000+">1,000+</SelectItem>
+							</SelectContent>
+						</Select>
+						{errors.teamSize && (
+							<p className="text-sm text-red-600">{errors.teamSize}</p>
+						)}
+					</div>
+
+					<div className="space-y-2">
+						<label
+							htmlFor="serverCount"
+							className="block text-sm font-medium text-foreground"
+						>
+							Number of Servers
+						</label>
+						<Select
 							value={formData.serverCount}
-							onChange={(v) => handleInputChange("serverCount", v)}
-							compact
-							options={[
-								{ value: "1-5", label: "1–5" },
-								{ value: "6-20", label: "6–20" },
-								{ value: "21-50", label: "21–50" },
-								{ value: "51-100", label: "51–100" },
-								{ value: "100+", label: "100+" },
-							]}
-						/>
-						{err("serverCount")}
-					</Field>
-				</>
+							onValueChange={(value) => handleInputChange("serverCount", value)}
+						>
+							<SelectTrigger className="bg-input">
+								<SelectValue placeholder="Select range" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="1-5">1–5</SelectItem>
+								<SelectItem value="6-20">6–20</SelectItem>
+								<SelectItem value="21-50">21–50</SelectItem>
+								<SelectItem value="51-100">51–100</SelectItem>
+								<SelectItem value="100+">100+</SelectItem>
+							</SelectContent>
+						</Select>
+						{errors.serverCount && (
+							<p className="text-sm text-red-600">{errors.serverCount}</p>
+						)}
+					</div>
+				</div>
 			)}
 
-			<div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-				<Field label="First Name" htmlFor="firstName" required>
+			<div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+				<div className="space-y-2">
+					<label
+						htmlFor="firstName"
+						className="block text-sm font-medium text-foreground"
+					>
+						First Name <span className="text-red-500">*</span>
+					</label>
 					<Input
-						className={INPUT_CLASS}
 						id="firstName"
 						type="text"
-						autoComplete="given-name"
 						value={formData.firstName}
 						onChange={(e) => handleInputChange("firstName", e.target.value)}
 						placeholder="Your first name"
 					/>
-					{err("firstName")}
-				</Field>
-				<Field label="Last Name" htmlFor="lastName" required>
+					{errors.firstName && (
+						<p className="text-sm text-red-600">{errors.firstName}</p>
+					)}
+				</div>
+
+				<div className="space-y-2">
+					<label
+						htmlFor="lastName"
+						className="block text-sm font-medium text-foreground"
+					>
+						Last Name <span className="text-red-500">*</span>
+					</label>
 					<Input
-						className={INPUT_CLASS}
 						id="lastName"
 						type="text"
-						autoComplete="family-name"
 						value={formData.lastName}
 						onChange={(e) => handleInputChange("lastName", e.target.value)}
 						placeholder="Your last name"
 					/>
-					{err("lastName")}
-				</Field>
+					{errors.lastName && (
+						<p className="text-sm text-red-600">{errors.lastName}</p>
+					)}
+				</div>
 			</div>
 
-			<div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-				<Field label="Email" htmlFor="email" required>
-					<Input
-						className={INPUT_CLASS}
-						id="email"
-						type="email"
-						autoComplete="email"
-						value={formData.email}
-						onChange={(e) => handleInputChange("email", e.target.value)}
-						placeholder="your.email@company.com"
-					/>
-					{err("email")}
-				</Field>
-				<Field label="Company Name" htmlFor="company" required>
-					<Input
-						className={INPUT_CLASS}
-						id="company"
-						type="text"
-						autoComplete="organization"
-						value={formData.company}
-						onChange={(e) => handleInputChange("company", e.target.value)}
-						placeholder="Your company name"
-					/>
-					{err("company")}
-				</Field>
+			<div className="space-y-2">
+				<label
+					htmlFor="email"
+					className="block text-sm font-medium text-foreground"
+				>
+					Email <span className="text-red-500">*</span>
+				</label>
+				<Input
+					id="email"
+					type="email"
+					value={formData.email}
+					onChange={(e) => handleInputChange("email", e.target.value)}
+					placeholder="your.email@company.com"
+				/>
+				{errors.email && <p className="text-sm text-red-600">{errors.email}</p>}
 			</div>
 
-			<Field label="How can we help?" htmlFor="message" required>
+			<div className="space-y-2">
+				<label
+					htmlFor="company"
+					className="block text-sm font-medium text-foreground"
+				>
+					Company Name <span className="text-red-500">*</span>
+				</label>
+				<Input
+					id="company"
+					type="text"
+					value={formData.company}
+					onChange={(e) => handleInputChange("company", e.target.value)}
+					placeholder="Your company name"
+				/>
+				{errors.company && (
+					<p className="text-sm text-red-600">{errors.company}</p>
+				)}
+			</div>
+
+			<div className="space-y-2">
+				<label
+					htmlFor="message"
+					className="block text-sm font-medium text-foreground"
+				>
+					How can we help? <span className="text-red-500">*</span>
+				</label>
 				<textarea
 					id="message"
 					value={formData.message}
 					onChange={(e) => handleInputChange("message", e.target.value)}
 					placeholder="Tell us more about your inquiry..."
-					rows={5}
-					className="flex w-full resize-none border border-[#262626] bg-[#050505] px-3 py-2.5 text-sm transition-colors placeholder:text-neutral-600 hover:border-[#333] focus-visible:border-neutral-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+					rows={6}
+					className="flex w-full resize-none rounded-md border border-input bg-background bg-input px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
 				/>
-				{err("message")}
-			</Field>
+				{errors.message && (
+					<p className="text-sm text-red-600">{errors.message}</p>
+				)}
+			</div>
 
-			<div className="flex flex-col-reverse gap-3 border-t border-[#1a1a1a] pt-5 sm:flex-row sm:items-center sm:justify-between">
-				<p className="text-xs text-muted-foreground">
-					Fields marked * are required.
-				</p>
-				<div className="flex gap-2">
-					{showCancelButton && onCancel && (
-						<Button
-							type="button"
-							variant="outline"
-							onClick={onCancel}
-							disabled={isSubmitting}
-							className="rounded-none"
-						>
-							Cancel
-						</Button>
-					)}
+			<div className="flex justify-end gap-2">
+				{showCancelButton && onCancel && (
 					<Button
-						type="submit"
-						disabled={
-							isSubmitting ||
-							(formData.inquiryType === "support" &&
-								formData.deploymentType === "self-hosted")
-						}
-						className="h-10 min-w-[140px] rounded-none"
+						type="button"
+						variant="outline"
+						onClick={onCancel}
+						disabled={isSubmitting}
 					>
-						{isSubmitting ? "Sending..." : "Send Message →"}
+						Cancel
 					</Button>
-				</div>
+				)}
+				<Button
+					type="submit"
+					disabled={
+						isSubmitting ||
+						(formData.inquiryType === "support" &&
+							formData.deploymentType === "self-hosted")
+					}
+					className="min-w-[120px]"
+				>
+					{isSubmitting ? "Sending..." : "Send Message"}
+				</Button>
 			</div>
 		</form>
-	);
-}
-
-function Field({
-	label,
-	htmlFor,
-	required,
-	children,
-}: {
-	label: string;
-	htmlFor?: string;
-	required?: boolean;
-	children: React.ReactNode;
-}) {
-	const labelClass = "block text-[13px] font-medium text-neutral-200";
-	return (
-		<div className="space-y-2">
-			{htmlFor ? (
-				<label htmlFor={htmlFor} className={labelClass}>
-					{label}
-					{required && <span className="ml-0.5 text-neutral-500">*</span>}
-				</label>
-			) : (
-				<div className={labelClass}>
-					{label}
-					{required && <span className="ml-0.5 text-neutral-500">*</span>}
-				</div>
-			)}
-			{children}
-		</div>
-	);
-}
-
-function ChoiceGroup({
-	name,
-	value,
-	onChange,
-	options,
-	columns,
-	compact,
-}: {
-	name: string;
-	value: string;
-	onChange: (value: string) => void;
-	options: { value: string; label: string; hint?: string }[];
-	columns?: number;
-	compact?: boolean;
-}) {
-	return (
-		<div
-			role="radiogroup"
-			aria-label={name}
-			className={clsx(
-				compact ? "flex flex-wrap gap-2" : "grid gap-2",
-				columns === 2 && "sm:grid-cols-2",
-			)}
-		>
-			{options.map((o) => {
-				const on = value === o.value;
-				return (
-					<button
-						key={o.value}
-						type="button"
-						role="radio"
-						aria-checked={on}
-						onClick={() => onChange(o.value)}
-						className={clsx(
-							"border text-left transition-colors",
-							compact
-								? "h-9 px-3.5 font-mono text-[13px]"
-								: "flex items-start gap-3 px-4 py-3.5",
-							on
-								? "border-neutral-400 bg-[#111] text-foreground"
-								: "border-[#262626] bg-[#050505] text-neutral-400 hover:border-[#3a3a3a] hover:text-neutral-200",
-						)}
-					>
-						{!compact && (
-							<span
-								aria-hidden
-								className={clsx(
-									"mt-[3px] grid size-3.5 flex-none place-items-center rounded-full border",
-									on ? "border-foreground" : "border-neutral-600",
-								)}
-							>
-								{on && <span className="size-1.5 rounded-full bg-foreground" />}
-							</span>
-						)}
-						<span className="flex flex-col gap-0.5">
-							<span className={clsx(!compact && "text-sm font-medium")}>
-								{o.label}
-							</span>
-							{o.hint && (
-								<span className="text-[13px] text-muted-foreground">
-									{o.hint}
-								</span>
-							)}
-						</span>
-					</button>
-				);
-			})}
-		</div>
 	);
 }

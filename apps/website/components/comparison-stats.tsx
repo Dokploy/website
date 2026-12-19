@@ -1,7 +1,7 @@
 "use client";
 
 import { Container } from "@/components/Container";
-import { SectionHeading } from "@/components/SectionHeading";
+import { Grid } from "@/components/stats";
 import NumberTicker from "@/components/ui/number-ticker";
 import { useEffect, useState } from "react";
 
@@ -46,52 +46,68 @@ export function ComparisonStats() {
 		fetchStats();
 	}, []);
 
-	const stats = [
-		{
-			label: "GitHub Stars",
-			value: githubStars,
-			description: "Trusted by developers worldwide",
-		},
-		{
-			label: "DockerHub Downloads",
-			value: dockerDownloads,
-			description: "Go-to solution for deployments",
-		},
-		{
-			label: "Community Contributors",
-			value: contributors,
-			description: "Thriving open source community",
-		},
-		{
-			label: "Sponsors",
-			value: statsValues.sponsors,
-			description: "Supporting the project",
-		},
-	];
-
 	return (
-		<section className="border-b border-border py-24 sm:py-32">
+		<section className="border-b border-border/30 py-20 sm:py-32">
 			<Container>
-				<SectionHeading
-					title="Thousands have chosen Dokploy"
-					description="Just a few numbers to show we're not completely making this up. Turns out, Dokploy has actually helped a few people – who knew?"
-				/>
+				<div className="mx-auto max-w-2xl text-center">
+					<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						Thousands have chosen Dokploy
+					</h2>
+					<p className="mt-4 text-lg text-muted-foreground">
+						Just a few numbers to show we're not completely making this up.
+						Turns out, Dokploy has actually helped a few people – who knew?
+					</p>
+				</div>
 
-				<div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-					{stats.map((stat) => (
-						<div
-							key={stat.label}
-							className="flex flex-col bg-background p-6 transition-colors hover:bg-card"
-						>
-							<p className="app-label">{stat.label}</p>
-							<p className="mt-6 whitespace-nowrap text-3xl font-semibold tabular-nums tracking-[-0.04em] text-foreground">
-								<NumberTicker value={stat.value} />+
-							</p>
-							<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-								{stat.description}
-							</p>
-						</div>
-					))}
+				<div className="mx-auto mt-16 grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+					<div className="relative overflow-hidden rounded-xl border border-border/50 bg-gradient-to-b from-neutral-900 to-neutral-950 p-6 text-center">
+						<Grid size={20} />
+						<p className="relative z-20 text-sm font-medium text-muted-foreground">
+							GitHub Stars
+						</p>
+						<p className="relative z-20 mt-2 text-3xl font-bold">
+							<NumberTicker value={githubStars} />+
+						</p>
+						<p className="relative z-20 mt-2 text-sm text-muted-foreground">
+							Trusted by developers worldwide
+						</p>
+					</div>
+					<div className="relative overflow-hidden rounded-xl border border-border/50 bg-gradient-to-b from-neutral-900 to-neutral-950 p-6 text-center">
+						<Grid size={20} />
+						<p className="relative z-20 text-sm font-medium text-muted-foreground">
+							DockerHub Downloads
+						</p>
+						<p className="relative z-20 mt-2 text-3xl font-bold">
+							<NumberTicker value={dockerDownloads} />+
+						</p>
+						<p className="relative z-20 mt-2 text-sm text-muted-foreground">
+							Go-to solution for deployments
+						</p>
+					</div>
+					<div className="relative overflow-hidden rounded-xl border border-border/50 bg-gradient-to-b from-neutral-900 to-neutral-950 p-6 text-center">
+						<Grid size={20} />
+						<p className="relative z-20 text-sm font-medium text-muted-foreground">
+							Community Contributors
+						</p>
+						<p className="relative z-20 mt-2 text-3xl font-bold">
+							<NumberTicker value={contributors} />+
+						</p>
+						<p className="relative z-20 mt-2 text-sm text-muted-foreground">
+							Thriving open source community
+						</p>
+					</div>
+					<div className="relative overflow-hidden rounded-xl border border-border/50 bg-gradient-to-b from-neutral-900 to-neutral-950 p-6 text-center">
+						<Grid size={20} />
+						<p className="relative z-20 text-sm font-medium text-muted-foreground">
+							Sponsors
+						</p>
+						<p className="relative z-20 mt-2 text-3xl font-bold">
+							<NumberTicker value={statsValues.sponsors} />+
+						</p>
+						<p className="relative z-20 mt-2 text-sm text-muted-foreground">
+							Supporting the project
+						</p>
+					</div>
 				</div>
 			</Container>
 		</section>

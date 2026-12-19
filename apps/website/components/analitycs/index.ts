@@ -1,6 +1,13 @@
 "use client";
 
-import ReactGA from "react-ga4";
+import ReactGAModule from "react-ga4";
+
+// react-ga4 is CommonJS (`exports.default = instance`). With this package's
+// ESM ("type": "module") interop the default import can be the module object
+// instead of the instance, so unwrap it.
+const ReactGA =
+	(ReactGAModule as unknown as { default?: typeof ReactGAModule }).default ??
+	ReactGAModule;
 
 const initializeGA = () => {
 	// Replace with your Measurement ID
