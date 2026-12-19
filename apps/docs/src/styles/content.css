@@ -626,3 +626,22 @@ div[style*="--callout-color"] figure.shiki {
 #nd-page [data-example-header] {
   font-family: var(--docs-mono);
 }
+
+/* ---------------------------------------------------------------------------
+ * Integration hero (Dokploy ⟷ provider) — connector line with a moving pulse
+ * ------------------------------------------------------------------------- */
+.integration-link {
+  background-image: linear-gradient(90deg, var(--color-fd-border) 50%, transparent 50%);
+  background-size: 8px 1px;
+}
+.integration-pulse {
+  background: linear-gradient(90deg, transparent, var(--color-fd-foreground), transparent);
+  animation: integration-pulse 2.4s ease-in-out infinite;
+}
+@keyframes integration-pulse {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .integration-pulse { animation: none; opacity: 0; }
+}

@@ -10,6 +10,7 @@ import {
 	type ReactNode,
 	isValidElement,
 } from "react";
+import { IntegrationHero } from "./integration-hero";
 import { Video, VideoGrid } from "./videos";
 
 const LANGUAGE_LABELS: Record<string, string> = {
@@ -104,6 +105,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 		Callout,
 		Tab,
 		Tabs,
+		IntegrationHero,
 		Video,
 		VideoGrid,
 		pre: DocsCodeBlock,
