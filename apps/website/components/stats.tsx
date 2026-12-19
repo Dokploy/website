@@ -3,6 +3,11 @@
 import { HandCoins, Users } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useId } from "react";
+import {
+	LandingHeading,
+	LandingSection,
+	SectionBg,
+} from "./landing/primitives";
 import NumberTicker from "./ui/number-ticker";
 
 const defaultStats = {
@@ -47,38 +52,36 @@ export function StatsSection() {
 	}, []);
 
 	return (
-		<div className="flex flex-col gap-10 px-4 py-20 lg:py-40 ">
-			<div className="mx-auto max-w-2xl md:text-center">
-				<h2 className="text-center font-display text-3xl  tracking-tight sm:text-4xl">
-					Stats You Didn't Ask For (But Secretly Love to See)
-				</h2>
-				<p className="mt-4 text-center text-lg tracking-tight text-muted-foreground">
-					Just a few numbers to show we're not *completely* making this up.
-					Turns out, Dokploy has actually helped a few people—who knew?
-				</p>
-			</div>
-			<div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-2 lg:grid-cols-4">
+		<LandingSection bg={<SectionBg pattern="diag" accent="#fb923c" />}>
+			<LandingHeading
+				index="10"
+				label="Stats"
+				accent="#fb923c"
+				title="Stats You Didn't Ask For (But Secretly Love to See)"
+				description="Just a few numbers to show we're not *completely* making this up. Turns out, Dokploy has actually helped a few people—who knew?"
+			/>
+			<div className="mt-14 grid grid-cols-1 border border-border bg-[#0a0a0a] sm:grid-cols-2 lg:grid-cols-4">
 				{getGrid({ githubStars, dockerDownloads, contributors }).map(
-					(feature, index) => (
+					(feature, i) => (
 						<div
 							key={feature.title}
-							className="relative overflow-hidden rounded-3xl bg-gradient-to-b  from-neutral-900 to-neutral-950 p-6"
+							className={`relative flex flex-col p-6 transition-colors hover:bg-[#111] ${i > 0 ? "border-t border-border sm:border-t-0 " : ""}${i % 2 === 1 ? "sm:border-l " : ""}${i === 2 ? "sm:border-t lg:border-l lg:border-t-0 " : ""}${i === 3 ? "sm:border-t lg:border-t-0" : ""}`}
 						>
-							<Grid size={20} seed={index + 1} />
-
-							<p className="relative z-20 flex flex-row items-center gap-4 text-base font-bold text-white">
-								{feature.title}
+							<span className="flex size-9 items-center justify-center border border-border text-muted-foreground [&_svg]:size-4 [&_svg]:fill-current [&_svg]:stroke-current">
 								{feature.icon}
+							</span>
+							{feature.component}
+							<p className="mt-1 text-sm font-medium text-foreground">
+								{feature.title}
 							</p>
-							<p className="relative z-20 mt-4 text-base font-normal text-neutral-400">
+							<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
 								{feature.description}
 							</p>
-							{feature.component}
 						</div>
 					),
 				)}
 			</div>
-		</div>
+		</LandingSection>
 	);
 }
 
@@ -101,7 +104,7 @@ function getGrid({
 				</svg>
 			),
 			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold  tracking-tighter">
+				<p className="mt-6 whitespace-nowrap text-3xl font-medium tabular-nums xl:text-[34px] tracking-[-0.045em] text-foreground">
 					<NumberTicker value={githubStars} />+
 				</p>
 			),
@@ -122,7 +125,7 @@ function getGrid({
 				</svg>
 			),
 			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold  tracking-tighter">
+				<p className="mt-6 whitespace-nowrap text-3xl font-medium tabular-nums xl:text-[34px] tracking-[-0.045em] text-foreground">
 					<NumberTicker value={dockerDownloads} />+
 				</p>
 			),
@@ -130,9 +133,9 @@ function getGrid({
 		{
 			title: "Community Contributors",
 			description: `Thanks to our growing base of over ${contributors} contributors, Dokploy continues to thrive, with valuable contributions from developers around the world.`,
-			icon: <Users className="h-6 w-6 stroke-white" />,
+			icon: <Users className="h-6 w-6 !fill-none" />,
 			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl !font-semibold  tracking-tighter">
+				<p className="mt-6 whitespace-nowrap text-3xl font-medium tabular-nums xl:text-[34px] tracking-[-0.045em] text-foreground">
 					<NumberTicker value={contributors} />+
 				</p>
 			),
@@ -140,9 +143,9 @@ function getGrid({
 		{
 			title: "Sponsors",
 			description: `More than ${defaultStats.sponsors} companies/individuals have sponsored Dokploy, ensuring a steady flow of support and resources. Join our community!`,
-			icon: <HandCoins className="h-6 w-6 stroke-white" />,
+			icon: <HandCoins className="h-6 w-6 !fill-none" />,
 			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold tracking-tighter">
+				<p className="mt-6 whitespace-nowrap text-3xl font-medium tabular-nums xl:text-[34px] tracking-[-0.045em] text-foreground">
 					<NumberTicker value={defaultStats.sponsors} />+
 				</p>
 			),

@@ -24,9 +24,9 @@ async function highlight(code: string, lang: string) {
 export function TrafficLights() {
 	return (
 		<div className="flex shrink-0 items-center gap-1.5">
-			<span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-			<span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-			<span className="h-3 w-3 rounded-full bg-[#28C840]" />
+			<span className="size-2.5 rounded-full bg-border" />
+			<span className="size-2.5 rounded-full bg-border" />
+			<span className="size-2.5 rounded-full bg-border" />
 		</div>
 	);
 }
@@ -44,13 +44,13 @@ export function EditorCopyButton({ text }: { text: string }) {
 		<button
 			type="button"
 			onClick={copy}
-			className="inline-flex h-7 w-7 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-white/10 hover:text-zinc-200"
+			className="inline-flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
 			aria-label="Copy code"
 		>
 			{isCopied ? (
-				<CheckIcon className="h-4 w-4 text-green-500" />
+				<CheckIcon className="size-3.5 text-emerald-500" />
 			) : (
-				<CopyIcon className="h-4 w-4" />
+				<CopyIcon className="size-3.5" />
 			)}
 		</button>
 	);
@@ -74,10 +74,10 @@ function CodeArea({ code, lang }: { code: string; lang: string }) {
 	if (!nodes) {
 		return (
 			<div className="animate-pulse space-y-2.5 p-4">
-				<div className="h-3.5 w-3/4 rounded bg-white/10" />
-				<div className="h-3.5 w-1/2 rounded bg-white/10" />
-				<div className="h-3.5 w-2/3 rounded bg-white/10" />
-				<div className="h-3.5 w-2/5 rounded bg-white/10" />
+				<div className="h-3.5 w-3/4 rounded bg-muted" />
+				<div className="h-3.5 w-1/2 rounded bg-muted" />
+				<div className="h-3.5 w-2/3 rounded bg-muted" />
+				<div className="h-3.5 w-2/5 rounded bg-muted" />
 			</div>
 		);
 	}
@@ -106,10 +106,10 @@ export function TemplateCodeBlock({
 	}
 
 	return (
-		<div className="my-4 overflow-hidden rounded-xl border border-white/10 bg-[#17191E] shadow-lg">
-			<div className="flex items-center gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-2">
+		<div className="my-6 overflow-hidden rounded-xl border border-border bg-card">
+			<div className="flex h-10 items-center gap-3 border-b border-border px-4">
 				<TrafficLights />
-				<span className="font-mono text-xs text-zinc-500">
+				<span className="font-mono text-xs text-muted-foreground">
 					{fileName ?? lang}
 				</span>
 				<div className="ml-auto">

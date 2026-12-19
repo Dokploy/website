@@ -1,8 +1,8 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Testimonials } from "@/components/Testimonials";
 import { ComparisonStats } from "@/components/comparison-stats";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Button } from "@/components/ui/button";
 import Image from "@/components/ui/image";
 import Link from "@/components/ui/link";
@@ -197,39 +197,37 @@ function DokployVsRenderPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
 				<Container className="relative z-10">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Dokploy vs. Render
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-6 text-pretty text-lg text-muted-foreground">
 							Choose Dokploy and choose control over your servers, setup, and
 							infrastructure bill.
 						</p>
 
-						<div className="mt-16 grid gap-8 sm:grid-cols-2">
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Dokploy</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+						<div className="mt-12 grid gap-4 sm:grid-cols-2">
+							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Dokploy
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									Dokploy gives you PaaS-level simplicity on infrastructure you
 									own. Deploy apps, Docker Compose stacks, databases, and
 									background workers on any VPS or cloud server, with
 									predictable pricing and no vendor lock-in.
 								</p>
 							</div>
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Render</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Render
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									A hosted, fully managed PaaS, Render handles servers,
 									networking, and scaling for you, with service types for web
 									apps, background workers, cron jobs, and managed databases,
@@ -239,7 +237,7 @@ function DokployVsRenderPage() {
 						</div>
 
 						<div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-							<Button className="rounded-full" asChild>
+							<Button size="lg" asChild>
 								<Link
 									href="https://app.dokploy.com/register"
 									target="_blank"
@@ -248,7 +246,7 @@ function DokployVsRenderPage() {
 									Register now
 								</Link>
 							</Button>
-							<Button variant="outline" className="rounded-full" asChild>
+							<Button size="lg" variant="outline" asChild>
 								<Link href="/contact">Talk to sales</Link>
 							</Button>
 						</div>
@@ -257,50 +255,48 @@ function DokployVsRenderPage() {
 			</section>
 
 			{/* Dokploy vs Render at a glance */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Dokploy vs. Render at a glance
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Read our comprehensive Render vs. Dokploy features comparison
 							before you make your decision.
 						</p>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">Feature</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Dokploy
-									</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Render
-									</th>
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium">Feature</th>
+									<th className="px-4 py-3 text-center font-medium">Dokploy</th>
+									<th className="px-4 py-3 text-center font-medium">Render</th>
 								</tr>
 							</thead>
 							<tbody>
 								{featureComparisonRows.map((row) => (
 									<tr
 										key={row.feature}
-										className="border-b border-border/50 hover:bg-muted/30"
+										className="border-t border-border transition-colors hover:bg-card/60"
 									>
-										<td className="px-4 py-3 text-sm">{row.feature}</td>
+										<td className="px-4 py-3 text-sm text-foreground">
+											{row.feature}
+										</td>
 										<td className="px-4 py-3 text-center">
 											{row.dokploy ? (
-												<Check className="mx-auto h-5 w-5 text-green-500" />
+												<Check className="mx-auto size-4 text-emerald-500" />
 											) : (
-												<X className="mx-auto h-5 w-5 text-muted-foreground/50" />
+												<X className="mx-auto size-4 text-muted-foreground/60" />
 											)}
 										</td>
 										<td className="px-4 py-3 text-center">
 											{row.render ? (
-												<Check className="mx-auto h-5 w-5 text-green-500" />
+												<Check className="mx-auto size-4 text-emerald-500" />
 											) : (
-												<X className="mx-auto h-5 w-5 text-muted-foreground/50" />
+												<X className="mx-auto size-4 text-muted-foreground/60" />
 											)}
 										</td>
 									</tr>
@@ -312,10 +308,10 @@ function DokployVsRenderPage() {
 			</section>
 
 			{/* Why you should choose Dokploy */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Why you should choose Dokploy
 						</h2>
 					</div>
@@ -329,19 +325,19 @@ function DokployVsRenderPage() {
 								}`}
 							>
 								<div className="flex-1">
-									<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-										<item.icon className="h-6 w-6" />
+									<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
+										<item.icon className="size-4" />
 									</div>
-									<h3 className="text-xl font-semibold text-white">
+									<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
 										{item.title}
 									</h3>
-									<p className="mt-3 text-muted-foreground">
+									<p className="mt-3 leading-relaxed text-muted-foreground">
 										{item.description}
 									</p>
 								</div>
 								<div className="flex-1">
 									{index === 0 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-remote-servers.webp"
 												alt="Dokploy remote servers showing connected VPS infrastructure"
@@ -351,7 +347,7 @@ function DokployVsRenderPage() {
 											/>
 										</div>
 									) : index === 1 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-compose-editor.webp"
 												alt="Dokploy Docker Compose editor with multi-service configuration"
@@ -361,7 +357,7 @@ function DokployVsRenderPage() {
 											/>
 										</div>
 									) : index === 2 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-create-backup.webp"
 												alt="Dokploy Create Backup modal for database and volume backups"
@@ -371,7 +367,7 @@ function DokployVsRenderPage() {
 											/>
 										</div>
 									) : index === 3 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-monitoring-dashboard.webp"
 												alt="Dokploy monitoring dashboard showing CPU, memory and disk metrics"
@@ -381,7 +377,7 @@ function DokployVsRenderPage() {
 											/>
 										</div>
 									) : (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-audit-logs.webp"
 												alt="Dokploy audit logs tracking deployments in governed environments"
@@ -399,13 +395,13 @@ function DokployVsRenderPage() {
 			</section>
 
 			{/* Pricing comparison */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Pricing comparison: platform fees vs. per-service compute
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Dokploy Cloud charges per server, not per service, so your
 							platform cost stays flat as your app count grows. Render charges a
 							workspace plan fee plus a separate compute for every service
@@ -414,21 +410,23 @@ function DokployVsRenderPage() {
 						</p>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold" />
-									<th className="px-4 py-4 text-left font-semibold">
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium" />
+									<th className="px-4 py-3 text-left font-medium">
 										Dokploy Cloud
 									</th>
-									<th className="px-4 py-4 text-left font-semibold">Render</th>
+									<th className="px-4 py-3 text-left font-medium">Render</th>
 								</tr>
 							</thead>
 							<tbody>
 								{pricingRows.map((row) => (
-									<tr key={row.label} className="border-b border-border/50">
-										<td className="px-4 py-3 font-medium">{row.label}</td>
+									<tr key={row.label} className="border-t border-border">
+										<td className="px-4 py-3 text-sm font-medium text-foreground">
+											{row.label}
+										</td>
 										<td className="px-4 py-3 text-sm text-muted-foreground">
 											{row.dokploy}
 										</td>
@@ -444,29 +442,29 @@ function DokployVsRenderPage() {
 			</section>
 
 			{/* Dokploy integrates with the leading solutions */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Dokploy integrates with the leading solutions
 						</h2>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">
-										Category
-									</th>
-									<th className="px-4 py-4 text-left font-semibold">Dokploy</th>
-									<th className="px-4 py-4 text-left font-semibold">Render</th>
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium">Category</th>
+									<th className="px-4 py-3 text-left font-medium">Dokploy</th>
+									<th className="px-4 py-3 text-left font-medium">Render</th>
 								</tr>
 							</thead>
 							<tbody>
 								{integrationRows.map((row) => (
-									<tr key={row.category} className="border-b border-border/50">
-										<td className="px-4 py-3 font-medium">{row.category}</td>
+									<tr key={row.category} className="border-t border-border">
+										<td className="px-4 py-3 text-sm font-medium text-foreground">
+											{row.category}
+										</td>
 										<td className="px-4 py-3 text-sm text-muted-foreground">
 											{row.dokploy}
 										</td>

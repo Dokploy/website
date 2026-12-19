@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "@/components/ui/link";
-import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
 import {
 	Box,
 	Check,
@@ -23,8 +21,8 @@ import { useState } from "react";
 import { ContactFormModal } from "./ContactFormModal";
 import { Container } from "./Container";
 import { CustomerLogos } from "./CustomerLogos";
-import AnimatedGradientText from "./ui/animated-gradient-text";
-import AnimatedGridPattern from "./ui/animated-grid-pattern";
+import { HeroBackdrop } from "./HeroBackdrop";
+import { SectionHeading } from "./SectionHeading";
 import { Button } from "./ui/button";
 
 const features = [
@@ -101,171 +99,176 @@ const hostingOptions = [
 	},
 ];
 
+const aiItems = [
+	{
+		icon: ScrollText,
+		title: "Audited deployments",
+		description:
+			"Every deployment triggered by an AI agent or team member is logged—who did what, when, and what changed.",
+	},
+	{
+		icon: Box,
+		title: "Sandbox environments",
+		description:
+			"AI-built apps run in isolated containers, separated from production infrastructure. Multitenancy keeps every workspace apart.",
+	},
+	{
+		icon: KeyRound,
+		title: "Controlled access",
+		description:
+			"Use fine-grained RBAC and SSO to decide who can deploy, see, and approve AI-built apps at every level of the organization.",
+	},
+	{
+		icon: RotateCcw,
+		title: "Instant rollback",
+		description:
+			"When an AI-built app behaves unexpectedly in production, roll back in seconds—no manual intervention, no downtime spiral.",
+	},
+];
+
+const FeatureCell = ({
+	icon: Icon,
+	title,
+	description,
+}: {
+	icon: React.ComponentType<{ className?: string }>;
+	title: string;
+	description: string;
+}) => (
+	<div className="group/feature flex flex-col bg-background p-6 transition-colors duration-200 hover:bg-card">
+		<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover/feature:border-input group-hover/feature:text-foreground">
+			<Icon className="size-4" />
+		</div>
+		<h3 className="mb-1.5 text-[15px] font-medium tracking-[-0.01em] text-foreground">
+			{title}
+		</h3>
+		<p className="text-sm leading-relaxed text-muted-foreground">
+			{description}
+		</p>
+	</div>
+);
+
+const WindowFrame = ({ children }: { children: React.ReactNode }) => (
+	<div className="overflow-hidden border-b border-border">
+		<div className="flex h-10 items-center gap-1.5 border-b border-border px-3">
+			<span className="size-2.5 rounded-full bg-border" />
+			<span className="size-2.5 rounded-full bg-border" />
+			<span className="size-2.5 rounded-full bg-border" />
+		</div>
+		{children}
+	</div>
+);
+
 export function EnterpriseLanding() {
 	const [contactOpen, setContactOpen] = useState(false);
 
 	return (
-		<div className="bg-black">
+		<div className="bg-background">
 			<ContactFormModal open={contactOpen} onOpenChange={setContactOpen} />
 			{/* Hero Section */}
-			<div className="relative overflow-hidden bg-background pt-20 pb-16 lg:pt-32">
-				<div className="relative">
-					<AnimatedGridPattern
-						numSquares={30}
-						maxOpacity={0.1}
-						height={40}
-						width={40}
-						duration={3}
-						repeatDelay={1}
-						className={cn(
-							"[mask-image:radial-gradient(800px_circle_at_center,white,transparent)]",
-							"absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12",
-						)}
-					/>
-					<Container className="relative z-10">
-						<div className="text-center">
-							<motion.div
-								className="relative z-10 mb-6 inline-block"
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.3 }}
-							>
-								<AnimatedGradientText>
-									<span
-										className={cn(
-											"inline animate-gradient bg-gradient-to-r from-[#ffaa40] via-[#9c40ff] to-[#ffaa40] bg-[length:var(--bg-size)_100%] bg-clip-text text-transparent",
-										)}
-									>
-										Enterprise
-									</span>
-								</AnimatedGradientText>
-							</motion.div>
-
-							<motion.h1
-								className="mx-auto max-w-4xl font-display text-5xl font-medium tracking-tight text-muted-foreground sm:text-7xl"
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.3 }}
-							>
-								{"Enterprise-Grade "}
-								<span className="relative whitespace-normal text-primary lg:whitespace-nowrap">
-									<svg
-										aria-hidden="true"
-										viewBox="0 0 418 42"
-										className="absolute left-0 top-2/3 h-[0.58em] w-full fill-primary"
-										preserveAspectRatio="none"
-									>
-										<path d="M203.371.916c-26.013-2.078-76.686 1.963-124.73 9.946L67.3 12.749C35.421 18.062 18.2 21.766 6.004 25.934 1.244 27.561.828 27.778.874 28.61c.07 1.214.828 1.121 9.595-1.176 9.072-2.377 17.15-3.92 39.246-7.496C123.565 7.986 157.869 4.492 195.942 5.046c7.461.108 19.25 1.696 19.17 2.582-.107 1.183-7.874 4.31-25.75 10.366-21.992 7.45-35.43 12.534-36.701 13.884-2.173 2.308-.202 4.407 4.442 4.734 2.654.187 3.263.157 15.593-.78 35.401-2.686 57.944-3.488 88.365-3.143 46.327.526 75.721 2.23 130.788 7.584 19.787 1.924 20.814 1.98 24.557 1.332l.066-.011c1.201-.203 1.53-1.825.399-2.335-2.911-1.31-4.893-1.604-22.048-3.261-57.509-5.556-87.871-7.36-132.059-7.842-23.239-.254-33.617-.116-50.627.674-11.629.54-42.371 2.494-46.696 2.967-2.359.259 8.133-3.625 26.504-9.81 23.239-7.825 27.934-10.149 28.304-14.005.417-4.348-3.529-6-16.878-7.066Z" />
-									</svg>
-									<span className="relative">Deployment, Your Way</span>
-								</span>
-							</motion.h1>
-
-							<motion.p
-								className="mx-auto mt-6 max-w-3xl text-lg tracking-tight text-muted-foreground"
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.3, delay: 0.2 }}
-							>
-								Scale with confidence. Deploy on-premises or in the cloud with
-								enterprise security, compliance, and support built for
-								organizations that demand the best.
-							</motion.p>
-
-							<motion.div
-								className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row"
-								initial={{ opacity: 0, y: 20 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.3, delay: 0.4 }}
-							>
-								<Button
-									className="rounded-full"
-									onClick={() => setContactOpen(true)}
-								>
-									Contact sales
-								</Button>
-								<Button variant="outline" className="rounded-full" asChild>
-									<Link
-										href="https://docs.dokploy.com/docs/core"
-										target="_blank"
-									>
-										View documentation
-									</Link>
-								</Button>
-							</motion.div>
-						</div>
-					</Container>
+			<section className="relative overflow-hidden bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
 				</div>
-			</div>
+				<Container className="relative">
+					<div className="text-center">
+						<div className="hero-in mb-8 inline-flex items-center rounded-full border border-border bg-card/80 px-3 py-1 backdrop-blur-md">
+							<span className="text-[11px] font-medium uppercase tracking-[0.08em] text-foreground">
+								Enterprise
+							</span>
+						</div>
+
+						<h1
+							className="hero-in mx-auto max-w-4xl text-balance text-4xl font-semibold tracking-[-0.045em] text-muted-foreground sm:text-5xl lg:text-6xl"
+							style={{ animationDelay: "60ms" }}
+						>
+							{"Enterprise-Grade "}
+							<span className="text-foreground">Deployment, Your Way</span>
+						</h1>
+
+						<p
+							className="hero-in mx-auto mt-6 max-w-3xl text-balance text-lg text-muted-foreground"
+							style={{ animationDelay: "120ms" }}
+						>
+							Scale with confidence. Deploy on-premises or in the cloud with
+							enterprise security, compliance, and support built for
+							organizations that demand the best.
+						</p>
+
+						<div
+							className="hero-in mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
+							style={{ animationDelay: "180ms" }}
+						>
+							<Button
+								size="lg"
+								className="w-full sm:w-auto"
+								onClick={() => setContactOpen(true)}
+							>
+								Contact sales
+							</Button>
+							<Button
+								size="lg"
+								variant="outline"
+								className="w-full bg-background/60 backdrop-blur-md sm:w-auto"
+								asChild
+							>
+								<Link href="https://docs.dokploy.com/docs/core" target="_blank">
+									View documentation
+								</Link>
+							</Button>
+						</div>
+					</div>
+				</Container>
+			</section>
 
 			<CustomerLogos />
 
 			{/* Features Grid */}
-			<section className="py-20">
+			<section className="py-24 sm:py-32">
 				<Container>
-					<div className="text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
-							Built for Enterprise Teams
-						</h2>
-						<p className="mx-auto mt-4 mb-16 max-w-2xl text-muted-foreground">
-							Everything you need to deploy, manage, and scale mission-critical
-							applications with confidence and security.
-						</p>
-					</div>
+					<SectionHeading
+						title="Built for Enterprise Teams"
+						description="Everything you need to deploy, manage, and scale mission-critical applications with confidence and security."
+					/>
 
-					<div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
+					<div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
 						{features.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-2xl border border-border/30 bg-gradient-to-b from-gray-900/50 to-black p-8 transition hover:border-border/60"
-							>
-								<div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-green-500/10 transition group-hover:bg-green-500/20">
-									<feature.icon className="h-6 w-6 text-green-400" />
-								</div>
-								<h3 className="mb-3 text-xl font-semibold text-white">
-									{feature.title}
-								</h3>
-								<p className="leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
+							<FeatureCell key={feature.title} {...feature} />
 						))}
 					</div>
 				</Container>
 			</section>
 
 			{/* Hosting Flexibility Section */}
-			<section className="py-20">
+			<section className="border-t border-border py-24 sm:py-32">
 				<Container>
-					<div className="mb-16 text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
-							Deploy Anywhere, Without Compromise
-						</h2>
-						<p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-							The flexibility to host Dokploy exactly where your business needs
-							it—on your infrastructure or ours.
-						</p>
-					</div>
+					<SectionHeading
+						title="Deploy Anywhere, Without Compromise"
+						description="The flexibility to host Dokploy exactly where your business needs it—on your infrastructure or ours."
+					/>
 
-					<div className="grid gap-8 md:grid-cols-2">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 md:grid-cols-2">
 						{hostingOptions.map((option) => (
 							<div
 								key={option.title}
-								className="rounded-2xl border border-border/30 bg-gradient-to-br from-gray-900/50 via-black to-gray-900/30 p-10"
+								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input sm:p-8"
 							>
-								<div className="mb-6 flex items-center gap-4">
-									<div className="flex h-14 w-14 items-center justify-center rounded-xl bg-green-500/10">
-										<option.icon className="h-7 w-7 text-green-400" />
+								<div className="mb-6 flex items-center gap-3">
+									<div className="flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
+										<option.icon className="size-4" />
 									</div>
-									<h3 className="text-2xl font-semibold text-white">
+									<h3 className="text-lg font-medium tracking-[-0.01em] text-foreground">
 										{option.title}
 									</h3>
 								</div>
-								<ul className="space-y-4">
+								<ul className="space-y-3 border-t border-border pt-6">
 									{option.benefits.map((benefit) => (
-										<li key={benefit} className="flex items-start gap-3">
-											<Check className="mt-0.5 h-5 w-5 shrink-0 text-green-400" />
-											<span className="text-gray-300">{benefit}</span>
+										<li
+											key={benefit}
+											className="flex items-start gap-2.5 text-sm"
+										>
+											<Check className="mt-0.5 size-4 shrink-0 text-emerald-500" />
+											<span className="text-foreground/90">{benefit}</span>
 										</li>
 									))}
 								</ul>
@@ -273,11 +276,11 @@ export function EnterpriseLanding() {
 						))}
 					</div>
 
-					<div className="mt-12 rounded-2xl border border-border/30 bg-gradient-to-r from-green-500/5 to-blue-500/5 p-8 text-center">
-						<h3 className="mb-3 text-2xl font-semibold text-white">
+					<div className="mx-auto mt-4 max-w-5xl rounded-xl border border-border bg-card p-6 text-center sm:p-8">
+						<h3 className="text-lg font-medium tracking-[-0.01em] text-foreground">
 							Hybrid Deployments
 						</h3>
-						<p className="mx-auto max-w-2xl text-muted-foreground">
+						<p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
 							Need the best of both worlds? Deploy Dokploy across multiple
 							environments with centralized management and unified monitoring.
 						</p>
@@ -286,69 +289,25 @@ export function EnterpriseLanding() {
 			</section>
 
 			{/* AI governance section */}
-			<section className="py-20">
+			<section className="border-t border-border py-24 sm:py-32">
 				<Container>
-					<div className="mb-12 text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
-							Enterprise-grade governance for AI-built apps
-						</h2>
-						<p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-							AI tools have accelerated how teams ship software. Dokploy gives
-							enterprises a safe way to do it, with audit trails, access
-							controls, and isolated environments.
-						</p>
-					</div>
+					<SectionHeading
+						title="Enterprise-grade governance for AI-built apps"
+						description="AI tools have accelerated how teams ship software. Dokploy gives enterprises a safe way to do it, with audit trails, access controls, and isolated environments."
+					/>
 
-					<div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4">
-						{[
-							{
-								icon: ScrollText,
-								title: "Audited deployments",
-								description:
-									"Every deployment triggered by an AI agent or team member is logged—who did what, when, and what changed.",
-							},
-							{
-								icon: Box,
-								title: "Sandbox environments",
-								description:
-									"AI-built apps run in isolated containers, separated from production infrastructure. Multitenancy keeps every workspace apart.",
-							},
-							{
-								icon: KeyRound,
-								title: "Controlled access",
-								description:
-									"Use fine-grained RBAC and SSO to decide who can deploy, see, and approve AI-built apps at every level of the organization.",
-							},
-							{
-								icon: RotateCcw,
-								title: "Instant rollback",
-								description:
-									"When an AI-built app behaves unexpectedly in production, roll back in seconds—no manual intervention, no downtime spiral.",
-							},
-						].map((item) => (
-							<div
-								key={item.title}
-								className="group rounded-2xl border border-border/30 bg-gradient-to-b from-gray-900/50 to-black p-8 transition hover:border-border/60"
-							>
-								<div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-green-500/10 transition group-hover:bg-green-500/20">
-									<item.icon className="h-6 w-6 text-green-400" />
-								</div>
-								<h3 className="mb-3 text-lg font-semibold text-white">
-									{item.title}
-								</h3>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									{item.description}
-								</p>
-							</div>
+					<div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+						{aiItems.map((item) => (
+							<FeatureCell key={item.title} {...item} />
 						))}
 					</div>
 
-					<div className="mx-auto mt-12 max-w-2xl rounded-2xl border border-border/30 bg-gradient-to-r from-green-500/5 to-blue-500/5 p-8 text-center">
-						<p className="text-lg text-muted-foreground">
+					<div className="mx-auto mt-10 flex max-w-2xl flex-col items-center rounded-xl border border-border bg-card p-6 text-center sm:p-8">
+						<p className="text-balance text-base text-muted-foreground sm:text-lg">
 							See how Dokploy handles AI deployment — from AI-generated code to
 							a governed, production-ready environment.
 						</p>
-						<Button className="mt-6 rounded-full" asChild>
+						<Button className="mt-6" asChild>
 							<Link href="/deploy-ai">Explore AI deployment</Link>
 						</Button>
 					</div>
@@ -356,70 +315,71 @@ export function EnterpriseLanding() {
 			</section>
 
 			{/* RBAC Screenshots Section */}
-			<section className="py-20">
+			<section className="border-t border-border py-24 sm:py-32">
 				<Container>
-					<div className="mb-16 text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
-							Granular Access Control, Visualized
-						</h2>
-						<p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-							Powerful RBAC tools that give you complete visibility and control
-							over who can access what—down to the individual resource level.
-						</p>
-					</div>
+					<SectionHeading
+						title="Granular Access Control, Visualized"
+						description="Powerful RBAC tools that give you complete visibility and control over who can access what—down to the individual resource level."
+					/>
 
-					<div className="grid gap-6 md:grid-cols-3">
-						<div className="group overflow-hidden rounded-2xl border border-border/30 bg-gradient-to-b from-gray-900/50 to-black transition hover:border-border/60">
-							<div className="aspect-video w-full overflow-hidden bg-gray-900/80">
-								<img
-									src="/enterprise/custom-roles.webp"
-									alt="Create custom roles with fine-grained permissions"
-									className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
-								/>
-							</div>
+					<div className="mt-14 grid gap-4 md:grid-cols-3">
+						<div className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-input">
+							<WindowFrame>
+								<div className="aspect-video w-full overflow-hidden bg-background">
+									<img
+										src="/enterprise/custom-roles.webp"
+										alt="Create custom roles with fine-grained permissions"
+										className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.02]"
+									/>
+								</div>
+							</WindowFrame>
 							<div className="p-6">
-								<h3 className="mb-2 text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									Custom Roles
 								</h3>
-								<p className="text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									Define roles with preset templates or build from scratch with
 									granular permission toggles per resource.
 								</p>
 							</div>
 						</div>
 
-						<div className="group overflow-hidden rounded-2xl border border-border/30 bg-gradient-to-b from-gray-900/50 to-black transition hover:border-border/60">
-							<div className="w-full overflow-hidden bg-gray-950 p-4">
-								<img
-									src="/enterprise/git-permission.webp"
-									alt="Assign git providers to individual team members"
-									className="w-full rounded-lg object-contain transition duration-500 group-hover:scale-[1.02]"
-								/>
-							</div>
+						<div className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-input">
+							<WindowFrame>
+								<div className="w-full overflow-hidden bg-background p-4">
+									<img
+										src="/enterprise/git-permission.webp"
+										alt="Assign git providers to individual team members"
+										className="w-full rounded-md object-contain transition duration-500 group-hover:scale-[1.02]"
+									/>
+								</div>
+							</WindowFrame>
 							<div className="p-6">
-								<h3 className="mb-2 text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									Git Provider Access
 								</h3>
-								<p className="text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									Control which Git providers each team member can access across
 									GitHub, GitLab, Bitbucket, and Gitea.
 								</p>
 							</div>
 						</div>
 
-						<div className="group overflow-hidden rounded-2xl border border-border/30 bg-gradient-to-b from-gray-900/50 to-black transition hover:border-border/60">
-							<div className="w-full overflow-hidden bg-gray-950 p-4">
-								<img
-									src="/enterprise/servers-permission.webp"
-									alt="Assign remote servers to individual team members"
-									className="w-full rounded-lg object-contain transition duration-500 group-hover:scale-[1.02]"
-								/>
-							</div>
+						<div className="group overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-input">
+							<WindowFrame>
+								<div className="w-full overflow-hidden bg-background p-4">
+									<img
+										src="/enterprise/servers-permission.webp"
+										alt="Assign remote servers to individual team members"
+										className="w-full rounded-md object-contain transition duration-500 group-hover:scale-[1.02]"
+									/>
+								</div>
+							</WindowFrame>
 							<div className="p-6">
-								<h3 className="mb-2 text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									Server Assignment
 								</h3>
-								<p className="text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									Assign specific remote servers to individual team members so
 									they only see what they need.
 								</p>
@@ -430,33 +390,38 @@ export function EnterpriseLanding() {
 			</section>
 
 			{/* CTA Section */}
-			<section className="py-20">
-				<Container>
-					<div className="rounded-3xl border border-border/30 bg-gradient-to-br from-green-500/10 via-transparent to-blue-500/10 p-12 text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+			<section className="px-4 py-24 sm:py-32">
+				<div className="relative mx-auto max-w-5xl overflow-hidden rounded-xl border border-border bg-card px-6 py-16 text-center sm:px-16 sm:py-20">
+					<div
+						aria-hidden
+						className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_70%_at_50%_0%,black,transparent)]"
+					/>
+					<div className="relative mx-auto max-w-xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Ready to Scale Enterprise?
 						</h2>
-						<p className="mx-auto mt-6 max-w-2xl text-xl text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Talk to our team about your deployment needs and discover how
 							Dokploy Enterprise can transform your infrastructure.
 						</p>
 						<Button
-							className="mt-8 rounded-full"
+							size="lg"
+							className="mt-10"
 							onClick={() => setContactOpen(true)}
 						>
 							Schedule a call with sales
 						</Button>
-						<p className="mt-6 text-sm text-gray-500">
+						<p className="mt-6 text-sm text-muted-foreground">
 							Questions? Email us at{" "}
 							<a
 								href="mailto:sales@dokploy.com"
-								className="text-green-400 hover:underline"
+								className="text-foreground underline-offset-4 hover:underline"
 							>
 								sales@dokploy.com
 							</a>
 						</p>
 					</div>
-				</Container>
+				</div>
 			</section>
 		</div>
 	);

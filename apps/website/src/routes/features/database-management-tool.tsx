@@ -1,12 +1,12 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import {
 	Accordion,
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Button } from "@/components/ui/button";
 import Image from "@/components/ui/image";
 import Link from "@/components/ui/link";
@@ -190,29 +190,23 @@ function DatabaseManagementToolPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
-				<Container className="relative z-10">
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
+				<Container className="relative">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Database Management, Done Right
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
 							Create, manage, and back up databases easily with Dokploy&apos;s
 							database tool, and customize the process to suit your project
 							needs. Deploy in minutes, maintain full control over your stored
 							data, and recover fast when it matters.
 						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button className="rounded-full" asChild>
+						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+							<Button size="lg" asChild>
 								<Link
 									href="https://app.dokploy.com/register"
 									aria-label="Get Started with Dokploy"
@@ -222,14 +216,12 @@ function DatabaseManagementToolPage() {
 								</Link>
 							</Button>
 							<Button
-								className="rounded-full bg-[#5965F2] hover:bg-[#4A55E0]"
+								size="lg"
+								variant="outline"
+								className="bg-background/60 backdrop-blur-md"
 								asChild
 							>
-								<Link
-									href="/contact"
-									aria-label="Contact Us"
-									className="text-white"
-								>
+								<Link href="/contact" aria-label="Contact Us">
 									Contact Us
 								</Link>
 							</Button>
@@ -239,30 +231,32 @@ function DatabaseManagementToolPage() {
 			</section>
 
 			{/* Deploy the database you already use */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Deploy the database you already use
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Dokploy&apos;s database management tool supports six widely used
 							database systems out of the box, so you&apos;re not locked into a
 							single technology. You pick what fits your stack and your data
 							management needs.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{databaseSystems.map((db) => (
 							<div
 								key={db.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<db.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<db.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold">{db.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{db.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{db.description}
 								</p>
 							</div>
@@ -272,18 +266,18 @@ function DatabaseManagementToolPage() {
 			</section>
 
 			{/* Watch your databases in real time */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-3xl text-center">
 						<div className="mb-6 flex justify-center">
-							<div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/20 text-primary">
-								<Activity className="h-7 w-7" />
+							<div className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground">
+								<Activity className="size-5" />
 							</div>
 						</div>
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Watch your databases in real time
 						</h2>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
 							Dokploy surfaces live monitoring graphs for memory, CPU, disk, and
 							network directly in the dashboard. The data updates as you view
 							it, so you can see exactly what your database is doing and catch
@@ -294,29 +288,31 @@ function DatabaseManagementToolPage() {
 			</section>
 
 			{/* Protect, recover, and connect with confidence */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Protect, recover, and connect with confidence
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Automated backups, transparent logs, straightforward restores, and
 							flexible connection options. Everything you need to manage a
 							database reliably, all in one place.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
 						{protectionFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -326,31 +322,31 @@ function DatabaseManagementToolPage() {
 			</section>
 
 			{/* Advanced options, your way */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Advanced options, your way
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Dokploy goes beyond the basics, giving you granular control over
 							how each database runs, from the image it uses to the resources it
 							consumes and everything in between.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{advancedOptions.map((option) => (
 							<div
 								key={option.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<option.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<option.icon className="size-4" />
 								</div>
-								<h3 className="text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{option.title}
 								</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{option.description}
 								</p>
 							</div>
@@ -360,34 +356,36 @@ function DatabaseManagementToolPage() {
 			</section>
 
 			{/* Your data stays secure */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
 						<div className="mb-6 flex justify-center">
-							<div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/20 text-primary">
-								<Shield className="h-7 w-7" />
+							<div className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground">
+								<Shield className="size-5" />
 							</div>
 						</div>
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Your data stays secure
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Your database data is stored on your own server. Dokploy creates
 							Docker containers on your infrastructure, so you have full control
 							over your data&mdash;no third parties, no external dependencies.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-3">
 						{securityFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6 text-center"
+								className="group rounded-xl border border-border bg-card p-6 text-center transition-colors hover:border-input"
 							>
-								<div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mx-auto mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-lg font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -397,20 +395,20 @@ function DatabaseManagementToolPage() {
 			</section>
 
 			{/* Start managing databases smarter */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-3xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Start managing databases smarter
 						</h2>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
 							Dokploy gives you everything you need to deploy, monitor, and
 							protect your databases&mdash;without the complexity. Create your
 							account and have your first database running in minutes with our
 							database management tool.
 						</p>
 						<div className="mt-10">
-							<Button className="rounded-full" asChild>
+							<Button asChild>
 								<Link href="https://app.dokploy.com">Create your account</Link>
 							</Button>
 						</div>
@@ -419,17 +417,17 @@ function DatabaseManagementToolPage() {
 			</section>
 
 			{/* Database management tool FAQs */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Database management tool FAQs
 						</h2>
 					</div>
 					<Accordion
 						type="single"
 						collapsible
-						className="mx-auto mt-12 w-full max-w-3xl"
+						className="mx-auto mt-10 w-full max-w-3xl border-t border-border"
 					>
 						{faqs.map((faq, index) => (
 							<AccordionItem value={`faq-${index}`} key={index}>

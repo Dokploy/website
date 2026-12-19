@@ -1,6 +1,9 @@
 "use client";
-import { cn } from "@/lib/utils";
-import { Marquee } from "./ui/marquee";
+import {
+	LandingHeading,
+	LandingSection,
+	SectionBg,
+} from "./landing/primitives";
 
 const reviews = [
 	{
@@ -71,9 +74,6 @@ const reviews = [
 	},
 ];
 
-const firstRow = reviews.slice(0, reviews.length / 2);
-const secondRow = reviews.slice(reviews.length / 2);
-
 const ReviewCard = ({
 	img,
 	name,
@@ -86,60 +86,49 @@ const ReviewCard = ({
 	body: string;
 }) => {
 	return (
-		<figure
-			className={cn(
-				"relative w-64 cursor-pointer overflow-hidden rounded-xl border p-4",
-				// light styles
-				// "border-gray-950/[.1] bg-gray-950/[.01] hover:bg-gray-950/[.05]",
-				// dark styles
-				"hover:bg-gray-50/[.15]",
-			)}
-		>
-			<div className="flex flex-row items-center gap-2">
-				<img className="rounded-full" width="32" height="32" alt="" src={img} />
+		<figure className="lp-lift mb-3 flex break-inside-avoid flex-col gap-5 border border-border bg-[#0a0a0a] p-6">
+			<blockquote className="text-[15px] leading-relaxed text-neutral-200">
+				{body}
+			</blockquote>
+			<div className="flex items-center gap-3">
+				<img
+					className="size-8 rounded-full border border-border"
+					width="32"
+					height="32"
+					alt=""
+					src={img}
+				/>
 				<div className="flex flex-col">
-					<figcaption className="text-sm font-medium text-white">
-						{name}
+					<figcaption className="text-[13px] font-semibold text-foreground">
+						{username}
 					</figcaption>
-					<p className="text-xs font-medium text-white/40">{username}</p>
+					<p className="text-xs text-muted-foreground">{name}</p>
 				</div>
 			</div>
-			<blockquote className="mt-2 text-sm">{body}</blockquote>
 		</figure>
 	);
 };
 
-export function Testimonials() {
+export function Testimonials({ index }: { index?: string }) {
 	return (
-		<section
+		<LandingSection
 			id="testimonials"
-			aria-label="What our customers are saying"
-			className=" py-20 sm:py-32"
+			ariaLabel="What our customers are saying"
+			bg={<SectionBg pattern="dots" />}
 		>
-			<div className="mx-auto max-w-2xl px-4 md:text-center">
-				<h2 className="text-center font-display text-3xl  tracking-tight sm:text-4xl">
-					Why Developers Love Dokploy
-				</h2>
-				<p className="mt-4 text-center text-lg tracking-tight text-muted-foreground">
-					Think we’re bragging? Hear from the devs who once doubted too—until
-					Dokploy made their lives (and deployments) surprisingly easier.
-				</p>
+			<LandingHeading
+				center
+				index={index}
+				label="Testimonials"
+				accent="#f472b6"
+				title="Why Developers Love Dokploy"
+				description="Think we’re bragging? Hear from the devs who once doubted too—until Dokploy made their lives (and deployments) surprisingly easier."
+			/>
+			<div className="mt-14 columns-1 gap-3 sm:columns-2 lg:columns-3">
+				{reviews.map((review) => (
+					<ReviewCard key={review.username} {...review} />
+				))}
 			</div>
-
-			<div className="relative flex h-[500px] w-full flex-col items-center justify-center overflow-hidden  bg-background md:shadow-xl">
-				<Marquee pauseOnHover className="[--duration:20s]">
-					{firstRow.map((review) => (
-						<ReviewCard key={review.username} {...review} />
-					))}
-				</Marquee>
-				<Marquee reverse pauseOnHover className="[--duration:20s]">
-					{secondRow.map((review) => (
-						<ReviewCard key={review.username} {...review} />
-					))}
-				</Marquee>
-				<div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r  from-background" />
-				<div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l  from-background" />
-			</div>
-		</section>
+		</LandingSection>
 	);
 }

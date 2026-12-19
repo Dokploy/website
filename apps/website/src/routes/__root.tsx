@@ -63,7 +63,7 @@ function RootDocument({ children }: { children: ReactNode }) {
 			<head>
 				<HeadContent />
 			</head>
-			<body>
+			<body className="bg-background">
 				<div className="flex h-full flex-col">
 					<Header />
 					{children}

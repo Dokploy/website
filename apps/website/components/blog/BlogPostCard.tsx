@@ -1,90 +1,102 @@
-"use client";
-
 import Link from "@/components/ui/link";
 import type { PostSummary as Post } from "@/lib/server-fns";
+import clsx from "clsx";
 
 interface BlogPostCardProps {
 	post: Post;
+	featured?: boolean;
 }
 
-export function BlogPostCard({ post }: BlogPostCardProps) {
-	// Formatted on the server (see lib/server-fns) so SSR and hydration agree.
-	const formattedDate = post.dateLong;
+function Meta({ post }: { post: Post }) {
+	return (
+		<div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground">
+			{post.primary_author?.profile_image && (
+				<img
+					src={post.primary_author.profile_image}
+					alt=""
+					className="size-5 rounded-full object-cover shadow-[0_0_0_1px_#262626]"
+				/>
+			)}
+			<span className="text-neutral-300">
+				{post.primary_author?.name || "Unknown Author"}
+			</span>
+			<span className="text-neutral-700">·</span>
+			<span>{post.dateShort}</span>
+			<span className="text-neutral-700">·</span>
+			<span>{post.reading_time} min read</span>
+		</div>
+	);
+}
 
-	const handleTwitterClick = (e: React.MouseEvent) => {
-		if (post.primary_author?.twitter) {
-			window.location.assign(
-				`https://twitter.com/${post.primary_author.twitter}`,
-			);
-		}
-		e.preventDefault();
-		e.stopPropagation();
-	};
+export function BlogPostCard({ post, featured }: BlogPostCardProps) {
+	const image = (
+		<img
+			src={post.feature_image || "/og.png"}
+			alt={post.feature_image ? post.title : ""}
+			loading={featured ? "eager" : "lazy"}
+			className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+		/>
+	);
+	const tag = (
+		<span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+			{post.primary_tag?.name || "General"}
+		</span>
+	);
+
+	if (featured) {
+		return (
+			<Link
+				href={`/blog/${post.slug}`}
+				className="group grid overflow-hidden border border-border bg-[#0a0a0a] transition-colors hover:border-white/20 lg:grid-cols-[1.25fr_1fr]"
+			>
+				<div className="aspect-[16/9] overflow-hidden border-b border-border lg:aspect-auto lg:border-b-0 lg:border-r">
+					{image}
+				</div>
+				<article className="flex flex-col justify-center gap-4 p-6 sm:p-10">
+					<div className="flex items-center gap-3">
+						<span className="bg-foreground px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-background">
+							Latest
+						</span>
+						{tag}
+					</div>
+					<h2 className="text-balance text-2xl font-medium leading-tight tracking-[-0.035em] text-foreground sm:text-[32px]">
+						{post.title}
+					</h2>
+					<p className="line-clamp-3 text-[15px] leading-relaxed text-muted-foreground">
+						{post.custom_excerpt || post.excerpt}
+					</p>
+					<Meta post={post} />
+					<span className="mt-2 inline-flex items-center gap-2 text-sm text-neutral-300 transition-colors group-hover:text-foreground">
+						Read article
+						<span className="transition-transform group-hover:translate-x-0.5">
+							→
+						</span>
+					</span>
+				</article>
+			</Link>
+		);
+	}
 
 	return (
 		<Link
 			href={`/blog/${post.slug}`}
-			className="group block rounded-lg border border-border p-4 hover:bg-muted"
+			className={clsx(
+				"group flex flex-col bg-background transition-colors hover:bg-[#0a0a0a]",
+			)}
 		>
-			<article className="flex items-start items-center gap-6 max-sm:flex-col">
-				<div className="relative  mx-auto flex shrink-0 items-center justify-center">
-					<img
-						src={post.feature_image || "/og.png"}
-						alt={post.feature_image ? post.title : "Default Image"}
-						className="mx-auto h-32 w-64 self-center rounded-lg object-cover object-center sm:h-24 sm:w-32"
-					/>
-				</div>
-				<div className="flex w-full flex-wrap">
-					<h2 className="mb-2 text-xl font-semibold group-hover:text-primary">
-						{post.title}
-					</h2>
-					<p className="mb-4 line-clamp-2 text-muted-foreground">
-						{post.custom_excerpt || post.excerpt}
-					</p>
-					<div className="flex flex-wrap items-center text-sm text-muted-foreground">
-						<div className="flex items-center">
-							{post.primary_author?.profile_image && (
-								<div className="relative mr-2 h-6 w-6 overflow-hidden rounded-full">
-									{post.primary_author.twitter ? (
-										<button
-											className="block cursor-pointer transition-opacity hover:opacity-90"
-											onClick={handleTwitterClick}
-											type="button"
-										>
-											<img
-												src={post.primary_author.profile_image}
-												alt={post.primary_author.name}
-												className="object-cover"
-											/>
-										</button>
-									) : (
-										<img
-											src={post.primary_author.profile_image}
-											alt={post.primary_author.name}
-											className="object-cover"
-										/>
-									)}
-								</div>
-							)}
-							{post.primary_author?.twitter ? (
-								<button
-									className="transition-colors hover:text-primary"
-									onClick={handleTwitterClick}
-									type="button"
-								>
-									{post.primary_author.name || "Unknown Author"}
-								</button>
-							) : (
-								<span>{post.primary_author?.name || "Unknown Author"}</span>
-							)}
-						</div>
-						<span className="mx-2">in</span>
-						<span>{post.primary_tag?.name || "General"}</span>
-						<span className="mx-2">•</span>
-						<span>{post.reading_time} min read</span>
-						<span className="mx-2">•</span>
-						<span>{formattedDate}</span>
-					</div>
+			<div className="aspect-[16/9] overflow-hidden border-b border-[#1a1a1a]">
+				{image}
+			</div>
+			<article className="flex flex-1 flex-col gap-3 p-6">
+				{tag}
+				<h2 className="text-[17px] font-medium leading-snug tracking-[-0.015em] text-foreground">
+					{post.title}
+				</h2>
+				<p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
+					{post.custom_excerpt || post.excerpt}
+				</p>
+				<div className="mt-auto pt-2">
+					<Meta post={post} />
 				</div>
 			</article>
 		</Link>

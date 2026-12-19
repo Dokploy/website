@@ -15,6 +15,22 @@ const cleanHtml = (html: string) =>
 		.replace(/<meta[^>]*>/gi, "")
 		.replace(/<link[^>]*>/gi, "");
 
+// Some posts have code pasted as paragraphs: <p>```lang</p><p><code>…</code></p>…<p>```</p>.
+// Turn those runs into a real <pre><code> block so they render as code.
+const fixPastedCodeFences = (html: string) =>
+	html.replace(
+		/<p>```([\w-]*)<\/p>([\s\S]*?)<p>```<\/p>/g,
+		(_, lang: string, body: string) => {
+			const lines = [...body.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) =>
+				m[1]
+					.replace(/<\/?code>/g, "")
+					.replace(/<br\s*\/?>/g, "\n")
+					.replace(/&nbsp;/g, " "),
+			);
+			return `<pre><code class="language-${lang || "text"}">${lines.join("\n")}</code></pre>`;
+		},
+	);
+
 export function postHtmlToMarkdown(html: string): string {
 	const turndownService = new TurndownService({
 		headingStyle: "atx",
@@ -25,5 +41,5 @@ export function postHtmlToMarkdown(html: string): string {
 	const strikethrough = turndownPluginGfm.strikethrough;
 	turndownService.use([tables, strikethrough, gfm]);
 
-	return turndownService.turndown(cleanHtml(html));
+	return turndownService.turndown(fixPastedCodeFences(cleanHtml(html)));
 }

@@ -35,14 +35,14 @@ function TagPage() {
 		posts[0].tags?.find((t: { slug: string }) => t.slug === tag)?.name || tag;
 
 	return (
-		<div className="container mx-auto px-4 py-12">
+		<div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
 			<Link
 				href="/blog"
-				className="text-primary-600 hover:text-primary-800 mb-8 inline-flex items-center transition-colors"
+				className="mb-8 inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
 			>
 				<svg
 					xmlns="http://www.w3.org/2000/svg"
-					className="mr-2 h-5 w-5"
+					className="mr-2 size-4"
 					viewBox="0 0 20 20"
 					fill="currentColor"
 				>
@@ -55,17 +55,16 @@ function TagPage() {
 				Back to Blog
 			</Link>
 
-			<div className="mb-8">
-				<h1 className="mb-2 text-3xl font-bold">
-					Posts tagged with{" "}
-					<span className="text-primary-600">"{tagName}"</span>
+			<div className="mb-10">
+				<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-muted-foreground sm:text-5xl">
+					Posts tagged with <span className="text-foreground">"{tagName}"</span>
 				</h1>
-				<p className="text-gray-600 dark:text-gray-400">
+				<p className="mt-4 text-base text-muted-foreground">
 					{posts.length} {posts.length === 1 ? "post" : "posts"} found
 				</p>
 			</div>
 
-			<div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+			<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 				{posts.map((post: Post) => (
 					<BlogPostCard key={post.id} post={post} />
 				))}
@@ -78,10 +77,10 @@ function BlogPostCard({ post }: { post: Post }) {
 	const formattedDate = post.dateLong;
 
 	return (
-		<Link href={`/blog/${post.slug}`} className="group">
-			<div className="overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-xl dark:bg-gray-800">
+		<Link href={`/blog/${post.slug}`} className="group block h-full">
+			<div className="h-full overflow-hidden rounded-xl border border-border bg-card transition-colors group-hover:border-input">
 				{post.feature_image && (
-					<div className="relative h-48 w-full">
+					<div className="relative h-48 w-full border-b border-border">
 						<Image
 							src={post.feature_image}
 							alt={post.title}
@@ -91,18 +90,18 @@ function BlogPostCard({ post }: { post: Post }) {
 					</div>
 				)}
 				<div className="p-6">
-					<h2 className="group-hover:text-primary-500 mb-2 text-xl font-semibold transition-colors">
+					<h2 className="text-[17px] font-medium tracking-[-0.015em] text-foreground">
 						{post.title}
 					</h2>
-					<p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
+					<p className="mt-1.5 text-[13px] text-muted-foreground">
 						{formattedDate} • {post.reading_time} min read
 					</p>
-					<p className="mb-4 text-gray-700 dark:text-gray-300">
+					<p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
 						{post.custom_excerpt || post.excerpt}
 					</p>
-					<div className="flex items-center">
+					<div className="mt-5 flex items-center">
 						{post.primary_author?.profile_image && (
-							<div className="relative mr-3 h-10 w-10 overflow-hidden rounded-full">
+							<div className="relative mr-2.5 size-7 overflow-hidden rounded-full border border-border">
 								<Image
 									src={post.primary_author.profile_image}
 									alt={post.primary_author.name}
@@ -112,7 +111,7 @@ function BlogPostCard({ post }: { post: Post }) {
 							</div>
 						)}
 						<div>
-							<p className="font-medium">
+							<p className="text-sm font-medium text-foreground">
 								{post.primary_author?.name || "Unknown Author"}
 							</p>
 						</div>

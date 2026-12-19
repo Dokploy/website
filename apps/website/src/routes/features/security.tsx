@@ -1,5 +1,5 @@
 import { Container } from "@/components/Container";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
@@ -278,29 +278,23 @@ function SecurityPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
-				<Container className="relative z-10">
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
+				<Container className="relative">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Lock down your deployments without blocking your team
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
 							Dokploy gives you layered security at every level, from how your
 							team authenticates to exactly what each user can access. Get SSO,
 							custom roles, a complete audit trail, and host in your own secure
 							environment.
 						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button className="rounded-full" asChild>
+						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+							<Button size="lg" asChild>
 								<Link
 									href="https://app.dokploy.com/register"
 									aria-label="Get Started with Dokploy"
@@ -309,7 +303,12 @@ function SecurityPage() {
 									Get Started
 								</Link>
 							</Button>
-							<Button variant="outline" className="rounded-full" asChild>
+							<Button
+								size="lg"
+								variant="outline"
+								className="bg-background/60 backdrop-blur-md"
+								asChild
+							>
 								<Link href="/contact">Contact sales</Link>
 							</Button>
 						</div>
@@ -318,29 +317,31 @@ function SecurityPage() {
 			</section>
 
 			{/* SSO */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Connect any identity provider
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Enterprise users can authenticate through any OIDC or SAML
 							2.0-compatible identity provider. If your organization already
 							runs Okta, Azure AD, or Keycloak, Dokploy connects to it.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
 						{ssoFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -350,43 +351,43 @@ function SecurityPage() {
 			</section>
 
 			{/* RBAC */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Control exactly what each user can access
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Built-in roles ship with every plan. Enterprise extends it with
 							fully custom roles built from individual permissions across every
 							resource type in the platform.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{rbacFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex items-center justify-between">
-									<div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-										<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex items-center justify-between">
+									<div className="flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+										<feature.icon className="size-4" />
 									</div>
-									<span className="rounded-full bg-primary/20 px-3 py-1 text-xs font-medium text-primary">
+									<span className="rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
 										{feature.plan}
 									</span>
 								</div>
-								<h3 className="text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{feature.title}
 								</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
 						))}
 					</div>
-					<div className="mt-12 text-center">
-						<Button variant="outline" className="rounded-full" asChild>
+					<div className="mt-10 text-center">
+						<Button variant="outline" asChild>
 							<Link href="/enterprise">Discover Enterprise</Link>
 						</Button>
 					</div>
@@ -394,26 +395,28 @@ function SecurityPage() {
 			</section>
 
 			{/* Audit Logs */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Know exactly who did what and when
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Audit Logs give Enterprise organizations a complete, filterable
 							record of every action taken across the platform&mdash;essential
 							for SOC 2, GDPR, and internal change management processes.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{auditLogItems.map((item) => (
 							<div
 								key={item.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<h3 className="text-lg font-semibold">{item.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{item.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{item.description}
 								</p>
 							</div>
@@ -423,21 +426,21 @@ function SecurityPage() {
 			</section>
 
 			{/* Security features by plan */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Security features by plan
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Core access controls come with every paid plan. Enterprise adds
 							the layers that compliance-conscious teams and larger
 							organizations need.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-2">
-						<div className="rounded-xl border border-border/50 bg-card p-8">
-							<h3 className="text-xl font-semibold text-white">
+					<div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-2">
+						<div className="group rounded-xl border border-border bg-card p-8 transition-colors hover:border-input">
+							<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 								Startup and above
 							</h3>
 							<p className="mt-2 text-sm text-muted-foreground">
@@ -449,14 +452,16 @@ function SecurityPage() {
 										key={feature}
 										className="flex items-start gap-3 text-sm text-muted-foreground"
 									>
-										<ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+										<ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-500" />
 										{feature}
 									</li>
 								))}
 							</ul>
 						</div>
-						<div className="rounded-xl border border-primary/50 bg-card p-8">
-							<h3 className="text-xl font-semibold text-white">Enterprise</h3>
+						<div className="rounded-xl border border-foreground/30 bg-card p-8">
+							<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+								Enterprise
+							</h3>
 							<p className="mt-2 text-sm text-muted-foreground">
 								Everything in Startup, plus:
 							</p>
@@ -466,7 +471,7 @@ function SecurityPage() {
 										key={feature}
 										className="flex items-start gap-3 text-sm text-muted-foreground"
 									>
-										<ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+										<ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-500" />
 										{feature}
 									</li>
 								))}
@@ -477,29 +482,31 @@ function SecurityPage() {
 			</section>
 
 			{/* Infrastructure security */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Security from the infrastructure up
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Access control is only one part of the picture. Dokploy is built
 							with server-level security in mind, including built-in guidance to
 							keep your infrastructure hardened alongside your access policies.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
 						{infrastructureFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -509,23 +516,23 @@ function SecurityPage() {
 			</section>
 
 			{/* FAQs */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Security and governance FAQs
 						</h2>
 					</div>
-					<div className="mx-auto mt-16 max-w-3xl space-y-8">
+					<div className="mx-auto mt-14 max-w-3xl space-y-4">
 						{faqs.map((faq) => (
 							<div
 								key={faq.question}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<h3 className="text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{faq.question}
 								</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{faq.answer}
 								</p>
 							</div>
@@ -535,29 +542,31 @@ function SecurityPage() {
 			</section>
 
 			{/* Related Features */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Explore Dokploy&apos;s security features in depth
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Dive deeper into the access control and governance features that
 							keep your organization secure.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-3">
 						{relatedFeatures.map((feature) => (
 							<Link
 								key={feature.title}
 								href={feature.href}
-								className="rounded-xl border border-border/50 bg-card p-6 transition hover:border-border"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-lg font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</Link>
@@ -567,19 +576,19 @@ function SecurityPage() {
 			</section>
 
 			{/* CTA */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Deploy securely with Dokploy
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Start shipping applications today with Dokploy, safe in the
 							knowledge that your environment is secure. For additional
 							governance, choose our Enterprise plan.
 						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button className="rounded-full" asChild>
+						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+							<Button asChild>
 								<Link
 									href="https://app.dokploy.com/register"
 									aria-label="Get Started with Dokploy"
@@ -588,7 +597,7 @@ function SecurityPage() {
 									Get Started
 								</Link>
 							</Button>
-							<Button variant="outline" className="rounded-full" asChild>
+							<Button variant="outline" asChild>
 								<Link href="/contact">Contact sales</Link>
 							</Button>
 						</div>

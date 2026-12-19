@@ -20,7 +20,7 @@ const components: Partial<Components> = {
 	a: ({ node, href, ...props }) => (
 		<a
 			href={href}
-			className="text-blue-500 transition-colors hover:text-blue-500/80"
+			className="text-foreground underline decoration-muted-foreground/40 underline-offset-4 transition-colors hover:decoration-foreground"
 			target="_blank"
 			rel="noopener noreferrer"
 			{...props}
@@ -43,29 +43,32 @@ const components: Partial<Components> = {
 	),
 	blockquote: ({ node, ...props }) => (
 		<blockquote
-			className="my-4 border-l-4 border-primary bg-muted/50 py-2 pl-4"
+			className="my-6 border-l-2 border-border py-1 pl-4 text-muted-foreground"
 			{...props}
 		/>
 	),
 	table: ({ node, ...props }) => (
-		<div className="my-6 w-full overflow-x-auto rounded-lg border">
+		<div className="my-6 w-full overflow-x-auto rounded-xl border border-border">
 			<table className="w-full border-collapse" {...props} />
 		</div>
 	),
 	thead: ({ node, ...props }) => (
-		<thead className="border-b border-border bg-muted" {...props} />
+		<thead
+			className="border-b border-border bg-card text-[13px] text-muted-foreground"
+			{...props}
+		/>
 	),
 	tbody: ({ node, ...props }) => (
 		<tbody className="divide-y divide-border" {...props} />
 	),
 	tr: ({ node, ...props }) => (
-		<tr className="transition-colors hover:bg-muted/50" {...props} />
+		<tr className="transition-colors hover:bg-card/60" {...props} />
 	),
 	th: ({ node, ...props }) => (
-		<th className="p-4 text-left font-semibold" {...props} />
+		<th className="px-4 py-3 text-left font-medium" {...props} />
 	),
 	td: ({ node, ...props }) => (
-		<td className="p-4 text-muted-foreground" {...props} />
+		<td className="px-4 py-3 text-sm text-muted-foreground" {...props} />
 	),
 	code: ({
 		className,
@@ -78,7 +81,7 @@ const components: Partial<Components> = {
 	}) => {
 		if (inline || !className || !/language-(\w+)/.test(className)) {
 			return (
-				<code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm text-foreground">
+				<code className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-[13px] text-foreground">
 					{children}
 				</code>
 			);
