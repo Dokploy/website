@@ -38,14 +38,14 @@ export function Hero() {
 				</a>
 
 				<h1
-					className="lp-fu mx-auto max-w-4xl text-balance text-5xl font-normal leading-[1.02] tracking-[-0.045em] text-foreground sm:text-7xl lg:text-[84px]"
+					className="lp-fu mx-auto max-w-3xl text-balance text-[40px] font-normal leading-[1.05] tracking-[-0.04em] text-foreground sm:text-[56px] lg:text-[64px]"
 					style={{ animationDelay: "80ms" }}
 				>
 					Simplify Application and Database Deployments
 				</h1>
 
 				<p
-					className="lp-fu mx-auto max-w-2xl text-balance text-lg leading-relaxed text-muted-foreground sm:text-xl"
+					className="lp-fu mx-auto max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg"
 					style={{ animationDelay: "160ms" }}
 				>
 					Manage containerized deployments and AI-built apps across multiple
@@ -60,7 +60,7 @@ export function Hero() {
 						href="https://app.dokploy.com/register"
 						aria-label="Get Started with Dokploy"
 						target="_blank"
-						className="group inline-flex h-12 w-full items-center rounded-lg justify-center gap-2 bg-foreground px-6 text-[15px] font-semibold text-background transition-colors hover:bg-neutral-300 sm:w-auto"
+						className="group inline-flex h-10 w-full items-center rounded-lg justify-center gap-1.5 bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-neutral-300 sm:w-auto"
 					>
 						Get Started
 						<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -68,7 +68,7 @@ export function Hero() {
 					<Link
 						href="/contact"
 						aria-label="Contact Us"
-						className="inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/15 bg-white/[0.02] px-6 text-[15px] font-medium text-foreground transition-colors hover:border-white/25 hover:bg-neutral-900 sm:w-auto"
+						className="inline-flex h-10 w-full items-center justify-center rounded-lg border border-white/15 bg-white/[0.02] px-5 text-sm font-medium text-foreground transition-colors hover:border-white/25 hover:bg-neutral-900 sm:w-auto"
 					>
 						Contact Us
 					</Link>

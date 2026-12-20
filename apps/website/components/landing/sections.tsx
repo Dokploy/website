@@ -1096,7 +1096,7 @@ export function IntegrationsSection({ index }: { index: string }) {
 					<Link
 						href="https://github.com/Dokploy"
 						target="_blank"
-						className="group inline-flex h-11 items-center gap-2 rounded-lg border border-[#333] px-[18px] text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
+						className="group inline-flex h-10 items-center gap-2 rounded-lg border border-[#333] px-4 text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
 					>
 						View on GitHub
 						<span className="transition-transform group-hover:translate-x-0.5">
@@ -1830,7 +1830,7 @@ export function SecuritySection({ index }: { index: string }) {
 					</div>
 					<Link
 						href="/contact"
-						className="group inline-flex h-11 items-center gap-2 rounded-lg border border-[#333] px-[18px] text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
+						className="group inline-flex h-10 items-center gap-2 rounded-lg border border-[#333] px-4 text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
 					>
 						Talk to Sales
 						<span className="transition-transform group-hover:translate-x-0.5">
