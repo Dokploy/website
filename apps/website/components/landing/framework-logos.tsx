@@ -39,8 +39,12 @@ export function FrameworkLogos() {
 						style={{ "--brand": fw.color } as React.CSSProperties}
 						className="flex size-9 items-center justify-center border border-white/10 text-neutral-400 transition-colors hover:border-[color-mix(in_srgb,var(--brand)_45%,transparent)] hover:text-[var(--brand)]"
 					>
-						<svg role="img" viewBox="0 0 24 24" className="size-4 fill-current">
-							<title>{fw.name}</title>
+						<svg
+							role="img"
+							aria-label={fw.name}
+							viewBox="0 0 24 24"
+							className="size-4 fill-current"
+						>
 							<path d={fw.path} />
 						</svg>
 					</li>

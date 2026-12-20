@@ -6,16 +6,16 @@ import { getTopTags } from "@/lib/templates";
 import { createFileRoute } from "@tanstack/react-router";
 
 const metadata: Metadata = {
-	title: "Dokploy Templates: 600+ Open Source Apps",
+	title: "Dokploy Templates: 700+ Open Source Apps",
 	description:
-		"Browse 600+ open source Docker templates and one-click self-hosted apps to deploy with Dokploy – databases, CMS, analytics, AI tools and more.",
+		"Browse 700+ open source Docker templates and one-click self-hosted apps to deploy with Dokploy – databases, CMS, analytics, AI tools and more.",
 	alternates: {
 		canonical: "https://dokploy.com/templates",
 	},
 	openGraph: {
-		title: "Dokploy Templates: 600+ Open Source Apps",
+		title: "Dokploy Templates: 700+ Open Source Apps",
 		description:
-			"Browse 600+ open source Docker templates and one-click self-hosted apps to deploy with Dokploy – databases, CMS, analytics, AI tools and more.",
+			"Browse 700+ open source Docker templates and one-click self-hosted apps to deploy with Dokploy – databases, CMS, analytics, AI tools and more.",
 		type: "website",
 		url: "https://dokploy.com/templates",
 	},
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/templates/")({
 		tag: typeof search.tag === "string" ? search.tag : undefined,
 	}),
 	loader: () => fetchTemplates(),
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: TemplatesPage,
 });
 

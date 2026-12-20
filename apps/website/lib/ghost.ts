@@ -60,6 +60,8 @@ export interface Post {
 	updated_at: string;
 	published_at: string;
 	custom_excerpt: string | null;
+	meta_title?: string | null;
+	meta_description?: string | null;
 	excerpt: string;
 	reading_time: number;
 	primary_tag?: {

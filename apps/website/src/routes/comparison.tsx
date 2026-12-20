@@ -15,7 +15,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/comparison")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: ComparisonPage,
 });
 

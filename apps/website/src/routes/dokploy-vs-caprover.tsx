@@ -18,7 +18,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/dokploy-vs-caprover")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: DokployVsCapRoverPage,
 });
 

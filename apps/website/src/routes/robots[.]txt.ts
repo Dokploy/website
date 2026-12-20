@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// Same body Next.js generated from the former app/robots.ts.
+// llms.txt is not a sitemap, so it is not listed here.
 const ROBOTS = `User-Agent: *
 Allow: /
 
 Sitemap: https://dokploy.com/sitemap.xml
-Sitemap: https://dokploy.com/llms.txt
 `;
 
 export const Route = createFileRoute("/robots.txt")({

@@ -5,7 +5,8 @@ import { createFileRoute } from "@tanstack/react-router";
 
 type SitemapEntry = {
 	url: string;
-	lastModified: Date;
+	/** Only set when the real modification date is known. */
+	lastModified?: Date;
 	changeFrequency: "yearly" | "monthly" | "weekly";
 	priority: number;
 };
@@ -62,66 +63,56 @@ const legalPages = ["/terms-of-service", "/terms", "/privacy", "/security"];
 async function sitemap(): Promise<SitemapEntry[]> {
 	const posts = await getPosts();
 	const templates = await getTemplates();
-	const now = new Date();
 
 	return [
 		{
 			url: BASE_URL,
-			lastModified: now,
 			changeFrequency: "monthly",
 			priority: 1,
 		},
 		{
 			url: `${BASE_URL}/blog`,
-			lastModified: now,
 			changeFrequency: "weekly",
 			priority: 0.8,
 		},
 		...corePages.map(({ path, priority }) => ({
 			url: `${BASE_URL}${path}`,
-			lastModified: now,
 			changeFrequency: "monthly" as const,
 			priority,
 		})),
 		...featurePages.map((path) => ({
 			url: `${BASE_URL}${path}`,
-			lastModified: now,
 			changeFrequency: "monthly" as const,
 			priority: 0.7,
 		})),
 		...comparisonPages.map((path) => ({
 			url: `${BASE_URL}${path}`,
-			lastModified: now,
 			changeFrequency: "monthly" as const,
 			priority: 0.6,
 		})),
 		...industryPages.map((path) => ({
 			url: `${BASE_URL}${path}`,
-			lastModified: now,
 			changeFrequency: "monthly" as const,
 			priority: 0.7,
 		})),
 		...legalPages.map((path) => ({
 			url: `${BASE_URL}${path}`,
-			lastModified: now,
 			changeFrequency: "yearly" as const,
 			priority: 0.3,
 		})),
 		...posts.map((post) => ({
 			url: `${BASE_URL}/blog/${post.slug}`,
-			lastModified: new Date(post.published_at),
+			lastModified: new Date(post.updated_at || post.published_at),
 			changeFrequency: "monthly" as const,
 			priority: 0.8,
 		})),
 		{
 			url: `${BASE_URL}/templates`,
-			lastModified: now,
 			changeFrequency: "weekly" as const,
 			priority: 0.8,
 		},
 		...templates.map((template) => ({
 			url: `${BASE_URL}/templates/${template.id}`,
-			lastModified: now,
 			changeFrequency: "weekly" as const,
 			priority: 0.7,
 		})),
@@ -135,7 +126,8 @@ function toXml(entries: SitemapEntry[]): string {
 	for (const item of entries) {
 		content += "<url>\n";
 		content += `<loc>${item.url}</loc>\n`;
-		content += `<lastmod>${item.lastModified.toISOString()}</lastmod>\n`;
+		if (item.lastModified)
+			content += `<lastmod>${item.lastModified.toISOString()}</lastmod>\n`;
 		content += `<changefreq>${item.changeFrequency}</changefreq>\n`;
 		content += `<priority>${item.priority}</priority>\n`;
 		content += "</url>\n";

@@ -24,7 +24,7 @@ export const Route = createFileRoute("/blog/")({
 		tag: typeof search.tag === "string" ? search.tag : undefined,
 	}),
 	loader: () => fetchBlogIndex(),
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: BlogPage,
 });
 

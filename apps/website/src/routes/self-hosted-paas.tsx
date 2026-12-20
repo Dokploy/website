@@ -40,7 +40,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/self-hosted-paas")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: SelfHostedPaasPage,
 });
 

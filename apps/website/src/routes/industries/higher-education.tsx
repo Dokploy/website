@@ -16,7 +16,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/industries/higher-education")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: HigherEducationPage,
 });
 

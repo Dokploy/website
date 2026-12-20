@@ -33,10 +33,13 @@ export const Route = createFileRoute("/blog/$slug")({
 		ogUrl.searchParams.set("slug", params.slug);
 
 		const canonicalUrl = getPostCanonicalUrl(post);
-		const description = post.custom_excerpt || post.excerpt;
+		const description =
+			post.meta_description || post.custom_excerpt || post.excerpt;
+		// Ghost's SEO title, when the editor set one, is written for search results.
+		const seoTitle = post.meta_title || post.title;
 
 		return buildHead({
-			title: post.title,
+			title: seoTitle,
 			description,
 			alternates: {
 				canonical: canonicalUrl,

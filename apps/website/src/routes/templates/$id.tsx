@@ -29,10 +29,16 @@ export const Route = createFileRoute("/templates/$id")({
 		if (!loaderData) return notFoundHead();
 		const { template } = loaderData;
 
-		const title = template.seoTitle ?? `Deploy ${template.name} on Dokploy`;
+		// Versioned templates (odoo_17, odoo_18) share a name: add the version.
+		const version = /_(\d+)$/.exec(template.id)?.[1];
+		const name =
+			version && !template.name.includes(version)
+				? `${template.name} ${version}`
+				: template.name;
+		const title = template.seoTitle ?? `Deploy ${name} on Dokploy`;
 		const description =
 			template.seoDescription ??
-			`${template.description} Deploy ${template.name} on your own server with one click using Dokploy's open source template.`;
+			`${template.description} Deploy ${name} on your own server with one click using Dokploy's open source template.`;
 		const url = `https://dokploy.com/templates/${template.id}`;
 
 		const ogUrl = new URL(

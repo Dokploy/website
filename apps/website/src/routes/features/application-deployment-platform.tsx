@@ -59,7 +59,7 @@ const metadata: Metadata = {
 export const Route = createFileRoute(
 	"/features/application-deployment-platform",
 )({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: ApplicationDeploymentPlatformPage,
 });
 

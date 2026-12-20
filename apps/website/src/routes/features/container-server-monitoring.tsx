@@ -19,13 +19,13 @@ import {
 } from "lucide-react";
 
 const metadata: Metadata = {
-	title: "Server & Container Monitoring | Network, CPU, Memory Monitoring Tool",
+	title: "Server & Container Monitoring: CPU, Memory, Network",
 	description:
 		"Keep systems running with server and container monitoring: real-time network monitoring, memory monitoring, and CPU monitoring, as well as alerts.",
 };
 
 export const Route = createFileRoute("/features/container-server-monitoring")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: ContainerServerMonitoringPage,
 });
 
