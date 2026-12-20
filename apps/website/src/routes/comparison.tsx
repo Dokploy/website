@@ -1,7 +1,6 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
-import { Testimonials } from "@/components/Testimonials";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
@@ -176,9 +175,6 @@ function ComparisonPage() {
 					</div>
 				</Container>
 			</section>
-
-			{/* Testimonials */}
-			<Testimonials />
 
 			{/* Final CTA */}
 			<CallToAction />

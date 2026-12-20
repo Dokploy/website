@@ -2,7 +2,6 @@ import { CallToAction } from "@/components/CallToAction";
 import { CustomerLogos } from "@/components/CustomerLogos";
 import { Faqs } from "@/components/Faqs";
 import { Hero } from "@/components/Hero";
-import { Testimonials } from "@/components/Testimonials";
 import { FirstFeaturesSection } from "@/components/first-features";
 import {
 	AgentsSection,
@@ -93,7 +92,6 @@ function Home() {
 				<FirstFeaturesSection />
 				<SecondaryFeaturesSections />
 				<StatsSection />
-				<Testimonials index="11" />
 				<Faqs />
 				<CallToAction />
 			</main>

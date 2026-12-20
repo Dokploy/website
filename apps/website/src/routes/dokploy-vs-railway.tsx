@@ -1,7 +1,6 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
-import { Testimonials } from "@/components/Testimonials";
 import { ComparisonStats } from "@/components/comparison-stats";
 import {
 	Accordion,
@@ -708,9 +707,6 @@ function DokployVsRailwayPage() {
 
 			{/* Thousands have chosen Dokploy - Stats */}
 			<ComparisonStats />
-
-			{/* Testimonials */}
-			<Testimonials />
 
 			{/* Final CTA */}
 			<CallToAction />

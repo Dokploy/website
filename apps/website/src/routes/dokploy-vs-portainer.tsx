@@ -1,7 +1,6 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
 import { HeroBackdrop } from "@/components/HeroBackdrop";
-import { Testimonials } from "@/components/Testimonials";
 import { ComparisonStats } from "@/components/comparison-stats";
 import { Button } from "@/components/ui/button";
 import Image from "@/components/ui/image";
@@ -472,9 +471,6 @@ function DokployVsPortainerPage() {
 
 			{/* Stats */}
 			<ComparisonStats />
-
-			{/* Testimonials */}
-			<Testimonials />
 
 			{/* Final CTA */}
 			<CallToAction />
