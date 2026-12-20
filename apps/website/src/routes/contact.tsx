@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/ContactForm";
+import { CustomerLogoGrid } from "@/components/CustomerLogos";
 import { Eyebrow } from "@/components/landing/primitives";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
@@ -75,6 +76,7 @@ function ContactPage() {
 							</a>
 						))}
 					</div>
+					<CustomerLogoGrid className="mt-6 max-lg:hidden" />
 				</div>
 
 				<div
@@ -111,6 +113,8 @@ function ContactPage() {
 						)}
 					</div>
 				</div>
+				{/* On small screens the form comes first and the logos follow it. */}
+				<CustomerLogoGrid className="lg:hidden" />
 			</div>
 		</section>
 	);

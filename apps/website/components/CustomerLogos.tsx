@@ -135,3 +135,39 @@ export function CustomerLogos({ className }: { className?: string }) {
 		</section>
 	);
 }
+
+/** Static grid of customer logos, for pages where a marquee is too loud. */
+export function CustomerLogoGrid({
+	className,
+	limit = 8,
+}: {
+	className?: string;
+	limit?: number;
+}) {
+	return (
+		<div className={clsx("flex flex-col gap-4", className)}>
+			<p className="text-sm text-muted-foreground">
+				Trusted by{" "}
+				<strong className="font-medium text-foreground">1,500+ teams</strong>,
+				including
+			</p>
+			<ul className="grid grid-cols-2 border-l border-t border-[#1a1a1a] sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+				{logos.slice(0, limit).map((logo) => (
+					<li
+						key={logo.name}
+						className="flex h-16 items-center justify-center border-b border-r border-[#1a1a1a] px-4 opacity-60 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0"
+					>
+						<Image
+							src={logo.src}
+							alt={logo.name}
+							width={logo.width}
+							height={logo.height}
+							sizes="160px"
+							className="block h-auto max-h-6 w-auto max-w-[84px] object-contain sm:max-h-7"
+						/>
+					</li>
+				))}
+			</ul>
+		</div>
+	);
+}
