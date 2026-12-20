@@ -22,13 +22,11 @@ const money = (value: number) =>
 
 function Stepper({
 	label,
-	hint,
 	value,
 	max,
 	onChange,
 }: {
 	label: string;
-	hint: string;
 	value: number;
 	max: number;
 	onChange: (value: number) => void;
@@ -37,10 +35,7 @@ function Stepper({
 		"grid size-8 place-items-center border border-[#333] text-muted-foreground transition-colors hover:border-white/25 hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
 	return (
 		<div className="flex items-center justify-between gap-4 border-b border-[#1a1a1a] py-3.5">
-			<div className="flex flex-col">
-				<span className="text-[15px] text-foreground">{label}</span>
-				<span className="text-xs text-muted-foreground">{hint}</span>
-			</div>
+			<span className="text-[15px] text-foreground">{label}</span>
 			<div className="flex items-center gap-2">
 				<button
 					type="button"
@@ -106,7 +101,7 @@ export function CostCalculator({ index }: { index?: string }) {
 				label="Cost calculator"
 				accent="#4ade80"
 				title="Unlimited apps, one server"
-				description="Dokploy is open source and free to self-host. Install it on a server from any provider and run as many apps, workers and databases as fit on it. Platforms like Render, Railway and Heroku bill each one separately."
+				description="Dokploy is free to self-host. Run as many apps and databases as your server fits, instead of paying for each one."
 			/>
 
 			<div className="mt-14 grid border border-border bg-[#0a0a0a] lg:grid-cols-[1fr_1.15fr]">
@@ -114,29 +109,25 @@ export function CostCalculator({ index }: { index?: string }) {
 				<div className="flex flex-col gap-6 border-border p-6 max-lg:border-b sm:p-8 lg:border-r">
 					<div className="flex flex-col">
 						<Stepper
-							label="Web apps"
-							hint="APIs, frontends, sites"
+							label="Apps"
 							value={input.apps}
 							max={40}
 							onChange={(v) => set("apps", v)}
 						/>
 						<Stepper
-							label="Background workers"
-							hint="Queues, cron jobs, bots"
+							label="Workers"
 							value={input.workers}
 							max={20}
 							onChange={(v) => set("workers", v)}
 						/>
 						<Stepper
-							label="PostgreSQL databases"
-							hint="Small databases, ~1 GB RAM each"
+							label="Databases"
 							value={input.databases}
 							max={10}
 							onChange={(v) => set("databases", v)}
 						/>
 						<Stepper
-							label="Redis instances"
-							hint="Cache or queues"
+							label="Redis"
 							value={input.redis}
 							max={10}
 							onChange={(v) => set("redis", v)}
@@ -145,7 +136,7 @@ export function CostCalculator({ index }: { index?: string }) {
 
 					<fieldset className="flex flex-col gap-3">
 						<legend className="mb-3 text-[15px] text-foreground">
-							Size of each app and worker
+							App size
 						</legend>
 						<div className="grid grid-cols-3 gap-2">
 							{(Object.keys(APP_SIZES) as AppSize[]).map((size) => (
@@ -181,16 +172,11 @@ export function CostCalculator({ index }: { index?: string }) {
 				{/* Results */}
 				<div className="flex flex-col gap-6 p-6 sm:p-8">
 					<div className="flex flex-col gap-3 border border-foreground/80 bg-white/[0.03] p-5">
-						<div className="flex items-baseline justify-between gap-4">
-							<span className="flex flex-col">
-								<span className="text-[15px] font-medium text-foreground">
-									Dokploy, self-hosted
-								</span>
-								<span className="text-xs text-muted-foreground">
-									Open source, unlimited services
-								</span>
+						<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+							<span className="whitespace-nowrap text-[15px] font-medium text-foreground">
+								Dokploy, self-hosted
 							</span>
-							<span className="text-3xl font-medium tracking-[-0.03em] text-foreground">
+							<span className="whitespace-nowrap text-3xl font-medium tracking-[-0.03em] text-foreground">
 								$0
 								<span className="text-sm font-normal text-muted-foreground">
 									{" "}
@@ -202,8 +188,8 @@ export function CostCalculator({ index }: { index?: string }) {
 							{empty
 								? "Add something to deploy."
 								: server
-									? `Everything above needs about ${memoryGb} GB of RAM, including Dokploy and room for builds. For example, a Hetzner ${server.name} (${server.cpus} vCPU, ${server.memoryGb} GB RAM) lists at €${server.eur.toFixed(2)} a month excl. VAT, and any provider works.`
-									: `Everything above needs about ${memoryGb} GB of RAM. Spread it across several servers: Dokploy manages all of them from one dashboard.`}
+									? `~${memoryGb} GB RAM. A Hetzner ${server.name} (${server.memoryGb} GB) is €${server.eur.toFixed(2)}/mo.`
+									: `~${memoryGb} GB RAM. Split it across servers, managed from one dashboard.`}
 						</p>
 					</div>
 
@@ -211,14 +197,10 @@ export function CostCalculator({ index }: { index?: string }) {
 						{others.map((p) => (
 							<li
 								key={p.name}
+								title={p.basis}
 								className="flex items-baseline justify-between gap-4 border-b border-[#1a1a1a] py-3"
 							>
-								<span className="flex flex-col">
-									<span className="text-[15px] text-foreground">{p.name}</span>
-									<span className="text-xs text-muted-foreground">
-										{p.basis}
-									</span>
-								</span>
+								<span className="text-[15px] text-foreground">{p.name}</span>
 								<span className="font-mono text-base tabular-nums text-neutral-300">
 									{empty ? "—" : money(p.monthly)}
 								</span>
@@ -227,8 +209,8 @@ export function CostCalculator({ index }: { index?: string }) {
 					</ul>
 
 					<p className="text-xs leading-relaxed text-muted-foreground">
-						Estimates from public list prices checked {PRICES_CHECKED}:{" "}
-						{PROVIDERS.map((p, i) => (
+						List prices, {PRICES_CHECKED}:{" "}
+						{PROVIDERS.map((p) => (
 							<span key={p.name}>
 								<a
 									href={p.source}
@@ -238,21 +220,18 @@ export function CostCalculator({ index }: { index?: string }) {
 								>
 									{p.name}
 								</a>
-								{i < PROVIDERS.length - 1 ? ", " : ". "}
+								{", "}
 							</span>
 						))}
-						Server example from Hetzner's{" "}
 						<a
 							href={HETZNER_SOURCE}
 							target="_blank"
 							rel="noopener noreferrer"
 							className="underline underline-offset-2 hover:text-foreground"
 						>
-							EU price list
+							Hetzner
 						</a>
-						. Bandwidth, storage and team seats are not included, and real
-						memory use depends on your apps. Vercel is left out: it has no
-						always-on workers and its Postgres comes from partners.
+						. Bandwidth and storage not included.
 					</p>
 				</div>
 			</div>
