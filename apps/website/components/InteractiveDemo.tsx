@@ -128,8 +128,8 @@ function DemoTour() {
 							height: `${step.hotspot.h}%`,
 						}}
 					>
-						<span className="absolute -inset-1 rounded-md border-2 border-sky-400 shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] transition-colors group-hover:border-sky-300 group-focus-visible:border-white" />
-						<span className="absolute -inset-1 animate-pulse rounded-md shadow-[0_0_0_4px_rgba(56,189,248,0.35),0_0_24px_4px_rgba(56,189,248,0.45)] [animation-duration:1.4s]" />
+						<span className="absolute -inset-[3px] rounded-md border border-white/80 shadow-[0_0_0_9999px_rgba(0,0,0,0.5)] transition-colors group-hover:border-white group-focus-visible:border-white" />
+						<span className="absolute -inset-[3px] animate-pulse rounded-md shadow-[0_0_18px_2px_rgba(255,255,255,0.18)] [animation-duration:2s]" />
 					</button>
 				)}
 
@@ -202,7 +202,7 @@ function DemoTour() {
 					) : (
 						<>
 							<DialogTitle className="flex items-center gap-2 text-[15px] font-medium text-foreground">
-								<span className="font-mono text-xs text-sky-400">
+								<span className="font-mono text-xs text-muted-foreground">
 									{index + 1}/{STEPS.length}
 								</span>
 								{step.title}
@@ -223,7 +223,7 @@ function DemoTour() {
 								key={s.title}
 								className={cn(
 									"h-1 w-4 rounded-full transition-colors",
-									i <= index ? "bg-sky-400" : "bg-neutral-800",
+									i <= index ? "bg-foreground" : "bg-neutral-800",
 								)}
 							/>
 						))}
