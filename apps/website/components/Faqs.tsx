@@ -4,37 +4,9 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import { FRAMEWORKS } from "./landing/framework-icons";
 import { LandingHeading, LandingSection } from "./landing/primitives";
 
-function FrameworkLogos() {
-	return (
-		<div className="mt-4">
-			<ul
-				className="flex flex-wrap gap-1.5"
-				aria-label="Examples of frameworks you can deploy"
-			>
-				{FRAMEWORKS.map((fw) => (
-					<li
-						key={fw.name}
-						title={fw.name}
-						className="flex size-9 items-center justify-center rounded-md border border-border bg-card text-muted-foreground transition-colors hover:border-white/25 hover:text-foreground"
-					>
-						<svg role="img" viewBox="0 0 24 24" className="size-4 fill-current">
-							<title>{fw.name}</title>
-							<path d={fw.path} />
-						</svg>
-					</li>
-				))}
-			</ul>
-			<p className="mt-2 text-xs text-muted-foreground">
-				And anything else you can put in a Dockerfile.
-			</p>
-		</div>
-	);
-}
-
-const faqs: { question: string; answer: string; extra?: React.ReactNode }[] = [
+const faqs = [
 	{
 		question: "What is Dokploy?",
 		answer:
@@ -73,7 +45,6 @@ const faqs: { question: string; answer: string; extra?: React.ReactNode }[] = [
 	},
 	{
 		question: "What can I deploy?",
-		extra: <FrameworkLogos />,
 		answer:
 			"Anything that runs in Docker, in any language or framework. Build from GitHub, GitLab, Bitbucket, Gitea, Azure DevOps or any Git repository with Nixpacks, Railpack, Dockerfiles, Heroku and Paketo buildpacks or static builds, deploy a Docker image, run Docker Compose stacks, or start from hundreds of one-click templates.",
 	},
@@ -142,10 +113,7 @@ export function Faqs() {
 							<AccordionTrigger className="text-left">
 								{faq.question}
 							</AccordionTrigger>
-							<AccordionContent>
-								{faq.answer}
-								{faq.extra}
-							</AccordionContent>
+							<AccordionContent>{faq.answer}</AccordionContent>
 						</AccordionItem>
 					))}
 				</Accordion>

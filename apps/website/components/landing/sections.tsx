@@ -10,6 +10,7 @@ import {
 	SquareTerminal,
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
+import { FrameworkLogos } from "./framework-logos";
 import { Eyebrow, SectionBg } from "./primitives";
 
 /* ------------------------------------------------------------------ */
@@ -290,13 +291,16 @@ export function BuildDeploySection() {
 						["Domains and SSL", "Certificates issued through Traefik."],
 					]}
 					footer={
-						<AlternativeTo
-							items={[
-								{ label: "Heroku" },
-								{ label: "Vercel", href: "/dokploy-vs-vercel" },
-								{ label: "Render", href: "/dokploy-vs-render" },
-							]}
-						/>
+						<>
+							<FrameworkLogos />
+							<AlternativeTo
+								items={[
+									{ label: "Heroku" },
+									{ label: "Vercel", href: "/dokploy-vs-vercel" },
+									{ label: "Render", href: "/dokploy-vs-render" },
+								]}
+							/>
+						</>
 					}
 				/>
 			}
