@@ -86,7 +86,7 @@ export function CallToAction() {
 					href="https://app.dokploy.com/register"
 					aria-label="Create a Dokploy Cloud account"
 					target="_blank"
-					className="group mt-2 inline-flex h-12 items-center gap-2 bg-foreground px-6 text-[15px] font-semibold text-background transition-colors hover:bg-neutral-300"
+					className="group mt-2 inline-flex h-12 items-center gap-2 rounded-lg bg-foreground px-6 text-[15px] font-semibold text-background transition-colors hover:bg-neutral-300"
 				>
 					Create an account
 					<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />

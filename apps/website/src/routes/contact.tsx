@@ -101,7 +101,7 @@ function ContactPage() {
 								<button
 									type="button"
 									onClick={() => setIsSubmitted(false)}
-									className="mt-8 inline-flex h-10 items-center border border-[#333] px-4 text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
+									className="mt-8 inline-flex h-10 items-center rounded-lg border border-[#333] px-4 text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
 								>
 									Send Another Message
 								</button>

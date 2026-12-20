@@ -225,7 +225,7 @@ function DeployCard() {
 					<button
 						type="button"
 						onClick={() => restart()}
-						className="inline-flex h-9 items-center gap-1.5 border border-[#333] px-3 text-[13px] font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
+						className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#333] px-3 text-[13px] font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
 					>
 						<RotateCw className="size-3.5" />
 						Redeploy
@@ -1092,7 +1092,7 @@ export function IntegrationsSection({ index }: { index: string }) {
 					<Link
 						href="https://github.com/Dokploy"
 						target="_blank"
-						className="group inline-flex h-11 items-center gap-2 border border-[#333] px-[18px] text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
+						className="group inline-flex h-11 items-center gap-2 rounded-lg border border-[#333] px-[18px] text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
 					>
 						View on GitHub
 						<span className="transition-transform group-hover:translate-x-0.5">
@@ -1826,7 +1826,7 @@ export function SecuritySection({ index }: { index: string }) {
 					</div>
 					<Link
 						href="/contact"
-						className="group inline-flex h-11 items-center gap-2 border border-[#333] px-[18px] text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
+						className="group inline-flex h-11 items-center gap-2 rounded-lg border border-[#333] px-[18px] text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
 					>
 						Talk to Sales
 						<span className="transition-transform group-hover:translate-x-0.5">

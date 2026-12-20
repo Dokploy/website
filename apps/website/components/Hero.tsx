@@ -28,9 +28,9 @@ export function Hero() {
 					target="_blank"
 					rel="noopener noreferrer"
 					aria-label="Dokploy Cloud now includes managed servers"
-					className="lp-fu group inline-flex items-center gap-2 border border-white/10 bg-white/[0.03] py-1.5 pl-1.5 pr-3.5 text-[13px] text-neutral-300 transition-colors hover:border-white/25 hover:bg-neutral-900"
+					className="lp-fu group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-1.5 pr-3.5 text-[13px] text-neutral-300 transition-colors hover:border-white/25 hover:bg-neutral-900"
 				>
-					<span className="bg-foreground px-2 py-0.5 text-xs font-medium text-background">
+					<span className="rounded-full bg-foreground px-2 py-0.5 text-xs font-medium text-background">
 						New
 					</span>
 					Dokploy Cloud with the server included
@@ -60,7 +60,7 @@ export function Hero() {
 						href="https://app.dokploy.com/register"
 						aria-label="Get Started with Dokploy"
 						target="_blank"
-						className="group inline-flex h-12 w-full items-center justify-center gap-2 bg-foreground px-6 text-[15px] font-semibold text-background transition-colors hover:bg-neutral-300 sm:w-auto"
+						className="group inline-flex h-12 w-full items-center rounded-lg justify-center gap-2 bg-foreground px-6 text-[15px] font-semibold text-background transition-colors hover:bg-neutral-300 sm:w-auto"
 					>
 						Get Started
 						<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -68,14 +68,14 @@ export function Hero() {
 					<Link
 						href="/contact"
 						aria-label="Contact Us"
-						className="inline-flex h-12 w-full items-center justify-center border border-white/15 bg-white/[0.02] px-6 text-[15px] font-medium text-foreground transition-colors hover:border-white/25 hover:bg-neutral-900 sm:w-auto"
+						className="inline-flex h-12 w-full items-center justify-center rounded-lg border border-white/15 bg-white/[0.02] px-6 text-[15px] font-medium text-foreground transition-colors hover:border-white/25 hover:bg-neutral-900 sm:w-auto"
 					>
 						Contact Us
 					</Link>
 				</div>
 
 				<div
-					className="lp-fu flex max-w-full items-center gap-3 border border-border bg-card py-2.5 pl-4 pr-2.5 font-mono text-sm text-neutral-300"
+					className="lp-fu flex max-w-full items-center gap-3 rounded-lg border border-border bg-card py-2.5 pl-4 pr-2.5 font-mono text-sm text-neutral-300"
 					style={{ animationDelay: "240ms" }}
 				>
 					<span aria-hidden className="select-none text-neutral-500">
@@ -89,7 +89,7 @@ export function Hero() {
 					<button
 						type="button"
 						aria-label="Copy install command"
-						className="flex size-8 flex-none items-center justify-center border border-border text-muted-foreground transition-colors hover:border-white/25 hover:bg-neutral-900 hover:text-foreground"
+						className="flex size-8 flex-none items-center justify-center rounded-md border border-border text-muted-foreground transition-colors hover:border-white/25 hover:bg-neutral-900 hover:text-foreground"
 						onClick={() =>
 							navigator.clipboard
 								.writeText(INSTALL_COMMAND)

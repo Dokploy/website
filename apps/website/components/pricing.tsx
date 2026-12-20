@@ -100,7 +100,7 @@ const formatPrice = (value: number) =>
 	Number.isInteger(value) ? `$${value}` : `$${value.toFixed(2)}`;
 
 const BTN =
-	"inline-flex h-10 w-full items-center justify-center text-sm font-medium transition-colors";
+	"inline-flex h-10 w-full items-center justify-center rounded-lg text-sm font-medium transition-colors";
 const btn = (primary?: boolean) =>
 	cn(
 		BTN,
