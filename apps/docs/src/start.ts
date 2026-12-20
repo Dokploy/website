@@ -1,5 +1,9 @@
 import { redirect } from "@tanstack/react-router";
-import { createMiddleware, createStart } from "@tanstack/react-start";
+import {
+	createCsrfMiddleware,
+	createMiddleware,
+	createStart,
+} from "@tanstack/react-start";
 
 /**
  * Redirects previously configured in `next.config.mjs` (all permanent → 308).
@@ -70,6 +74,18 @@ const compressionMiddleware = createMiddleware().server(
 	},
 );
 
+/**
+ * Server functions (page and API-reference loaders) are same-origin RPC
+ * endpoints: reject cross-site calls to them. Pages and assets are unaffected.
+ */
+const csrfMiddleware = createCsrfMiddleware({
+	filter: (ctx) => ctx.handlerType === "serverFn",
+});
+
 export const startInstance = createStart(() => ({
-	requestMiddleware: [redirectMiddleware, compressionMiddleware],
+	requestMiddleware: [
+		csrfMiddleware,
+		redirectMiddleware,
+		compressionMiddleware,
+	],
 }));
