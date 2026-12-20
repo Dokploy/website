@@ -40,7 +40,7 @@ A provider that still needs a step shows **Action required** (for example, a Git
 
 ## Public Git URL
 
-For deployments from any Git repository, whether public or private, use the **Public Git URL** source. Its fields are **Repository URL**, **SSH Key** (optional, for private repositories), **Branch** and **Build Path**.
+For deployments from any Git repository, whether public or private, use the **Public Git URL** source. Its fields are **Repository URL**, **SSH Key** (optional, for private repositories), **Branch**, **Build Path** (applications) or **Compose Path** (Docker Compose), **Watch Paths** and **Enable Submodules**.
 
 ### Public Repositories (HTTPS)
 
@@ -77,6 +77,18 @@ remember to use the SSH URL `git@github.com:user/repo.git` and not the HTTPS URL
 
 For automatic deployments, the **Public Git URL** source accepts push webhooks from GitHub, GitLab, Bitbucket, Gitea and Soft Serve. See [Auto Deploy](/docs/core/auto-deploy).
 
+## Git submodules
+
+Every Git source (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps and Public Git URL) has an **Enable Submodules** switch, for applications and Docker Compose services. It's off by default.
+
+When it's on, Dokploy clones the repository with `git clone --recurse-submodules`, so the submodules are checked out together with the repository. Private submodules need credentials that reach them:
+
+- **GitHub, GitLab, Gitea and Azure DevOps**: Dokploy passes the provider's token to Git for the provider's host only. Private submodules on the same host work if the token can read them. Submodules on other hosts must be public.
+- **Bitbucket**: the credentials are part of the clone URL of the main repository. Submodules with a relative URL (e.g. `../other-repo.git`) resolve against that URL and use the same credentials. Submodules with an absolute URL must be public.
+- **Public Git URL**: the selected **SSH Key** is used for every SSH connection of the clone, so private submodules with SSH URLs work if the key has access to them.
+
+If a submodule can't be cloned, the deployment fails.
+
 ## Docker image (Applications)
 
 For Docker deployments you have two options:
@@ -89,7 +101,20 @@ See [Docker Registry](/docs/core/Docker) for details.
 
 ## Upload (Applications)
 
-You can upload a zip file directly from your computer and trigger a deployment.
+You can upload a `.zip` file directly from your computer and deploy it. In the application, go to **Settings → Source** and choose **Upload**. The form has two fields:
+
+- **Build path**: the folder inside the archive to build from, e.g. `/` (the root of the archive) or `apps/api`. It works like **Build Path** for a repository. It can only contain letters, numbers and `.` `_` `-` `@` `+` `/`, with no spaces and no `..`.
+- **Zip file**: the archive to deploy. Only `.zip` files are accepted.
+
+Click **Deploy**. Dokploy saves the build path, extracts the archive and queues a deployment. Each upload replaces the code of the previous one.
+
+When Dokploy extracts the archive:
+
+- If the archive has a single folder at its root, Dokploy uses the contents of that folder, so a zip of `my-app/` behaves like a zip of the files inside `my-app/`.
+- `__MACOSX` entries are skipped.
+- Archives that contain symbolic links, device files or paths that point outside the application folder are rejected.
+
+If the application uses a [build server](/docs/core/remote-servers/build-server), the archive is extracted on the build server.
 
 
 

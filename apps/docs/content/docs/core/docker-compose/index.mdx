@@ -57,7 +57,13 @@ For compose services that use a Git provider, the Environment tab has a **Create
 
 ### Monitoring
 
-Monitor each service individually within Dokploy. If your application consists of multiple services, each can be monitored separately to ensure optimal performance.
+Shows CPU, Memory, Network and Disk I/O charts for each service of your compose, read from the metrics stored by the monitoring agent, so you can see history even if you weren't on the page. Use the range selector to choose `Last hour` (default), `Last 12 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`. Pick the container to inspect from the selector next to the range.
+
+If the monitoring agent isn't running, the tab shows **Monitoring is not set up** with a **Deploy agent** button. See [Monitoring](/docs/core/monitoring) for how the agent works.
+
+<Callout type="info">
+  On self-hosted Dokploy, the Monitoring tab isn't shown for services that run on a remote server.
+</Callout>
 
 ### Containers
 
@@ -65,7 +71,15 @@ The **Containers** tab lists the containers of the compose with their state. For
 
 ### Logs
 
-Access detailed logs for each service through the Dokploy log viewer, which can help in troubleshooting and ensuring the stability of your services.
+Access the logs of each service of your compose through the Dokploy log viewer. Select the container first, then use:
+
+- **Filter logs**: search box that only shows lines containing the text.
+- **Line count**: how many lines to load: `100` (default), `300`, `500`, `1000` or `5000`, or type a custom number.
+- **Since**: `All time` (default), `Last hour`, `Last 6 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`. The same menu has a switch to show or hide timestamps.
+- **Type**: filter by detected level: `Info`, `Success`, `Warning`, `Debug` or `Error`.
+- **Pause / Resume**: stop the live stream while you read; new lines are buffered and shown when you resume.
+- **Copy** and **Download**: copy the filtered lines to the clipboard or download them as a `.log.txt` file.
+- **Analyze logs with AI**: send the filtered lines to one of your AI providers for a summary of the problem. See [AI](/docs/core/ai).
 
 ### File Explorer
 

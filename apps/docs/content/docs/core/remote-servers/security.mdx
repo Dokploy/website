@@ -14,8 +14,9 @@ These are baseline recommendations to protect a remote server. To apply most of 
 ## Security Recommendations
 
 ### Operating System
-- Currently supports Ubuntu/Debian OS (Experimental)
 - Regular system updates recommended
+- In the Security tab, **Install & enable** for Fail2ban works on Debian-based (Ubuntu, Debian, Raspbian, Pop!_OS, Linux Mint, Zorin), RHEL-based (CentOS, Fedora, RHEL, Oracle Linux, Rocky, AlmaLinux, Amazon Linux), Arch and SUSE (SLES, openSUSE Leap/Tumbleweed) servers. If Fail2ban is already installed, other distributions work too.
+- The pending updates check only works on servers that use `apt` (Debian and Ubuntu)
 
 ### UFW (Uncomplicated Firewall)
 UFW is an essential security component that manages incoming and outgoing network traffic.

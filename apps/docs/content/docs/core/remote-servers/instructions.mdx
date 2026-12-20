@@ -10,7 +10,31 @@ Remote servers let you deploy your apps to other machines, without building and 
 ## Requirements
 
 1. Dokploy installed and running. Follow the [installation guide](/docs/core/installation).
-2. A server you can log in to as `root`, or as a user with passwordless `sudo`. Setup works best on Ubuntu 18.04–24.04, Debian 10–12, Fedora 40 and CentOS 8–9.
+2. A server you can log in to as `root`, or as a user with passwordless `sudo`, running one of the supported Linux distributions below.
+
+### Supported Operating Systems
+
+The server setup detects the distribution from `/etc/os-release` and supports:
+
+| Distribution | How Docker is installed when it's missing |
+| --- | --- |
+| Ubuntu, Debian, Raspberry Pi OS (also Pop!\_OS, Linux Mint and Zorin OS, handled as Ubuntu) | Docker's official script ([get.docker.com](https://get.docker.com)), pinned to Docker 28.5.0 |
+| Fedora (also Fedora Asahi Remix) | `dnf` from Docker's Fedora repository |
+| CentOS, RHEL, Rocky Linux, AlmaLinux, Oracle Linux | `dnf` from Docker's CentOS repository |
+| Amazon Linux | `dnf install docker`, plus the Docker Compose plugin from GitHub |
+| OpenCloudOS | `dnf install docker` |
+| Arch Linux, Manjaro | `pacman` |
+| Alpine Linux | `apk` |
+| SLES, openSUSE Leap, openSUSE Tumbleweed | Not installed automatically: install Docker before running the setup |
+
+On any other distribution the setup stops with a message that it only supports Debian, Red Hat, Arch Linux, Alpine Linux and SLES based systems. Use a release that is still maintained by its vendor.
+
+<Callout type="warning">
+  - **Docker installed with snap is not supported.** The setup stops and asks you to remove it (`snap remove docker`) and run it again.
+  - **Ubuntu 26.04:** Docker's repository for this release doesn't have 28.5.0, so the setup installs Docker 29.4.2 instead.
+  - **Ubuntu 24.10:** automatic Docker installation isn't supported on this non-LTS release. Install Docker manually first, or use an LTS release.
+  - If Docker is already installed, the setup keeps it and doesn't change its version.
+</Callout>
 
 <Callout type="warning">
   If your remote server is configured with a different shell (other than bash), you must configure bash as the default shell, as Dokploy has been developed and tested with bash.

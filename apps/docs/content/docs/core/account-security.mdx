@@ -68,7 +68,25 @@ Before applying a requirement, Dokploy shows which members don't meet it yet. Se
 
 ### Verify identity for sensitive actions
 
-When enabled, members must confirm their identity with their password, a passkey, or a new sign-in before deleting resources or changing access. A confirmation lasts 5 minutes. Requests made with API keys are not affected.
+When enabled, members must confirm their identity before deleting resources or changing access. This setting is off by default, and only the organization owner can change it.
+
+When a protected action needs confirmation, Dokploy opens a **Confirm your identity** dialog with the methods available for the account:
+
+- **Password**: if the member has two-factor authentication enabled, they must also enter the 6-digit **Authenticator code**. Backup codes are not accepted here.
+- **Use a passkey**, **Continue with SSO**, or (on Dokploy Cloud) **Continue with GitHub** / **Continue with Google**: these sign the member in again. The page reloads afterwards, and the action has to be retried.
+
+When SSO is enforced, the password and passkey options are not offered, so members confirm by signing in through SSO.
+
+A confirmation lasts 5 minutes, and a session that signed in less than 5 minutes ago counts as confirmed. After 5 failed password attempts within 5 minutes, Dokploy rejects new attempts with "Too many failed attempts. Try again in a few minutes." Requests made with API keys are not affected. Impersonated sessions can't confirm, so they can't run protected actions.
+
+Protected actions include:
+
+- **Deleting resources**: projects, environments, applications, Docker Compose services, databases, remote servers, cluster workers, Docker volumes and files inside them, backups and volume backups, and the organization itself.
+- **Restoring backups**: database and volume backup restores.
+- **Server and Docker maintenance**: the Docker cleanup actions (clean unused volumes, Docker prune and clean all), and the SSH settings and authorized keys in a remote server's **Security** tab.
+- **Credentials and integrations**: creating, editing or deleting SSH keys, registries, S3 destinations, DNS providers (and their records) and Secrets Providers, plus changes to Git providers (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps).
+- **Members and access**: inviting members, canceling invitations, creating users with a password, changing roles and permissions, removing users, creating and deleting API keys, creating, editing or deleting custom roles, and accepting an ownership transfer.
+- **Organization security settings**: this toggle, the sign-in requirement, Enforce SSO, SSO providers and trusted origins, SCIM tokens and providers, Forward Auth settings, and activating or deactivating the license key.
 
 ### Enforce SSO
 

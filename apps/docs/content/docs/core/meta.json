@@ -21,6 +21,7 @@
 		"differences",
 		"---Deploy---",
 		"services-overview",
+		"environments",
 		"applications",
 		"docker-compose",
 		"databases",

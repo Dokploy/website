@@ -3,6 +3,8 @@ title: Installation
 description: "Get Dokploy up and running on your server within minutes with this easy-to-follow installation guide."
 ---
 
+import { Callout } from "fumadocs-ui/components/callout";
+
 Follow these steps in order to set up Dokploy locally and deploy it to your server, effectively managing Docker containers and applications:
 
 You need to follow this steps in the same order:
@@ -11,23 +13,28 @@ You need to follow this steps in the same order:
 
 ## Virtual Private Server (VPS)
 
-There are multiple VPS providers to choose from:
+### Supported Operating Systems
 
-We have tested on the following Linux Distros:
+The installation script runs on any Linux server (not on macOS and not inside a Docker container). If Docker is missing, the script installs it with Docker's official install script ([get.docker.com](https://get.docker.com)), so Docker must be installable that way on your distribution:
 
-- Ubuntu 24.04 LTS
-- Ubuntu 23.10
-- Ubuntu 22.04 LTS
-- Ubuntu 20.04 LTS
-- Ubuntu 18.04 LTS
-- Debian 12
-- Debian 11
-- Debian 10
-- Fedora 40
-- Centos 9
-- Centos 8
+- Ubuntu (LTS releases such as 22.04, 24.04 and 26.04)
+- Debian 12 and 13, and Raspberry Pi OS
+- Fedora
+- CentOS Stream, RHEL, Rocky Linux, AlmaLinux and Oracle Linux
+
+Use a release that is still maintained by its vendor. Docker's script flags end-of-life releases, such as Ubuntu 18.04, 20.04 and 23.10, Debian 10 and 11, or CentOS 8, as deprecated.
+
+On other distributions (for example Arch Linux, Alpine, Amazon Linux or openSUSE), install Docker yourself first. The script detects an existing Docker installation and skips that step.
+
+<Callout type='info'>
+  The script installs Docker **28.5.0** and, on apt-based distributions, holds the `docker-ce`, `docker-ce-cli` and `docker-ce-rootless-extras` packages (`apt-mark hold`) so a system upgrade doesn't change the Docker version under Dokploy. If that version isn't available for your release (for example Ubuntu 26.04, whose Docker repository only ships 29.x), the script falls back to the latest Docker version from the Docker repository. An existing Docker installation is kept as is.
+</Callout>
+
+Remote servers added from the dashboard use a different setup script that supports more distributions. See [Deploy Server](/docs/core/remote-servers/instructions#requirements).
 
 ### Providers
+
+There are multiple VPS providers to choose from:
 
 - [Hostinger](https://www.hostinger.com/vps-hosting?ref=dokploy) Get 20% Discount using this referral link: [Referral Link](https://www.hostinger.com/vps-hosting?REFERRALCODE=1SIUMAURICI97)
 - [AmericanCloud](https://app.americancloud.com/register?ref=dokploy) Receive 20$ credits for free: [Referral Link](https://app.americancloud.com/register?ref=dokploy)
@@ -43,8 +50,6 @@ We have tested on the following Linux Distros:
 ### Requirements
 
 To ensure a smooth experience with Dokploy, your server should have at least 2GB of RAM and 30GB of disk space. This specification helps to handle the resources consumed by Docker during builds and prevents system freezes.
-
-import { Callout } from "fumadocs-ui/components/callout";
 
 <Callout>
   **Suggestion:** For cost efficiency with reliable service, we recommend
@@ -81,6 +86,8 @@ curl -sSL https://dokploy.com/install.sh | sh
   The script must run as `root`. If you are logged in as another user, pipe it to `sudo sh` instead: `curl -sSL https://dokploy.com/install.sh | sudo sh`.
 </Callout>
 
+When it runs in a terminal, the script shows one line per step and writes the full output of every command to `/var/log/dokploy-install.log` (or to a temporary file under `/tmp` if `/var/log` isn't writable). If a step fails, it prints the last lines of that log. Updates (`sh -s update`) append to the same file. Set `NO_COLOR=1` to disable the colors. When the output isn't a terminal (for example in CI or when redirected to a file), the commands' output is printed directly instead.
+
 See [Manual Installation](/docs/core/manual-installation) if you want to customize your Dokploy installation.
 
 
@@ -105,7 +112,7 @@ export DOKPLOY_VERSION=latest && curl -sSL https://dokploy.com/install.sh | sh
 Every [Dokploy release](https://github.com/Dokploy/dokploy/releases) includes its own `install.sh` as a release asset, which installs exactly that version with the setup it expects. Replace the version tag in the URL with the one you want:
 
 ```bash
-curl -sL https://github.com/Dokploy/dokploy/releases/download/v0.31.2/install.sh | sh
+curl -sL https://github.com/Dokploy/dokploy/releases/download/v0.31.13/install.sh | sh
 ```
 
 <Callout type='info'>
@@ -162,7 +169,7 @@ curl -sSL https://dokploy.com/install.sh | sh -s update
 Use the `install.sh` from that version's [GitHub release](https://github.com/Dokploy/dokploy/releases):
 
 ```bash
-curl -sL https://github.com/Dokploy/dokploy/releases/download/v0.31.2/install.sh | sh -s update
+curl -sL https://github.com/Dokploy/dokploy/releases/download/v0.31.13/install.sh | sh -s update
 ```
 
 ## Completing the Setup

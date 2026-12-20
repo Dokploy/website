@@ -107,7 +107,7 @@ DATABASE_URL=postgresql://${{DATABASE_USER}}:${{DATABASE_PASSWORD}}@service-data
 
 ## Secrets from External Vaults
 
-Besides shared variables, you can reference secrets stored in an external secret manager (HashiCorp Vault/OpenBao, Infisical, AWS Secrets Manager, Doppler, Azure Key Vault):
+Besides shared variables, you can reference secrets stored in an external secret manager ([HashiCorp Vault/OpenBao](/docs/core/secrets-providers/hashicorp), [Infisical](/docs/core/secrets-providers/infisical), [AWS Secrets Manager](/docs/core/secrets-providers/aws), [AWS Systems Manager Parameter Store](/docs/core/secrets-providers/aws-parameter-store), [Doppler](/docs/core/secrets-providers/doppler), [Azure Key Vault](/docs/core/secrets-providers/azure), [Scaleway Secret Manager](/docs/core/secrets-providers/scaleway) and [Phase](/docs/core/secrets-providers/phase)):
 
 ```bash
 DB_PASSWORD=${{vault.prod-vault.myapp/prod:DB_PASSWORD}}

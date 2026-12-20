@@ -26,7 +26,7 @@ Dokploy secures the application layer — authentication, authorization, TLS aut
 | Docker engine | None — Dokploy is a Docker/Swarm consumer, not a daemon hardener | `daemon.json` config, socket exposure, image provenance, host-level container isolation |
 | Host OS | Automated security check (OS, UFW, SSH, Fail2Ban) on remote servers (Infrastructure → server → Security) | Patching, SSH configuration, firewall rules, non-root operator accounts |
 | Database engine | Internal/external credential toggle, connection UI | Network placement (internal-only vs. exposed), engine patching if self-managed |
-| Backups | Orchestrates backup/restore to your S3 destination | Bucket security, encryption at rest, retention policy, testing restores |
+| Backups | Orchestrates backup/restore to your S3 destination, optional per-destination encryption of backup files | Enabling encryption and keeping the key outside Dokploy, bucket security, retention policy, testing restores |
 | Observability | Monitoring agent (server and container metrics), Audit Logs (Enterprise), deployment notifications | Log shipping, SIEM integration, alerting on auth anomalies |
 
 ## 2. Host OS
@@ -218,7 +218,7 @@ http:
 ## 6. Database
 
 - ⬜ Use **Internal Credentials** for anything an application in the same network needs — never enable **External Credentials** (a published port) unless there's a real requirement, and if there is, restrict it with a firewall rule or put it behind a VPN rather than leaving it open to the internet. See [Database Connection](/docs/core/databases/connection).
-- ⬜ **Backups** to an S3 destination — see [Database Backups](/docs/core/databases/backups). Dokploy doesn't encrypt the backup archive itself, so enable encryption at rest on the bucket (SSE-S3 or SSE-KMS) and scope the destination credentials to that bucket only.
+- ⬜ **Backups** to an S3 destination — see [Database Backups](/docs/core/databases/backups). Turn on **Encrypt backups** on the destination so Dokploy encrypts every backup sent to it (database, Docker Compose, volume and web server backups) before uploading — see [Encryption](/docs/core/actions#encryption). Save the encryption key outside Dokploy: it lives in the Dokploy database, which is itself inside the web server backup. Keep encryption at rest on the bucket (SSE-S3 or SSE-KMS) as defense in depth, and scope the destination credentials to that bucket only.
 - ⬜ **Test restores.** A backup you haven't restored isn't a backup — see [Restore](/docs/core/databases/restore) (or [Volume Backups](/docs/core/volume-backups) for volumes) and schedule a periodic restore drill. That's the evidence that actually matters, not the backup schedule itself.
 
 ## 7. Observability
@@ -253,7 +253,7 @@ http:
 | 19 | Rate limiting on public-facing services | Traefik | ⬜ |
 | 20 | Isolated Deployments enabled per project (Compose) | Traefik | ⬜ |
 | 21 | Databases use Internal Credentials only | Database | ⬜ |
-| 22 | Backups encrypted at rest in S3 | Database | ⬜ |
+| 22 | Backups encrypted by the destination (key saved outside Dokploy) and at rest in S3 | Database | ⬜ |
 | 23 | Restore tested within the last quarter | Database | ⬜ |
 | 24 | Logs shipped to an external system | Observability | ⬜ |
 | 25 | Alerting on auth failures / deployment failures | Observability | ⬜ |

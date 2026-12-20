@@ -54,7 +54,13 @@ In case you need to use a multiline variable, you can wrap it in double quotes j
 
 ## Monitoring
 
-Four graphs will be displayed for the use of memory, CPU, disk, and network. Note that the information is only updated if you are viewing the current page, otherwise it will not be updated.
+Shows CPU, Memory, Network and Disk I/O charts for your database, read from the metrics stored by the monitoring agent, so you can see history even if you weren't on the page. Use the range selector to choose `Last hour` (default), `Last 12 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`.
+
+If the monitoring agent isn't running, the tab shows **Monitoring is not set up** with a **Deploy agent** button. See [Monitoring](/docs/core/monitoring) for how the agent works.
+
+<Callout type="info">
+  On self-hosted Dokploy, the Monitoring tab isn't shown for services that run on a remote server.
+</Callout>
 
 ## Backups
 
@@ -65,7 +71,15 @@ The Backups tab is available for Postgres, MySQL, MariaDB, MongoDB and libSQL. R
 
 ## Logs
 
-If you want to see any important logs from your application that is running, you can do so here and determine if your application is displaying any errors or not.
+View the live logs of your running database to check whether it is reporting errors. The log viewer has:
+
+- **Filter logs**: search box that only shows lines containing the text.
+- **Line count**: how many lines to load: `100` (default), `300`, `500`, `1000` or `5000`, or type a custom number.
+- **Since**: `All time` (default), `Last hour`, `Last 6 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`. The same menu has a switch to show or hide timestamps.
+- **Type**: filter by detected level: `Info`, `Success`, `Warning`, `Debug` or `Error`.
+- **Pause / Resume**: stop the live stream while you read; new lines are buffered and shown when you resume.
+- **Copy** and **Download**: copy the filtered lines to the clipboard or download them as a `.log.txt` file.
+- **Analyze logs with AI**: send the filtered lines to one of your AI providers for a summary of the problem. See [AI](/docs/core/ai).
 
 ## File Explorer
 

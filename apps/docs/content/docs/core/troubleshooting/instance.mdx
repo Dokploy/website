@@ -1,6 +1,6 @@
 ---
 title: Dokploy Instance
-description: Fix a Dokploy UI that isn't accessible and recreate the core Dokploy services.
+description: Fix a Dokploy UI that isn't accessible, recreate the core Dokploy services and rotate the auth secret.
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
@@ -276,8 +276,28 @@ docker service create \
 
 Remove and recreate the dokploy service:
 
-<Callout type='info'>
-  If the `dokploy_auth_secret` secret doesn't exist on your server (installations older than v0.29.3), create it first: `openssl rand -hex 32 | docker secret create dokploy_auth_secret -`
+Before you remove the service, check which auth secret and environment variables it uses. The new service must use the **same** auth secret:
+
+```bash
+docker service inspect dokploy --format '{{range .Spec.TaskTemplate.ContainerSpec.Env}}{{println .}}{{end}}'
+docker service inspect dokploy --format '{{range .Spec.TaskTemplate.ContainerSpec.Secrets}}{{println .SecretName .File.Name}}{{end}}'
+```
+
+- **`BETTER_AUTH_SECRET_FILE=/run/secrets/dokploy_auth_secret`** (installed with v0.29.3 or later): use the commands below as they are.
+- **`BETTER_AUTH_SECRET_FILE=/run/secrets/dokploy-auth-secret`** (migrated with the security script): replace `dokploy_auth_secret` with `dokploy-auth-secret` in the `--secret` and `-e BETTER_AUTH_SECRET_FILE` lines.
+- **`BETTER_AUTH_SECRET=...`** (secret set directly as a variable): replace the `--secret source=dokploy_auth_secret,...` and `-e BETTER_AUTH_SECRET_FILE=...` lines with `-e BETTER_AUTH_SECRET=` and the same value.
+- **Neither `BETTER_AUTH_SECRET_FILE` nor `BETTER_AUTH_SECRET`** (installed before v0.29.3 and never migrated): Dokploy still uses the insecure built-in default secret. Run the migration script first, while the current `dokploy` service is still running:
+
+  ```bash
+  curl -sSL https://dokploy.com/security/0.29.3.sh | bash
+  ```
+
+  The script generates a unique secret, stores it as the `dokploy-auth-secret` Docker secret, re-encrypts the existing 2FA records inside the running Dokploy container and updates the service to use the new secret. Everyone has to log in again once. Then use `dokploy-auth-secret` in the commands below, as in the previous case.
+
+Also add to the new command any other variable shown by the first command, such as `ENCRYPTION_KEY_FILE` (with its `--secret`), `TZ` or `BETTER_AUTH_URL`.
+
+<Callout type='warn'>
+  Don't create a new auth secret by hand (`openssl rand -hex 32 | docker secret create ...`) for an existing installation. A different secret logs every user out, breaks two-factor authentication for every user who has it enabled, and, unless `ENCRYPTION_KEY` is set, makes the values Dokploy encrypts in the database unreadable, such as environment variables, build arguments and secrets, SSH private keys and backup encryption keys. To change the secret on purpose, follow [Rotate the Auth Secret](#rotate-the-auth-secret).
 </Callout>
 
 ```bash
@@ -340,3 +360,73 @@ If you are using Dokploy Cloud, you don't need to worry about this, our team wil
 
 Start using Dokploy Cloud https://app.dokploy.com/
 </Callout>
+
+## Rotate the Auth Secret
+
+The auth secret (`BETTER_AUTH_SECRET`) signs user sessions and encrypts the two-factor authentication (2FA) secrets and backup codes. If you haven't set a dedicated `ENCRYPTION_KEY`, Dokploy also derives from it the key that encrypts sensitive values in the database (environment variables, build arguments and secrets, SSH private keys, backup encryption keys and Azure DevOps tokens).
+
+The installer stores the secret as the `dokploy_auth_secret` Docker secret (`dokploy-auth-secret` on installations migrated with the v0.29.3 security script) and passes it to the `dokploy` service through `BETTER_AUTH_SECRET_FILE`. Docker secrets can't be changed, so rotating it means creating a new secret, re-encrypting the 2FA records with the `migrate-auth-secret` script included in the Dokploy image, and switching the service to the new secret.
+
+<Callout type='info'>
+  If your installation still uses the built-in default secret (the `dokploy` service has no `BETTER_AUTH_SECRET_FILE` and the logs show `[DEPRECATED AUTH CONFIG]`), don't follow these steps: run `curl -sSL https://dokploy.com/security/0.29.3.sh | bash` instead, which does all of this for you.
+</Callout>
+
+Run these commands as `root` on the Dokploy server, in the same shell session:
+
+1. Find the running Dokploy container and read the current secret from it:
+
+   ```bash
+   DOKPLOY_CONTAINER=$(docker ps --filter "label=com.docker.swarm.service.name=dokploy" --format "{{.ID}}" | head -n1)
+   OLD_SECRET=$(docker exec "$DOKPLOY_CONTAINER" sh -c 'if [ -n "$BETTER_AUTH_SECRET" ]; then printf %s "$BETTER_AUTH_SECRET"; else cat "$BETTER_AUTH_SECRET_FILE"; fi')
+   ```
+
+2. Generate the new secret and store it as a new Docker secret:
+
+   ```bash
+   NEW_SECRET=$(openssl rand -hex 32)
+   echo "$NEW_SECRET" | docker secret create dokploy_auth_secret_v2 -
+   ```
+
+3. Keep the encrypted database values readable. Check whether a dedicated encryption key is already set:
+
+   ```bash
+   docker exec "$DOKPLOY_CONTAINER" sh -c 'env | grep ^ENCRYPTION_KEY'
+   ```
+
+   If this prints nothing, the encryption key is derived from the old auth secret. Store the old secret as `ENCRYPTION_KEY` so those values keep the same key after the rotation:
+
+   ```bash
+   echo "$OLD_SECRET" | docker secret create dokploy_encryption_key -
+   ```
+
+   If it prints `ENCRYPTION_KEY` or `ENCRYPTION_KEY_FILE`, skip this step and don't add the encryption key in step 5.
+
+4. Re-encrypt the 2FA records with the new secret. Do this **before** the service starts using the new secret:
+
+   ```bash
+   docker exec -e OLD_SECRET="$OLD_SECRET" -e NEW_SECRET="$NEW_SECRET" "$DOKPLOY_CONTAINER" \
+     sh -c "cd /app && pnpm run migrate-auth-secret"
+   ```
+
+   The script updates all records in a single transaction: if one of them can't be decrypted with the old secret, nothing is changed and the command fails. Don't continue in that case.
+
+5. Switch the service to the new secret (and the encryption key from step 3). The new secret is mounted at the same path, so `BETTER_AUTH_SECRET_FILE` doesn't change:
+
+   ```bash
+   docker service update \
+     --secret-rm dokploy_auth_secret \
+     --secret-add source=dokploy_auth_secret_v2,target=/run/secrets/dokploy_auth_secret \
+     --secret-add source=dokploy_encryption_key,target=/run/secrets/dokploy_encryption_key \
+     --env-add ENCRYPTION_KEY_FILE=/run/secrets/dokploy_encryption_key \
+     dokploy
+   ```
+
+   On installations migrated with the v0.29.3 script, use `--secret-rm dokploy-auth-secret` and `target=/run/secrets/dokploy-auth-secret` instead. If the service had the secret in a plain `BETTER_AUTH_SECRET` variable, also add `--env-rm BETTER_AUTH_SECRET --env-add BETTER_AUTH_SECRET_FILE=/run/secrets/dokploy_auth_secret`.
+
+6. Log in again (all existing sessions are invalidated) and check that 2FA works and that the environment variables of your services are still shown in clear text. Then remove the old secret with `docker secret rm dokploy_auth_secret`. If you ever [recreate the Dokploy service](#recreate-dokploy-service), use `dokploy_auth_secret_v2` (and the encryption key secret) in the `--secret` lines.
+
+<Callout type='warn'>
+  With step 3, values already stored in the database stay encrypted with a key derived from the old secret, and so do values saved later; the rotation only changes the key for sessions and 2FA. If you are rotating because the old secret leaked, treat the credentials stored in Dokploy as exposed too and rotate them at their source. If you skip step 3 without having an `ENCRYPTION_KEY`, Dokploy can't decrypt those values anymore: the UI shows the encrypted text, and deployments fail with `Environment variables could not be decrypted`.
+</Callout>
+
+Server connection commands generated before the rotation (the **Run a command** option when [adding a remote server](/docs/core/remote-servers/instructions)) stop working. Generate a new one with **Start over**.

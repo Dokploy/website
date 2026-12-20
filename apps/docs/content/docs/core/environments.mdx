@@ -1,0 +1,81 @@
+---
+title: Environments
+description: "Split a project into environments such as production and staging, each with its own services and variables."
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+An environment is a group of services inside a project. Each environment has its own applications, databases and Docker Compose services, and its own [environment variables](/docs/core/variables#environment-level-variables). Use environments to run several copies of the same stack side by side, for example `production`, `staging` and `development`.
+
+Every service belongs to exactly one environment. When you open a project, the **Canvas**, **Variables** and **Create** actions all work on the environment that is currently selected.
+
+## The default environment
+
+When you create a project, Dokploy creates a `production` environment for it and marks it as the default. In **Project settings**, it shows a **DEFAULT** label.
+
+The default environment:
+
+- Opens first when you open the project, unless the URL points to another environment.
+- Can't be renamed or edited.
+- Can't be deleted.
+
+You can't create another environment named `production`.
+
+## Switching projects and environments
+
+Inside a project, the header shows two switchers, separated by `/`:
+
+- **Project switcher**: lists your projects. Type to filter (**Find a project…**), pick one to open it, or choose **All projects** to go back to the projects list.
+- **Environment switcher**: lists the environments of the current project. Type to filter (**Find an environment…**) and pick one to show its services. If you can create environments, the list ends with **New environment**.
+
+The selected environment is kept in the URL (`?environmentId=…`), so you can bookmark or share a link to a specific environment.
+
+## Creating an environment
+
+1. Open the project.
+2. Open the environment switcher and click **New environment**, or go to the project's **Settings** view and click **New environment** in the **Environments** section.
+3. Enter a **Name** (e.g. `staging`) and an optional **Description**.
+4. Click **Create environment**.
+
+Dokploy opens the new environment. It's empty: add services with **Create**, or move existing ones into it (see [Moving services between environments](#moving-services-between-environments)).
+
+<Callout type="info">
+On Dokploy Cloud, the number of environments per project depends on your plan.
+</Callout>
+
+## Managing environments
+
+The **Environments** section of the project's **Settings** view lists every environment with its description and number of services. Open the **⋯** menu of an environment for these actions:
+
+- **Edit**: change the **Name** and **Description**. Not available for the default environment.
+- **Duplicate**: create a new environment named `<name>-copy`, e.g. `staging-copy`. The copy gets the description and the environment variables of the original. **Services aren't copied**: the new environment is empty.
+- **Delete**: remove the environment and its environment variables. Not available for the default environment.
+
+### Deleting an environment
+
+You can only delete an environment that has no services. If it still has services, the **Delete** button in the confirmation dialog is disabled and shows "This environment still has services. Delete them first." Delete the services or move them to another environment first.
+
+Deleting an environment is a protected action: if [Verify identity for sensitive actions](/docs/core/account-security#verify-identity-for-sensitive-actions) is on, Dokploy asks you to confirm your identity first.
+
+To delete a whole project, every service in all of its environments must be deleted first. Deleting the project then removes all its environments.
+
+## Environment variables
+
+Each environment has its own set of shared variables. Open the project's **Variables** view: it shows the project variables, which are shared by every environment, and the variables of the environment selected in the header. Services reference environment variables with `${{environment.NAME}}`.
+
+See [Environment-Level Variables](/docs/core/variables#environment-level-variables) for details and examples.
+
+## Moving services between environments
+
+From a service's **More actions** menu:
+
+- **Move to…**: pick a **Target environment** (in this project or another one) and click **Move service**. The service keeps its settings, containers and data. Only the environment it belongs to changes.
+- **Duplicate…**: pick a **Target environment** and click **Duplicate service**. Dokploy creates a copy with the same settings, domains and mounts. The copy isn't deployed until you deploy it.
+
+## Permissions
+
+- **Owners** and **admins** can see, create and delete every environment.
+- **Members** only see the environments that are assigned to them in **Settings → Members → Edit permissions → Projects**. To create or delete environments, a member needs the **Create** or **Delete** permission for **Environments**, and access to the project. A member who creates an environment gets access to it automatically.
+- Editing the environment variables needs permission to write environment variables.
+
+See [Permissions](/docs/core/permissions) for details.

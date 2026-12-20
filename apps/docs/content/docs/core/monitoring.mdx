@@ -50,7 +50,7 @@ The server view shows whether the server is **Up** or **Down**, its OS and CPU m
 - **System**: CPU, Memory, Disk I/O, Network and Load average.
 - **Containers**: CPU, Memory and Network of the top containers.
 
-Pick a time range of **1 hour**, **12 hours**, **24 hours**, **7 days** or **30 days**. Below the charts, a table lists every running container with its CPU, memory, network, health, image and status.
+Pick a time range of **1 hour**, **12 hours**, **24 hours**, **7 days** or **30 days**. Dokploy keeps metrics for **30 days** and then deletes them; the finer-grained data behind the shorter ranges is only kept as long as its range (for example, per-minute data for 1 hour). The retention period can't be changed from the UI. Below the charts, a table lists every running container with its CPU, memory, network, health, image and status.
 
 <ImageZoom src="/monitoring.webp" alt="Server monitoring dashboard" width={1000} height={600} className="rounded-lg"/>
 

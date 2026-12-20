@@ -23,6 +23,17 @@ Encrypted backups (files ending in `.bin`) are decrypted automatically during th
 
 Other formats are not guaranteed to work.
 
+<Callout type="warn">
+A restore writes into the existing database, it doesn't create a new one. Data in the target database is replaced:
+
+- **Postgres**: Dokploy runs `pg_restore --clean --if-exists`, which drops every table, view, function and other object that is in the backup before recreating it. Their current data is lost. Objects that aren't in the backup are kept.
+- **MySQL** and **MariaDB**: Dokploy pipes the dump into the database selected in the dialog. Dumps made by Dokploy contain a `DROP TABLE IF EXISTS` before each table, so the tables in the backup are replaced. Tables that aren't in the backup are kept. `USE` and `CREATE DATABASE` lines in the dump are skipped, so the dump is always restored into the selected database.
+- **MongoDB**: Dokploy runs `mongorestore --drop`, which drops each collection in the backup before restoring it. Collections that aren't in the backup are kept.
+- **libSQL**: the archive is extracted over `/var/lib/sqld` in the container, so the database files in the backup overwrite the current ones.
+
+Take a fresh backup before you restore if you may need the current data.
+</Callout>
+
 <Callout type="info">
     If you have nested folders in your S3 Bucket, you can start typing the folder name and it will autocomplete.
 
