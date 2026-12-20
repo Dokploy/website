@@ -121,7 +121,7 @@ Copy your public key into `/home/deploy/.ssh/authorized_keys` before you rely on
 ## 3. Docker Engine
 
 - ⬜ `/etc/docker/daemon.json` hardened — `live-restore`, no userland proxy, log rotation (see Commands below).
-- ⬜ `no-new-privileges` applied — not a daemon-wide setting, it's set per service.
+- ⬜ `no-new-privileges` applied per service in Docker Compose mode.
 - ⬜ **Never expose the Docker socket over TCP** (`dockerd -H tcp://...`, ports 2375/2376) on any host Dokploy manages. Dokploy orchestrates remote servers over SSH, not the Docker remote API — a TCP socket isn't required for it to work, and one left open is unauthenticated root on the host.
 - ⬜ Private registry credentials configured in Dokploy (see [Registry](/docs/core/registry)) rather than `docker login` credentials sitting in shell history; use a registry token scoped to pull/push only what's needed.
 - ⬜ Pin image tags in production (avoid `:latest`) so a redeploy doesn't silently pull an untested image.
@@ -150,12 +150,16 @@ sudo systemctl restart docker
 
 The log options cap `json-file` growth — without them, a noisy container can fill the disk.
 
-`no-new-privileges`, per service, in the Docker Compose file or the app's Advanced settings:
+In **Docker Compose** mode, set `no-new-privileges` under each service in the Compose file:
 
 ```yaml
 security_opt:
   - no-new-privileges:true
 ```
+
+In **Stack** mode, `docker stack deploy` ignores `security_opt`. The field can still appear in `docker stack config` output. Check the Dokploy deployment log for `Ignoring unsupported options: security_opt`. A deployment can succeed with this warning.
+
+`read_only` and `cap_drop` are supported in both modes. Check which paths your application needs to write to and which Linux capabilities it needs before applying these settings.
 
 ## 4. Dokploy
 
