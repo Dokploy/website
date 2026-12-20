@@ -49,7 +49,25 @@ There are multiple VPS providers to choose from:
 
 ### Requirements
 
-To ensure a smooth experience with Dokploy, your server should have at least 2GB of RAM and 30GB of disk space. This specification helps to handle the resources consumed by Docker during builds and prevents system freezes.
+Dokploy itself (the dashboard, PostgreSQL, Redis and Traefik) is light. Most of the memory a server needs goes to **building** your applications: a Nixpacks, Railpack or Dockerfile build of a typical Node.js app can take 1–2 GB of RAM on its own, and a server that runs out of memory during a build can freeze.
+
+| Use | RAM | Disk |
+|-----|-----|------|
+| Deploy only prebuilt images, or build on a separate [build server](/docs/core/remote-servers/build-server) | 1 GB, with swap | 20 GB |
+| **Typical setup:** build and run a few apps on the same server | **2 GB** (minimum) | 30 GB |
+| Production with several apps and databases | 4 GB or more | 50 GB or more |
+
+Disk fills up with Docker images and build cache over time. Dokploy can clean them up for you (see [Web Server](/docs/core/web-server)).
+
+<Callout type="info">
+  **Small servers:** add swap so a build that needs more memory slows down instead of freezing the server. For example, 2 GB of swap:
+
+  ```bash
+  fallocate -l 2G /swapfile && chmod 600 /swapfile
+  mkswap /swapfile && swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  ```
+</Callout>
 
 <Callout>
   **Suggestion:** For cost efficiency with reliable service, we recommend
