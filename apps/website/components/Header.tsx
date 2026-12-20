@@ -2,9 +2,8 @@
 
 import Link from "@/components/ui/link";
 import { cn } from "@/lib/utils";
-import { Popover, Transition } from "@headlessui/react";
-import { ChevronRight } from "lucide-react";
-import { Fragment, type JSX, type SVGProps, useEffect } from "react";
+import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
+import { type JSX, type SVGProps, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Container } from "./Container";
 import GithubStars from "./GithubStars";
@@ -21,33 +20,64 @@ import {
 	navigationMenuTriggerStyle,
 } from "./ui/navigation-menu";
 
-function MobileNavLink({
-	href,
-	children,
-	target,
-}: {
-	href: string;
-	children: React.ReactNode;
-	target?: string;
-}) {
-	return (
-		<Popover.Button
-			onClick={() => {
-				trackGAEvent({
-					action: "Nav Link Clicked",
-					category: "Navigation",
-					label: href,
-				});
-			}}
-			as={Link}
-			href={href}
-			target={target}
-			className="block w-full rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-		>
-			{children}
-		</Popover.Button>
-	);
-}
+type MobileLink = { href: string; label: string; external?: boolean };
+
+const MOBILE_GROUPS: { title: string; links: MobileLink[] }[] = [
+	{
+		title: "Features",
+		links: [
+			{
+				href: "/features/application-deployment-platform",
+				label: "Application Deployment",
+			},
+			{ href: "/features/database-management-tool", label: "Databases" },
+			{
+				href: "/features/application-management-software",
+				label: "Application Management",
+			},
+			{ href: "/features/container-server-monitoring", label: "Monitoring" },
+			{ href: "/features/security", label: "Security" },
+			{ href: "/sandbox-software", label: "Sandbox Software" },
+			{ href: "/deploy-ai", label: "AI Deployment" },
+		],
+	},
+	{
+		title: "Solutions",
+		links: [
+			{ href: "/enterprise", label: "Enterprise" },
+			{ href: "/self-hosted-paas", label: "Self-Hosted" },
+			{ href: "/partners", label: "Partners" },
+			{ href: "/industries", label: "Industries" },
+			{ href: "/industries/higher-education", label: "Education" },
+		],
+	},
+	{
+		title: "Resources",
+		links: [
+			{ href: "/comparison", label: "Dokploy vs." },
+			{ href: "/#faqs", label: "FAQ" },
+			{ href: "/contact", label: "Contact" },
+		],
+	},
+];
+
+const MOBILE_PRIMARY: MobileLink[] = [
+	{ href: "/pricing", label: "Pricing" },
+	{
+		href: "https://docs.dokploy.com/docs/core",
+		label: "Docs",
+		external: true,
+	},
+	{ href: "/templates", label: "Templates" },
+	{ href: "/blog", label: "Blog" },
+];
+
+const track = (href: string) =>
+	trackGAEvent({
+		action: "Nav Link Clicked",
+		category: "Navigation",
+		label: href,
+	});
 
 function MobileNavIcon({ open }: { open: boolean }) {
 	return (
@@ -73,118 +103,138 @@ function MobileNavIcon({ open }: { open: boolean }) {
 	);
 }
 
-function BodyScrollLock({ lock }: { lock: boolean }) {
+function MobileNavigation() {
+	const [open, setOpen] = useState(false);
+	const [section, setSection] = useState<string | null>(null);
+	const close = () => setOpen(false);
+
 	useEffect(() => {
-		document.body.style.overflow = lock ? "hidden" : "";
+		if (!open) return;
+		document.body.style.overflow = "hidden";
+		const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+		// Close when the viewport grows past the mobile breakpoint.
+		const mq = window.matchMedia("(min-width: 1024px)");
+		const onMq = () => mq.matches && setOpen(false);
+		window.addEventListener("keydown", onKey);
+		mq.addEventListener("change", onMq);
 		return () => {
 			document.body.style.overflow = "";
+			window.removeEventListener("keydown", onKey);
+			mq.removeEventListener("change", onMq);
 		};
-	}, [lock]);
-	return null;
-}
+	}, [open]);
 
-function MobileNavigation() {
+	const linkProps = (l: MobileLink) => ({
+		href: l.href,
+		target: l.external ? "_blank" : undefined,
+		rel: l.external ? "noopener noreferrer" : undefined,
+		onClick: () => {
+			track(l.href);
+			close();
+		},
+	});
+
 	return (
-		<Popover>
-			{({ open, close }) => (
-				<>
-					<BodyScrollLock lock={open} />
-					<Popover.Button
-						className="relative z-10 flex h-8 w-8 items-center justify-center ui-not-focus-visible:outline-none"
-						aria-label="Toggle Navigation"
+		<>
+			<button
+				type="button"
+				onClick={() => setOpen((o) => !o)}
+				className="relative z-10 flex h-8 w-8 items-center justify-center"
+				aria-label={open ? "Close menu" : "Open menu"}
+				aria-expanded={open}
+				aria-controls="mobile-nav"
+			>
+				<MobileNavIcon open={open} />
+			</button>
+			{open &&
+				createPortal(
+					<div
+						id="mobile-nav"
+						className="fixed inset-x-0 bottom-0 top-[57px] z-40 flex flex-col bg-background animate-in fade-in-0 slide-in-from-top-2 duration-150 lg:hidden"
 					>
-						<MobileNavIcon open={open} />
-					</Popover.Button>
-					{open &&
-						createPortal(
-							<div
-								className="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px]"
-								onClick={() => close()}
-							/>,
-							document.body,
-						)}
-					<Transition.Root>
-						<Transition.Child
-							as={Fragment as any}
-							enter="duration-150 ease-out"
-							enterFrom="opacity-0 scale-95"
-							enterTo="opacity-100 scale-100"
-							leave="duration-100 ease-in"
-							leaveFrom="opacity-100 scale-100"
-							leaveTo="opacity-0 scale-95"
-						>
-							<Popover.Panel
-								as="div"
-								className="absolute inset-x-0 top-full mt-3 flex max-h-[80vh] origin-top flex-col overflow-y-auto rounded-xl border border-border bg-card/95 p-3 text-primary shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-md"
-							>
-								<p className="app-label px-2 pb-1 pt-2">Features</p>
-								<MobileNavLink href="/features/application-deployment-platform">
-									Application Deployment
-								</MobileNavLink>
-								<MobileNavLink href="/features/database-management-tool">
-									Databases
-								</MobileNavLink>
-								<MobileNavLink href="/features/application-management-software">
-									Application Management
-								</MobileNavLink>
-								<MobileNavLink href="/features/container-server-monitoring">
-									Monitoring
-								</MobileNavLink>
-								<MobileNavLink href="/features/security">
-									Security
-								</MobileNavLink>
-								<MobileNavLink href="/sandbox-software">
-									Sandbox Software
-								</MobileNavLink>
-								<MobileNavLink href="/deploy-ai">AI Deployment</MobileNavLink>
-								<hr className="my-2 border-border" />
-								<MobileNavLink href="/pricing">Pricing</MobileNavLink>
-								<hr className="my-2 border-border" />
-								<p className="app-label px-2 pb-1 pt-2">Solutions</p>
-								<MobileNavLink href="/enterprise">Enterprise</MobileNavLink>
-								<MobileNavLink href="/partners">Partners</MobileNavLink>
-								<MobileNavLink href="/self-hosted-paas">
-									Self-Hosted
-								</MobileNavLink>
-								<MobileNavLink href="/industries">Industries</MobileNavLink>
-								<MobileNavLink href="/industries/higher-education">
-									Education
-								</MobileNavLink>
-								<hr className="my-2 border-border" />
-								<MobileNavLink
-									href="https://docs.dokploy.com/docs/core"
+						<nav className="flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-2 sm:px-6">
+							<ul className="divide-y divide-border">
+								{MOBILE_PRIMARY.map((l) => (
+									<li key={l.href}>
+										<Link
+											{...linkProps(l)}
+											className="flex items-center justify-between py-3.5 text-base text-foreground"
+										>
+											{l.label}
+											{l.external && (
+												<ArrowUpRight className="size-4 text-muted-foreground" />
+											)}
+										</Link>
+									</li>
+								))}
+								{MOBILE_GROUPS.map((g) => {
+									const expanded = section === g.title;
+									return (
+										<li key={g.title}>
+											<button
+												type="button"
+												onClick={() => setSection(expanded ? null : g.title)}
+												aria-expanded={expanded}
+												className="flex w-full items-center justify-between py-3.5 text-left text-base text-foreground"
+											>
+												{g.title}
+												<ChevronDown
+													className={cn(
+														"size-4 text-muted-foreground transition-transform duration-200",
+														expanded && "rotate-180",
+													)}
+												/>
+											</button>
+											{expanded && (
+												<ul className="-mt-1 grid gap-0.5 pb-3">
+													{g.links.map((l) => (
+														<li key={l.href}>
+															<Link
+																{...linkProps(l)}
+																className="block rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+															>
+																{l.label}
+															</Link>
+														</li>
+													))}
+												</ul>
+											)}
+										</li>
+									);
+								})}
+							</ul>
+						</nav>
+						<div className="grid grid-cols-2 gap-2 border-t border-border bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
+							<Button variant="outline" className="h-10 rounded-lg" asChild>
+								<Link
+									href="https://app.dokploy.com/"
 									target="_blank"
+									onClick={() => {
+										track("https://app.dokploy.com/");
+										close();
+									}}
 								>
-									Docs
-								</MobileNavLink>
-								<hr className="my-2 border-border" />
-								<p className="app-label px-2 pb-1 pt-2">Resources</p>
-								<MobileNavLink href="/templates">Templates</MobileNavLink>
-								<MobileNavLink href="/comparison">Dokploy vs.</MobileNavLink>
-								<MobileNavLink href="/blog">Blog</MobileNavLink>
-								<MobileNavLink href="/#faqs">FAQ</MobileNavLink>
-								<MobileNavLink href="/jobs">Jobs</MobileNavLink>
-								<hr className="my-2 border-border" />
-								<MobileNavLink href="/jobs">Careers</MobileNavLink>
-								<MobileNavLink href="/contact">Contact</MobileNavLink>
-								<MobileNavLink href="https://app.dokploy.com/" target="_blank">
 									Sign In
-								</MobileNavLink>
-								<MobileNavLink
+								</Link>
+							</Button>
+							<Button className="h-10 rounded-lg" asChild>
+								<Link
 									href="https://app.dokploy.com/register"
 									target="_blank"
+									onClick={() => {
+										track("https://app.dokploy.com/register");
+										close();
+									}}
 								>
-									<span className="mt-1 flex h-9 w-full items-center justify-center gap-1 rounded-md bg-primary text-sm font-medium text-primary-foreground">
-										Sign Up
-										<ChevronRight className="size-3.5" />
-									</span>
-								</MobileNavLink>
-							</Popover.Panel>
-						</Transition.Child>
-					</Transition.Root>
-				</>
-			)}
-		</Popover>
+									Sign Up
+									<ChevronRight className="size-3.5" />
+								</Link>
+							</Button>
+						</div>
+					</div>,
+					document.body,
+				)}
+		</>
 	);
 }
 
@@ -238,7 +288,7 @@ export function Header() {
 		<header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
 			<Container>
 				<nav className="relative z-50 flex h-14 items-center justify-between">
-					<div className="flex items-center md:gap-x-6">
+					<div className="flex items-center lg:gap-x-6">
 						<Link
 							href="/"
 							aria-label="Home"
@@ -251,11 +301,11 @@ export function Header() {
 						</Link>
 						<span
 							aria-hidden
-							className="text-lg text-muted-foreground/30 max-md:hidden"
+							className="text-lg text-muted-foreground/30 max-lg:hidden"
 						>
 							/
 						</span>
-						<div className="hidden md:flex">
+						<div className="hidden lg:flex">
 							<NavigationMenu>
 								<NavigationMenuList>
 									<NavigationMenuItem>
@@ -370,26 +420,6 @@ export function Header() {
 									</NavigationMenuItem>
 
 									<NavigationMenuItem>
-										<NavigationMenuLink
-											asChild
-											className={navigationMenuTriggerStyle()}
-										>
-											<Link
-												href="/jobs"
-												onClick={() =>
-													trackGAEvent({
-														action: "Nav Link Clicked",
-														category: "Navigation",
-														label: "/jobs",
-													})
-												}
-											>
-												Careers
-											</Link>
-										</NavigationMenuLink>
-									</NavigationMenuItem>
-
-									<NavigationMenuItem>
 										<NavigationMenuTrigger>Resources</NavigationMenuTrigger>
 										<NavigationMenuContent>
 											<ul className="grid w-[280px] gap-0.5 p-1.5">
@@ -404,9 +434,6 @@ export function Header() {
 												</ListItem>
 												<ListItem href="/#faqs" title="FAQ">
 													Frequently asked questions
-												</ListItem>
-												<ListItem href="/jobs" title="Jobs">
-													See open positions at Dokploy
 												</ListItem>
 											</ul>
 										</NavigationMenuContent>
@@ -437,16 +464,16 @@ export function Header() {
 								</svg>
 							</Link>
 						</Button>
-						<GithubStars className="mr-1 max-md:hidden" />
+						<GithubStars className="mr-1 max-xl:hidden" />
 						<span
 							aria-hidden
-							className="mx-1 h-5 w-px bg-border max-md:hidden"
+							className="mx-1 h-5 w-px bg-border max-xl:hidden"
 						/>
 
 						<Button
 							variant="ghost"
 							size="sm"
-							className="text-muted-foreground hover:text-foreground max-md:hidden"
+							className="text-muted-foreground hover:text-foreground max-xl:hidden"
 							asChild
 						>
 							<Link
@@ -461,7 +488,7 @@ export function Header() {
 						<Button
 							variant="outline"
 							size="sm"
-							className="max-md:hidden"
+							className="max-lg:hidden"
 							asChild
 						>
 							<Link
@@ -478,7 +505,7 @@ export function Header() {
 							</Link>
 						</Button>
 
-						<Button size="sm" className="ml-1 max-md:hidden" asChild>
+						<Button size="sm" className="ml-1 max-lg:hidden" asChild>
 							<Link
 								href="https://app.dokploy.com/register"
 								aria-label="Sign Up Dokploy Cloud"
@@ -490,7 +517,7 @@ export function Header() {
 								</span>
 							</Link>
 						</Button>
-						<div className="-mr-1 md:hidden">
+						<div className="-mr-1 lg:hidden">
 							<MobileNavigation />
 						</div>
 					</div>
