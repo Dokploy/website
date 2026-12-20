@@ -2,7 +2,7 @@
 import Link from "@/components/ui/link";
 import { Check, ChevronRight, Copy } from "lucide-react";
 import { useEffect, useState } from "react";
-import HeroVideoDialog from "./ui/hero-video-dialog";
+import { InteractiveDemo } from "./InteractiveDemo";
 
 const INSTALL_COMMAND = "curl -sSL https://dokploy.com/install.sh | sh";
 
@@ -120,11 +120,7 @@ export function Hero() {
 						<div className="mx-auto hidden h-6 items-center truncate border border-border bg-background px-3 font-mono text-[11px] text-muted-foreground sm:flex">
 							app.dokploy.com/projects/e-commerce
 						</div>
-						<HeroVideoDialog
-							variant="button"
-							animationStyle="top-in-bottom-out"
-							videoSrc="https://www.youtube.com/embed/x2s_Y5ON-ms?si=i6gntgMmyPDLuPih"
-						/>
+						<InteractiveDemo />
 					</div>
 					<img
 						src="/hero-dashboard.webp"
