@@ -7,6 +7,22 @@ const ghostConfig = {
 	version: "v5.0",
 };
 
+class GhostHttpError extends Error {
+	constructor(
+		readonly status: number,
+		path: string,
+	) {
+		super(`Ghost responded ${status} for ${path}`);
+		this.name = "GhostHttpError";
+	}
+}
+
+// A missing post or tag (404) is an expected outcome, not a failure worth a stack trace.
+const logGhostError = (context: string, error: unknown) => {
+	if (error instanceof GhostHttpError && error.status === 404) return;
+	console.error(`${context}:`, error);
+};
+
 // Initialize the Ghost API with your credentials
 const api = GhostContentAPI({
 	url: ghostConfig.url,
@@ -21,19 +37,13 @@ const api = GhostContentAPI({
 			apiUrl.searchParams.set(key, encodeURIComponent(queryParams[key]));
 		}
 
-		return fetch(apiUrl.toString(), { method, headers })
-			.then(async (res) => {
-				// Check if the response was successful.
-				if (!res.ok) {
-					// You can handle HTTP errors here
-					throw new Error(`HTTP error! status: ${res.status}`);
-				}
-				return { data: await res.json() };
-			})
-			.catch((error) => {
-				console.error("Fetch error:", error);
-				throw error;
-			});
+		return fetch(apiUrl.toString(), { method, headers }).then(async (res) => {
+			// Check if the response was successful.
+			if (!res.ok) {
+				throw new GhostHttpError(res.status, apiUrl.pathname);
+			}
+			return { data: await res.json() };
+		});
 	},
 });
 
@@ -109,7 +119,7 @@ export async function getPosts(options = {}): Promise<Post[]> {
 		})) as Post[];
 		return result;
 	} catch (error) {
-		console.error("Error fetching posts:", error);
+		logGhostError("Error fetching posts", error);
 		return [];
 	}
 }
@@ -123,7 +133,7 @@ export async function getPost(slug: string): Promise<Post | null> {
 
 		return result;
 	} catch (error) {
-		console.error("Error fetching post:", error);
+		logGhostError("Error fetching post", error);
 		return null;
 	}
 }
@@ -133,7 +143,7 @@ export async function getTags(): Promise<{ slug: string; name: string }[]> {
 		const result = await api.tags.browse();
 		return result as { slug: string; name: string }[];
 	} catch (error) {
-		console.error("Error fetching tags:", error);
+		logGhostError("Error fetching tags", error);
 		return [];
 	}
 }

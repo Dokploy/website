@@ -30,8 +30,6 @@ async function GET(request: Request) {
 			});
 		}
 
-		console.log("Generating OG image for slug:", slug);
-
 		if (!slug) {
 			console.error("Missing slug parameter");
 			return new Response("Missing slug parameter", { status: 400 });
@@ -40,7 +38,6 @@ async function GET(request: Request) {
 		const post = await getPost(slug);
 
 		if (!post) {
-			console.error("Post not found for slug:", slug);
 			return new Response("Post not found", { status: 404 });
 		}
 
