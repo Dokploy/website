@@ -1,37 +1,107 @@
 ---
 title: "Comparison"
-description: "A comparison of Dokploy, CapRover, Dokku, and Coolify"
+description: "How Dokploy compares with Coolify, CapRover and Dokku, feature by feature."
 ---
 
-Comparison of the following deployment tools:
+Dokploy, Coolify, CapRover and Dokku are all open source, self-hosted platforms for deploying apps on your own servers. This table compares what each one offers.
 
-| Feature                                 | Dokploy | CapRover              | Dokku                 | Coolify |
-| --------------------------------------- | ------- | --------------------- | --------------------- | ------- |
-| **User Interface**                      | ✅      | ✅                    | ❌                    | ✅      |
-| **Docker compose support**              | ✅      | ❌                    | ❌                    | ✅      |
-| **API/CLI**                             | ✅      | ✅                    | ✅                    | ✅      |
-| **Multi node support**                  | ✅      | ✅                    | ✅                    | ✅      |
-| **Traefik Integration**                 | ✅      | ✅                    | ✅                    | ✅      |
-| **User Permission Management**          | ✅      | ❌                    | ❌                    | ✅      |
-| **Bitbucket Integration**               | ✅      | ❌                    | ❌                    | ❌      |
-| **Gitlab Integration**                  | ✅      | ❌                    | ✅                    | ❌      |
-| **Gitea Integration**                   | ✅      | ❌                    | ✅                    | ❌      |
-| **Advanced User Permission Management** | ✅      | ❌                    | ❌                    | ❌      |
-| **Terminal Access Built In**            | ✅      | ❌                    | ❌                    | ✅      |
-| **Database Support**                    | ✅      | ✅                    | Available via Plugins | ✅      |
-| **Monitoring**                          | ✅      | ✅                    | ❌                    | ✅      |
-| **Backups**                             | ✅      | Available via Plugins | Available via Plugins | ✅      |
-| **Open Source**                         | ✅      | ✅                    | ✅                    | ✅      |
-| **Notifications**                       | ✅      | ❌                    | ❌                    | ✅      |
-| **Multi Server Support**                | ✅      | ❌                    | ✅                    | ✅      |
-| **Open Source Templates**               | ✅      | ✅                    | ❌                    | ✅      | 
-| **Rollbacks**                           | ✅      | ✅                    | ❌                    | ✅      |
-| **Shared Environment Variables**        | ✅      | ❌                    | ❌                    | ✅      |
-| **Environments**                        | ✅      | ❌                    | ❌                    | ✅      |
-| **Schedules Jobs**                      | ✅      | ❌                    | ✅                    | ✅      | 
-| **Cloudflare Tunnels**                  | ✅      | ❌                    | Available via Plugins | ✅      |
-| **Custom Build Server**                 | ✅      | ❌                    | ❌                    | ✅      |
-| **Volume Backups**                      | ✅      | ❌                    | ❌                    | ❌      |
-| **Preview Deployments**                 | ✅      | ❌                    | Via GitHub Action     | ✅      | 
-| **Teams**                               | ✅      | ❌                    | ❌                    | ✅      |
-| **Cloud/Paid Version**                  | ✅      | ✅                    | ✅                    | ✅      |
+<ComparisonTable
+  products={["Dokploy", "Coolify", "CapRover", "Dokku"]}
+  groups={[
+    {
+      title: "Deploy",
+      rows: [
+        { feature: "Web UI", values: [true, true, true, "paid Dokku Pro"] },
+        { feature: "Docker Compose", href: "/docs/core/docker-compose", values: [true, true, "experimental", false] },
+        { feature: "Docker Swarm clusters", href: "/docs/core/cluster", values: [true, "deprecated", true, false] },
+        { feature: "Multi-server from one panel", href: "/docs/core/remote-servers", values: [true, true, "Swarm nodes only", "k3s, CLI only"] },
+        { feature: "Remote build server", href: "/docs/core/remote-servers/build-server", values: [true, true, "build in CI", "build in CI"] },
+        { feature: "Preview deployments", href: "/docs/core/applications/preview-deployments", values: [true, true, false, "GitHub Action"] },
+        { feature: "Rollbacks", href: "/docs/core/applications/rollbacks", values: [true, true, true, "manual"] },
+        { feature: "Zero-downtime deploys with health checks", href: "/docs/core/applications/zero-downtime", values: [true, true, true, true] },
+        { feature: "One-click templates", values: [true, true, true, false] },
+        { feature: "GPU support", href: "/docs/core/gpu-support", values: [true, true, false, true] },
+      ],
+    },
+    {
+      title: "Git & builds",
+      rows: [
+        { feature: "GitHub", href: "/docs/core/github", values: [true, true, "webhook", "CI"] },
+        { feature: "GitLab", href: "/docs/core/gitlab", values: [true, true, "webhook", "CI"] },
+        { feature: "Bitbucket", href: "/docs/core/bitbucket", values: [true, "deploy key", "webhook", "CI"] },
+        { feature: "Gitea", href: "/docs/core/gitea", values: [true, true, "webhook", "CI"] },
+        { feature: "Azure DevOps", href: "/docs/core/azure-devops", values: [true, "generic Git", false, "CI"] },
+        { feature: "Nixpacks", href: "/docs/core/applications/build-type", values: [true, true, false, true] },
+        { feature: "Railpack", href: "/docs/core/applications/build-type", values: [true, "beta", false, true] },
+        { feature: "Heroku and Paketo Buildpacks", href: "/docs/core/applications/build-type", values: [true, false, false, true] },
+        { feature: "Dockerfile", href: "/docs/core/applications/build-type", values: [true, true, true, true] },
+      ],
+    },
+    {
+      title: "Data",
+      rows: [
+        { feature: "Databases", href: "/docs/core/databases", values: [true, true, "one-click apps", "plugins"] },
+        { feature: "Scheduled database backups to S3", href: "/docs/core/databases/backups", values: [true, true, false, "plugins"] },
+        { feature: "Docker volume backups to S3", href: "/docs/core/volume-backups", values: [true, true, false, false] },
+        { feature: "Export and import a single project", href: "/docs/core/project-export-import", unique: true, values: [true, false, false, false] },
+      ],
+    },
+    {
+      title: "Operate",
+      rows: [
+        { feature: "Monitoring", href: "/docs/core/monitoring", values: [true, true, true, false] },
+        { feature: "Notifications", values: [true, true, "paid Pro", "plugins"] },
+        { feature: "Scheduled jobs", href: "/docs/core/schedule-jobs", values: [true, true, false, true] },
+        { feature: "Environments", href: "/docs/core/environments", values: [true, true, false, false] },
+        { feature: "Shared environment variables", href: "/docs/core/variables", values: [true, true, false, false] },
+        { feature: "Web terminal", values: [true, true, false, false] },
+        { feature: "Log shipping", href: "/docs/core/logs-and-metrics", values: [true, true, false, true] },
+        { feature: "Firewall and Fail2ban from the UI", href: "/docs/core/remote-servers/security-management", unique: true, values: [true, false, false, false] },
+      ],
+    },
+    {
+      title: "Integrations",
+      rows: [
+        { feature: "External secrets providers", href: "/docs/core/secrets-providers", values: [true, "Vault, Infisical, Doppler", false, false] },
+        { feature: "AWS Secrets Manager and Azure Key Vault", href: "/docs/core/secrets-providers", unique: true, values: [true, false, false, false] },
+        { feature: "DNS providers", href: "/docs/core/dns-providers", values: [true, "Cloudflare only", false, false] },
+      ],
+    },
+    {
+      title: "AI & automation",
+      rows: [
+        { feature: "API", href: "/docs/api", values: [true, true, "undocumented", "paid Dokku Pro"] },
+        { feature: "CLI", href: "/docs/cli", values: [true, true, true, true] },
+        { feature: "MCP server", href: "/docs/core/mcp", values: [true, true, false, "community"] },
+        { feature: "AI log analysis", href: "/docs/core/ai", unique: true, values: [true, false, false, false] },
+        { feature: "Sandboxes for AI agents", href: "/docs/core/sandboxes", unique: true, values: [true, false, false, false] },
+        { feature: "Official Terraform provider", href: "/docs/core/terraform", values: [true, "community", false, false] },
+        { feature: "Official Pulumi provider", href: "/docs/core/pulumi", unique: true, values: [true, false, false, false] },
+      ],
+    },
+    {
+      title: "Teams & enterprise",
+      rows: [
+        { feature: "Teams and multiple users", href: "/docs/core/multi-tenancy", values: [true, true, false, "paid Dokku Pro"] },
+        { feature: "Custom roles", href: "/docs/core/enterprise/custom-roles", values: [true, "3 fixed roles", false, "plugin"] },
+        { feature: "SSO with OIDC", href: "/docs/core/enterprise/sso", values: [true, true, false, false] },
+        { feature: "SSO with SAML", href: "/docs/core/enterprise/sso", unique: true, values: [true, false, false, false] },
+        { feature: "SCIM provisioning", href: "/docs/core/enterprise/scim", unique: true, values: [true, false, false, false] },
+        { feature: "Audit logs", href: "/docs/core/enterprise/audit-logs", values: [true, true, false, "CLI event log"] },
+        { feature: "Whitelabeling", href: "/docs/core/enterprise/whitelabeling", values: [true, "instance name", "themes", false] },
+        { feature: "Protect apps with SSO", href: "/docs/core/enterprise/sso/application-authentication", values: [true, "basic auth", "basic auth", false] },
+      ],
+    },
+    {
+      title: "Licensing",
+      rows: [
+        { feature: "Open source", values: [true, true, true, true] },
+        { feature: "Managed cloud version", href: "/docs/core/cloud", values: [true, true, false, false] },
+      ],
+    },
+  ]}
+/>
+
+<Callout type="info">
+Checked against each project's official documentation and releases in December 2026 (Coolify 4.7, CapRover 1.17, Dokku 0.38). A ✗ means the feature isn't documented; a note means partial support, a plugin or a paid add-on. If something is out of date, [open an issue](https://github.com/Dokploy/website/issues).
+</Callout>

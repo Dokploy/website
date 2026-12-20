@@ -10,6 +10,7 @@ import {
 	type ReactNode,
 	isValidElement,
 } from "react";
+import { ComparisonTable } from "./comparison-table";
 import { IntegrationHero } from "./integration-hero";
 import { Video, VideoGrid } from "./videos";
 
@@ -105,6 +106,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
 		Callout,
 		Tab,
 		Tabs,
+		ComparisonTable,
 		IntegrationHero,
 		Video,
 		VideoGrid,
