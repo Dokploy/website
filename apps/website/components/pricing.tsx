@@ -15,7 +15,6 @@ import { cn } from "@/lib/utils";
 import { useState } from "react";
 import { ContactFormModal } from "./ContactFormModal";
 import { Eyebrow } from "./landing/primitives";
-import { CostCalculator } from "./pricing/CostCalculator";
 import { PricingFeatureTable } from "./pricing/PricingFeatureTable";
 import {
 	Accordion,
@@ -494,8 +493,6 @@ export function Pricing() {
 						<PricingFeatureTable />
 					</div>
 				)}
-
-				<CostCalculator />
 
 				<div className="mt-12 grid gap-10 border-t border-border pt-16 lg:grid-cols-[1fr_1.6fr]">
 					<div className="flex flex-col gap-4">

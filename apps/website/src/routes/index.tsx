@@ -3,6 +3,7 @@ import { CustomerLogos } from "@/components/CustomerLogos";
 import { Faqs } from "@/components/Faqs";
 import { Hero } from "@/components/Hero";
 import { FirstFeaturesSection } from "@/components/first-features";
+import { CostCalculator } from "@/components/landing/CostCalculator";
 import {
 	AgentsSection,
 	BuildDeploySection,
@@ -92,6 +93,7 @@ function Home() {
 				<FirstFeaturesSection />
 				<SecondaryFeaturesSections />
 				<StatsSection />
+				<CostCalculator index="11" />
 				<Faqs />
 				<CallToAction />
 			</main>

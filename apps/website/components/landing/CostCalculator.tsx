@@ -3,7 +3,6 @@
 import { cn } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Eyebrow } from "../landing/primitives";
 import {
 	APP_SIZES,
 	type AppSize,
@@ -14,6 +13,7 @@ import {
 	memoryNeeded,
 	serverFor,
 } from "./cost-calculator-data";
+import { LandingHeading, LandingSection, SectionBg } from "./primitives";
 
 const money = (value: number) =>
 	value >= 1000
@@ -71,7 +71,7 @@ function Stepper({
 	);
 }
 
-export function CostCalculator() {
+export function CostCalculator({ index }: { index?: string }) {
 	const [input, setInput] = useState<CalculatorInput>({
 		apps: 4,
 		workers: 1,
@@ -97,21 +97,19 @@ export function CostCalculator() {
 		input.apps + input.workers + input.databases + input.redis === 0;
 
 	return (
-		<div className="mt-12 flex flex-col gap-8 border-t border-border pt-16">
-			<div className="flex max-w-2xl flex-col gap-4">
-				<Eyebrow label="Cost calculator" accent="#fafafa" />
-				<h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-4xl">
-					Unlimited apps, one server
-				</h2>
-				<p className="text-muted-foreground">
-					Dokploy is open source and free to self-host. Install it on a server
-					from any provider and run as many apps, workers and databases as fit
-					on it. Platforms like Render, Railway and Heroku bill each one
-					separately.
-				</p>
-			</div>
+		<LandingSection
+			id="calculator"
+			bg={<SectionBg pattern="dots" accent="#4ade80" />}
+		>
+			<LandingHeading
+				index={index}
+				label="Cost calculator"
+				accent="#4ade80"
+				title="Unlimited apps, one server"
+				description="Dokploy is open source and free to self-host. Install it on a server from any provider and run as many apps, workers and databases as fit on it. Platforms like Render, Railway and Heroku bill each one separately."
+			/>
 
-			<div className="grid border border-border lg:grid-cols-[1fr_1.15fr]">
+			<div className="mt-14 grid border border-border bg-[#0a0a0a] lg:grid-cols-[1fr_1.15fr]">
 				{/* Inputs */}
 				<div className="flex flex-col gap-6 border-border p-6 max-lg:border-b sm:p-8 lg:border-r">
 					<div className="flex flex-col">
@@ -258,6 +256,6 @@ export function CostCalculator() {
 					</p>
 				</div>
 			</div>
-		</div>
+		</LandingSection>
 	);
 }

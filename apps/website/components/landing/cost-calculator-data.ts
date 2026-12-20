@@ -1,4 +1,4 @@
-// Assumptions and list prices behind the cost calculator on /pricing.
+// Assumptions and list prices behind the cost calculator on the landing page.
 // Every competitor price links to its source; update PRICES_CHECKED when
 // re-checking them.
 
