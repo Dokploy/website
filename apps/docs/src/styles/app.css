@@ -184,6 +184,8 @@ html {
 #nd-subnav {
   background: hsl(0 0% 0% / 0.8);
   backdrop-filter: blur(12px);
+  /* the full-bleed hairlines below reach past the viewport; clip them here */
+  overflow-x: clip;
 }
 #nd-subnav [data-header-body],
 #nd-subnav [data-header-tabs] {
@@ -212,6 +214,9 @@ html {
 /* Section tabs (Core / CLI / API): dashboard-style underline tabs. */
 #nd-subnav [data-header-tabs] {
   gap: 1.75rem;
+  /* three tabs never need scrolling; an auto overflow here turned the
+     full-bleed hairline into a stray horizontal scrollbar */
+  overflow: visible;
 }
 #nd-subnav [data-header-tabs] > a {
   height: 100%;
