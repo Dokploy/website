@@ -1,4 +1,11 @@
-node_modules
+**/node_modules
+**/.output
+**/.tanstack
+**/.nitro
+**/.vite
+**/.next
+**/.env
+**/.env.*
 .git
 .gitignore
 *.md

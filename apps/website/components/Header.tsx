@@ -1,9 +1,9 @@
 "use client";
 
+import Link from "@/components/ui/link";
 import { cn } from "@/lib/utils";
 import { Popover, Transition } from "@headlessui/react";
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
 import { Fragment, type JSX, type SVGProps, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Container } from "./Container";

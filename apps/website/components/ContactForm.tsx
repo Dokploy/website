@@ -10,9 +10,10 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import freeEmailDomains from "free-email-domains";
 import { useState } from "react";
 
-const FREE_EMAIL_DOMAINS: Set<string> = new Set(require("free-email-domains"));
+const FREE_EMAIL_DOMAINS: Set<string> = new Set(freeEmailDomains);
 
 interface ContactFormData {
 	inquiryType: "" | "support" | "sales" | "other";

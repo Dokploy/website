@@ -1,7 +1,24 @@
 import * as fs from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import satori from "satori";
 import sharp from "sharp";
+
+// public/ in development; .output/public next to the server bundle in production.
+const FONT_DIRS = [
+	join(process.cwd(), "public/fonts"),
+	join(process.cwd(), ".output/public/fonts"),
+	fileURLToPath(new URL("../public/fonts", import.meta.url)),
+];
+
+async function readFont(name: string): Promise<Buffer> {
+	for (const dir of FONT_DIRS) {
+		try {
+			return await fs.readFile(join(dir, name));
+		} catch {}
+	}
+	throw new Error(`Font ${name} not found in ${FONT_DIRS.join(", ")}`);
+}
 
 interface GenerateOGImageOptions {
 	title: string;
@@ -53,12 +70,8 @@ export async function generateOGImage({
 	readingTime,
 }: GenerateOGImageOptions): Promise<Buffer> {
 	// Cargar la fuente
-	const interRegular = await fs.readFile(
-		join(process.cwd(), "public/fonts/Inter-Regular.ttf"),
-	);
-	const interBold = await fs.readFile(
-		join(process.cwd(), "public/fonts/Inter-Bold.ttf"),
-	);
+	const interRegular = await readFont("Inter-Regular.ttf");
+	const interBold = await readFont("Inter-Bold.ttf");
 
 	// Crear el markup para la imagen OG
 	const markup = {

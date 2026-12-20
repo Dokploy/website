@@ -1,4 +1,5 @@
-// Collects the title and description of every static page under app/ and
+// Collects the title and description of every static page route under
+// src/routes/ and
 // writes them to lib/generated/pages.json. /llms.txt reads that file, so new
 // pages show up there automatically on the next build.
 //
@@ -9,7 +10,7 @@ import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const appDir = join(root, "app");
+const routesDir = join(root, "src", "routes");
 const outFile = join(root, "lib", "generated", "pages.json");
 
 // Landing pages for ads are not meant to be indexed.
@@ -30,7 +31,7 @@ const unquote = (literal) =>
 
 /** Returns the top-level `metadata` object source, or null. */
 function metadataBlock(source) {
-	const start = source.search(/export const metadata\b[^=]*=\s*\{/);
+	const start = source.search(/(?:export )?const metadata\b[^=]*=\s*\{/);
 	if (start === -1) return null;
 	const open = source.indexOf("{", source.indexOf("=", start));
 	let depth = 0;
@@ -65,37 +66,32 @@ function readMeta(file) {
 const pages = [];
 
 function walk(dir) {
-	const entries = readdirSync(dir, { withFileTypes: true });
-	const names = new Set(entries.map((e) => e.name));
-
-	if (names.has("page.tsx")) {
-		const route = `/${relative(appDir, dir)
-			.split(sep)
-			.filter((s) => s && !s.startsWith("("))
-			.join("/")}`.replace(/\/$/, "");
-		const path = route || "/";
-
-		if (!EXCLUDED_PREFIXES.some((p) => path.startsWith(p))) {
-			// Client pages keep their metadata in the sibling layout.
-			const meta =
-				readMeta(join(dir, "page.tsx")) ??
-				(names.has("layout.tsx") && dir !== appDir
-					? readMeta(join(dir, "layout.tsx"))
-					: null);
-			if (meta?.title) pages.push({ path, ...meta });
-			else console.warn(`[page-meta] no static metadata in ${path}`);
+	for (const entry of readdirSync(dir, { withFileTypes: true })) {
+		// Skip route handlers (api/), dynamic segments ($param) and
+		// non-route files (-prefixed, __root).
+		if (/^[$_-]/.test(entry.name) || entry.name === "api") continue;
+		const file = join(dir, entry.name);
+		if (entry.isDirectory()) {
+			walk(file);
+			continue;
 		}
-	}
+		// Server routes (robots.txt, sitemap.xml, ...) are .ts, pages are .tsx
+		if (!entry.name.endsWith(".tsx")) continue;
 
-	for (const entry of entries) {
-		if (!entry.isDirectory()) continue;
-		// Skip dynamic segments, private folders and route handlers.
-		if (/^[[_]/.test(entry.name) || entry.name === "api") continue;
-		walk(join(dir, entry.name));
+		const segments = relative(routesDir, file)
+			.replace(/\.tsx$/, "")
+			.split(sep)
+			.filter((s) => s !== "index");
+		const path = `/${segments.join("/")}`;
+		if (EXCLUDED_PREFIXES.some((p) => path.startsWith(p))) continue;
+
+		const meta = readMeta(file);
+		if (meta?.title) pages.push({ path, ...meta });
+		else console.warn(`[page-meta] no static metadata in ${path}`);
 	}
 }
 
-walk(appDir);
+walk(routesDir);
 pages.sort((a, b) => a.path.localeCompare(b.path));
 
 mkdirSync(dirname(outFile), { recursive: true });

@@ -1,5 +1,5 @@
 import { Container } from "@/components/Container";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { Button } from "./ui/button";
 
 export function CallToAction() {

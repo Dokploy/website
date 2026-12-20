@@ -1,5 +1,7 @@
+import { swr } from "./cache";
+
 const TEMPLATES_BASE_URL = "https://templates.dokploy.com";
-const REVALIDATE_SECONDS = 3600;
+const REVALIDATE_MS = 3600 * 1000;
 
 export interface TemplateLinks {
 	github?: string;
@@ -28,12 +30,18 @@ export interface TemplateFiles {
 
 export async function getTemplates(): Promise<Template[]> {
 	try {
-		const response = await fetch(`${TEMPLATES_BASE_URL}/meta.json`, {
-			next: { revalidate: REVALIDATE_SECONDS },
-		});
-		if (!response.ok) return [];
-		const templates: Template[] = await response.json();
-		return templates.sort((a, b) => a.name.localeCompare(b.name));
+		const templates = await swr(
+			"templates:meta",
+			REVALIDATE_MS,
+			async () => {
+				const response = await fetch(`${TEMPLATES_BASE_URL}/meta.json`);
+				if (!response.ok) return null;
+				return (await response.json()) as Template[];
+			},
+			(value) => value !== null,
+		);
+		if (!templates) return [];
+		return [...templates].sort((a, b) => a.name.localeCompare(b.name));
 	} catch {
 		return [];
 	}
@@ -53,12 +61,17 @@ async function getBlueprintFile(
 	fileName: string,
 ): Promise<string | null> {
 	try {
-		const response = await fetch(
-			`${TEMPLATES_BASE_URL}/blueprints/${id}/${fileName}`,
-			{ next: { revalidate: REVALIDATE_SECONDS } },
+		const text = await swr(
+			`templates:file:${id}/${fileName}`,
+			REVALIDATE_MS,
+			async () => {
+				const response = await fetch(
+					`${TEMPLATES_BASE_URL}/blueprints/${id}/${fileName}`,
+				);
+				return response.ok ? response.text() : null;
+			},
 		);
-		if (!response.ok) return null;
-		const text = await response.text();
+		if (text === null) return null;
 		// The templates host serves the SPA's index.html for missing files
 		if (/^\s*(<!doctype|<html\b)/i.test(text)) return null;
 		return text.trim() || null;

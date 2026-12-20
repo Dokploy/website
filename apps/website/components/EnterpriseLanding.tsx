@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/ui/link";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import {
@@ -18,7 +19,6 @@ import {
 	UserCog,
 	Users,
 } from "lucide-react";
-import Link from "next/link";
 import { useState } from "react";
 import { ContactFormModal } from "./ContactFormModal";
 import { Container } from "./Container";
