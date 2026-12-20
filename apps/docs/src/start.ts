@@ -14,7 +14,9 @@ function getRedirect(pathname: string): string | undefined {
 			? pathname.slice(0, -1)
 			: pathname;
 
+	if (path === "/") return "/docs/core";
 	if (path === "/docs/cli/enviroment") return "/docs/cli/environment";
+	if (path === "/docs/core/Docker") return "/docs/core/docker";
 	// old per-tag API pages (`/docs/api/reference-sshKey`) → regenerated pages (`/docs/api/sshkey`)
 	if (path.startsWith("/docs/api/reference-"))
 		return `/docs/api/${path.slice("/docs/api/reference-".length).toLowerCase()}`;
@@ -31,10 +33,9 @@ const redirectMiddleware = createMiddleware().server(({ next, request }) => {
 		target = url.pathname.replace(/\/+$/, "") || "/";
 
 	if (target) {
-		const href = target.startsWith("/")
-			? new URL(target + url.search, url).href
-			: target + url.search;
-		throw redirect({ href, statusCode: 308 });
+		// relative Location for same-site targets, so a proxy in front never
+		// turns it into an http:// or internal-host URL
+		throw redirect({ href: target + url.search, statusCode: 308 });
 	}
 
 	return next();
