@@ -1,54 +1,128 @@
 ---
 title: Welcome to Dokploy
-description: Dokploy is a open source alternative to Heroku, Vercel, and Netlify.
-
+description: Dokploy is an open source, self-hostable alternative to Heroku, Vercel and Netlify.
 ---
 import { Card, Cards } from 'fumadocs-ui/components/card';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import {
+  AppWindow,
+  Bot,
+  Boxes,
+  Cloud,
+  Database,
+  GitBranch,
+  Layers,
+  Rocket,
+  Server,
+  ShieldCheck,
+} from 'lucide-react';
 
-
-Dokploy is a stable, easy-to-use deployment solution designed to simplify the application management process. Think of Dokploy as your free self hostable alternative to platforms like Heroku, Vercel, and Netlify, leveraging the robustness of [Docker](https://www.docker.com/) and the flexibility of [Traefik](https://traefik.io/).
-
-
-
-{/* <ImageZoom  src="/logo.webp" width={1300} height={630} alt='home og image' /> */}
+Dokploy is an open source platform for deploying and running your applications, databases and Docker Compose stacks on servers you control. You get the experience of a hosted platform (push to deploy, domains with HTTPS, logs, backups) without the lock-in, built on [Docker](https://www.docker.com/) and [Traefik](https://traefik.io/).
 
 <ImageZoom src="/assets/images/welcome-banner.webp" alt="Dokploy: open source alternative to Vercel, Netlify and Heroku" width={1758} height={880} className="rounded-lg"/>
 
-## Why Choose Dokploy?
+## Get started in minutes
 
-- **Simplicity:** Easy setup and management of deployments.
-- **Flexibility:** Supports a wide range of applications and databases.
-- **Open Source:** Free and open-source software, available for anyone to use.
+Install Dokploy on any Linux server with at least 2 GB of RAM and 30 GB of disk:
 
+```bash
+curl -sSL https://dokploy.com/install.sh | sh
+```
 
-## Setting up Dokploy
+<Steps>
+<Step>
+**Open the dashboard** at `http://<your-server-ip>:3000` and create the admin account.
+</Step>
+<Step>
+**Create a project** and add an application, a database or a Docker Compose service.
+</Step>
+<Step>
+**Connect a source** (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps, a Docker image or a Git URL) and deploy.
+</Step>
+</Steps>
 
-Getting started with Dokploy is straightforward. Follow our guides to install and configure your applications and databases effectively.
-
-## Setting up
-
-Please go to get started.
-
+Prefer not to manage the installation? [Dokploy Cloud](/docs/core/cloud) hosts and updates the dashboard for you; your apps run on a server it creates for you or on your own.
 
 <Cards>
   <Card
+    icon={<Rocket />}
     href="/docs/core/installation"
-    title="Installation"
-    description="Learn how to install Dokploy."
+    title="Install Dokploy"
+    description="Requirements, the install script and first steps."
   />
   <Card
-    href="/docs/core/applications"
-    title="Applications"
-    description="Learn how to deploy applications."
-  />
-  <Card
-    href="/docs/core/databases"
-    title="Databases"
-    description="Learn how to deploy databases."
-  />
-  <Card
-    href="/docs/core/docker-compose"
-    title="Docker Compose"
-    description="Learn how to use Docker Compose with Dokploy."
+    icon={<Cloud />}
+    href="/docs/core/cloud"
+    title="Dokploy Cloud"
+    description="Use Dokploy without installing or updating it yourself."
   />
 </Cards>
+
+## What you can deploy
+
+<Cards>
+  <Card
+    icon={<AppWindow />}
+    href="/docs/core/applications"
+    title="Applications"
+    description="Any app from Git or a Docker image, built with Nixpacks, Railpack, Dockerfile or Buildpacks."
+  />
+  <Card
+    icon={<Database />}
+    href="/docs/core/databases"
+    title="Databases"
+    description="PostgreSQL, MySQL, MariaDB, MongoDB, Redis and libSQL, with scheduled backups."
+  />
+  <Card
+    icon={<Layers />}
+    href="/docs/core/docker-compose"
+    title="Docker Compose"
+    description="Multi-container stacks, or one-click templates for popular open source apps."
+  />
+  <Card
+    icon={<Server />}
+    href="/docs/core/remote-servers"
+    title="Remote servers"
+    description="Deploy to as many servers as you need, or scale out with Docker Swarm."
+  />
+</Cards>
+
+## Why Dokploy
+
+- **Push to deploy:** auto-deploy on every commit, [preview deployments](/docs/core/applications/preview-deployments) for pull requests and one-click [rollbacks](/docs/core/applications/rollbacks).
+- **Domains and HTTPS:** custom domains with free Let's Encrypt certificates, handled by Traefik.
+- **Built-in operations:** [logs, monitoring](/docs/core/monitoring), [backups](/docs/core/databases/backups), [scheduled jobs](/docs/core/schedule-jobs) and [notifications](/docs/core/overview).
+- **Teams:** organizations, roles, [custom permissions](/docs/core/enterprise/custom-roles) and SSO for larger teams.
+- **Automation:** [API](/docs/api), [CLI](/docs/cli), [MCP server](/docs/core/mcp), [Terraform](/docs/core/terraform) and [Pulumi](/docs/core/pulumi).
+- **Open source:** free to self-host, with no limits on apps, servers or users.
+
+## Explore the docs
+
+<Cards>
+  <Card
+    icon={<GitBranch />}
+    href="/docs/core/providers"
+    title="Git providers"
+    description="Connect GitHub, GitLab, Bitbucket, Gitea or Azure DevOps."
+  />
+  <Card
+    icon={<ShieldCheck />}
+    href="/docs/core/guides/production-hardening"
+    title="Production hardening"
+    description="A checklist to secure your server and your Dokploy instance."
+  />
+  <Card
+    icon={<Bot />}
+    href="/docs/core/ai"
+    title="AI"
+    description="Analyze logs with AI and manage Dokploy from your AI assistant."
+  />
+  <Card
+    icon={<Boxes />}
+    href="/docs/core/interface-overview"
+    title="Interface overview"
+    description="A tour of the dashboard: projects, infrastructure and settings."
+  />
+</Cards>
+
+Questions? Join the community on [Discord](https://discord.gg/2tBnJ3jDJc) or browse the code on [GitHub](https://github.com/dokploy/dokploy).
