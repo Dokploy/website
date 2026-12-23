@@ -2,7 +2,17 @@ import { Container } from "@/components/Container";
 import Link from "@/components/ui/link";
 import { Button } from "./ui/button";
 
-export function CallToAction() {
+interface CallToActionProps {
+	title?: string;
+	description?: string;
+	showContactSales?: boolean;
+}
+
+export function CallToAction({
+	title = "Unlock Your Deployment Potential with Dokploy Cloud",
+	description = "Skip running the control plane yourself—Dokploy Cloud hosts and updates the dashboard for you. Connect your own servers, deploy and manage Docker containers, and secure your traffic with Traefik.",
+	showContactSales = false,
+}: CallToActionProps) {
 	return (
 		<section
 			id="get-started-today"
@@ -30,24 +40,29 @@ export function CallToAction() {
 			<Container className="relative z-30">
 				<div className="mx-auto max-w-lg text-center">
 					<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
-						Unlock Your Deployment Potential with Dokploy Cloud
+						{title}
 					</h2>
 					<p className="mt-4 text-lg tracking-tight text-muted-foreground">
-						Skip running the control plane yourself—Dokploy Cloud hosts and
-						updates the dashboard for you. Connect your own servers, deploy and
-						manage Docker containers, and secure your traffic with Traefik.
+						{description}
 					</p>
 
-					<Button className="mt-10 rounded-full" asChild>
-						<Link
-							href={"https://app.dokploy.com/register"}
-							aria-label="Create a Dokploy Cloud account"
-							target="_blank"
-							className="flex flex-row items-center gap-2"
-						>
-							Create an account
-						</Link>
-					</Button>
+					<div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+						<Button className="rounded-full" asChild>
+							<Link
+								href={"https://app.dokploy.com/register"}
+								aria-label="Create a Dokploy Cloud account"
+								target="_blank"
+								className="flex flex-row items-center gap-2"
+							>
+								Create an account
+							</Link>
+						</Button>
+						{showContactSales && (
+							<Button variant="outline" className="rounded-full" asChild>
+								<Link href="/contact">Talk to sales</Link>
+							</Button>
+						)}
+					</div>
 				</div>
 			</Container>
 		</section>
