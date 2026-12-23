@@ -44,6 +44,7 @@ const comparisonPages = [
 	"/dokploy-vs-render",
 	"/dokploy-vs-railway",
 	"/dokploy-vs-vercel",
+	"/dokploy-vs-easypanel",
 ];
 
 const industryPages = [
