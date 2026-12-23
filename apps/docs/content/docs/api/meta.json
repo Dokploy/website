@@ -50,7 +50,6 @@
 		"dockervolume",
 		"network",
 		"sshkey",
-		"sshrouter",
 		"certificates",
 		"registry",
 		"forwardauth",
