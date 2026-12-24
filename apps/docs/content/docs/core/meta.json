@@ -49,6 +49,7 @@
 		"mcp",
 		"---Automation---",
 		"api-keys",
+		"headless",
 		"sdk",
 		"terraform",
 		"pulumi",

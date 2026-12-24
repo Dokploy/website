@@ -1,0 +1,95 @@
+---
+title: Headless Mode
+description: "Run Dokploy without the web interface and manage it through the API, CLI, SDK or Terraform."
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+In headless mode, Dokploy runs without its web interface. Only the API and the WebSockets for logs and terminals are served; any other address returns `404`. Deployments, webhooks, scheduled jobs, backups and your domains keep working as usual.
+
+Use it when you manage Dokploy only from code, for example with the [API](/docs/api), the [CLI](/docs/cli), the [SDK](/docs/core/sdk), [Terraform](/docs/core/terraform) or [Pulumi](/docs/core/pulumi), or when you build your own interface on top of Dokploy.
+
+<Callout type="info">
+  Available from **v0.31.9**, for self-hosted Dokploy.
+</Callout>
+
+## Turn It On
+
+Set `DOKPLOY_HEADLESS` to `true` in the `dokploy` service. Run this on the Dokploy server:
+
+```bash
+docker service update --env-add DOKPLOY_HEADLESS=true dokploy
+```
+
+Dokploy restarts, and your applications keep running. To check it, open the panel address. It answers:
+
+```json
+{
+	"error": "Not Found",
+	"message": "Dokploy is running headless: only /api is served."
+}
+```
+
+<Callout type="warn">
+  On an existing installation, create an [API key](/docs/core/api-keys) before you turn on headless mode, while you still have the interface.
+</Callout>
+
+## Set Up a New Installation
+
+Without the interface there is no registration page, so create the first admin and an API key through the API. These commands need `curl` and `jq`.
+
+1. Create the admin account. The session is saved in `cookies.txt`:
+
+```bash
+export DOKPLOY_URL="http://your-server-ip:3000"
+
+curl -c cookies.txt -X POST "$DOKPLOY_URL/api/auth/sign-up/email" \
+  -H 'content-type: application/json' \
+  -d '{"email":"admin@example.com","password":"your-password","name":"Admin","lastName":"User"}'
+```
+
+2. Get the ID of your organization:
+
+```bash
+ORGANIZATION_ID=$(curl -s -b cookies.txt "$DOKPLOY_URL/api/organization.active" | jq -r .id)
+```
+
+3. Create an API key. The response shows it in the `key` field, only this time:
+
+```bash
+curl -s -b cookies.txt -X POST "$DOKPLOY_URL/api/user.createApiKey" \
+  -H 'content-type: application/json' \
+  -d "{\"name\":\"automation\",\"metadata\":{\"organizationId\":\"$ORGANIZATION_ID\"}}" | jq -r .key
+```
+
+4. Test the key, then delete the session file:
+
+```bash
+curl "$DOKPLOY_URL/api/project.all" -H "x-api-key: YOUR_API_KEY"
+rm cookies.txt
+```
+
+<Callout type="warn">
+  Create the admin right after installing: until then, anyone who can reach the server can register as the owner. Use HTTPS or a private connection when you send the password over the internet.
+</Callout>
+
+## What Needs the Interface
+
+These features open pages of the web interface, so they can't be completed in headless mode:
+
+- Links in invitation and password reset emails.
+- Connecting GitHub, GitLab or Gitea accounts.
+- Approving AI clients that use the [built-in MCP URL](/docs/core/mcp#built-in-mcp-url). The [`@dokploy/mcp` package](/docs/core/mcp#dokploymcp-package) works, because it uses an API key.
+- The Swagger page at `/swagger`. Use the [API reference](/docs/api) instead.
+
+If you need one of them, turn headless mode off, finish the setup and turn it on again.
+
+## Memory Usage
+
+Headless mode saves a little memory because the interface is never loaded, but the difference is small: Dokploy is already light with the interface on. See [how much memory Dokploy uses](/docs/core/installation#how-much-memory-dokploy-uses).
+
+## Turn It Off
+
+```bash
+docker service update --env-rm DOKPLOY_HEADLESS dokploy
+```

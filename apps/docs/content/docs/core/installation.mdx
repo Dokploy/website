@@ -49,7 +49,7 @@ There are multiple VPS providers to choose from:
 
 ### Requirements
 
-Dokploy itself (the dashboard, PostgreSQL, Redis and Traefik) is light. Most of the memory a server needs goes to **building** your applications: a Nixpacks, Railpack or Dockerfile build of a typical Node.js app can take 1–2 GB of RAM on its own, and a server that runs out of memory during a build can freeze.
+Dokploy itself (the dashboard, PostgreSQL and Traefik) is light. Most of the memory a server needs goes to **building** your applications: a Nixpacks, Railpack or Dockerfile build of a typical Node.js app can take 1–2 GB of RAM on its own, and a server that runs out of memory during a build can freeze.
 
 | Use | RAM | Disk |
 |-----|-----|------|
@@ -68,6 +68,18 @@ Disk fills up with Docker images and build cache over time. Dokploy can clean th
   echo '/swapfile none swap sw 0 0' >> /etc/fstab
   ```
 </Callout>
+
+#### How much memory Dokploy uses
+
+Since **v0.31.9**, the Dokploy service uses about 75% less memory when idle. The interface moved from Next.js to TanStack Start, and parts that are rarely needed are loaded only when you use them.
+
+| Version | Memory when idle | Image download |
+| --- | --- | --- |
+| v0.31.8 | About 460 MB | 789 MB |
+| v0.31.13 | About 120 MB | 356 MB |
+| v0.31.13 in [headless mode](/docs/core/headless) | About 110 MB | 356 MB |
+
+Measured on the `dokploy` container of a new installation with no projects, on amd64. PostgreSQL and Traefik are not included, and usage grows as you use Dokploy.
 
 <Callout>
   **Suggestion:** For cost efficiency with reliable service, we recommend

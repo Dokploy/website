@@ -12,7 +12,7 @@ Understanding the architecture of Dokploy is crucial for both deploying and scal
 
 When Dokploy is installed, it sets up the following components on a Docker Swarm manager node, all connected through the `dokploy-network` overlay network:
 
-1. **Dokploy (`dokploy` service)**: A single Node.js server that serves both the web interface and the API on port `3000`. The interface is a React application built with **TanStack Start** and **Vite**; the API is exposed through tRPC and REST (OpenAPI) endpoints.
+1. **Dokploy (`dokploy` service)**: A single Node.js server that serves both the web interface and the API on port `3000`. The interface is a React application built with **TanStack Start** and **Vite**; the API is exposed through tRPC and REST (OpenAPI) endpoints. It can also run [without the interface](/docs/core/headless).
 2. **PostgreSQL (`dokploy-postgres` service)**: The primary database (`postgres:16`). It stores all the configuration and operational data.
 3. **Traefik (`dokploy-traefik` container)**: The reverse proxy and load balancer, listening on ports `80` and `443`. It routes traffic to your services based on the domains you configure in the UI.
 
