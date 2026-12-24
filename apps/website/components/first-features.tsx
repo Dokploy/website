@@ -87,7 +87,7 @@ export function FirstFeaturesSection() {
 				category: "Deploy",
 				title: "AI-assisted deployments",
 				description:
-					"Connect AI tools to Dokploy via MCP, or deploy AI-built apps in a governed sandbox with SSO and multitenancy.",
+					"Connect AI tools to the built-in MCP server with a single URL, or deploy AI-built apps in a governed sandbox with SSO and multitenancy.",
 			},
 			{
 				category: "Security",

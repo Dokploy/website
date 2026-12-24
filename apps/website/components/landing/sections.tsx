@@ -1008,11 +1008,19 @@ $ dokploy postgres create --name shop-db --environmentId env_41c`,
 	{
 		key: "mcp",
 		name: "MCP server",
-		text: "Every endpoint as a tool. Run it locally, or serve it at a URL.",
-		install: "npx -y @dokploy/mcp --http",
-		repo: "Dokploy/mcp",
+		text: "Built into Dokploy. Paste the URL, sign in, pick an organization.",
+		install:
+			"claude mcp add --transport http dokploy https://dokploy.example.com/api/mcp",
+		repo: "Dokploy/dokploy",
 		file: ".mcp.json",
-		code: `// Local (stdio)
+		code: `// Built-in (OAuth, no API key)
+{
+  "mcpServers": {
+    "dokploy": { "url": "https://dokploy.example.com/api/mcp" }
+  }
+}
+
+// Standalone package (API key)
 {
   "mcpServers": {
     "dokploy": {
@@ -1020,13 +1028,6 @@ $ dokploy postgres create --name shop-db --environmentId env_41c`,
       "args": ["-y", "@dokploy/mcp"],
       "env": { "DOKPLOY_URL": "https://dokploy.example.com" }
     }
-  }
-}
-
-// Remote (Streamable HTTP)
-{
-  "mcpServers": {
-    "dokploy": { "url": "https://mcp.example.com/mcp" }
   }
 }`,
 	},
@@ -1986,10 +1987,13 @@ export function AgentsSection({ index }: { index: string }) {
 							ship to production.
 						</>
 					}
-					description="Connect any MCP client to Dokploy. Agents can create environments, deploy, read logs and roll back — with the same permissions and audit trail as your team."
+					description="Dokploy has a built-in MCP server. Connect any MCP client with OAuth and agents can create environments, deploy, read logs and manage domains, with your permissions and the same audit trail as your team."
 					points={[
-						["MCP server", "The Dokploy API, exposed as tools."],
-						["Scoped access", "Agents get roles, not root."],
+						["Built-in MCP server", "One URL. Sign in, no API key to paste."],
+						[
+							"Scoped access",
+							"One organization, your permissions, secrets redacted.",
+						],,
 						["Every action logged", "Audit logs show what an agent changed."],
 						["AI-built apps", "Deploy what your tools generate."],
 					]}

@@ -294,7 +294,7 @@ const aiDeploymentFeatures = [
 		icon: Bot,
 		title: "AI agents via MCP",
 		description:
-			"Dokploy's MCP server lets AI agents trigger deployments, query app state, and manage services without a custom integration.",
+			"Dokploy's built-in MCP server lets AI agents trigger deployments, query app state, and manage services. Paste one URL and sign in, no custom integration or API key.",
 	},
 	{
 		icon: Shield,

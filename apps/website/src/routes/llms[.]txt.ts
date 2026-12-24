@@ -138,7 +138,7 @@ async function render(): Promise<string> {
 		"",
 		"> Dokploy is an open source, self-hostable Platform as a Service (PaaS) that simplifies deploying and managing applications, databases and Docker Compose stacks on your own servers. It is built on Docker and Traefik, and is available as a free self-hosted install, as Dokploy Cloud (managed, server included) or as Dokploy Connect (managed dashboard, your own servers). Enterprise features such as SSO, fine-grained RBAC, audit logs and white labeling require a commercial licence.",
 		"",
-		"Dokploy deploys any application using Nixpacks, Heroku Buildpacks or a Dockerfile, alongside databases and Docker Compose stacks, across one or many servers. It supports Docker Swarm clustering, real-time monitoring, automated backups, role-based access control, isolated sandboxes for AI-generated code, and an MCP server so AI agents can operate Dokploy directly.",
+		"Dokploy deploys any application using Nixpacks, Heroku Buildpacks or a Dockerfile, alongside databases and Docker Compose stacks, across one or many servers. It supports Docker Swarm clustering, real-time monitoring, automated backups, role-based access control, isolated sandboxes for AI-generated code, and a built-in MCP server (OAuth, at /api/mcp on each instance) so AI agents can operate Dokploy directly.",
 		"",
 		"Key facts:",
 		"- Source code: https://github.com/dokploy/dokploy",
@@ -148,7 +148,7 @@ async function render(): Promise<string> {
 		`- ${
 			templates.length ? `${templates.length}+` : "Hundreds of"
 		} one-click templates (${BASE_URL}/templates)`,
-		"- REST API (OpenAPI), CLI and MCP server",
+		"- REST API (OpenAPI) with scoped API key permissions, CLI, and a built-in MCP server",
 		"- Notifications via Slack, Discord, Telegram, email and webhooks",
 		"",
 		...pricingSection(),

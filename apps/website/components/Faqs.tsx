@@ -56,7 +56,7 @@ const faqs = [
 	{
 		question: "Does Dokploy work with AI tools?",
 		answer:
-			"Yes. The Dokploy MCP server lets assistants like Claude, Cursor and VS Code create projects, deploy and read logs for you. You can connect your own AI provider to explain failed deployments, and Sandboxes give AI agents isolated containers to run the code they write.",
+			"Yes. Dokploy has a built-in MCP server: paste your instance URL into Claude, Cursor or VS Code, sign in, and the assistant can create projects, deploy and read logs with your permissions. You can connect your own AI provider to explain failed deployments, and Sandboxes give AI agents isolated containers to run the code they write.",
 	},
 	{
 		question: "Can I manage Dokploy as code?",

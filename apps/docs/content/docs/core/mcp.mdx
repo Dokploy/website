@@ -20,7 +20,7 @@ On a self-hosted instance, the instance owner turns it on in **Settings → Web 
 
 The switch requires a domain with HTTPS for the Dokploy panel (**Server Domain** with **HTTPS** on the same page, see [Web Server Settings](/docs/core/web-server)), because MCP clients only accept OAuth over `https://`. Until one is set, the switch is locked and the card says why.
 
-On Dokploy Cloud there's no switch: the server is enabled by Dokploy, at `https://app.dokploy.com/api/mcp`.
+On Dokploy Cloud there's no switch: Dokploy turns the server on for the whole platform, and when it's on it's served at `https://app.dokploy.com/api/mcp`.
 
 <Callout type="info">
   Turning **Enable MCP** off blocks every connected app immediately.

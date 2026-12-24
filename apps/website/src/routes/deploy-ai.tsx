@@ -52,7 +52,7 @@ const coreFeatures = [
 		title: "Connect AI agents directly to Dokploy",
 		href: "https://docs.dokploy.com/docs/core/mcp",
 		description:
-			"AI agents can trigger deployments, check app status, and manage services through Dokploy's MCP server. They inherit the API key owner's permissions, so give each agent only the access it needs.",
+			"Dokploy has a built-in MCP server. Paste its URL into Claude, Cursor or VS Code, sign in, and pick an organization: agents can deploy, check app status and manage services with your permissions, secrets redacted and every action in the audit log. They can't delete services or projects.",
 	},
 	{
 		icon: Boxes,
