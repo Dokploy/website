@@ -64,7 +64,30 @@ Choose which sign-in methods members must use to access the organization:
 | **Two-factor authentication** | Members who have a password must set up 2FA before they can use the organization. Members without a password (SSO or social sign-in only) are not affected. |
 | **Passkey** | Members must sign in with a passkey or with the organization's SSO. Password and social sign-ins are blocked until they sign in again with a passkey. |
 
-Before applying a requirement, Dokploy shows which members don't meet it yet. Sessions that don't comply are blocked right away, including current ones. Existing API keys keep working, so revoke them if those members should lose access until they comply. The **Members** tab shows whether each member meets the requirement.
+Before applying a requirement, Dokploy shows which members don't meet it yet. Sessions that don't comply are blocked right away, including current ones. Existing API keys keep working, so revoke them if those members should lose access until they comply. The **Members** tab shows whether each member meets the requirement: members who don't are marked **Not compliant** (hover the label to see how many API keys they still have).
+
+A few rules apply:
+
+- **Per organization**: the requirement is checked against the organization the user is currently working in. Belonging to a strict organization doesn't restrict the user's other organizations.
+- **Passkey sessions**: with **Passkey**, the session itself must have started with a passkey or with the organization's own SSO provider. Password (with or without 2FA) and social sign-ins don't count, even if the user has a passkey registered.
+- **Exemptions**: API keys and impersonated sessions are not checked.
+- **Owner first**: the owner can only select a requirement their own account already meets. Changing it requires [identity verification](#verify-identity-for-sensitive-actions) when that is enabled, and the change (before and after values) is recorded in the [audit log](/docs/core/enterprise/audit-logs).
+- **New sign-in factors**: while a user belongs to a passkey organization, registering passkeys or enabling 2FA is refused unless the current session already meets that requirement, so a stolen password can't be used to enroll new factors.
+
+<Callout type="warn">
+  When you select **Passkey**, keep two-factor authentication enabled on your own account. Signing in with your password and authenticator code is how you register a new passkey if you lose yours.
+</Callout>
+
+#### What blocked members see
+
+Members who don't meet the requirement are sent to a **Two-factor authentication required** or **Passkey required** page instead of the dashboard. From there they can:
+
+- **Set up 2FA**, for a two-factor requirement.
+- **Sign in with passkey**, **Register a passkey**, or **Continue with SSO** (when the organization has an SSO provider), for a passkey requirement.
+- Pick another organization under **Or continue in another organization** and **Switch** to it, or **Make default** so they land there on their next sign-in.
+- **Sign out**.
+
+Until they comply, API requests made with their session, WebSocket connections (logs, terminals, monitoring) and Git provider setup routes are rejected for that organization.
 
 ### Verify identity for sensitive actions
 

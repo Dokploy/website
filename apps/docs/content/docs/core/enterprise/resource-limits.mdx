@@ -1,0 +1,80 @@
+---
+title: Resource Limits
+description: Enforce CPU and memory profiles per server that members cannot raise
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+Every service has its own CPU and memory [Resources](/docs/core/applications/advanced#resources) settings, so on a shared server one heavy service can use up the resources of everyone else. **Resource Limits** let owners and admins define named **resource profiles** with CPU and memory values per service type, assign them to servers, and stop members from going above them.
+
+<Callout type="info">
+  Resource Limits require a valid [Enterprise license](/docs/core/enterprise/license-keys). Without one, profiles are ignored at deploy time and services use their own settings.
+</Callout>
+
+## Overview
+
+Resource Limits are in **Settings → Resource Limits**, in the **Enterprise** group. The section is visible to the owner and admins, and has two parts:
+
+- **Profiles**: create, edit and delete resource profiles.
+- **Servers**: the profile each server uses.
+
+Creating, editing, deleting and assigning profiles is recorded in the [Audit Logs](/docs/core/enterprise/audit-logs).
+
+## Creating a Profile
+
+1. Go to **Settings → Resource Limits**.
+2. Click **Create profile**.
+3. Enter a **Name** (for example `Resources XL`).
+4. For each service type (**Application**, **Compose**, **PostgreSQL**, **MySQL**, **MariaDB**, **MongoDB**, **Redis** and **libSQL**), set any of **Memory limit**, **Memory reservation** (in MB), **CPU limit** and **CPU reservation** (in CPUs). Leave a field empty for no limit.
+5. Click **Create**.
+
+The values are both the **default** and the **maximum** for every service of that type on the servers that use the profile. For **Compose**, they apply to each container, and **CPU reservation** only applies to stack composes.
+
+To change a profile, click its edit button and click **Save**. Changes apply on the next deploy of each service.
+
+## Assigning a Profile to a Server
+
+Under **Servers**, pick a profile for each server, or **No profile** to remove it. Each server uses one profile, and one profile can be used by several servers.
+
+The list includes your [remote servers](/docs/core/remote-servers) and, on self-hosted instances, the **Dokploy server** itself (shown as **Local**). Only one profile per organization can apply to the Dokploy server, so assigning a profile to it replaces the previous one.
+
+## How Limits Are Applied
+
+Nothing is copied into the services: the profile is resolved every time a service is deployed. On deploy, for each field the profile sets:
+
+- If the service's field is empty, the profile value is used.
+- If the service's value is higher than the profile, it is lowered to the profile value. The deployment log notes each adjustment, for example `Memory limit capped to 1 GB by resource profile "Resources XL"`.
+- Values lower than the profile are kept.
+- A reservation never ends up higher than its limit.
+
+This applies to application deploys, rebuilds, reloads, preview deployments and rollbacks, and to database deploys.
+
+In the service's **Resources** card, a notice shows the server's profile and its maximums, and the profile values appear as placeholders in the empty fields. Members can't save values above the profile.
+
+### Docker Compose
+
+Dokploy doesn't rewrite your compose file. After each deploy (and start), it applies the limits to every container that is running:
+
+- **Docker Compose**: with `docker update` on each container of the project.
+- **Docker Stack**: with `docker service update` on each service of the stack, keeping other resource settings such as the PIDs limit.
+
+Limits apply per container: a container without a limit gets the profile value, and one above it is lowered. The **Resource Limits** card in the compose **Deploy** section shows the profile and its maximum per container.
+
+<Callout type="warn">
+  A custom compose **Command** is refused while limits apply to the compose, since it could use another project or stack name. To allow it, an admin can enable the override with no per-container limits (see below).
+</Callout>
+
+## Overriding Limits
+
+Users with the **Resource Limits → Override** permission (`resourceLimits.override`) can exempt a single service from the profile. The owner and admins have it, and you can give it to [custom roles](/docs/core/enterprise/custom-roles).
+
+- **Applications and databases**: in the **Resources** card, turn on **Override server limits for this service**. The profile no longer caps the service, but empty fields still take the profile value.
+- **Compose**: in the **Resource Limits** card, turn on **Override server limits for this compose**, optionally set a **Memory limit per container** and **CPU limit per container**, and click **Save**. These values replace the profile for that compose. With both empty, no limits are applied and custom commands are allowed.
+
+Once the override is on, users without the permission can't change that service's resource settings, in the UI or through the API. Duplicating or importing a project resets the override unless the user has the permission.
+
+## Known Limitations
+
+- **Builds are not limited**: Nixpacks, Railpack, Dockerfile and other builds run without the profile's limits.
+- **Compose containers keep old limits**: a limit applied with `docker update` stays on a container after the profile is removed or raised, until the container is recreated. `docker compose up` doesn't recreate unchanged containers.
+- **Starting a database doesn't reapply limits**: a new or changed profile is applied when the database is deployed or redeployed, not when it is started.

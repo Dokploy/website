@@ -21,6 +21,7 @@ The machine Dokploy is installed on is managed from two places:
 - **Server Domain**: the **Domain** of the panel, the **Let's Encrypt Email**, and **HTTPS** with a certificate provider (**Let's Encrypt** or **No certificate**).
 - **Maintenance**: the Dokploy **Version**, the **Server IP**, the **Daily** Docker cleanup toggle and [updates](#updates).
 - **Backups**: scheduled backups of Dokploy itself. See [Backups](/docs/core/backups).
+- **MCP** (instance owner only): turns on the built-in MCP server for AI clients. Requires a domain with HTTPS. See [MCP Server](/docs/core/mcp).
 
 ## Server Menu
 
@@ -96,6 +97,11 @@ The **Daily** Docker cleanup (in **Settings → Web Server → Maintenance**) is
 ## Updates
 
 **Check for updates** looks for a new Dokploy release and lets you update from the panel. Review the release notes before updating.
+
+Updating from the panel happens in two steps:
+
+1. **Downloading new version**: Dokploy downloads the new `dokploy/dokploy` image and shows its progress. The panel keeps working during the download. If the download fails, the error is shown and nothing is restarted.
+2. **Restarting Dokploy**: Dokploy restarts using the image it just downloaded, then reloads the page once the panel is healthy again.
 
 **Auto-check for updates** makes the panel check on its own. The preference is stored in your browser, so it applies per browser rather than to the whole instance.
 

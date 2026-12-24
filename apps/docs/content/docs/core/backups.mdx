@@ -22,7 +22,7 @@ To create a backup:
 1. Go to **Settings → Web Server** and find the **Backups** card
 2. Click **Add backup**
 3. Choose your S3 **Destination**
-4. Configure the backup **Schedule** using cron syntax
+4. Configure the backup **Schedule** using cron syntax (5 or 6 fields, e.g. `0 0 * * *`, or an alias like `@daily`). Invalid or incomplete expressions are rejected when you save
 5. Optionally set a **Prefix** (folder in the bucket), a **File name** and **Keep latest** (how many recent backups to keep; leave empty to keep all)
 6. Click **Add backup** in the dialog
 

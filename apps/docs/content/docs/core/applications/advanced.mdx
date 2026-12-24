@@ -157,6 +157,10 @@ Manage the memory and CPU resources allocated to your applications or databases.
 
 The **Resources** card is in the **Deploy** section. It has a **Limit** and a **Reservation** column for **Memory** and **CPU**. Leave a field empty for no limit or no reservation.
 
+<Callout type="info">
+  With Enterprise, an admin can assign a [resource profile](/docs/core/enterprise/resource-limits) to the server. The card then shows the profile's maximums, empty fields take the profile value, and values above it are lowered on deploy.
+</Callout>
+
 #### Memory
 
 Memory is entered in **MB**. Dokploy converts the value to the bytes the Docker API expects.

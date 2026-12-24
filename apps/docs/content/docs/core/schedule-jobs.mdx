@@ -37,6 +37,10 @@ Click **Add schedule** to open the **New schedule** dialog.
 
 Click **Create** to save the job.
 
+<Callout type="info">
+Dokploy validates the cron expression before saving. It must have 5 or 6 fields (e.g. `0 0 * * *`) or be an alias like `@daily`; incomplete expressions such as `* *` are rejected, and so are unknown timezones. A job saved with an invalid expression before this check was added must be fixed the next time you edit it, even to disable it.
+</Callout>
+
 ## Running and Monitoring Jobs
 
 Each job in the **Scheduled tasks** list has these actions:

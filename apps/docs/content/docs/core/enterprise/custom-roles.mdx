@@ -246,6 +246,12 @@ View the audit log of actions performed in the organization.
 
 - **Read** — View audit log entries.
 
+### Resource Limits
+
+Exempt services from the server's [resource profile](/docs/core/enterprise/resource-limits).
+
+- **Override** — Override the server's resource profile for a service and set its limits.
+
 ### Secrets Providers
 
 Manage connections to external secret managers (HashiCorp Vault / OpenBao, Infisical, AWS Secrets Manager, Doppler, Azure Key Vault, Scaleway Secret Manager) used to reference secrets in environment variables. See [Secrets Providers](/docs/core/secrets-providers).
@@ -325,6 +331,10 @@ Members of a restricted role:
 2. Open the member's ⋯ menu and choose **Change role**.
 3. Pick the custom role you created.
 4. Click **Save**.
+
+## Using a Role on API Keys
+
+Owners and admins can give an API key exactly the permissions of a custom role: in **Add API key**, choose **Use a role** under **Permissions** and pick the **Role**. Edits and renames of the role apply to the key right away, and a role used by an API key can't be deleted until those keys are deleted. See [API Key Permissions](/docs/api#api-key-permissions).
 
 You can also pick a custom role directly in the **Invite member** dialog.
 

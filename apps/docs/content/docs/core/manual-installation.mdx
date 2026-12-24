@@ -29,7 +29,7 @@ If you wish to customize the Dokploy installation on your server, you can set se
 | `TRAEFIK_PORT` | `80` | HTTP port Dokploy publishes for Traefik. |
 | `TRAEFIK_SSL_PORT` | `443` | HTTPS port Dokploy publishes for Traefik. |
 | `TRAEFIK_HTTP3_PORT` | `443` | UDP port Dokploy publishes for Traefik's HTTP/3 traffic and advertises on the `websecure` entry point. |
-| `TRAEFIK_VERSION` | `3.8.0` | Traefik image version Dokploy uses when it creates the Traefik container. |
+| `TRAEFIK_VERSION` | `3.8.3` | Traefik image version Dokploy uses when it creates the Traefik container. |
 | `DOKPLOY_DOCKER_HOST` / `DOKPLOY_DOCKER_PORT` | Local Docker socket | Connect Dokploy to a Docker daemon over TCP instead of the local socket. |
 | `DOKPLOY_DOCKER_API_VERSION` | Auto-negotiated | Pin the Docker Engine API version Dokploy uses. |
 | `TZ` | — | Timezone of the Dokploy container. |
@@ -285,7 +285,7 @@ install_dokploy() {
         -p 80:80/tcp \
         -p 443:443/tcp \
         -p 443:443/udp \
-        traefik:v3.8.0
+        traefik:v3.8.3
 
     install_traefik_boot_service
 
@@ -426,7 +426,7 @@ docker run -d \
   -p 80:80/tcp \
   -p 443:443/tcp \
   -p 443:443/udp \
-  traefik:v3.8.0
+  traefik:v3.8.3
 
 docker network connect dokploy-network dokploy-traefik
 ```
@@ -534,7 +534,7 @@ To update Traefik yourself, for example to a different version:
 2. Create a new container with the desired Traefik image version and the same configuration.
 3. Connect the new container to the Dokploy network.
 
-Example (replace `v3.8.0` with the version you want):
+Example (replace `v3.8.3` with the version you want):
 
 ```bash
 docker rm -f dokploy-traefik
@@ -548,7 +548,7 @@ docker run -d \
   -p 80:80/tcp \
   -p 443:443/tcp \
   -p 443:443/udp \
-  traefik:v3.8.0
+  traefik:v3.8.3
 
 docker network connect dokploy-network dokploy-traefik
 ```

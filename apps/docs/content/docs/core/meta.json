@@ -89,6 +89,7 @@
 		"enterprise/whitelabeling",
 		"enterprise/custom-roles",
 		"enterprise/audit-logs",
+		"enterprise/resource-limits",
 		"---Troubleshooting---",
 		"troubleshooting/index",
 		"troubleshooting/domains",

@@ -224,7 +224,7 @@ http:
 ## 7. Observability
 
 - ⬜ **Audit Logs** (Enterprise) as your primary who-did-what trail — see [Audit Logs](/docs/core/enterprise/audit-logs).
-- ⬜ **Monitoring agent** deployed on every server — see [Monitoring](/docs/core/monitoring). It's available on self-hosted and Cloud and pushes metrics to your Dokploy URL, so no extra inbound port is needed on the server.
+- ⬜ **Monitoring agent** deployed on every server — see [Monitoring](/docs/core/monitoring). It's available on self-hosted and Cloud and pushes metrics to Dokploy (over SSH for remote servers on self-hosted, over HTTPS on Cloud), so no extra inbound port is needed on the server.
 - ⬜ **External log shipping.** Ship container and host logs (Docker's log driver, syslog, a log shipper, or [Logs & Metrics](/docs/core/logs-and-metrics)) to something outside the box you're monitoring, so a compromised host can't erase its own trail.
 - ⬜ **Alert on auth anomalies** — repeated Fail2Ban bans, spikes in Traefik 401/403s, failed Dokploy logins. Wire up a [notification provider](/docs/core/overview) (Slack, email, webhook) for at least deployment failures as a baseline signal.
 

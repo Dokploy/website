@@ -9,9 +9,17 @@ Dokploy collects server and container metrics with a lightweight **monitoring ag
 
 ## How it works
 
-The agent runs as a Docker Swarm service called `dokploy-agent` (image `dokploy/agent`) on each server you monitor. It reads CPU, memory, disk, network and container usage from the host and the Docker socket (all mounted read-only), and **pushes** a report to your Dokploy instance: the first one a few seconds after it starts, then every 60 seconds.
+The agent runs as a Docker Swarm service called `dokploy-agent` (image `dokploy/agent`) on each server you monitor. It reads CPU, memory, disk, network and container usage from the host and the Docker socket (all mounted read-only), and **pushes** a report to Dokploy: the first one a few seconds after it starts, then every 60 seconds.
 
-Because the agent sends metrics out to Dokploy, the server doesn't need any extra inbound port open. It only needs to reach your Dokploy URL.
+How the report reaches Dokploy depends on where the agent runs:
+
+- **Dokploy server** (self-hosted): the agent writes to the Unix socket `/etc/dokploy/agent/panel.sock`. It doesn't depend on your Dokploy URL, port 3000 or a proxy in front of the panel such as Cloudflare.
+- **Remote servers** (self-hosted): Dokploy keeps an SSH connection to each server and forwards the same socket back to the panel (like `ssh -R`), so the agent reports without reaching your Dokploy URL. Dokploy checks the connections every 15 seconds and reopens any that are missing, so reporting resumes after a panel restart, a server reboot or a network drop.
+- **Dokploy Cloud**: the agent sends its reports over HTTPS to the Dokploy URL.
+
+In every case the server doesn't need any extra inbound port open.
+
+Inside LXC containers (for example on Proxmox or Incus), the agent reports the container's real memory usage and uptime.
 
 ## Deploy the agent
 
@@ -35,11 +43,7 @@ Dokploy pulls the agent image, creates the `dokploy-agent` service and removes t
 
 ## Monitoring settings
 
-Click the settings button next to the time range selector to open **Monitoring settings**:
-
-- **Dokploy URL**: where the agent sends its metrics. It defaults to your Dokploy URL followed by `/api/agent/metrics`. Change it if the server must reach Dokploy through another address, for example a private IP.
-- **Token**: the agent authenticates with it. Generating a new one invalidates the previous token after saving.
-- **Extra headers**: sent with every report, for example Cloudflare Access service tokens. Format: `Name: value, Name2: value2`.
+Click the settings button next to the time range selector to open **Monitoring settings**. It has a single field, **Token**: the agent authenticates with it. Generating a new one invalidates the previous token after saving. Dokploy chooses where the agent sends its reports, so there is no URL or headers to configure.
 
 Click **Save and redeploy** to apply the changes.
 
@@ -56,16 +60,13 @@ Pick a time range of **1 hour**, **12 hours**, **24 hours**, **7 days** or **30 
 
 ## Service metrics
 
-Applications, Docker Compose services and databases have a **Monitoring** tab with the CPU, memory, network and disk I/O of their containers, collected by the same agent.
+Applications, Docker Compose services and databases have a **Monitoring** tab with the CPU, memory, network and disk I/O of their containers, collected by the same agent. The tab is shown for services on the Dokploy server and on remote servers.
 
 <ImageZoom src="/monitoring-services.webp" alt="Service monitoring" width={1000} height={600} className="rounded-lg"/>
-
-<Callout type="warn">
-  On self-hosted instances, the service **Monitoring** tab is only shown for services running on the Dokploy server. For services on remote servers, use **Infrastructure** → the server → **Monitoring**.
-</Callout>
 
 ## Troubleshooting
 
 - **The agent hasn't reported yet**: the server may be offline, or the agent isn't running on it. Click **Redeploy agent** once the server is reachable.
-- **Server is down**: Dokploy hasn't received metrics for a while. Check that the server is online and can reach the **Dokploy URL** (DNS, firewall, Cloudflare Access headers), then click **Redeploy agent**.
+- **Server is down**: Dokploy hasn't received metrics for a while. Check that the server is online, then click **Redeploy agent**.
+- **The agent can't reach the panel**: the agent is running but its reports fail, and Dokploy shows the error. For a remote server, check that Dokploy can reach the server over SSH, then redeploy the agent. For the Dokploy server, redeploy the agent from **Monitoring settings**.
 - On the server, check the agent with `docker service ps dokploy-agent` and `docker service logs dokploy-agent`.

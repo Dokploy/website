@@ -29,6 +29,7 @@ To check the server, open **Infrastructure**, select the server, and go to **Doc
 Metrics are pushed by the `dokploy-agent` service on each server; no inbound port is needed. Open **Infrastructure**, select the server, and go to **Monitoring**:
 
 - If you see **Monitoring is not set up**, click **Deploy agent**.
-- If the agent hasn't reported or the server shows as down, check that the server can reach the **Dokploy URL** in the monitoring settings, then click **Redeploy agent**.
+- If the agent hasn't reported or the server shows as down, check that the server is online, then click **Redeploy agent**.
+- If you see **The agent can't reach the panel**, the agent is running but its reports fail, and Dokploy shows the error. On self-hosted, remote agents report through Dokploy's SSH connection to the server, so check that Dokploy can reach the server over SSH, then redeploy the agent.
 
 See [Monitoring → Troubleshooting](/docs/core/monitoring#troubleshooting) for more.

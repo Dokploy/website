@@ -110,6 +110,7 @@ The **Deploy** section of the **Settings** tab has:
   If you replace the command with a custom one, keep `--with-registry-auth`. Without it, worker nodes may fail to pull images, resulting in authentication errors like "no such image" or "docker authentication failed".
   </Callout>
 
+- **Resource Limits** (Enterprise): shown when the server has a [resource profile](/docs/core/enterprise/resource-limits) or an override is set. The CPU and memory limits are applied to every container after each deploy, and a custom **Command** is refused while they apply. Users with the override permission can set per-container limits for this compose instead.
 - **Isolated deployment** (Deprecated): Only shown for services that already have it enabled. Use the **Networks** card in the Networking section to attach networks per service instead, and turn it off once you have migrated. See [Utilities](/docs/core/docker-compose/utilities#isolated-deployments).
 - **Import template**: Paste a template's **Base64 configuration** and click **Load** to review and import its compose file, domains and mounts.
 

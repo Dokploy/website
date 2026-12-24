@@ -88,7 +88,7 @@ Since N8N uses SQLite (stored in the `n8n_data` volume), we can't use Dokploy's 
 | **Name** | `my-n8n-backup` | Unique identifier for your backup |
 | **Service** | `n8n` | Docker Compose only. Pick the service that uses the volume; use the refresh button to load services from the repository |
 | **Volume** | `n8n_data` | Name of the Docker named volume to back up |
-| **Schedule** | `0 0 * * *` | Cron expression. Use the preset picker for common values (Every minute, Every 15 min, Hourly, Daily, Weekdays, Weekly, Monthly) |
+| **Schedule** | `0 0 * * *` | Cron expression with 5 or 6 fields, or an alias like `@daily`. Invalid expressions are rejected when you save. Use the preset picker for common values (Every minute, Every 15 min, Hourly, Daily, Weekdays, Weekly, Monthly) |
 | **Destination** | Your S3 destination | Must be configured in your account. A lock icon shows when it has [encryption](/docs/core/actions#encryption) enabled; backups are then encrypted before upload |
 | **Prefix** | Optional, e.g. `dokploy/` | Path in your bucket where backups are stored, each service gets its own folder inside it |
 | **Keep** | Optional | Number of most recent backups to keep. Older ones are deleted. Leave empty to keep all |
