@@ -56,13 +56,13 @@ The server view shows whether the server is **Up** or **Down**, its OS and CPU m
 
 Pick a time range of **1 hour**, **12 hours**, **24 hours**, **7 days** or **30 days**. Dokploy keeps metrics for **30 days** and then deletes them; the finer-grained data behind the shorter ranges is only kept as long as its range (for example, per-minute data for 1 hour). The retention period can't be changed from the UI. Below the charts, a table lists every running container with its CPU, memory, network, health, image and status.
 
-<ImageZoom src="/monitoring.webp" alt="Server monitoring dashboard" width={1000} height={600} className="rounded-lg"/>
+<ImageZoom src="/monitoring.webp" alt="Server monitoring dashboard" width={1000} height={484} className="rounded-lg"/>
 
 ## Service metrics
 
 Applications, Docker Compose services and databases have a **Monitoring** tab with the CPU, memory, network and disk I/O of their containers, collected by the same agent. The tab is shown for services on the Dokploy server and on remote servers.
 
-<ImageZoom src="/monitoring-services.webp" alt="Service monitoring" width={1000} height={600} className="rounded-lg"/>
+<ImageZoom src="/monitoring-services.webp" alt="Service monitoring" width={1000} height={484} className="rounded-lg"/>
 
 ## Troubleshooting
 

@@ -91,13 +91,13 @@ Go to **Infrastructure**, pick the manager server, then open **Docker → Swarm*
 1. **Install Docker on the new server**: installs the same Docker version as the manager.
 2. **Join it to the cluster**: the `docker swarm join` command with the worker or manager token.
 
-<ImageZoom src="/assets/add-node.webp" alt="Add Node" width={800} height={630} className="rounded-lg"/>
+<ImageZoom src="/assets/add-node.webp" alt="Add Node" width={800} height={388} className="rounded-lg"/>
 
 Once you run them, the node appears in the Swarm list with its role, Docker Engine version, address and state. From a node you can view its config and the applications running on it, or **Remove** it from its ⋯ menu (not available for the leader). Removing a node drains it, so its services move to other nodes.
 
 To keep an application responding when one of its containers or a worker node goes down, see [High Availability](/docs/core/applications/high-availability).
 
-<ImageZoom src="/assets/nodes.webp" alt="View Nodes" width={800} height={630} className="rounded-lg"/>
+<ImageZoom src="/assets/nodes.webp" alt="View Nodes" width={800} height={388} className="rounded-lg"/>
 
 ## Clusters on Remote Servers
 
