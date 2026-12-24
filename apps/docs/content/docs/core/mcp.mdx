@@ -18,10 +18,6 @@ There are two ways to connect:
 
 ## Built-in MCP URL
 
-<Callout type="info">
-  Available from **v0.32.0**.
-</Callout>
-
 Dokploy serves its own MCP endpoint. There is nothing to install and no API key to copy: you give the URL to your AI client, sign in to Dokploy and approve the connection.
 
 ### Enable it
@@ -136,7 +132,7 @@ This MCP server runs on your machine and exposes the Dokploy API as tools. It is
 - A Dokploy **API key**. Create one in **Settings → Profile**, in the **API keys** block (see [API Keys](/docs/core/api-keys)).
 
 <Callout type="warn">
-  The MCP server can do whatever the API key allows. An assistant connected with an owner's **Full access** key can delete projects. From v0.32.0, create a **Read-only** key or [choose its permissions](/docs/core/api-keys#permissions) and projects instead.
+  The MCP server can do whatever the API key allows. An assistant connected with an owner's **Full access** key can delete projects. To limit it, create a **Read-only** key or [choose its permissions](/docs/core/api-keys#permissions) and projects.
 </Callout>
 
 ### Configuration
