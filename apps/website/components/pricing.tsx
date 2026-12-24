@@ -316,12 +316,15 @@ export function Pricing() {
 								</Cell>
 							))}
 						</div>
-						<div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-x border-b border-border px-6 py-4 text-sm text-muted-foreground">
-							<span className="font-medium text-foreground">
+						<div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-x border-b border-border px-6 py-4 text-sm text-muted-foreground xl:flex-nowrap xl:justify-between xl:gap-x-4">
+							<span className="whitespace-nowrap font-medium text-foreground">
 								Every Cloud plan includes
 							</span>
 							{CLOUD_INCLUDES.map((item) => (
-								<span key={item} className="inline-flex items-center gap-1.5">
+								<span
+									key={item}
+									className="inline-flex items-center gap-1.5 whitespace-nowrap"
+								>
 									<span className="text-green-400">✓</span>
 									{item}
 								</span>
