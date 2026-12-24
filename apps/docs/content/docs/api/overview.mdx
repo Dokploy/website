@@ -12,6 +12,9 @@ _openapi:
       title: Overview backups
       url: '#overview-backups'
     - depth: 2
+      title: Overview backup Schedules
+      url: '#overview-backup-schedules'
+    - depth: 2
       title: Overview domains
       url: '#overview-domains'
   structuredData:
@@ -20,6 +23,8 @@ _openapi:
         id: overview-services
       - content: Overview backups
         id: overview-backups
+      - content: Overview backup Schedules
+        id: overview-backup-schedules
       - content: Overview domains
         id: overview-domains
     contents: []
@@ -32,7 +37,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/overview.services","method":"get"},{"path":"/overview.backups","method":"get"},{"path":"/overview.domains","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/overview.services","method":"get"},{"path":"/overview.backups","method":"get"},{"path":"/overview.backupSchedules","method":"get"},{"path":"/overview.domains","method":"get"}]} showTitle showDescription />
     </>
   );
 }

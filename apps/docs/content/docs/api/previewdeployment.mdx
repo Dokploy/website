@@ -6,6 +6,9 @@ _openapi:
     - ./public/openapi.json
   toc:
     - depth: 2
+      title: Preview Deployment create
+      url: '#preview-deployment-create'
+    - depth: 2
       title: Preview Deployment all
       url: '#preview-deployment-all'
     - depth: 2
@@ -15,16 +18,23 @@ _openapi:
       title: Preview Deployment delete
       url: '#preview-deployment-delete'
     - depth: 2
+      title: Preview Deployment deploy
+      url: '#preview-deployment-deploy'
+    - depth: 2
       title: Preview Deployment redeploy
       url: '#preview-deployment-redeploy'
   structuredData:
     headings:
+      - content: Preview Deployment create
+        id: preview-deployment-create
       - content: Preview Deployment all
         id: preview-deployment-all
       - content: Preview Deployment one
         id: preview-deployment-one
       - content: Preview Deployment delete
         id: preview-deployment-delete
+      - content: Preview Deployment deploy
+        id: preview-deployment-deploy
       - content: Preview Deployment redeploy
         id: preview-deployment-redeploy
     contents: []
@@ -37,7 +47,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/previewDeployment.all","method":"get"},{"path":"/previewDeployment.one","method":"get"},{"path":"/previewDeployment.delete","method":"post"},{"path":"/previewDeployment.redeploy","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/previewDeployment.create","method":"post"},{"path":"/previewDeployment.all","method":"get"},{"path":"/previewDeployment.one","method":"get"},{"path":"/previewDeployment.delete","method":"post"},{"path":"/previewDeployment.deploy","method":"post"},{"path":"/previewDeployment.redeploy","method":"post"}]} showTitle showDescription />
     </>
   );
 }

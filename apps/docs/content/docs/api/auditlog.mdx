@@ -8,10 +8,15 @@ _openapi:
     - depth: 2
       title: Audit Log all
       url: '#audit-log-all'
+    - depth: 2
+      title: Audit Log export
+      url: '#audit-log-export'
   structuredData:
     headings:
       - content: Audit Log all
         id: audit-log-all
+      - content: Audit Log export
+        id: audit-log-export
     contents: []
 ---
 
@@ -22,7 +27,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/auditLog.all","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/auditLog.all","method":"get"},{"path":"/auditLog.export","method":"get"}]} showTitle showDescription />
     </>
   );
 }

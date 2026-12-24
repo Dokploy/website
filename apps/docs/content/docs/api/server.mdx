@@ -9,6 +9,18 @@ _openapi:
       title: Server create
       url: '#server-create'
     - depth: 2
+      title: Server generate Connect Command
+      url: '#server-generate-connect-command'
+    - depth: 2
+      title: Server connect Status
+      url: '#server-connect-status'
+    - depth: 2
+      title: Server connect Failure
+      url: '#server-connect-failure'
+    - depth: 2
+      title: Server setup Log
+      url: '#server-setup-log'
+    - depth: 2
       title: Server one
       url: '#server-one'
     - depth: 2
@@ -23,6 +35,9 @@ _openapi:
     - depth: 2
       title: Server all For Permissions
       url: '#server-all-for-permissions'
+    - depth: 2
+      title: Server check Connection
+      url: '#server-check-connection'
     - depth: 2
       title: Server count
       url: '#server-count'
@@ -45,6 +60,9 @@ _openapi:
       title: Server setup Monitoring
       url: '#server-setup-monitoring'
     - depth: 2
+      title: Server get Agent Settings
+      url: '#server-get-agent-settings'
+    - depth: 2
       title: Server remove
       url: '#server-remove'
     - depth: 2
@@ -60,12 +78,29 @@ _openapi:
       title: Server get Server Time
       url: '#server-get-server-time'
     - depth: 2
-      title: Server get Server Metrics
-      url: '#server-get-server-metrics'
+      title: Server get Agent Metrics
+      url: '#server-get-agent-metrics'
+    - depth: 2
+      title: Server get Agent Latest Containers
+      url: '#server-get-agent-latest-containers'
+    - depth: 2
+      title: Server get Agent Send Error
+      url: '#server-get-agent-send-error'
+    - depth: 2
+      title: Server get Agent Container Metrics
+      url: '#server-get-agent-container-metrics'
   structuredData:
     headings:
       - content: Server create
         id: server-create
+      - content: Server generate Connect Command
+        id: server-generate-connect-command
+      - content: Server connect Status
+        id: server-connect-status
+      - content: Server connect Failure
+        id: server-connect-failure
+      - content: Server setup Log
+        id: server-setup-log
       - content: Server one
         id: server-one
       - content: Server get Default Command
@@ -76,6 +111,8 @@ _openapi:
         id: server-all
       - content: Server all For Permissions
         id: server-all-for-permissions
+      - content: Server check Connection
+        id: server-check-connection
       - content: Server count
         id: server-count
       - content: Server with SSH Key
@@ -90,6 +127,8 @@ _openapi:
         id: server-security
       - content: Server setup Monitoring
         id: server-setup-monitoring
+      - content: Server get Agent Settings
+        id: server-get-agent-settings
       - content: Server remove
         id: server-remove
       - content: Server update
@@ -100,8 +139,14 @@ _openapi:
         id: server-public-ip
       - content: Server get Server Time
         id: server-get-server-time
-      - content: Server get Server Metrics
-        id: server-get-server-metrics
+      - content: Server get Agent Metrics
+        id: server-get-agent-metrics
+      - content: Server get Agent Latest Containers
+        id: server-get-agent-latest-containers
+      - content: Server get Agent Send Error
+        id: server-get-agent-send-error
+      - content: Server get Agent Container Metrics
+        id: server-get-agent-container-metrics
     contents: []
 ---
 
@@ -112,7 +157,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/server.create","method":"post"},{"path":"/server.one","method":"get"},{"path":"/server.getDefaultCommand","method":"get"},{"path":"/server.getServices","method":"get"},{"path":"/server.all","method":"get"},{"path":"/server.allForPermissions","method":"get"},{"path":"/server.count","method":"get"},{"path":"/server.withSSHKey","method":"get"},{"path":"/server.buildServers","method":"get"},{"path":"/server.setup","method":"post"},{"path":"/server.validate","method":"get"},{"path":"/server.security","method":"get"},{"path":"/server.setupMonitoring","method":"post"},{"path":"/server.remove","method":"post"},{"path":"/server.update","method":"post"},{"path":"/server.updateBuildsConcurrency","method":"post"},{"path":"/server.publicIp","method":"get"},{"path":"/server.getServerTime","method":"get"},{"path":"/server.getServerMetrics","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/server.create","method":"post"},{"path":"/server.generateConnectCommand","method":"post"},{"path":"/server.connectStatus","method":"get"},{"path":"/server.connectFailure","method":"get"},{"path":"/server.setupLog","method":"get"},{"path":"/server.one","method":"get"},{"path":"/server.getDefaultCommand","method":"get"},{"path":"/server.getServices","method":"get"},{"path":"/server.all","method":"get"},{"path":"/server.allForPermissions","method":"get"},{"path":"/server.checkConnection","method":"get"},{"path":"/server.count","method":"get"},{"path":"/server.withSSHKey","method":"get"},{"path":"/server.buildServers","method":"get"},{"path":"/server.setup","method":"post"},{"path":"/server.validate","method":"get"},{"path":"/server.security","method":"get"},{"path":"/server.setupMonitoring","method":"post"},{"path":"/server.getAgentSettings","method":"get"},{"path":"/server.remove","method":"post"},{"path":"/server.update","method":"post"},{"path":"/server.updateBuildsConcurrency","method":"post"},{"path":"/server.publicIp","method":"get"},{"path":"/server.getServerTime","method":"get"},{"path":"/server.getAgentMetrics","method":"get"},{"path":"/server.getAgentLatestContainers","method":"get"},{"path":"/server.getAgentSendError","method":"get"},{"path":"/server.getAgentContainerMetrics","method":"get"}]} showTitle showDescription />
     </>
   );
 }

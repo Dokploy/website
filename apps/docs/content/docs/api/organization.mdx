@@ -18,6 +18,15 @@ _openapi:
       title: Organization update
       url: '#organization-update'
     - depth: 2
+      title: Organization update Sensitive Action Verification
+      url: '#organization-update-sensitive-action-verification'
+    - depth: 2
+      title: Organization update Sign In Requirement
+      url: '#organization-update-sign-in-requirement'
+    - depth: 2
+      title: Organization sign In Compliance
+      url: '#organization-sign-in-compliance'
+    - depth: 2
       title: Organization delete
       url: '#organization-delete'
     - depth: 2
@@ -48,6 +57,12 @@ _openapi:
         id: organization-one
       - content: Organization update
         id: organization-update
+      - content: Organization update Sensitive Action Verification
+        id: organization-update-sensitive-action-verification
+      - content: Organization update Sign In Requirement
+        id: organization-update-sign-in-requirement
+      - content: Organization sign In Compliance
+        id: organization-sign-in-compliance
       - content: Organization delete
         id: organization-delete
       - content: Organization invite Member
@@ -72,7 +87,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/organization.create","method":"post"},{"path":"/organization.all","method":"get"},{"path":"/organization.one","method":"get"},{"path":"/organization.update","method":"post"},{"path":"/organization.delete","method":"post"},{"path":"/organization.inviteMember","method":"post"},{"path":"/organization.allInvitations","method":"get"},{"path":"/organization.removeInvitation","method":"post"},{"path":"/organization.updateMemberRole","method":"post"},{"path":"/organization.setDefault","method":"post"},{"path":"/organization.active","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/organization.create","method":"post"},{"path":"/organization.all","method":"get"},{"path":"/organization.one","method":"get"},{"path":"/organization.update","method":"post"},{"path":"/organization.updateSensitiveActionVerification","method":"post"},{"path":"/organization.updateSignInRequirement","method":"post"},{"path":"/organization.signInCompliance","method":"get"},{"path":"/organization.delete","method":"post"},{"path":"/organization.inviteMember","method":"post"},{"path":"/organization.allInvitations","method":"get"},{"path":"/organization.removeInvitation","method":"post"},{"path":"/organization.updateMemberRole","method":"post"},{"path":"/organization.setDefault","method":"post"},{"path":"/organization.active","method":"get"}]} showTitle showDescription />
     </>
   );
 }

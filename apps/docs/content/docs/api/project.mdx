@@ -15,6 +15,9 @@ _openapi:
       title: Project all
       url: '#project-all'
     - depth: 2
+      title: Project reassign
+      url: '#project-reassign'
+    - depth: 2
       title: Project all For Permissions
       url: '#project-all-for-permissions'
     - depth: 2
@@ -23,6 +26,9 @@ _openapi:
     - depth: 2
       title: Project onboarding Status
       url: '#project-onboarding-status'
+    - depth: 2
+      title: Project save Onboarding Step
+      url: '#project-save-onboarding-step'
     - depth: 2
       title: Project complete Onboarding
       url: '#project-complete-onboarding'
@@ -46,12 +52,16 @@ _openapi:
         id: project-one
       - content: Project all
         id: project-all
+      - content: Project reassign
+        id: project-reassign
       - content: Project all For Permissions
         id: project-all-for-permissions
       - content: Project home Stats
         id: project-home-stats
       - content: Project onboarding Status
         id: project-onboarding-status
+      - content: Project save Onboarding Step
+        id: project-save-onboarding-step
       - content: Project complete Onboarding
         id: project-complete-onboarding
       - content: Project search
@@ -72,7 +82,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/project.create","method":"post"},{"path":"/project.one","method":"get"},{"path":"/project.all","method":"get"},{"path":"/project.allForPermissions","method":"get"},{"path":"/project.homeStats","method":"get"},{"path":"/project.onboardingStatus","method":"get"},{"path":"/project.completeOnboarding","method":"post"},{"path":"/project.search","method":"get"},{"path":"/project.remove","method":"post"},{"path":"/project.update","method":"post"},{"path":"/project.duplicate","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/project.create","method":"post"},{"path":"/project.one","method":"get"},{"path":"/project.all","method":"get"},{"path":"/project.reassign","method":"post"},{"path":"/project.allForPermissions","method":"get"},{"path":"/project.homeStats","method":"get"},{"path":"/project.onboardingStatus","method":"get"},{"path":"/project.saveOnboardingStep","method":"post"},{"path":"/project.completeOnboarding","method":"post"},{"path":"/project.search","method":"get"},{"path":"/project.remove","method":"post"},{"path":"/project.update","method":"post"},{"path":"/project.duplicate","method":"post"}]} showTitle showDescription />
     </>
   );
 }

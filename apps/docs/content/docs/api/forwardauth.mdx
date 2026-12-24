@@ -35,6 +35,12 @@ _openapi:
     - depth: 2
       title: Forward Auth disable
       url: '#forward-auth-disable'
+    - depth: 2
+      title: Forward Auth set Preview Enabled
+      url: '#forward-auth-set-preview-enabled'
+    - depth: 2
+      title: Forward Auth set Allowlist
+      url: '#forward-auth-set-allowlist'
   structuredData:
     headings:
       - content: Forward Auth get Auth Domain
@@ -57,6 +63,10 @@ _openapi:
         id: forward-auth-enable
       - content: Forward Auth disable
         id: forward-auth-disable
+      - content: Forward Auth set Preview Enabled
+        id: forward-auth-set-preview-enabled
+      - content: Forward Auth set Allowlist
+        id: forward-auth-set-allowlist
     contents: []
 ---
 
@@ -67,7 +77,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/forwardAuth.getAuthDomain","method":"get"},{"path":"/forwardAuth.setAuthDomain","method":"post"},{"path":"/forwardAuth.removeAuthDomain","method":"post"},{"path":"/forwardAuth.listProviders","method":"get"},{"path":"/forwardAuth.serverStatus","method":"get"},{"path":"/forwardAuth.deployOnServer","method":"post"},{"path":"/forwardAuth.removeOnServer","method":"post"},{"path":"/forwardAuth.status","method":"get"},{"path":"/forwardAuth.enable","method":"post"},{"path":"/forwardAuth.disable","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/forwardAuth.getAuthDomain","method":"get"},{"path":"/forwardAuth.setAuthDomain","method":"post"},{"path":"/forwardAuth.removeAuthDomain","method":"post"},{"path":"/forwardAuth.listProviders","method":"get"},{"path":"/forwardAuth.serverStatus","method":"get"},{"path":"/forwardAuth.deployOnServer","method":"post"},{"path":"/forwardAuth.removeOnServer","method":"post"},{"path":"/forwardAuth.status","method":"get"},{"path":"/forwardAuth.enable","method":"post"},{"path":"/forwardAuth.disable","method":"post"},{"path":"/forwardAuth.setPreviewEnabled","method":"post"},{"path":"/forwardAuth.setAllowlist","method":"post"}]} showTitle showDescription />
     </>
   );
 }

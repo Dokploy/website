@@ -9,11 +9,11 @@ _openapi:
       title: Stripe get Current Plan
       url: '#stripe-get-current-plan'
     - depth: 2
+      title: Stripe has Chat Support
+      url: '#stripe-has-chat-support'
+    - depth: 2
       title: Stripe get Billing Status
       url: '#stripe-get-billing-status'
-    - depth: 2
-      title: Stripe start Free Trial
-      url: '#stripe-start-free-trial'
     - depth: 2
       title: Stripe get Products
       url: '#stripe-get-products'
@@ -39,10 +39,10 @@ _openapi:
     headings:
       - content: Stripe get Current Plan
         id: stripe-get-current-plan
+      - content: Stripe has Chat Support
+        id: stripe-has-chat-support
       - content: Stripe get Billing Status
         id: stripe-get-billing-status
-      - content: Stripe start Free Trial
-        id: stripe-start-free-trial
       - content: Stripe get Products
         id: stripe-get-products
       - content: Stripe create Checkout Session
@@ -67,7 +67,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/stripe.getCurrentPlan","method":"get"},{"path":"/stripe.getBillingStatus","method":"get"},{"path":"/stripe.startFreeTrial","method":"post"},{"path":"/stripe.getProducts","method":"get"},{"path":"/stripe.createCheckoutSession","method":"post"},{"path":"/stripe.createCustomerPortalSession","method":"post"},{"path":"/stripe.upgradeSubscription","method":"post"},{"path":"/stripe.canCreateMoreServers","method":"get"},{"path":"/stripe.updateInvoiceNotifications","method":"post"},{"path":"/stripe.getInvoices","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/stripe.getCurrentPlan","method":"get"},{"path":"/stripe.hasChatSupport","method":"get"},{"path":"/stripe.getBillingStatus","method":"get"},{"path":"/stripe.getProducts","method":"get"},{"path":"/stripe.createCheckoutSession","method":"post"},{"path":"/stripe.createCustomerPortalSession","method":"post"},{"path":"/stripe.upgradeSubscription","method":"post"},{"path":"/stripe.canCreateMoreServers","method":"get"},{"path":"/stripe.updateInvoiceNotifications","method":"post"},{"path":"/stripe.getInvoices","method":"get"}]} showTitle showDescription />
     </>
   );
 }

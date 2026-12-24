@@ -41,6 +41,12 @@ _openapi:
     - depth: 2
       title: Backup list Backup Files
       url: '#backup-list-backup-files'
+    - depth: 2
+      title: Backup list Backup Files By Backup Id
+      url: '#backup-list-backup-files-by-backup-id'
+    - depth: 2
+      title: Backup get Download Url
+      url: '#backup-get-download-url'
   structuredData:
     headings:
       - content: Backup create
@@ -67,6 +73,10 @@ _openapi:
         id: backup-manual-backup-web-server
       - content: Backup list Backup Files
         id: backup-list-backup-files
+      - content: Backup list Backup Files By Backup Id
+        id: backup-list-backup-files-by-backup-id
+      - content: Backup get Download Url
+        id: backup-get-download-url
     contents: []
 ---
 
@@ -77,7 +87,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/backup.create","method":"post"},{"path":"/backup.one","method":"get"},{"path":"/backup.update","method":"post"},{"path":"/backup.remove","method":"post"},{"path":"/backup.manualBackupPostgres","method":"post"},{"path":"/backup.manualBackupMySql","method":"post"},{"path":"/backup.manualBackupMariadb","method":"post"},{"path":"/backup.manualBackupCompose","method":"post"},{"path":"/backup.manualBackupMongo","method":"post"},{"path":"/backup.manualBackupLibsql","method":"post"},{"path":"/backup.manualBackupWebServer","method":"post"},{"path":"/backup.listBackupFiles","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/backup.create","method":"post"},{"path":"/backup.one","method":"get"},{"path":"/backup.update","method":"post"},{"path":"/backup.remove","method":"post"},{"path":"/backup.manualBackupPostgres","method":"post"},{"path":"/backup.manualBackupMySql","method":"post"},{"path":"/backup.manualBackupMariadb","method":"post"},{"path":"/backup.manualBackupCompose","method":"post"},{"path":"/backup.manualBackupMongo","method":"post"},{"path":"/backup.manualBackupLibsql","method":"post"},{"path":"/backup.manualBackupWebServer","method":"post"},{"path":"/backup.listBackupFiles","method":"get"},{"path":"/backup.listBackupFilesByBackupId","method":"get"},{"path":"/backup.getDownloadUrl","method":"post"}]} showTitle showDescription />
     </>
   );
 }

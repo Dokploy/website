@@ -18,6 +18,12 @@ _openapi:
       title: Destination all
       url: '#destination-all'
     - depth: 2
+      title: Destination backup Options
+      url: '#destination-backup-options'
+    - depth: 2
+      title: Destination volume Backup Options
+      url: '#destination-volume-backup-options'
+    - depth: 2
       title: Destination remove
       url: '#destination-remove'
     - depth: 2
@@ -33,6 +39,10 @@ _openapi:
         id: destination-one
       - content: Destination all
         id: destination-all
+      - content: Destination backup Options
+        id: destination-backup-options
+      - content: Destination volume Backup Options
+        id: destination-volume-backup-options
       - content: Destination remove
         id: destination-remove
       - content: Destination update
@@ -47,7 +57,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/destination.create","method":"post"},{"path":"/destination.testConnection","method":"post"},{"path":"/destination.one","method":"get"},{"path":"/destination.all","method":"get"},{"path":"/destination.remove","method":"post"},{"path":"/destination.update","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/destination.create","method":"post"},{"path":"/destination.testConnection","method":"post"},{"path":"/destination.one","method":"get"},{"path":"/destination.all","method":"get"},{"path":"/destination.backupOptions","method":"get"},{"path":"/destination.volumeBackupOptions","method":"get"},{"path":"/destination.remove","method":"post"},{"path":"/destination.update","method":"post"}]} showTitle showDescription />
     </>
   );
 }
