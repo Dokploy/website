@@ -414,9 +414,9 @@ function SandboxSoftwarePage() {
 								Connect AI agents to sandboxes with MCP
 							</h2>
 							<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-								The standalone Dokploy MCP server (@dokploy/mcp) lets AI
-								coding agents create and manage sandboxes. Connect a supported
-								MCP client using a Dokploy API key. The agent inherits the key
+								The standalone Dokploy MCP server (@dokploy/mcp) lets AI coding
+								agents create and manage sandboxes. Connect a supported MCP
+								client using a Dokploy API key. The agent inherits the key
 								owner&apos;s permissions, so restrict access to the operations
 								it needs.
 							</p>

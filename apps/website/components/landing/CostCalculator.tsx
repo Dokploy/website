@@ -230,8 +230,7 @@ export function CostCalculator() {
 							className="underline underline-offset-2 hover:text-foreground"
 						>
 							Hetzner
-						</a>
-						{" "}
+						</a>{" "}
 						(EUR, converted at the ECB rate). Bandwidth and storage not
 						included.
 					</p>
