@@ -68,7 +68,6 @@ export function SecondaryFeaturesSections() {
 			bg={<SectionBg pattern="dots" accent="#38bdf8" reverse />}
 		>
 			<LandingHeading
-				index="09"
 				label="Dashboard"
 				accent="#38bdf8"
 				title="Comprehensive Control of Your Digital Ecosystem"

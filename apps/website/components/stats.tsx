@@ -54,7 +54,6 @@ export function StatsSection() {
 	return (
 		<LandingSection bg={<SectionBg pattern="diag" accent="#fb923c" />}>
 			<LandingHeading
-				index="10"
 				label="Stats"
 				accent="#fb923c"
 				title="Stats You Didn't Ask For (But Secretly Love to See)"

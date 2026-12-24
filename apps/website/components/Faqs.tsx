@@ -96,7 +96,6 @@ export function Faqs() {
 			<div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
 				<div className="lg:sticky lg:top-24 lg:self-start" id="faq-title">
 					<LandingHeading
-						index="12"
 						label="FAQ"
 						accent="#818cf8"
 						title="Frequently asked questions"

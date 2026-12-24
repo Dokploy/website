@@ -129,7 +129,6 @@ export function FirstFeaturesSection() {
 		<LandingSection bg={<SectionBg pattern="grid" />}>
 			<div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
 				<LandingHeading
-					index="08"
 					label="Platform"
 					accent="#fafafa"
 					title="Powerful Deployment Tailored to You"
