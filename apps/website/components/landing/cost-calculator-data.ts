@@ -115,6 +115,10 @@ export const HETZNER_SERVERS = [
 ];
 export const HETZNER_SOURCE = "https://www.hetzner.com/cloud/cost-optimized/";
 
+/** ECB EUR/USD reference rate on PRICES_CHECKED; Hetzner lists prices in EUR. */
+export const EUR_USD = 1.0695;
+export const toUsd = (eur: number) => Math.round(eur * EUR_USD * 100) / 100;
+
 /** Smallest example server with enough memory, or undefined past the largest. */
 export function serverFor(input: CalculatorInput) {
 	const memoryGb = memoryNeeded(input);

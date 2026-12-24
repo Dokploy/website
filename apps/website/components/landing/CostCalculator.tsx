@@ -12,6 +12,7 @@ import {
 	PROVIDERS,
 	memoryNeeded,
 	serverFor,
+	toUsd,
 } from "./cost-calculator-data";
 import { LandingHeading, LandingSection, SectionBg } from "./primitives";
 
@@ -187,7 +188,7 @@ export function CostCalculator() {
 							{empty
 								? "Add something to deploy."
 								: server
-									? `~${memoryGb} GB RAM. A Hetzner ${server.name} (${server.memoryGb} GB) is €${server.eur.toFixed(2)}/mo.`
+									? `~${memoryGb} GB RAM. A Hetzner ${server.name} (${server.memoryGb} GB) is about $${toUsd(server.eur).toFixed(2)}/mo.`
 									: `~${memoryGb} GB RAM. Split it across servers, managed from one dashboard.`}
 						</p>
 					</div>
@@ -230,7 +231,9 @@ export function CostCalculator() {
 						>
 							Hetzner
 						</a>
-						. Bandwidth and storage not included.
+						{" "}
+						(EUR, converted at the ECB rate). Bandwidth and storage not
+						included.
 					</p>
 				</div>
 			</div>
