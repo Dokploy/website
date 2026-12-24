@@ -52,7 +52,6 @@ function Split({
 }
 
 function SplitText({
-	index,
 	label,
 	accent,
 	title,
@@ -60,7 +59,6 @@ function SplitText({
 	points,
 	footer,
 }: {
-	index: string;
 	label: string;
 	accent: string;
 	title: ReactNode;
@@ -70,7 +68,7 @@ function SplitText({
 }) {
 	return (
 		<div className="flex flex-col gap-5">
-			<Eyebrow index={index} label={label} accent={accent} />
+			<Eyebrow label={label} accent={accent} />
 			<h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]">
 				{title}
 			</h2>
@@ -273,7 +271,6 @@ export function BuildDeploySection() {
 			bg={<SectionBg pattern="dots" accent={accent} />}
 			text={
 				<SplitText
-					index="01"
 					label="Build and deploy"
 					accent={accent}
 					title={
@@ -491,7 +488,7 @@ function useElapsed(resetKey: number, paused: boolean) {
 	return ms;
 }
 
-export function TemplatesSection({ index }: { index: string }) {
+export function TemplatesSection() {
 	const accent = "#38bdf8";
 	const { active, paused, setPaused, cycle, pick } = useCycle(
 		TPL_SCENES.length,
@@ -511,7 +508,6 @@ export function TemplatesSection({ index }: { index: string }) {
 			bg={<SectionBg pattern="grid" accent={accent} reverse />}
 			text={
 				<SplitText
-					index={index}
 					label="Templates"
 					accent={accent}
 					title={
@@ -766,7 +762,7 @@ function IdleCountdown({ resetKey }: { resetKey: number }) {
 	);
 }
 
-export function SandboxesSection({ index }: { index: string }) {
+export function SandboxesSection() {
 	const accent = "#fb923c";
 	const { active, paused, setPaused, cycle, pick } = useCycle(
 		SANDBOX_RUNS.length,
@@ -781,7 +777,6 @@ export function SandboxesSection({ index }: { index: string }) {
 			bg={<SectionBg pattern="dots" accent={accent} />}
 			text={
 				<SplitText
-					index={index}
 					label="Sandboxes"
 					accent={accent}
 					title={
@@ -1064,7 +1059,7 @@ function CodeLine({ line }: { line: string }) {
 	);
 }
 
-export function IntegrationsSection({ index }: { index: string }) {
+export function IntegrationsSection() {
 	const accent = "#f472b6";
 	const { active, paused, setPaused, cycle, pick } = useCycle(
 		INTEGRATIONS.length,
@@ -1082,7 +1077,7 @@ export function IntegrationsSection({ index }: { index: string }) {
 			<div className="relative z-[1] mx-auto flex max-w-[1200px] flex-col gap-12">
 				<div className="flex flex-wrap items-end justify-between gap-6">
 					<div className="flex max-w-[640px] flex-col gap-5">
-						<Eyebrow index={index} label="Integrations" accent={accent} />
+						<Eyebrow label="Integrations" accent={accent} />
 						<h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]">
 							Dokploy as code.
 							<br />
@@ -1423,7 +1418,7 @@ const ALERTS: [string, string][] = [
 	["prod-eu-1 · disk usage at 85%", "#fb923c"],
 ];
 
-export function MonitorSection({ index }: { index: string }) {
+export function MonitorSection() {
 	const accent = "#f472b6";
 	const [metrics, setMetrics] = useState(seedMetrics);
 	const [alertIdx, setAlertIdx] = useState(0);
@@ -1459,7 +1454,7 @@ export function MonitorSection({ index }: { index: string }) {
 			<SectionBg pattern="diag" accent={accent} reverse />
 			<div className="relative z-[1] mx-auto flex max-w-[1200px] flex-col gap-12">
 				<div className="flex flex-col items-center gap-5 text-center">
-					<Eyebrow index={index} label="Monitor and observe" accent={accent} />
+					<Eyebrow label="Monitor and observe" accent={accent} />
 					<h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]">
 						See what every container is doing.
 					</h2>
@@ -1787,7 +1782,7 @@ function AuditPanel() {
 	);
 }
 
-export function SecuritySection({ index }: { index: string }) {
+export function SecuritySection() {
 	const accent = "#818cf8";
 	const [active, setActive] = useState(0);
 	const [paused, setPaused] = useState(false);
@@ -1818,7 +1813,7 @@ export function SecuritySection({ index }: { index: string }) {
 			<div className="relative z-[1] mx-auto flex max-w-[1200px] flex-col gap-12">
 				<div className="flex flex-wrap items-end justify-between gap-6">
 					<div className="flex max-w-[640px] flex-col gap-5">
-						<Eyebrow index={index} label="Security" accent={accent} />
+						<Eyebrow label="Security" accent={accent} />
 						<h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]">
 							Your infrastructure.
 							<br />
@@ -1967,7 +1962,7 @@ const AGENT_STEPS: {
 	{ mark: "✓", text: "Live at", meta: "pr-214.staging.example.com", ok: true },
 ];
 
-export function AgentsSection({ index }: { index: string }) {
+export function AgentsSection() {
 	const accent = "#a78bfa";
 	return (
 		<Split
@@ -1977,7 +1972,6 @@ export function AgentsSection({ index }: { index: string }) {
 			bg={<SectionBg pattern="diag" accent={accent} />}
 			text={
 				<SplitText
-					index={index}
 					label="Agents"
 					accent={accent}
 					title={
@@ -1993,7 +1987,7 @@ export function AgentsSection({ index }: { index: string }) {
 						[
 							"Scoped access",
 							"One organization, your permissions, secrets redacted.",
-						],,
+						],
 						["Every action logged", "Audit logs show what an agent changed."],
 						["AI-built apps", "Deploy what your tools generate."],
 					]}

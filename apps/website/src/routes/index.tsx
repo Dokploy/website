@@ -84,16 +84,16 @@ function Home() {
 				<Hero />
 				<CustomerLogos />
 				<BuildDeploySection />
-				<AgentsSection index="02" />
-				<SandboxesSection index="03" />
-				<IntegrationsSection index="04" />
-				<TemplatesSection index="05" />
-				<SecuritySection index="06" />
-				<MonitorSection index="07" />
+				<AgentsSection />
+				<SandboxesSection />
+				<IntegrationsSection />
+				<TemplatesSection />
+				<SecuritySection />
+				<MonitorSection />
 				<FirstFeaturesSection />
 				<SecondaryFeaturesSections />
 				<StatsSection />
-				<CostCalculator index="11" />
+				<CostCalculator />
 				<Faqs />
 				<CallToAction />
 			</main>

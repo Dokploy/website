@@ -66,7 +66,7 @@ function Stepper({
 	);
 }
 
-export function CostCalculator({ index }: { index?: string }) {
+export function CostCalculator() {
 	const [input, setInput] = useState<CalculatorInput>({
 		apps: 4,
 		workers: 1,
@@ -97,7 +97,6 @@ export function CostCalculator({ index }: { index?: string }) {
 			bg={<SectionBg pattern="dots" accent="#4ade80" />}
 		>
 			<LandingHeading
-				index={index}
 				label="Cost calculator"
 				accent="#4ade80"
 				title="Unlimited apps, one server"
