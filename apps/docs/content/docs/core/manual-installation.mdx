@@ -25,7 +25,7 @@ If you wish to customize the Dokploy installation on your server, you can set se
 | `BETTER_AUTH_SECRET` / `BETTER_AUTH_SECRET_FILE` | — | Secret used to sign sessions. The install script stores it as the `dokploy_auth_secret` Docker secret and passes `BETTER_AUTH_SECRET_FILE`. If neither is set, Dokploy falls back to an insecure built-in default. Don't change it on an existing installation without following [Rotate the Auth Secret](/docs/core/troubleshooting/instance#rotate-the-auth-secret). |
 | `ENCRYPTION_KEY` / `ENCRYPTION_KEY_FILE` | Derived from the auth secret | Dedicated key used to encrypt sensitive values stored in the database. |
 | `BETTER_AUTH_URL` | — | Public URL of the Dokploy panel, e.g. `https://dokploy.example.com`. Used as the origin of the links in password reset and email verification emails. When unset, Dokploy uses the panel domain from its web server settings, or `http://<server-ip>:3000`. |
-| `DOKPLOY_HEADLESS` | `false` | Set to `true` to run Dokploy without the web interface: only the API (`/api`) is served and UI requests return `404`. |
+| `DOKPLOY_HEADLESS` | `false` | Set to `true` to run Dokploy without the web interface: only the API (`/api`) is served and UI requests return `404`. See [Headless Mode](/docs/core/headless). |
 | `TRAEFIK_PORT` | `80` | HTTP port Dokploy publishes for Traefik. |
 | `TRAEFIK_SSL_PORT` | `443` | HTTPS port Dokploy publishes for Traefik. |
 | `TRAEFIK_HTTP3_PORT` | `443` | UDP port Dokploy publishes for Traefik's HTTP/3 traffic and advertises on the `websecure` entry point. |
