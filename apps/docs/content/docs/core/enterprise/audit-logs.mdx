@@ -13,9 +13,9 @@ Audit Logs are available in **Settings → Audit Logs**. Each entry captures:
 
 | Field | Description |
 | --- | --- |
-| **Timestamp** | When the action occurred. |
+| **Date** | When the action occurred. |
 | **User** | The email of the user who performed the action. |
-| **Action** | The type of action — `Created`, `Updated`, `Deleted`, `Deployed`, `Login`, `Logout`. |
+| **Action** | The type of action, such as `Created`, `Updated`, `Deleted`, `Deployed`, `Redeployed`, `Cancelled`, `Downloaded`, `Login` or `Logout`. Other operations (restore, run, start, stop, reload, rebuild, move, export, import) are recorded too. |
 | **Resource** | The type of resource affected (e.g. `application`, `Custom Role`, `Settings`, `Session`, `Domain`). |
 | **Name** | The name or identifier of the resource. |
 | **Role** | The role of the user at the time of the action (e.g. `owner`, `developer`, `member`). |
@@ -37,6 +37,7 @@ Audit Logs track every meaningful action in your organization:
 - **Notifications** — Changes to notification providers.
 - **Secrets Providers** — Creating, updating, or deleting connections to external secret managers (HashiCorp Vault / OpenBao, Infisical, AWS Secrets Manager, Doppler, Azure Key Vault, Scaleway Secret Manager). See [Secrets Providers](/docs/core/secrets-providers).
 - **DNS Providers** — Creating, updating, or deleting DNS provider connections (Cloudflare, AWS Route53). See [DNS Providers](/docs/core/dns-providers).
+- **Other resources** — Sandboxes, AI settings, Logs & Metrics providers, Swarm and cluster nodes, preview deployments, networks, mounts, ports, redirects and organizations.
 
 ## Filtering
 
@@ -44,8 +45,8 @@ You can filter audit log entries to quickly find what you're looking for:
 
 - **By user** — Search for actions performed by a specific user.
 - **By name** — Search for actions on a specific resource name.
-- **By action** — Filter by action type (Created, Updated, Deleted, etc.).
-- **By resource** — Filter by resource type (application, Settings, Custom Role, etc.).
+- **By action** — Filter by action type (Created, Updated, Deleted, Deployed, Cancelled, Redeployed, Login, Logout, Downloaded).
+- **By resource** — Filter by resource type (Projects, Settings, Custom Roles, etc.). The filter offers the most common types, not every type that is logged.
 - **By date range** — Pick a start and an end date. Entries from the whole end day are included.
 
 ## Exporting

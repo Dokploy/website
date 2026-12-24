@@ -1,6 +1,6 @@
 ---
 title: "Example"
-description: "Learn how to use Docker Compose with Dokploy"
+description: "Step-by-step tutorial: deploy a Docker Compose app from a Git repository and route a domain to it with Traefik labels."
 
 ---
 
@@ -10,7 +10,7 @@ In this tutorial, we will create a simple application using Docker Compose and r
 
 <Callout type="info">
   **Note**: There are two ways to configure domains for Docker Compose applications:
-  1. **Using Dokploy Domains** (Recommended): Configure domains directly in the Dokploy UI through the **Domains** tab. See the [Domains guide](/docs/core/domains) for details.
+  1. **Using Dokploy Domains** (Recommended): Configure domains directly in the Dokploy UI through the **Domains** card in **Settings → Networking**. See the [Domains guide](/docs/core/domains) for details.
   2. **Manual Configuration**: Configure domains using Traefik labels in your Docker Compose file (shown in this tutorial).
 
   This tutorial demonstrates the manual method. For most users, we recommend using the Dokploy Domains feature as it's simpler and doesn't require editing your Docker Compose file.
@@ -26,7 +26,7 @@ In this tutorial, we will create a simple application using Docker Compose and r
 5. Select the repository: `Dokploy/docker-compose-test`.
 6. Select the branch: `main`.
 7. Set the Compose Path to `./docker-compose.yml` and save.
-![Docker compose configuration](/assets/images/compose/setup.webp)
+<ImageZoom src="/assets/images/compose/setup.webp" alt="Docker compose configuration" width={1920} height={930} className="rounded-lg"/>
 
 
 ### Updating Your `docker-compose.yml`
@@ -103,11 +103,11 @@ networks:
 
 Make sure to point the A record to the domain you want to use for your service.
 
-<ImageZoom  src="/assets/images/compose/domain.webp" width={800} height={630} alt='home og image' className="rounded-lg" />
+<ImageZoom  src="/assets/images/compose/domain.webp" width={800} height={388} alt='home og image' className="rounded-lg" />
 
 Deploy the application by clicking on "deploy" and wait for the deployment to complete. Then give Traefik about 10 seconds to generate the certificates. You can then access the application through the domain you have set.
 
-<ImageZoom  src="/assets/images/compose/application.webp" width={800} height={630} alt='home og image' className="rounded-lg" />
+<ImageZoom  src="/assets/images/compose/application.webp" width={800} height={422} alt='home og image' className="rounded-lg" />
 
 **Tips**:
 

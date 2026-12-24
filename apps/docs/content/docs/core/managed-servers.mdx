@@ -7,6 +7,10 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 A managed server is a server that Dokploy Cloud creates and sets up for you. You pick a size and a region, and in about a minute it is ready to deploy. There is nothing to install or connect.
 
+<Callout type="info">
+  Only the organization **owner** can create, manage and delete managed servers.
+</Callout>
+
 Managed servers are billed on their own, per server. You don't need a Hobby or Startup plan to use them, and every size includes all standard features with unlimited users.
 
 ## Sizes
@@ -37,9 +41,25 @@ After the payment, Dokploy creates the server and installs everything it needs. 
 
 Each size includes an amount of outbound transfer per month. Dokploy emails you when a server reaches 80% and 100% of it. Transfer above the included amount is billed at **$0.03 per GB** on the next invoice.
 
+## Managing a server
+
+Each server in **Settings → Cloud Servers** shows its status. Expand it to see its details: CPU, RAM, storage, price, included transfer and bandwidth used, location, OS, public and private IP, SSH access and the linked Dokploy server.
+
+From the server's row you can:
+
+- **Restart server**: reboots the server. Your applications are unavailable for a minute or two.
+- **Stop server**: shuts the server down. Your applications stay offline until you start it again, and a stopped server is still billed.
+- **Start server**: powers on a stopped server.
+- **Terminal**: opens the server in **Infrastructure**, where you can use its terminal.
+- **Reconnect**: links the server to Dokploy again. It appears when the server is ready but no longer linked to a Dokploy server (for example, after that server was removed), and creates the Dokploy server again with the same IP address and SSH key.
+
 ## Changing the size
 
-You can move a server to a bigger size from **Settings → Cloud Servers**. The price difference is prorated for the rest of the billing period.
+You can move a server to a bigger size from **Settings → Cloud Servers** with **Upgrade server**. Before confirming, Dokploy shows the prorated amount due today and the new monthly price; the price difference is prorated for the rest of the billing period.
+
+<Callout type="warn">
+  The server is offline for a few minutes while it is resized. The disk grows with the new size, so an upgrade can't be undone.
+</Callout>
 
 ## Firewall
 

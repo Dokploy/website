@@ -17,11 +17,34 @@ Dokploy currently supports a range of popular database systems, ensuring compati
 - **libSQL**: An open-source fork of SQLite (sqld) that can be accessed over the network, with optional replica nodes.
 
 
-We offer multiple functionalities that you can use to manage your databases, such as:
+### Default images
 
-## General
+When you create a database, Dokploy fills in the **Docker image** with these defaults. You can change it in the create dialog or later in **Settings → Deploy → Image & command**.
 
-Actions like deploying, updating, and deleting your database, and stopping it.
+| Database | Default image |
+| --- | --- |
+| Postgres | `postgres:18` |
+| MySQL | `mysql:8` |
+| MariaDB | `mariadb:11` |
+| MongoDB | `mongo:8` |
+| Redis | `redis:8` |
+| libSQL | `ghcr.io/tursodatabase/libsql-server:v0.24.32` |
+
+### MongoDB replica sets
+
+When you create a MongoDB database you can turn on **Replica sets**. Dokploy then starts MongoDB as a single-node replica set named `rs0`. Use it when your application needs transactions or change streams.
+
+## Service panel
+
+Click a database on the project canvas to open its service panel. The header has a terminal button, a **More actions** menu and the **Deploy** button. Press `Esc` to close it, or `Cmd/Ctrl + J` to search for any service, project or page.
+
+Tabs: **Connection**, **Logs**, **Monitoring**, **Environment**, **Settings** (sections Deploy, Volumes, Networking, Danger zone) and **Backups**.
+
+## Connection
+
+**Internal connection** shows the Host, Port, User, Database and URL to use from other services. **Public access** lets you set an external **Port** to reach the database from outside the server. See [Connection](/docs/core/databases/connection).
+
+<ImageZoom src="/assets/images/features/databases-connection-tab.webp" alt="PostgreSQL service panel showing the internal connection details and public access settings" width={1600} height={775} className="rounded-lg"/>
 
 ## Environment
 
@@ -31,7 +54,13 @@ In case you need to use a multiline variable, you can wrap it in double quotes j
 
 ## Monitoring
 
-Four graphs will be displayed for the use of memory, CPU, disk, and network. Note that the information is only updated if you are viewing the current page, otherwise it will not be updated.
+Shows CPU, Memory, Network and Disk I/O charts for your database, read from the metrics stored by the monitoring agent, so you can see history even if you weren't on the page. Use the range selector to choose `Last hour` (default), `Last 12 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`.
+
+If the monitoring agent isn't running, the tab shows **Monitoring is not set up** with a **Deploy agent** button. See [Monitoring](/docs/core/monitoring) for how the agent works.
+
+<Callout type="info">
+  On self-hosted Dokploy, the Monitoring tab isn't shown for services that run on a remote server.
+</Callout>
 
 ## Backups
 
@@ -42,30 +71,38 @@ The Backups tab is available for Postgres, MySQL, MariaDB, MongoDB and libSQL. R
 
 ## Logs
 
-If you want to see any important logs from your application that is running, you can do so here and determine if your application is displaying any errors or not.
+View the live logs of your running database to check whether it is reporting errors. The log viewer has:
+
+- **Filter logs**: search box that only shows lines containing the text.
+- **Line count**: how many lines to load: `100` (default), `300`, `500`, `1000` or `5000`, or type a custom number.
+- **Since**: `All time` (default), `Last hour`, `Last 6 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`. The same menu has a switch to show or hide timestamps.
+- **Type**: filter by detected level: `Info`, `Success`, `Warning`, `Debug` or `Error`.
+- **Pause / Resume**: stop the live stream while you read; new lines are buffered and shown when you resume.
+- **Copy** and **Download**: copy the filtered lines to the clipboard or download them as a `.log.txt` file.
+- **Analyze logs with AI**: send the filtered lines to one of your AI providers for a summary of the problem. See [AI](/docs/core/ai).
 
 ## File Explorer
 
-To browse the file system of your database's running container, go to **Docker → Containers**, open the actions menu of the container and click `Browse Files`. You can navigate directories, preview and edit text files, download or delete files, and use `Upload File` to add new ones. Named volumes can be browsed the same way from **Docker → Volumes**.
+To browse the file system of your database's running container, go to **Infrastructure** → server → **Docker → Containers**, open the actions menu of the container and click `Browse Files`. You can navigate directories, preview and edit text files, download or delete files, and use `Upload File` to add new ones. Named volumes can be browsed the same way from **Docker → Volumes**.
 
 Files outside persistent volumes are usually ephemeral and can disappear after a restart or a new deployment. The file explorer requires access to the Docker section.
 
-## Advanced
+## Settings
 
-This section provides advanced configuration options for experienced users. It includes tools for custom commands within the container, managing Docker Swarm settings, and adjusting cluster settings such as replicas and registry selection. These tools are typically not required for standard application deployment and are intended for complex management and troubleshooting tasks.
-
-- **Custom Docker Image**: You can change the Docker image used to run your database.
-- **Run Command**: Execute custom commands directly in the container for advanced management or troubleshooting.
-- **Volumes**: To ensure data persistence across deployments, configure storage volumes for your application.
-- **Resources**: Adjust the CPU and memory allocation for your application.
-- **Danger Zone**: If for some reason you want to start again and delete all the data, tables, etc. you can do it here.
+- **Deploy**:
+  - **Image & command**: the **Docker Image**, and an optional start **Command** and **Arguments**.
+  - **Swarm**: replicas, registry and Swarm settings (not for libSQL). See [Advanced](/docs/core/applications/advanced#swarm-settings).
+  - **Resources**: memory (MB) and CPU limits and reservations, shared memory and ulimits. See [Resources](/docs/core/applications/advanced#resources).
+- **Volumes**: storage that persists across deployments.
+- **Networking**: attach the database to custom networks. See [Networks](/docs/core/networks).
+- **Danger zone**: **Rebuild database** deletes all data and volumes and starts from a clean state. This can't be undone.
 
 ### Enabling Redis Persistence (AOF)
 
-A Redis database runs with Redis' default persistence (RDB snapshots, no append-only file). To enable the AOF, override the start command from the **Run Command** field in the **Advanced** tab.
+A Redis database runs with Redis' default persistence (RDB snapshots, no append-only file). To enable the AOF, override the start command in **Settings → Deploy → Image & command**.
 
 - **Command**: `/bin/sh`
-- **Args** (one entry each): `-c`, then `redis-server --requirepass "$REDIS_PASSWORD" --appendonly yes --save 3600 1`
+- **Arguments** (one entry each): `-c`, then `redis-server --requirepass "$REDIS_PASSWORD" --appendonly yes --save 3600 1`
 
 The `REDIS_PASSWORD` environment variable is set by Dokploy, so the command can reference it instead of containing the password.
 
@@ -76,18 +113,3 @@ redis-cli -a "$REDIS_PASSWORD" config get appendonly
 # 1) "appendonly"
 # 2) "yes"
 ```
-
-## Keyboard Shortcuts
-
-To help speed up navigating there are some built in keyboard shortcuts for
-navigating tabs on database pages. Similar to GitHub these are all prefixed
-with the `g` key so to use them press `g` and then the shortcut key.
-
-| Key | Tab                 |
-| --- | ------------------- |
-| `g` | General             |
-| `e` | Environment         |
-| `l` | Logs                |
-| `m` | Monitoring          |
-| `b` | Backups             |
-| `a` | Advanced            |

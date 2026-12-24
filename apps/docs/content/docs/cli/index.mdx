@@ -40,9 +40,11 @@ dokploy application deploy --applicationId app123
 dokploy postgres stop --postgresId pg123
 ```
 
-### JSON output
+### Output
 
-Every command accepts a `--json` flag that prints the raw JSON response, which is useful for scripts:
+In an interactive terminal, results are shown as formatted tables. When the output is not a terminal (pipes, CI jobs), the CLI prints plain JSON, so existing scripts keep working.
+
+Every command also accepts a `--json` flag that always prints the raw JSON response, which is useful for scripts:
 
 ```bash
 dokploy project all --json
@@ -65,6 +67,10 @@ dokploy application deploy --help
 
 These are the available groups. Run `dokploy <group> --help` to see the actions of each one.
 
-`admin`, `ai`, `application`, `backup`, `bitbucket`, `certificates`, `cluster`, `compose`, `deployment`, `destination`, `docker`, `domain`, `environment`, `git-provider`, `gitea`, `github`, `gitlab`, `license-key`, `mariadb`, `mongo`, `mounts`, `mysql`, `notification`, `organization`, `patch`, `port`, `postgres`, `preview-deployment`, `project`, `redirects`, `redis`, `registry`, `rollback`, `schedule`, `security`, `server`, `settings`, `ssh-key`, `sso`, `stripe`, `swarm`, `user`, `volume-backups`.
+`admin`, `ai`, `application`, `audit-log`, `backup`, `bitbucket`, `certificates`, `cluster`, `compose`, `custom-role`, `deployment`, `destination`, `dns-provider`, `docker`, `docker-disk-usage`, `docker-image`, `docker-volume`, `domain`, `environment`, `forward-auth`, `git-provider`, `gitea`, `github`, `gitlab`, `libsql`, `license-key`, `mariadb`, `mongo`, `mounts`, `mysql`, `network`, `notification`, `organization`, `overview`, `patch`, `port`, `postgres`, `preview-deployment`, `project`, `redirects`, `redis`, `registry`, `rollback`, `schedule`, `scim`, `security`, `server`, `settings`, `ssh-key`, `sso`, `stripe`, `swarm`, `tag`, `user`, `vault-provider`, `volume-backups`, `whitelabeling`.
 
-The exact list depends on the version of the CLI you have installed, since commands are generated from the API specification available at release time.
+The exact list depends on the version of the CLI you have installed, since commands are generated from the API specification available at release time. Run `dokploy --help` to see the groups your version supports.
+
+<Callout type="info">
+Some newer Dokploy features, such as Sandboxes, the Azure DevOps Git provider, project export/import and service transfer, are not available from the CLI yet. Use the dashboard or the [API](/docs/api) for them.
+</Callout>

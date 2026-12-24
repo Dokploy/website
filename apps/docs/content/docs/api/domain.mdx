@@ -18,6 +18,9 @@ _openapi:
       title: Domain generate Domain
       url: '#domain-generate-domain'
     - depth: 2
+      title: Domain restriction
+      url: '#domain-restriction'
+    - depth: 2
       title: Domain can Generate Traefik Me Domains
       url: '#domain-can-generate-traefik-me-domains'
     - depth: 2
@@ -45,6 +48,8 @@ _openapi:
         id: domain-by-compose-id
       - content: Domain generate Domain
         id: domain-generate-domain
+      - content: Domain restriction
+        id: domain-restriction
       - content: Domain can Generate Traefik Me Domains
         id: domain-can-generate-traefik-me-domains
       - content: Domain update
@@ -67,7 +72,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/domain.create","method":"post"},{"path":"/domain.byApplicationId","method":"get"},{"path":"/domain.byComposeId","method":"get"},{"path":"/domain.generateDomain","method":"post"},{"path":"/domain.canGenerateTraefikMeDomains","method":"get"},{"path":"/domain.update","method":"post"},{"path":"/domain.toggleEnable","method":"post"},{"path":"/domain.one","method":"get"},{"path":"/domain.delete","method":"post"},{"path":"/domain.validateDomain","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/domain.create","method":"post"},{"path":"/domain.byApplicationId","method":"get"},{"path":"/domain.byComposeId","method":"get"},{"path":"/domain.generateDomain","method":"post"},{"path":"/domain.restriction","method":"get"},{"path":"/domain.canGenerateTraefikMeDomains","method":"get"},{"path":"/domain.update","method":"post"},{"path":"/domain.toggleEnable","method":"post"},{"path":"/domain.one","method":"get"},{"path":"/domain.delete","method":"post"},{"path":"/domain.validateDomain","method":"post"}]} showTitle showDescription />
     </>
   );
 }

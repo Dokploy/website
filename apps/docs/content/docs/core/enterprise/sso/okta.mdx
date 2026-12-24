@@ -3,6 +3,9 @@ title: Okta
 description: Configure SSO with Okta (OIDC or SAML)
 ---
 
+<IntegrationHero provider="okta" />
+
+
 <Tabs items={['SSO (OIDC)', 'SAML']}>
 <Tab value="SSO (OIDC)">
 
@@ -16,22 +19,23 @@ description: Configure SSO with Okta (OIDC or SAML)
 
 ## 2. Configure Dokploy
 
-1. In Dokploy, go to **Settings** (or **Organization** / **Security** in Enterprise).
-2. Enable **SSO** and choose **OpenID Connect**.
+1. In Dokploy, go to **Settings → SSO** (Enterprise group).
+2. Click **OIDC** to open the **Add OIDC provider** dialog.
 3. Enter:
-   - **Provider**: myorg-name-okta (unique name for this provider)
+   - **Provider ID**: myorg-name-okta (unique name for this provider)
    - **Issuer URL**: your Okta issuer URL (e.g. `https://your-domain.okta.com`)
-   - **Domain**: the domain users use to authenticate via Okta (e.g. your organization domain like `acme.com`), not the Dokploy instance URL
+   - **Email domains**: the email domain(s) of the users who sign in via Okta (e.g. `acme.com`; separate several with commas), not the Dokploy instance URL
    - **Client ID**: from the Okta application
-   - **Client Secret**: from the Okta application
-   - **Scopes**: openid email profile
-4. Save.
+   - **Client secret**: from the Okta application
+   - **Scopes** (under **Advanced**): leave empty to use the default `openid email profile`
+4. Copy the **Callback URL** the dialog shows below the client fields (`https://your-dokploy-domain.com/api/auth/sso/callback/<Provider ID>`). You'll need it in the next step.
+5. Click **Add provider**.
 
 ## 3. Configure Okta
 
 1. In your Okta application, go to **General** (or **Sign-in** / **Assignments** as needed).
 2. Set **Sign-in redirect URIs** to your Dokploy callback URL, for example:
-   - `https://your-dokploy-domain.com/api/auth/callback/myorg-name-okta`
+   - `https://your-dokploy-domain.com/api/auth/sso/callback/myorg-name-okta`
 3. Set **Sign-out redirect URIs** (optional) to:
    - `https://your-dokploy-domain.com`
 4. Under **Trusted Origins**, add your Dokploy URL as an origin (e.g. `https://your-dokploy-domain.com`) if required for CORS.
@@ -39,7 +43,7 @@ description: Configure SSO with Okta (OIDC or SAML)
 
 ## Troubleshooting (OIDC)
 
-- **Redirect URI mismatch** — Ensure the callback URL in Dokploy matches exactly what is configured in Okta (including protocol and path). Use the same **Provider** value in the path (e.g. `.../api/auth/callback/myorg-name-okta`).
+- **Redirect URI mismatch** — Ensure the callback URL in Dokploy matches exactly what is configured in Okta (including protocol and path). Use the same **Provider ID** value in the path (e.g. `.../api/auth/sso/callback/myorg-name-okta`).
 - **Invalid client** — Double-check Client ID and Client Secret, and that the application is a Web Application with the correct grant types (e.g. Authorization Code).
 - **Issuer URL** — Use the full issuer URL for your authorization server (e.g. `https://your-domain.okta.com`).
 - **Scopes** — Ensure the Okta authorization server is configured to allow `openid`, and if needed `email` and `profile`.
@@ -57,16 +61,17 @@ description: Configure SSO with Okta (OIDC or SAML)
 
 ## 2. Configure Dokploy
 
-1. In Dokploy, go to **Settings** (or **Organization** / **Security** in Enterprise).
-2. Enable **SSO** and choose **SAML**.
+1. In Dokploy, go to **Settings → SSO** (Enterprise group).
+2. Click **SAML** to open the **Add SAML provider** dialog.
 3. Enter:
-   - **Provider**: myorg-name-okta-saml (unique name for this provider)
+   - **Provider ID**: myorg-name-okta-saml (unique name for this provider)
    - **Issuer URL**: the Okta Identity Provider issuer (Entity ID) located in `Sign On` tab called `Issuer` (eg. `http://www.okta.com/exkzq3acyuEtIuNrW697`)
-   - **SSO URL**: the Okta Identity Provider single sign-on URL located in `Sign On` tab called `Single sign-on URL` (eg. `https://trial-2804699.okta.com/app/trial-2802699_something/exkzqi3cyuEtIuNrW697/sso/saml`)
-   - **Certificate**: go to `Signing Certificate` tab and download the certificate active (x509) and paste it in the `Certificate` field.
-   - **Federation Metadata XML**: copy the idp metadata XML from the certificate active and paste it in the `Metadata XML` field.
-   - **Domain**: the domain users use to authenticate via Okta (e.g. your organization domain like `acme.com`), not the Dokploy instance URL
-4. Save.
+   - **IdP SSO URL**: the Okta Identity Provider single sign-on URL located in `Sign On` tab called `Single sign-on URL` (eg. `https://trial-2804699.okta.com/app/trial-2802699_something/exkzqi3cyuEtIuNrW697/sso/saml`)
+   - **Signing certificate (X.509)**: go to the `Signing Certificate` tab, download the active certificate (x509) and paste it here.
+   - **IdP metadata XML** (optional, under **Advanced**): copy the IdP metadata XML of the active certificate and paste it here.
+   - **Email domains**: the email domain(s) of the users who sign in via Okta (e.g. `acme.com`; separate several with commas), not the Dokploy instance URL
+4. Copy the **Callback URL** the dialog shows (`https://your-dokploy-domain.com/api/auth/sso/saml2/callback/<Provider ID>`). This is the ACS URL your IdP needs.
+5. Click **Add provider**.
 
 ## Troubleshooting (SAML)
 

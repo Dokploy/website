@@ -1,79 +1,79 @@
 ---
 title: Gitlab
-description: 'Configure Gitlab repositories for deployments. This includes setting up access tokens, repository names, and branches.'
+description: 'Connect GitLab.com or a self-managed GitLab to Dokploy with an OAuth application, deploy from your repositories and set up automatic deployments with a webhook.'
 ---
 
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Dokploy offers a way to connect your Gitlab Repository to your Dokploy panel, you can use Groups Names or personal accounts.
+<IntegrationHero provider="gitlab" />
 
+Dokploy connects to GitLab through an OAuth application. You can use your personal account or GitLab groups, on GitLab.com or on a self-managed GitLab instance.
 
-Go to `Git` and select `Gitlab` as the source, then you can use the following options:
+## Add the provider
 
-- **Application ID**: Select the application ID that you want to connect to Dokploy.
-- **Personal Secret**: Select the secret that you want to connect to Dokploy.
-- **Group Name(Optional)**: Select the group name that you want to connect to Dokploy(Ideal for Gitlab Groups).
+In Dokploy, go to **Settings → Git**, click **Add provider** and select **GitLab**. The form has these fields:
 
-Follow the steps to connect your Gitlab account to Dokploy.
+| Field | Description |
+|-------|-------------|
+| **Name** | A name to identify this provider in Dokploy, e.g. `my-gitlab`. |
+| **GitLab URL** | The URL of your GitLab instance. Defaults to `https://gitlab.com`; change it for a self-managed GitLab. |
+| **Application ID** | The Application ID of the GitLab application. |
+| **Secret** | The Secret of the GitLab application. |
+| **Groups** (under **Advanced**) | Optional. Comma-separated group slugs, e.g. `my-org, my-other-org`. Nested groups work too, e.g. `dokploy-panel/frontend`. Only repositories in these groups are listed. |
+| **Internal URL** (under **Advanced**) | Optional. When GitLab runs next to Dokploy (e.g. `http://gitlab:80`), Dokploy uses this URL for the OAuth token exchange. |
 
-1. Go to `https://gitlab.com/-/profile/applications` and click on ` Add New Application`.
-2. Set Application Name: eg. `Dokploy-Gitlab-App`. choose any name that you want.
-3. Redirect URI: Copy the `Redirect URI` from Dokploy. eg. `https://dokploy.com/api/providers/gitlab/callback`.
-4. Select Permissions: `api`, `read_user`, `read_repository`.
-5. Click on `Save Application`.
-6. Copy the `Application ID` and `Secret` from Gitlab and paste it in Dokploy `Gitlab` Modal section.
-7. (Optional) If you want to use Groups, go to `https://gitlab.com/dashboard/groups` enter the group name you 
-want to connect, and look at the URL in the address bar, it will be something like this 
-`https://gitlab.com/dokploy-panel/frontend` you can use Nested Groups and SubGroups and copy the `dokploy-panel/frontend` from Gitlab and paste 
-it in Dokploy `Gitlab` Modal section.
-8. Click on `Continue`.
-9. Go Back to Dokploy and click on `Install` button.
-10. Click on `Authorize`.
-11. You will be redirected to the `Git` section of Dokploy.
-12. Now you can use the repositories from your Gitlab Account in `Applications` or `Docker Compose` services.
+Follow these steps:
 
-<Callout type='warn'>
-Dokploy doesn't support Gitlab Automatic deployments on each push you make to your repository.
-</Callout>
+1. In GitLab, go to **User settings → Applications** (`https://gitlab.com/-/profile/applications`, or the same path on your GitLab URL) and add a new application. The Dokploy form links to this page.
+2. Set a name, e.g. `Dokploy-Gitlab-App`.
+3. Set **Redirect URI** to the one shown in the Dokploy form, e.g. `https://dokploy.example.com/api/providers/gitlab/callback`.
+4. Select the scopes `api`, `read_user` and `read_repository`.
+5. Save the application.
+6. Copy the **Application ID** and **Secret** from GitLab into the Dokploy form.
+7. (Optional) To use groups, open **Advanced** and fill in **Groups**. To find a group slug, open the group in GitLab and look at the URL: for `https://gitlab.com/dokploy-panel/frontend`, the slug is `dokploy-panel/frontend`.
+8. Click **Add GitLab**.
+9. The provider shows **Action required** in **Settings → Git**. Click the **Authorize GitLab** icon on it.
+10. In GitLab, click **Authorize**. You are redirected back to Dokploy.
+11. You can now use your GitLab repositories in **Applications** and **Docker Compose** services: in the service, go to **Settings → Source**, choose **Repository**, then **GitLab**, and select the account, repository and branch. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose), **Watch Paths** and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
 
+To edit the provider or check it, click the **Edit** (pencil) icon on it in **Settings → Git**, then **Test connection**.
 
 ## Setup Automatic Deployments
 
-You can configure automatic deployments in Dokploy for the Following Services:
+Dokploy doesn't create the GitLab webhook for you. To deploy on each push, add a webhook to your repository manually. This works for:
 
 1. **Applications**
 2. **Docker Compose**
 
 The steps are the same for both services.
 
-1. Go to either `Applications` or `Docker Compose` and go to `Deployments` Tab.
-2. Copy the `Webhook URL`.
-3. Go to your Gitlab Account and select the repository.
-4. In the left menu, select `Settings` and then `Webhooks`.
-5. Click on `Add Webhook`.
-6. Set the `URL` to the one you copied in the previous step.
-7. In the Trigger section, select `Push Events`.
-8. Click on `Add Webhook`.
-9. Click on `Save`.
-10. Now you have automatic deployments enabled for the selected repository.
+1. In the service, go to **Settings → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
+2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
+3. In GitLab, open the repository.
+4. In the left menu, go to **Settings → Webhooks**.
+5. Click **Add new webhook**.
+6. Set **URL** to the webhook URL you copied.
+7. Under **Trigger**, select **Push events**.
+8. Save the webhook.
 
+Now every push to the configured branch triggers a deployment. [Watch paths](/docs/core/watch-paths) are supported.
 
 ## Clarification on Automatic Deployments
 
-By default, Dokploy will automatically deploy your application on the Branch you have selected.
+Dokploy only deploys pushes to the branch you have selected in the service.
 
-eg. Let's suppose you have a `application` in this way:
+For example, suppose you have an application set up like this:
 
 Repository: `my-app`
 Branch: `feature`
 
-If you try to make a push on another branch eg. `main`, Dokploy will not automatically deploy your application, because 
-your application have selected `feature` as the Branch.
+If you push to another branch, e.g. `main`, Dokploy won't deploy your application, because the application has `feature` as its branch.
 
 <Callout>
-In the case you want to have multiple applications in the same repository, eg. (development, staging, production), you can create 3 `Applications` in Dokploy
-and select the branch in each of them.
-
-This is very usefull if you want to have multiple environments for the same application.
+If you want several environments from the same repository (e.g. development, staging and production), create one application per environment in Dokploy and select a different branch in each of them.
 </Callout>
+
+## Managing the provider
+
+You can share the provider with your organization and hide repositories from it. See [Managing Git providers](/docs/core/providers#managing-git-providers).

@@ -1,0 +1,82 @@
+---
+title: Headless Mode
+description: "Run Dokploy without the web interface and manage it only through the API, CLI, SDK or infrastructure as code."
+---
+
+In headless mode, Dokploy serves only its API. The web interface is never loaded, so the server runs with less memory and the dashboard isn't exposed. You manage everything through the [REST API](/docs/api), the [CLI](/docs/cli), the [SDK](/docs/core/sdk), or [Terraform](/docs/core/terraform) and [Pulumi](/docs/core/pulumi).
+
+It's useful when Dokploy is the engine behind your own platform or automation, and nobody needs the dashboard.
+
+## What is served
+
+| Path | Headless |
+| --- | --- |
+| `/api/*` (REST API, tRPC, authentication, Git webhooks, deploy webhooks) | Served |
+| WebSockets (deployment logs, container logs, terminals) | Served |
+| Any other path (dashboard pages) | `404` with the message `Dokploy is running headless: only /api is served.` |
+
+Deployments, backups, schedules, monitoring and every other background feature keep working as usual.
+
+## Enabling headless mode
+
+Set `DOKPLOY_HEADLESS=true` on the `dokploy` service:
+
+```bash
+docker service update --env-add DOKPLOY_HEADLESS=true dokploy
+```
+
+To turn the dashboard back on:
+
+```bash
+docker service update --env-rm DOKPLOY_HEADLESS dokploy
+```
+
+The installation script doesn't read this variable. Install Dokploy normally, then run the command above, or add `--env DOKPLOY_HEADLESS=true` to the `docker service create` command in a [manual installation](/docs/core/manual-installation).
+
+## Creating the first admin
+
+Without the dashboard there's no `/register` page, so create the owner account through the API with the same call that page makes. This only works while the instance has no owner.
+
+```bash
+curl -X POST http://your-server-ip:3000/api/auth/sign-up/email \
+  -H 'content-type: application/json' \
+  -d '{"email":"admin@example.com","password":"Str0ng!Passw0rd","name":"Admin","lastName":"User"}'
+```
+
+The password must be at least 8 characters and include an uppercase letter, a lowercase letter, a number and a special character.
+
+## Creating an API key
+
+The API, CLI and SDK authenticate with an API key. To create the first one without the dashboard:
+
+1. Sign in and save the session cookie:
+
+   ```bash
+   curl -c cookies.txt -X POST http://your-server-ip:3000/api/auth/sign-in/email \
+     -H 'content-type: application/json' \
+     -d '{"email":"admin@example.com","password":"Str0ng!Passw0rd"}'
+   ```
+
+2. Get your organization ID:
+
+   ```bash
+   curl -b cookies.txt http://your-server-ip:3000/api/organization.all
+   ```
+
+3. Create the key, using the `id` from the previous response:
+
+   ```bash
+   curl -b cookies.txt -X POST http://your-server-ip:3000/api/user.createApiKey \
+     -H 'content-type: application/json' \
+     -d '{"name":"automation","metadata":{"organizationId":"<organization-id>"}}'
+   ```
+
+   The response contains the key. Store it safely: it's shown only once.
+
+Create the key right after signing in, because creating API keys counts as a sensitive action and requires a recent sign-in. From then on, send the key in the `x-api-key` header of every request. See [API Key Permissions](/docs/api#api-key-permissions) to create keys that can do less than full access.
+
+## Limitations
+
+- Emails with links (invitations, password reset) still point to dashboard pages, which return `404`. Add members and reset passwords with the API, or turn the dashboard back on for those tasks.
+- Connecting GitHub, GitLab and Gitea through OAuth needs dashboard pages for the callback. Set up Git providers before enabling headless mode, or temporarily disable it while you connect them.
+- The built-in [MCP server](/docs/core/mcp) signs users in through a consent page in the dashboard. Use an API key with the standalone MCP server instead.

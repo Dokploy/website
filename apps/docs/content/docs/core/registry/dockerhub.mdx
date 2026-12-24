@@ -3,17 +3,20 @@ title: Docker Hub
 description: 'Configure Docker Hub to store your images and artifacts.'
 ---
 
+<IntegrationHero provider="dockerhub" />
+
+
 To configure a Docker Hub registry, you need to fill the form with the following details:
 
-1. Insert the Registry Name eg. `My Registry`.
+1. In Dokploy, go to **Settings → Registries**, click **Add registry** and insert the **Name**, e.g. `My Registry`. Leave **Registry host** empty for Docker Hub.
 2. Insert the Username eg. `dockerhub_username`.
 3. Insert the Password, you can use your own dockerhub password or generate a token here `https://app.docker.com/settings/personal-access-tokens`
 4. Click on Generate Token.
 5. Insert the Token Description eg. `dockerhub_token`.
 6. In permissions make sure to select `Read` and `Write`.
 7. Click on `Create`.
-8. Copy the `access token` and paste it in Dokploy `Docker Hub` Modal section.
-9. (Optional) If you pretend to use Cluster Feature, make sure to set a `Image Prefix` and `Registry URL`.
+8. Copy the `access token` and paste it in the Dokploy **Password** field.
+9. (Optional) If you intend to use the Cluster feature, set an **Image prefix** under **Advanced** (usually your Docker Hub username or organization).
 10. Click on `Test` to make sure everything is working.
-11. Click on `Create` to save the registry.
+11. Click on `Add registry` to save the registry.
 

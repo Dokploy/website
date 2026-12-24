@@ -1,6 +1,5 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
-import { Testimonials } from "@/components/Testimonials";
 import { ComparisonStats } from "@/components/comparison-stats";
 import {
 	Accordion,
@@ -947,9 +946,6 @@ function DokployVsEasypanelPage() {
 
 			{/* Thousands have chosen Dokploy - Stats */}
 			<ComparisonStats />
-
-			{/* Testimonials */}
-			<Testimonials />
 
 			{/* Final CTA */}
 			<CallToAction

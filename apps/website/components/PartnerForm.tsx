@@ -19,6 +19,9 @@ const PROGRAM_OPTIONS = [
 	{ value: "all", label: "All Programs" },
 ] as const;
 
+const INPUT_CLASS =
+	"h-9 border border-input bg-background focus-visible:ring-1 focus-visible:ring-offset-0";
+
 interface PartnerFormData {
 	firstName: string;
 	lastName: string;
@@ -99,11 +102,11 @@ export function PartnerForm() {
 
 	if (isSubmitted) {
 		return (
-			<div className="rounded-xl border border-border/50 bg-muted/10 p-8 text-center">
-				<h3 className="text-xl font-semibold text-foreground">
+			<div className="rounded-xl border border-border bg-card p-8 text-center">
+				<h3 className="text-lg font-medium tracking-[-0.01em] text-foreground">
 					Thank you for your interest
 				</h3>
-				<p className="mt-2 text-muted-foreground">
+				<p className="mt-2 text-sm text-muted-foreground">
 					We&apos;ve received your message and will get back to you soon.
 				</p>
 			</div>
@@ -111,13 +114,17 @@ export function PartnerForm() {
 	}
 
 	return (
-		<form onSubmit={handleSubmit} className="space-y-6">
-			<div className="grid gap-6 sm:grid-cols-2">
-				<div className="space-y-2">
-					<label htmlFor="firstName" className="text-sm font-medium">
+		<form onSubmit={handleSubmit} className="space-y-5">
+			<div className="grid gap-5 sm:grid-cols-2">
+				<div className="space-y-1.5">
+					<label
+						htmlFor="firstName"
+						className="text-[13px] font-medium text-foreground"
+					>
 						First Name <span className="text-destructive">*</span>
 					</label>
 					<Input
+						className={INPUT_CLASS}
 						id="firstName"
 						placeholder="First name"
 						value={formData.firstName}
@@ -127,14 +134,18 @@ export function PartnerForm() {
 						}}
 					/>
 					{errors.firstName && (
-						<p className="text-sm text-destructive">{errors.firstName}</p>
+						<p className="text-xs text-destructive">{errors.firstName}</p>
 					)}
 				</div>
-				<div className="space-y-2">
-					<label htmlFor="lastName" className="text-sm font-medium">
+				<div className="space-y-1.5">
+					<label
+						htmlFor="lastName"
+						className="text-[13px] font-medium text-foreground"
+					>
 						Last Name <span className="text-destructive">*</span>
 					</label>
 					<Input
+						className={INPUT_CLASS}
 						id="lastName"
 						placeholder="Last name"
 						value={formData.lastName}
@@ -144,15 +155,19 @@ export function PartnerForm() {
 						}}
 					/>
 					{errors.lastName && (
-						<p className="text-sm text-destructive">{errors.lastName}</p>
+						<p className="text-xs text-destructive">{errors.lastName}</p>
 					)}
 				</div>
 			</div>
-			<div className="space-y-2">
-				<label htmlFor="email" className="text-sm font-medium">
+			<div className="space-y-1.5">
+				<label
+					htmlFor="email"
+					className="text-[13px] font-medium text-foreground"
+				>
 					Email <span className="text-destructive">*</span>
 				</label>
 				<Input
+					className={INPUT_CLASS}
 					id="email"
 					type="email"
 					placeholder="you@company.com"
@@ -163,14 +178,18 @@ export function PartnerForm() {
 					}}
 				/>
 				{errors.email && (
-					<p className="text-sm text-destructive">{errors.email}</p>
+					<p className="text-xs text-destructive">{errors.email}</p>
 				)}
 			</div>
-			<div className="space-y-2">
-				<label htmlFor="company" className="text-sm font-medium">
+			<div className="space-y-1.5">
+				<label
+					htmlFor="company"
+					className="text-[13px] font-medium text-foreground"
+				>
 					Company <span className="text-destructive">*</span>
 				</label>
 				<Input
+					className={INPUT_CLASS}
 					id="company"
 					placeholder="Your company"
 					value={formData.company}
@@ -180,11 +199,14 @@ export function PartnerForm() {
 					}}
 				/>
 				{errors.company && (
-					<p className="text-sm text-destructive">{errors.company}</p>
+					<p className="text-xs text-destructive">{errors.company}</p>
 				)}
 			</div>
-			<div className="space-y-2">
-				<label htmlFor="programInterest" className="text-sm font-medium">
+			<div className="space-y-1.5">
+				<label
+					htmlFor="programInterest"
+					className="text-[13px] font-medium text-foreground"
+				>
 					Program Interest <span className="text-destructive">*</span>
 				</label>
 				<Select
@@ -195,7 +217,7 @@ export function PartnerForm() {
 							setErrors((p) => ({ ...p, programInterest: "" }));
 					}}
 				>
-					<SelectTrigger>
+					<SelectTrigger className="h-9 focus:ring-1 focus:ring-offset-0">
 						<SelectValue placeholder="Select program" />
 					</SelectTrigger>
 					<SelectContent>
@@ -207,11 +229,14 @@ export function PartnerForm() {
 					</SelectContent>
 				</Select>
 				{errors.programInterest && (
-					<p className="text-sm text-destructive">{errors.programInterest}</p>
+					<p className="text-xs text-destructive">{errors.programInterest}</p>
 				)}
 			</div>
-			<div className="space-y-2">
-				<label htmlFor="message" className="text-sm font-medium">
+			<div className="space-y-1.5">
+				<label
+					htmlFor="message"
+					className="text-[13px] font-medium text-foreground"
+				>
 					Message <span className="text-destructive">*</span>
 				</label>
 				<textarea
@@ -223,10 +248,10 @@ export function PartnerForm() {
 						setFormData((p) => ({ ...p, message: e.target.value }));
 						if (errors.message) setErrors((p) => ({ ...p, message: "" }));
 					}}
-					className="flex w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					className="flex w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
 				/>
 				{errors.message && (
-					<p className="text-sm text-destructive">{errors.message}</p>
+					<p className="text-xs text-destructive">{errors.message}</p>
 				)}
 			</div>
 			<Button

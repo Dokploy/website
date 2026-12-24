@@ -5,6 +5,8 @@ description: "Reference secrets from external secret managers (HashiCorp Vault, 
 
 import { Callout } from "fumadocs-ui/components/callout";
 
+<IntegrationHero provider="secrets" />
+
 ## What are Secrets Providers?
 
 Secrets Providers let you connect Dokploy to an external secret manager and reference its secrets from any environment variable editor:
@@ -32,6 +34,8 @@ Supported providers:
 - [Phase](/docs/core/secrets-providers/phase)
 
 ## Reference Syntax
+
+<ImageZoom src="/assets/images/features/secrets-providers-list.webp" alt="Secrets settings page listing a HashiCorp Vault provider and the reference syntax for environment variables" width={1600} height={775} className="rounded-lg"/>
 
 ```
 ${{vault.<provider-name>.<ref>}}
@@ -72,7 +76,9 @@ You don't need to remember the syntax: the environment editors autocomplete it. 
 
 ## Creating a Provider
 
-Go to **Settings → Secrets** and click **Add Provider**. Each provider type has its own form — see the provider pages for step-by-step credentials setup. Every form includes a **Test Connection** button that validates the credentials before saving.
+Go to **Settings → Secrets** and click **Add provider**. Each provider type has its own form — see the provider pages for step-by-step credentials setup. Every form includes a **Test connection** button that validates the credentials before saving.
+
+<ImageZoom src="/assets/images/features/secrets-providers-add-dialog.webp" alt="Add secrets provider dialog for HashiCorp Vault with URL, token, KV mount, namespace and project access" width={1154} height={1332} className="rounded-lg"/>
 
 Credentials are masked in every API response and in the UI after saving; when editing a provider, leaving a masked field untouched keeps the stored value.
 

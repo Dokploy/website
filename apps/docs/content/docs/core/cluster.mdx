@@ -1,6 +1,6 @@
 ---
 title: Cluster
-description: 'Manage server cluster settings.'
+description: 'Add worker and manager nodes to the Docker Swarm of a server to replicate applications across machines.'
 ---
 
 import { Callout } from "fumadocs-ui/components/callout";
@@ -9,9 +9,9 @@ import { Callout } from "fumadocs-ui/components/callout";
   Not sure whether you need Swarm nodes, remote servers, or a single Dokploy server? See [Deployment Options](/docs/core/deployment-options) for a comparison.
 </Callout>
 
-When you deploy applications in dokploy, all of them run on the same node. If you wish to run an application on a different server, you can use the cluster feature.
+When you deploy applications in Dokploy, all of them run on the same node. If you wish to run an application on a different server, you can use the cluster feature.
 
-The idea of using clusters is to allow each server to host a different application and, using Traefik along with the load balancer, redirect the traffic from the dokploy server to the servers you choose.
+The idea of using clusters is to allow each server to host a different application and, using Traefik along with the load balancer, redirect the traffic from the manager to the servers you choose.
 
 <ImageZoom src="/assets/docker-swarm.webp" alt="Docker Swarm Diagram" width={1000} height={600} className="rounded-lg"/>
 
@@ -19,14 +19,14 @@ The idea of using clusters is to allow each server to host a different applicati
 
 There are two primary ways to scale your server:
 
-1. **Vertical Scaling**: This involves adding more resources to the same dokploy server, such as more CPU and RAM.
+1. **Vertical Scaling**: This involves adding more resources to the same Dokploy server, such as more CPU and RAM.
 2. **Horizontal Scaling**: This method involves adding multiple servers.
 
 ### Vertical Scaling
 
 We recommend using vertical scaling to increase the processing capacity of your applications since it's faster and requires less additional configuration.
 
-To perform vertical scaling, you need to add more resources to your dokploy server, that is, more CPU and RAM. This is done through your VPS provider.
+To perform vertical scaling, you need to add more resources to your Dokploy server, that is, more CPU and RAM. This is done through your VPS provider.
 
 It's ideal to first check the vertical scaling limit you can handle. If you find it insufficient, you may consider horizontal scaling.
 
@@ -34,12 +34,12 @@ It's ideal to first check the vertical scaling limit you can handle. If you find
 
 Horizontal scaling usually requires more additional configuration and involves adding more servers (VPS).
 
-If you choose the second option, we will proceed to configure the different servers.
+The rest of this page covers horizontal scaling with Docker Swarm nodes.
 
 ## Requirements for Cluster Setup
 
-1. dokploy server running (Manager).
-2. Have at least one extra server with the same architecture as the dokploy server.
+1. A Dokploy server or remote server running as the Swarm manager.
+2. At least one extra server with the same CPU architecture as the manager.
 3. Have a Docker registry.
 4. Open these ports between all servers: `2377/tcp`, `7946/tcp` + `udp` and `4789/udp`. Without them, Traefik can't reach apps running on other nodes and returns a 502.
 
@@ -64,7 +64,7 @@ You can use any external registry of your choice. Here are some popular options:
 
 Make sure to enter the correct credentials and test the connection before adding the registry to your cluster configuration.
 
-Once configured, the Cluster section will be unlocked.
+Add the registry in **Settings → Registries**. Until at least one registry exists, the **Add worker** and **Add manager** buttons are disabled.
 
 ## Understanding Docker Swarm
 
@@ -86,15 +86,22 @@ Workers have a single purpose, which is to run the containers, acting under the 
 
 ## Adding Nodes
 
-You can click the 'Add Node' button, which will display the instructions you need to follow to add your servers as nodes and join them to the dokploy manager node.
+Go to **Infrastructure**, pick the manager server, then open **Docker → Swarm**. Click **Add worker** or **Add manager**. The dialog shows two commands to run on the new server:
 
-<ImageZoom src="/assets/add-node.webp" alt="Add Node" width={800} height={630} className="rounded-lg"/>
+1. **Install Docker on the new server**: installs the same Docker version as the manager.
+2. **Join it to the cluster**: the `docker swarm join` command with the worker or manager token.
 
-Once you follow the instructions, the workers or managers will appear in the table.
+<ImageZoom src="/assets/add-node.webp" alt="Add Node" width={800} height={388} className="rounded-lg"/>
+
+Once you run them, the node appears in the Swarm list with its role, Docker Engine version, address and state. From a node you can view its config and the applications running on it, or **Remove** it from its ⋯ menu (not available for the leader). Removing a node drains it, so its services move to other nodes.
 
 To keep an application responding when one of its containers or a worker node goes down, see [High Availability](/docs/core/applications/high-availability).
 
-<ImageZoom src="/assets/nodes.webp" alt="View Nodes" width={800} height={630} className="rounded-lg"/>
+<ImageZoom src="/assets/nodes.webp" alt="View Nodes" width={800} height={388} className="rounded-lg"/>
+
+## Clusters on Remote Servers
+
+Every remote deploy server runs its own Docker Swarm, so it can have its own workers and managers. Open **Infrastructure → &lt;remote server&gt; → Docker → Swarm** and use **Add worker** / **Add manager** there: the join commands use that server's tokens, and the nodes join that server's cluster, not the Dokploy server's.
 
 <Callout type="info">
   **Storage Cleanup Note**: Dokploy does not perform automatic cleanup of storage for workers or other associated nodes that are not the Dokploy server. For automatic cleanup, you can add your node as a remote server and configure cleanups, or create a schedule that performs that cleanup. Additionally, you don't need to perform setup when you only add the node as a remote server. For more information, see the [Remote Servers documentation](/docs/core/remote-servers).

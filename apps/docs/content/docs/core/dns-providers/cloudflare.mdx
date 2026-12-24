@@ -5,6 +5,8 @@ description: "Connect Cloudflare to create A/CNAME records for your domains from
 
 import { Callout } from "fumadocs-ui/components/callout";
 
+<IntegrationHero provider="cloudflare" />
+
 ## Create an API Token
 
 1. In the Cloudflare dashboard, go to **My Profile → API Tokens → Create Token**.
@@ -23,7 +25,7 @@ In **Settings → DNS Providers**, add a provider, choose **Cloudflare** and fil
 - **Name**: the identifier for this provider, e.g. `cloudflare-main`.
 - **API Token**: the token created above.
 
-Use **Test Connection** to validate the token before saving.
+Use **Test** to validate the token before saving.
 
 ## Managing Records
 

@@ -1,24 +1,50 @@
 ---
-title: Overview
+title: Notifications Overview
 description: 'Configure general notifications for your applications and services.'
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
+<IntegrationHero provider="notifications" />
+
 Dokploy offers multiple notification options to notify you about important events in your applications and services.
+
+## Adding a Notification
+
+1. Go to **Settings → Notifications** and click **Add notification**.
+2. Pick a provider and fill in its fields. Optional provider settings are under **Advanced**.
+3. Select the events that should trigger the notification.
+4. Optionally, limit the notification to some projects. See [Project Scope](#project-scope).
+5. Click **Test** to send a test message.
+6. Click **Add notification** to save it.
 
 ## Actions
 
-You can select which actions trigger notifications:
+You can select which events trigger notifications:
 
-1. **App Deploy**: Trigger the action when an app is deployed.
-2. **App Build Error**: Trigger the action when the build fails.
-3. **Database Backup**: Trigger the action when a database backup is created.
-4. **Volume Backup**: Trigger the action when a volume backup is created.
-5. **Dokploy Backup**: Trigger the action when a Dokploy backup is created.
-6. **Docker Cleanup**: Trigger the action when the docker cleanup is performed.
-7. **Dokploy Restart**: Trigger the action when Dokploy is restarted.
-8. **Server Threshold**: Trigger the action when a server CPU or memory threshold is reached.
+1. **App deployed**: Trigger the action when an app is deployed.
+2. **Build failed**: Trigger the action when the build fails.
+3. **Database backup**: Trigger the action when a database backup finishes (successfully or not).
+4. **Dokploy backup**: Trigger the action when a Dokploy instance backup finishes.
+5. **Volume backup**: Trigger the action when a volume backup finishes.
+6. **Docker cleanup**: Trigger the action when the docker cleanup is performed.
+7. **Dokploy restarted**: Trigger the action when Dokploy is restarted. Self-hosted only.
+8. **Server threshold reached**: Trigger the action when a server CPU or memory threshold is reached. Dokploy Cloud only.
+
+## Project Scope
+
+By default, a notification is sent for events from every project in the organization. To limit it, turn on **Only specific projects** under **Projects** in the notification dialog and select the projects from the searchable list. The notifications list shows how many projects a limited notification covers.
+
+The project scope applies only to project events:
+
+- **Filtered by project**: App deployed, Build failed, Database backup and Volume backup.
+- **Always sent**: Dokploy backup, Dokploy restarted, Docker cleanup and Server threshold reached.
+
+If a selected project is deleted, the notification keeps its other projects and never widens to every project. The dialog shows how many selected projects were deleted or are no longer accessible, with a **Remove** button to clear them.
+
+<Callout type="info">
+In the API, `projectIds` is optional when creating or updating a notification for any provider. Omit it (or send `null`) to notify for every project. Projects from another organization are ignored, and the request fails if none are left.
+</Callout>
 
 ## Providers
 

@@ -1,6 +1,6 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
-import { Testimonials } from "@/components/Testimonials";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { ComparisonStats } from "@/components/comparison-stats";
 import {
 	Accordion,
@@ -8,7 +8,6 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Button } from "@/components/ui/button";
 import Image from "@/components/ui/image";
 import Link from "@/components/ui/link";
@@ -33,7 +32,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/dokploy-vs-railway")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: DokployVsRailwayPage,
 });
 
@@ -193,7 +192,7 @@ const integrationRows = [
 
 function InlineCode({ children }: { children: ReactNode }) {
 	return (
-		<code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">
+		<code className="rounded-md border border-border bg-card px-1.5 py-0.5 font-mono text-xs text-foreground">
 			{children}
 		</code>
 	);
@@ -305,9 +304,9 @@ function ComparisonCell({ value }: { value: boolean | string }) {
 		return <span className="text-sm text-muted-foreground">{value}</span>;
 	}
 	return value ? (
-		<Check className="mx-auto h-5 w-5 text-green-500" />
+		<Check className="mx-auto size-4 text-emerald-500" />
 	) : (
-		<X className="mx-auto h-5 w-5 text-muted-foreground/50" />
+		<X className="mx-auto size-4 text-muted-foreground/60" />
 	);
 }
 
@@ -315,42 +314,38 @@ function DokployVsRailwayPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
 				<Container className="relative z-10">
 					<div className="mx-auto max-w-4xl text-center">
-						<p className="text-sm font-semibold uppercase tracking-wider text-primary">
-							Railway alternative
-						</p>
-						<h1 className="mt-4 font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<p className="app-label">Railway alternative</p>
+						<h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Dokploy vs. Railway
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-6 text-pretty text-lg text-muted-foreground">
 							Choose Dokploy as your Railway alternative and take control of
 							your servers, setup, and infrastructure bill.
 						</p>
 
-						<div className="mt-16 grid gap-8 sm:grid-cols-2">
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Dokploy</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+						<div className="mt-12 grid gap-4 sm:grid-cols-2">
+							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Dokploy
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									Dokploy gives you PaaS-level simplicity on infrastructure you
 									own. Deploy apps, Docker Compose stacks, databases, and
 									background workers on your preferred VPS or cloud server, with
 									predictable pricing and no vendor lock-in.
 								</p>
 							</div>
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Railway</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Railway
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									Railway is a fully managed platform that deploys straight from
 									GitHub or the CLI, handling servers, scaling, and networking
 									for you. It's a strong pick for teams that would rather not
@@ -361,7 +356,7 @@ function DokployVsRailwayPage() {
 						</div>
 
 						<div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-							<Button className="rounded-full" asChild>
+							<Button size="lg" asChild>
 								<Link
 									href="https://app.dokploy.com/register"
 									target="_blank"
@@ -370,7 +365,7 @@ function DokployVsRailwayPage() {
 									Register now
 								</Link>
 							</Button>
-							<Button variant="outline" className="rounded-full" asChild>
+							<Button size="lg" variant="outline" asChild>
 								<Link href="/contact">Talk to sales</Link>
 							</Button>
 						</div>
@@ -379,39 +374,37 @@ function DokployVsRailwayPage() {
 			</section>
 
 			{/* Dokploy vs Railway at a glance */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Dokploy vs. Railway at a glance
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Both platforms simplify deploying apps and databases from Git, but
 							they give you different levels of control. Read our comprehensive
 							Railway vs. Dokploy features comparison before you decide.
 						</p>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">Feature</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Dokploy
-									</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Railway
-									</th>
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium">Feature</th>
+									<th className="px-4 py-3 text-center font-medium">Dokploy</th>
+									<th className="px-4 py-3 text-center font-medium">Railway</th>
 								</tr>
 							</thead>
 							<tbody>
 								{featureComparisonRows.map((row) => (
 									<tr
 										key={row.feature}
-										className="border-b border-border/50 hover:bg-muted/30"
+										className="border-t border-border transition-colors hover:bg-card/60"
 									>
-										<td className="px-4 py-3 text-sm">{row.feature}</td>
+										<td className="px-4 py-3 text-sm text-foreground">
+											{row.feature}
+										</td>
 										<td className="px-4 py-3 text-center">
 											<ComparisonCell value={row.dokploy} />
 										</td>
@@ -427,10 +420,10 @@ function DokployVsRailwayPage() {
 			</section>
 
 			{/* Why Dokploy is the best Railway alternative */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Why Dokploy is the best Railway alternative
 						</h2>
 					</div>
@@ -444,18 +437,18 @@ function DokployVsRailwayPage() {
 								}`}
 							>
 								<div className="flex-1">
-									<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-										<item.icon className="h-6 w-6" />
+									<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
+										<item.icon className="size-4" />
 									</div>
-									<h3 className="text-xl font-semibold text-white">
+									<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
 										{item.title}
 									</h3>
-									<p className="mt-3 text-muted-foreground">
+									<p className="mt-3 leading-relaxed text-muted-foreground">
 										{item.description}
 									</p>
 								</div>
 								<div className="flex-1">
-									<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+									<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 										<Image
 											src={item.image}
 											alt={item.alt}
@@ -472,13 +465,13 @@ function DokployVsRailwayPage() {
 			</section>
 
 			{/* When to use Dokploy vs Railway */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							When to use Dokploy vs. Railway
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							The right choice depends on how much infrastructure you want to
 							own, not which platform is objectively better.
 						</p>
@@ -493,16 +486,18 @@ function DokployVsRailwayPage() {
 						).map(([name, reasons]) => (
 							<div
 								key={name}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<h3 className="text-xl font-semibold">Choose {name} if:</h3>
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Choose {name} if:
+								</h3>
 								<ul className="mt-4 space-y-3">
 									{reasons.map((reason) => (
 										<li
 											key={reason}
 											className="flex gap-3 text-sm text-muted-foreground"
 										>
-											<Check className="mt-0.5 h-4 w-4 shrink-0 text-green-500" />
+											<Check className="mt-0.5 size-4 shrink-0 text-emerald-500" />
 											<span>{reason}</span>
 										</li>
 									))}
@@ -514,13 +509,13 @@ function DokployVsRailwayPage() {
 			</section>
 
 			{/* Pricing comparison */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Pricing comparison: platform fees vs. usage-based billing
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Dokploy charges for the platform, not your workload. You cover
 							your server costs, often through a VPS provider. One Dokploy
 							server covers unlimited apps, databases, and deployments for a
@@ -528,28 +523,30 @@ function DokployVsRailwayPage() {
 							into one usage-based bill, metering CPU, RAM, storage, and egress
 							by the second, so usage increases the bill.
 						</p>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Team size is also a factor. Dokploy Cloud is priced per connected
 							server, not per person, while Railway's Pro plan charges $20 per
 							team member per month on top of usage.
 						</p>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold" />
-									<th className="px-4 py-4 text-left font-semibold">
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium" />
+									<th className="px-4 py-3 text-left font-medium">
 										Dokploy Cloud
 									</th>
-									<th className="px-4 py-4 text-left font-semibold">Railway</th>
+									<th className="px-4 py-3 text-left font-medium">Railway</th>
 								</tr>
 							</thead>
 							<tbody>
 								{pricingRows.map((row) => (
-									<tr key={row.label} className="border-b border-border/50">
-										<td className="px-4 py-3 font-medium">{row.label}</td>
+									<tr key={row.label} className="border-t border-border">
+										<td className="px-4 py-3 text-sm font-medium text-foreground">
+											{row.label}
+										</td>
 										<td className="px-4 py-3 text-sm text-muted-foreground">
 											{row.dokploy}
 										</td>
@@ -565,31 +562,35 @@ function DokployVsRailwayPage() {
 			</section>
 
 			{/* Static sites and multi-region deployment */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Static sites and multi-region deployment
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Dokploy and Railway take different approaches here, and this is
 							one area where it makes sense to consider Railway's managed model.
 						</p>
 					</div>
 
 					<div className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-2">
-						<div className="rounded-xl border border-border/50 bg-card p-6">
-							<h3 className="text-xl font-semibold">Dokploy</h3>
-							<p className="mt-3 text-sm text-muted-foreground">
+						<div className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input">
+							<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+								Dokploy
+							</h3>
+							<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 								Deploy static builds on any server, in any region you choose—US
 								East, US West, EU, or wherever your provider has capacity.
 								There's no built-in CDN, so for edge caching you'd add a service
 								like Cloudflare in front yourself.
 							</p>
 						</div>
-						<div className="rounded-xl border border-border/50 bg-card p-6">
-							<h3 className="text-xl font-semibold">Railway</h3>
-							<p className="mt-3 text-sm text-muted-foreground">
+						<div className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input">
+							<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+								Railway
+							</h3>
+							<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 								Railway includes a global CDN with edge caching for static
 								assets and HTML on every plan, at no extra cost, plus
 								multi-region placement within plan limits. Dokploy has no
@@ -602,34 +603,34 @@ function DokployVsRailwayPage() {
 			</section>
 
 			{/* Dokploy integrates with the leading solutions */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Dokploy integrates with the leading solutions
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Both platforms connect to the tools you already use, but Dokploy
 							supports a wider range of Git providers and notification channels
 							out of the box.
 						</p>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">
-										Category
-									</th>
-									<th className="px-4 py-4 text-left font-semibold">Dokploy</th>
-									<th className="px-4 py-4 text-left font-semibold">Railway</th>
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium">Category</th>
+									<th className="px-4 py-3 text-left font-medium">Dokploy</th>
+									<th className="px-4 py-3 text-left font-medium">Railway</th>
 								</tr>
 							</thead>
 							<tbody>
 								{integrationRows.map((row) => (
-									<tr key={row.category} className="border-b border-border/50">
-										<td className="px-4 py-3 font-medium">{row.category}</td>
+									<tr key={row.category} className="border-t border-border">
+										<td className="px-4 py-3 text-sm font-medium text-foreground">
+											{row.category}
+										</td>
 										<td className="px-4 py-3 text-sm text-muted-foreground">
 											{row.dokploy}
 										</td>
@@ -645,13 +646,13 @@ function DokployVsRailwayPage() {
 			</section>
 
 			{/* Migrating from Railway to Dokploy */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Migrating from Railway to Dokploy
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Moving a production app across platforms sounds daunting, but you
 							can complete the whole process in six steps, with no downtime if
 							you deploy to Dokploy first and verify before cutting over.
@@ -662,12 +663,14 @@ function DokployVsRailwayPage() {
 						{migrationSteps.map((step, index) => (
 							<li
 								key={step.title}
-								className="relative rounded-xl border border-border/50 bg-card p-6"
+								className="relative rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="absolute right-6 top-6 font-display text-4xl font-bold text-primary/30">
+								<div className="absolute right-6 top-6 font-mono text-sm tabular-nums text-muted-foreground/60">
 									{index + 1}
 								</div>
-								<h3 className="pr-12 text-lg font-semibold">{step.title}</h3>
+								<h3 className="pr-12 text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{step.title}
+								</h3>
 								<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
 									{step.description}
 								</p>
@@ -678,10 +681,10 @@ function DokployVsRailwayPage() {
 			</section>
 
 			{/* FAQs */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							FAQs
 						</h2>
 					</div>
@@ -704,9 +707,6 @@ function DokployVsRailwayPage() {
 
 			{/* Thousands have chosen Dokploy - Stats */}
 			<ComparisonStats />
-
-			{/* Testimonials */}
-			<Testimonials />
 
 			{/* Final CTA */}
 			<CallToAction />

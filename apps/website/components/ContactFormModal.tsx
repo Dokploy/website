@@ -29,15 +29,17 @@ export function ContactFormModal({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto">
+			<DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto border-border sm:rounded-xl">
 				<DialogHeader>
-					<DialogTitle>Contact Sales</DialogTitle>
+					<DialogTitle className="text-xl font-semibold tracking-[-0.025em] text-foreground">
+						Contact Sales
+					</DialogTitle>
 					<DialogDescription>
 						Get in touch with our team. We're here to help with any questions
 						about Dokploy Enterprise Services.
 					</DialogDescription>
 				</DialogHeader>
-				<div className="mt-4">
+				<div className="mt-2">
 					<ContactForm
 						defaultInquiryType={defaultInquiryType}
 						onSuccess={handleSuccess}

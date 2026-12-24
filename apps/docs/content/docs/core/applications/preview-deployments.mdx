@@ -3,17 +3,44 @@ title: Preview Deployments
 description: "Preview deployments allow you to test and review your application changes in an isolated environment before merging to production."
 ---
 
-Preview deployments are a powerful feature specifically designed for applications with GitHub integration. This feature is disabled by default but can be easily enabled to enhance your development workflow.
+Preview deployments run a copy of your application on its own URL, so you can review a change before it reaches production. A preview can come from:
 
-<ImageZoom src="/assets/images/preview-deployments.webp" width={800} height={630} alt='Preview deployments' className="rounded-lg" />
+- **A GitHub pull request**, created automatically when the pull request is opened.
+- **Any branch**, for applications connected to any Git provider.
+- **Any image tag**, for applications that use a Docker image.
+
+Branch and tag previews are created with the **Create preview** button or the [API](#creating-previews-from-the-api).
+
+<ImageZoom src="/assets/images/preview-deployments.webp" width={800} height={1066} alt='Preview deployments' className="rounded-lg" />
 
 <Callout type="info">
-We recommend not using preview deployments for public repositories, since external people can execute builds and deployments in your server.
+We recommend not using pull request previews for public repositories, since external people can execute builds and deployments in your server.
 </Callout>
 
 ## Configuration
 
-By default, Dokploy generates dynamic domains using sslip.io domains, which are free and require no additional configuration. The default port is 3000, but you can adjust this based on your application's requirements. You can also limit the number of  preview deployments per application (default is 3).
+Open the application, go to **Settings → Preview deployments** and click **Configure**. The **Preview deployments** dialog has these settings:
+
+| Setting | Description |
+| :------ | :---------- |
+| **Deploy pull requests** | GitHub only. Create a preview for every pull request automatically. Off by default. |
+| **Collaborators only** | GitHub only. Only pull requests from users with admin, maintain or write access to the repository create previews. On by default. |
+| **Isolated volumes** | Each preview gets its own empty volumes and skips bind mounts, so it can't touch production data. When off, previews share the application's data. See [Isolated volumes](#isolated-volumes). |
+| **Protect with SSO** | Visitors log in through your identity provider. Enterprise only, see [SSO Protection](#sso-protection). |
+| **Wildcard domain** | The domain pattern for previews. Defaults to `*.sslip.io`. |
+| **Path** | The path of the preview domain. Defaults to `/`. |
+| **Container port** | The port your application listens on. Defaults to `3000`. |
+| **Max previews** | The maximum number of preview deployments for the application, counting pull request, branch and tag previews. Defaults to `3`. Requests over the limit are rejected. |
+| **Trigger labels** | Only pull requests with one of these labels create previews. See [Filtering labels](#filtering-labels). |
+| **HTTPS** | Provision a certificate for each preview. Then pick a **Certificate**: None, Let's Encrypt or Custom resolver (with its **Resolver** name). sslip.io doesn't support HTTPS, so use your own wildcard domain. |
+| **Environment** | Environment variables for the previews. |
+| **Build arguments** / **Build secrets** | Only for Dockerfile builds. Build arguments and secrets for the previews. |
+
+By default, Dokploy generates dynamic domains using sslip.io domains, which are free and require no additional configuration.
+
+<Callout type="warn">
+  Previews use the **Environment** and **Build arguments** set in this dialog instead of the application's own variables. Add every variable the preview needs here. Dokploy also adds `DOKPLOY_DEPLOY_URL` with the preview domain.
+</Callout>
 
 ### Custom Domains
 
@@ -29,13 +56,68 @@ Dokploy will generate domains following this pattern:
 preview-${appName}-${uniqueId}.mydomain.com
 ```
 
+Long application names are shortened so the preview name fits the 63-character limit of Docker and DNS.
+
 To make this work, you need to point your wildcard DNS record (*) to your server's IP address.
 
 <Callout type="info">
 **Hint:** If you need to reference the generated domain in the preview deployment's environment variables, you can do so utilising `${{DOKPLOY_DEPLOY_URL}}`. See [variables documentation](/docs/core/variables#service-level-variables) for more information.
 </Callout>
 
-## How It Works
+### Isolated volumes
+
+With **Isolated volumes** on, each preview gets its own empty copy of every named volume and skips bind mounts, so it can't read or change production data. File mounts are still added. The preview's volumes are removed when the preview is deleted.
+
+With it off, previews mount the same volumes and bind mounts as the application.
+
+**Isolated volumes** is on for new applications. Applications created before this setting existed keep it off, so their previews behave as before. Turn it on in the preview settings.
+
+<Callout type="info">
+  Previews don't publish the application's [ports](/docs/core/applications/advanced#ports). They are reached through their preview domain.
+</Callout>
+
+## Creating a Preview
+
+Open the application, go to **Settings → Preview deployments** and click **Create preview**.
+
+- For applications connected to a Git repository, enter a **Branch** (for example `feature/login`). It works with every Git provider.
+- For applications that use a Docker image, enter a **Tag** (for example `pr-42`). The preview uses the application's own image and registry credentials, only the tag changes.
+
+If the branch or tag already has a preview, it is updated instead of creating a new one.
+
+<Callout type="warn">
+  Previews created with **Create preview** or the API are not removed automatically. Delete them from the list or with `previewDeployment.delete` when you are done.
+</Callout>
+
+### Creating previews from the API
+
+Use `previewDeployment.create` to deploy a preview from CI. Generate an API key in **Settings → Profile** (the **API keys** card) and send it in the `x-api-key` header. Send `branch` for Git applications or `tag` for Docker applications.
+
+```bash
+curl -s -X POST "$DOKPLOY_URL/api/previewDeployment.create" \
+  -H "x-api-key: $DOKPLOY_KEY" -H "content-type: application/json" \
+  -d '{"applicationId": "APPLICATION_ID", "branch": "feature/login"}'
+```
+
+```json
+{ "previewDeploymentId": "...", "url": "http://preview-my-app-a1b2c3-1-2-3-4.sslip.io" }
+```
+
+Calling it again for the same branch or tag deploys the preview again with the latest code or image, and returns the same `previewDeploymentId` and `url`.
+
+When the branch is merged or the review is done, delete the preview from CI:
+
+```bash
+curl -s -X POST "$DOKPLOY_URL/api/previewDeployment.delete" \
+  -H "x-api-key: $DOKPLOY_KEY" -H "content-type: application/json" \
+  -d '{"previewDeploymentId": "PREVIEW_DEPLOYMENT_ID"}'
+```
+
+See the [Preview Deployment API](/docs/api/previewdeployment) for every endpoint.
+
+## Pull Request Previews
+
+Pull request previews are available for applications connected to [GitHub](/docs/core/github). Turn on **Deploy pull requests** in the preview settings.
 
 Once enabled, preview deployments are automatically created whenever a pull request is opened against your target branch (configured in your provider settings).
 
@@ -46,17 +128,19 @@ For example:
 
 Note: Pull requests to branches other than your configured target branch will not trigger preview deployments.
 
+Pull requests from forks are supported. Dokploy fetches their code through `refs/pull/<number>/head`, so a fork's branch is never confused with a branch of the same name in your repository.
+
 ### Filtering labels
 
-If you only want pull requests with a specific label to create preview deployments, you can specify one or multiple in the preview settings.
+If you only want pull requests with a specific label to create preview deployments, you can specify one or multiple in **Trigger labels**.
 Dokploy will check that at least one of the labels is present on the pull request. If you leave the settings field empty, Dokploy will create
 preview deployments for all pull requests, regardless of labels.
 
 ### Monitoring Deployments
 
-When you open a pull request, you can monitor the deployment progress in the preview deployments section:
+You can monitor every preview in the preview deployments section:
 
-<ImageZoom src="/assets/images/preview-deploy.webp" width={800} height={630} alt='Preview deployments build' className="rounded-lg" />
+<ImageZoom src="/assets/images/preview-deploy.webp" width={800} height={388} alt='Preview deployments build' className="rounded-lg" />
 
 In this section, you can:
 - View the deployment status
@@ -64,26 +148,36 @@ In this section, you can:
 - Check build and deployment logs
 - Monitor deployment updates
 - Update domain configuration
-- Manually rebuild preview deployments
+- Deploy or rebuild previews manually
+- Delete previews
 
 ### Automatic Updates
 
-The preview deployment will automatically:
+A pull request preview will automatically:
 - Update with each new commit to the pull request
 - Create a new build and deployment
 - Clean up when the pull request is closed or merged
 
 This continuous preview system allows teams to review and test changes in isolation before merging to production.
 
-### Manual Rebuilds
+### Deploy and Rebuild
 
-You can manually rebuild a preview deployment without downloading new code from the repository. This is useful when you need to:
+Each preview has two actions:
+
+- **Deploy** pulls the latest code (or image, for tag previews) and deploys it.
+- **Rebuild** (hammer icon) rebuilds the preview without pulling new code. If the first clone never finished, it clones the code again.
+
+Use **Rebuild** when you need to:
 
 - Rebuild with updated environment variables or build settings
 - Retry a failed build without making code changes
 - Apply configuration changes that require a rebuild
 
-To rebuild a preview deployment, click the **Rebuild** button (hammer icon) next to the deployment and confirm the action. The rebuild will use the existing code and only re-run the build process.
+## Limitations
+
+- Previews are only available for applications. Docker Compose services don't support previews.
+- Automatic pull request previews are only available for GitHub. For GitLab, Gitea and other providers, create branch previews with the [API](#creating-previews-from-the-api) from your CI.
+- Applications deployed with Drop can't create previews. They need a Git repository or a Docker image.
 
 ## SSO Protection
 
@@ -95,8 +189,8 @@ You can protect preview deployments behind your identity provider so that only a
 
 ### Enabling SSO on Previews
 
-1. Go to **Application → Preview Deployments → Settings**.
-2. Toggle **Protect previews with SSO**.
+1. Open the application and go to **Settings → Preview deployments**, then click **Configure**.
+2. Toggle **Protect with SSO**.
 
 Existing previews are updated immediately. New previews inherit the setting when they are created.
 

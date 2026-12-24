@@ -56,10 +56,10 @@ export const CLOUD_SIZES = [
 
 export const CLOUD_INCLUDES = [
 	"All standard features",
-	"Unlimited users and organizations",
+	"Unlimited users and orgs",
 	"HTTPS for your domains",
 	"Pick your region",
-	"Extra transfer at $0.03 per GB",
+	"Extra transfer at $0.03/GB",
 ];
 
 export const CONNECT_PLANS = [

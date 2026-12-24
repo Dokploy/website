@@ -19,15 +19,15 @@ Dokploy secures the application layer — authentication, authorization, TLS aut
 
 | Layer | Dokploy (the product) | You (the operator) |
 |---|---|---|
-| Access control | 2FA, passkeys, RBAC, custom roles, SSO/OIDC/SAML, SCIM (Enterprise) | Assigning least-privilege roles, offboarding users promptly |
-| API/CLI | Token-based auth scoped to your organization, optional expiration, `Access to API/CLI` permission | Who gets that permission, setting an expiration on every token, not sharing tokens across integrations |
+| Access control | 2FA, passkeys, org-wide sign-in requirement, RBAC, custom roles, SSO/OIDC/SAML, SCIM (Enterprise) | Assigning least-privilege roles, offboarding users promptly |
+| API/CLI | Token-based auth scoped to your organization, optional expiration, **API & CLI** permission | Who gets that permission, setting an expiration on every token, not sharing tokens across integrations |
 | Secrets | Secrets Provider integration (Vault, Infisical, AWS SM, Doppler, Azure KV, Scaleway) — values never stored in the Dokploy DB when referenced this way | Operating the external vault, least-privilege vault credentials, not pasting raw secrets into env vars |
-| Reverse proxy / TLS | Traefik auto-config, automatic Let's Encrypt certs, HTTP→HTTPS redirect on Applications | DNS records, custom Traefik middlewares (HSTS, rate limiting), keeping the Traefik dashboard closed |
+| Reverse proxy / TLS | Traefik auto-config, automatic Let's Encrypt certs, HTTP→HTTPS redirect on every domain with HTTPS enabled | DNS records, custom Traefik middlewares (HSTS, rate limiting), keeping the Traefik dashboard closed |
 | Docker engine | None — Dokploy is a Docker/Swarm consumer, not a daemon hardener | `daemon.json` config, socket exposure, image provenance, host-level container isolation |
-| Host OS | Automated security check (OS, UFW, SSH, Fail2Ban) on servers added via Remote Servers | Patching, SSH configuration, firewall rules, non-root operator accounts |
+| Host OS | Automated security check (OS, UFW, SSH, Fail2Ban) on remote servers (Infrastructure → server → Security) | Patching, SSH configuration, firewall rules, non-root operator accounts |
 | Database engine | Internal/external credential toggle, connection UI | Network placement (internal-only vs. exposed), engine patching if self-managed |
-| Backups | Orchestrates backup/restore to your S3 destination | Bucket security, encryption at rest, retention policy, testing restores |
-| Observability | Audit Logs (Enterprise), deployment notifications | Log shipping, SIEM integration, alerting on auth anomalies |
+| Backups | Orchestrates backup/restore to your S3 destination, optional per-destination encryption of backup files | Enabling encryption and keeping the key outside Dokploy, bucket security, retention policy, testing restores |
+| Observability | Monitoring agent (server and container metrics), Audit Logs (Enterprise), deployment notifications | Log shipping, SIEM integration, alerting on auth anomalies |
 
 ## 2. Host OS
 
@@ -42,7 +42,7 @@ Run this section on the box before (or right after) installing Dokploy — as ro
 - ⬜ A non-root user for day-to-day operations (log review, manual `docker` commands), in the `docker` group. Reserve root for provisioning and the SSH key Dokploy itself uses to manage the host.
 
 <Callout type="info">
-  Dokploy validates most of this automatically for servers added under **Remote Servers**: OS, UFW status and default policy, SSH key-based auth, and Fail2Ban — see [Remote Servers → Security](/docs/core/remote-servers/security) for the live check.
+  Dokploy validates most of this automatically for remote servers, in **Infrastructure** → your server → **Security**: OS, UFW status and default policy, SSH key-based auth, and Fail2Ban — see [Remote Servers → Security](/docs/core/remote-servers/security) for the live check.
 </Callout>
 
 ### Commands
@@ -159,20 +159,20 @@ security_opt:
 
 ## 4. Dokploy
 
-- ⬜ **2FA or passkeys** for every member with panel access — see [Account Security](/docs/core/account-security). Passkeys are phishing-resistant and preferred for day-to-day sign-in.
+- ⬜ **2FA or passkeys** for every member with panel access — see [Account Security](/docs/core/account-security). Passkeys are phishing-resistant and preferred for day-to-day sign-in. Enforce it org-wide in **Settings → Members → Security → Sign-in requirement** (**Two-factor authentication** or **Passkey**; owner only, no license required).
 - ⬜ **SSO/OIDC or SAML** if you have an IdP (Enterprise) — see [SSO](/docs/core/enterprise/sso). Enterprise lets you **force SSO** for the organization, disabling password-based sign-in so every member authenticates through your IdP (and inherits whatever MFA policy you enforce there). Combine with [SCIM Provisioning](/docs/core/enterprise/scim) to auto-deprovision users the moment they leave your IdP, rather than relying on someone remembering to remove them from Dokploy.
 - ⬜ **Least-privilege roles.** Use the built-in Member permissions (see [Permissions](/docs/core/permissions)) or, on Enterprise, [Custom Roles](/docs/core/enterprise/custom-roles) scoped per project/environment. Don't hand out Admin by default.
 - ⬜ **Secrets Providers** instead of raw values in env vars — see [Secrets Providers](/docs/core/secrets-providers). Values are fetched at deploy time and never stored in the Dokploy database; your vault stays the source of truth, and rotation there takes effect on the next deploy.
-- ⬜ **API/CLI tokens** — restrict the `Access to API/CLI` permission to who actually needs it. Tokens are scoped to your organization and can be created with an expiration — always set one instead of leaving a token to stand forever, issue a separate token per integration (CI, webhook, script) so you can revoke one without breaking the others, and regenerate immediately on offboarding or suspected exposure.
+- ⬜ **API/CLI tokens** — restrict the **API & CLI** permission to who actually needs it. Tokens are scoped to your organization and can be created with an expiration — always set one instead of leaving a token to stand forever, issue a separate token per integration (CI, webhook, script) so you can revoke one without breaking the others, and regenerate immediately on offboarding or suspected exposure.
 - ⬜ **Audit Logs** (Enterprise) covering logins, role changes, deployments, and infrastructure changes — see [Audit Logs](/docs/core/enterprise/audit-logs). This is usually the single most-requested control in a security review.
 
-<Callout type="warn">
-  Without SSO, there's no org-wide "require 2FA" toggle today — enablement is per-user, so treat it as a policy you communicate and audit (via Audit Logs, Enterprise). On Enterprise, forcing SSO for the organization is the actual enforcement path: it removes the password fallback entirely, so whatever MFA your IdP requires becomes mandatory for everyone.
+<Callout type="info">
+  The **Sign-in requirement** applies right away: members who don't comply must set up 2FA (or sign in with a passkey) before they can use the organization. With **Two-factor authentication**, members without a password (SSO or social sign-in only) are not affected; with **Passkey**, signing in through the organization's SSO also counts. Existing API keys keep working in both modes. On Enterprise, forcing SSO removes the password fallback entirely, so whatever MFA your IdP requires becomes mandatory for everyone.
 </Callout>
 
 ## 5. Traefik & Networking
 
-- ⬜ TLS is automatic for domains managed through Dokploy's Applications flow — Let's Encrypt via `certResolver`, with an HTTP router that redirects to HTTPS by default. Docker Compose domains use Traefik labels instead and need the same redirect added explicitly — see [Domains](/docs/core/domains) and [Docker Compose Domains](/docs/core/docker-compose/domains).
+- ⬜ **Turn on HTTPS for every domain.** The **HTTPS** switch is off by default when you add a domain. Once it's on, Dokploy issues the certificate (Let's Encrypt via `certResolver`) and adds an HTTP router that redirects to HTTPS, for both Applications and Docker Compose domains. Only Traefik labels you write by hand in a compose file need the redirect added explicitly — see [Domains](/docs/core/domains) and [Docker Compose Domains](/docs/core/docker-compose/domains).
 - ⬜ **HSTS**, applied via a custom middleware — not automatic today (see [Config snippets](#config-snippets) below).
 - ⬜ Keep the **Traefik dashboard** off — it isn't exposed by a default Dokploy install, and it should stay that way unless it's behind auth and off the public network.
 - ⬜ **Rate limiting** on public-facing services — no UI toggle for this yet, so it also goes through a custom middleware.
@@ -181,7 +181,7 @@ security_opt:
 
 ### Config snippets
 
-Dokploy's Applications flow writes a domain config like the one shown in [Domains](/docs/core/domains) — a `routers` + `services` block per domain, editable from the app's **Advanced → Traefik File System** tab. Add a `headers` middleware for HSTS and reference it from the `websecure` router's `middlewares` list:
+Dokploy's Applications flow writes a domain config like the one shown in [Domains](/docs/core/domains) — a `routers` + `services` block per domain, editable from the **Traefik** card in the app's **Networking** section. Add a `headers` middleware for HSTS and reference it from the `websecure` router's `middlewares` list:
 
 ```yaml
 http:
@@ -218,14 +218,15 @@ http:
 ## 6. Database
 
 - ⬜ Use **Internal Credentials** for anything an application in the same network needs — never enable **External Credentials** (a published port) unless there's a real requirement, and if there is, restrict it with a firewall rule or put it behind a VPN rather than leaving it open to the internet. See [Database Connection](/docs/core/databases/connection).
-- ⬜ **Backups** to an S3 destination — see [Database Backups](/docs/core/databases/backups). Dokploy doesn't encrypt the backup archive itself, so enable encryption at rest on the bucket (SSE-S3 or SSE-KMS) and scope the destination credentials to that bucket only.
+- ⬜ **Backups** to an S3 destination — see [Database Backups](/docs/core/databases/backups). Turn on **Encrypt backups** on the destination so Dokploy encrypts every backup sent to it (database, Docker Compose, volume and web server backups) before uploading — see [Encryption](/docs/core/actions#encryption). Save the encryption key outside Dokploy: it lives in the Dokploy database, which is itself inside the web server backup. Keep encryption at rest on the bucket (SSE-S3 or SSE-KMS) as defense in depth, and scope the destination credentials to that bucket only.
 - ⬜ **Test restores.** A backup you haven't restored isn't a backup — see [Restore](/docs/core/databases/restore) (or [Volume Backups](/docs/core/volume-backups) for volumes) and schedule a periodic restore drill. That's the evidence that actually matters, not the backup schedule itself.
 
 ## 7. Observability
 
 - ⬜ **Audit Logs** (Enterprise) as your primary who-did-what trail — see [Audit Logs](/docs/core/enterprise/audit-logs).
-- ⬜ **External log shipping.** Dokploy's built-in Monitoring is currently a Cloud-only feature — for self-hosted, ship container and host logs (Docker's log driver, syslog, or a log shipper) to something outside the box you're monitoring, so a compromised host can't erase its own trail.
-- ⬜ **Alert on auth anomalies** — repeated Fail2Ban bans, spikes in Traefik 401/403s, failed Dokploy logins. Wire up a [notification provider](/docs/core/overview) (Slack, email, webhook) for at least deployment failures and server thresholds as a baseline signal.
+- ⬜ **Monitoring agent** deployed on every server — see [Monitoring](/docs/core/monitoring). It's available on self-hosted and Cloud and pushes metrics to Dokploy (over SSH for remote servers on self-hosted, over HTTPS on Cloud), so no extra inbound port is needed on the server.
+- ⬜ **External log shipping.** Ship container and host logs (Docker's log driver, syslog, a log shipper, or [Logs & Metrics](/docs/core/logs-and-metrics)) to something outside the box you're monitoring, so a compromised host can't erase its own trail.
+- ⬜ **Alert on auth anomalies** — repeated Fail2Ban bans, spikes in Traefik 401/403s, failed Dokploy logins. Wire up a [notification provider](/docs/core/overview) (Slack, email, webhook) for at least deployment failures as a baseline signal.
 
 ## 8. Final Checklist
 
@@ -239,7 +240,7 @@ http:
 | 6 | `daemon.json` hardened (live-restore, log rotation) | Docker | ⬜ |
 | 7 | Docker socket never exposed over TCP | Docker | ⬜ |
 | 8 | Registry credentials scoped and stored in Dokploy | Docker | ⬜ |
-| 9 | 2FA or passkeys enabled for every member | Dokploy | ⬜ |
+| 9 | 2FA or passkeys required org-wide (Sign-in requirement) | Dokploy | ⬜ |
 | 10 | SSO/OIDC configured, and forced org-wide if on Enterprise | Dokploy | ⬜ |
 | 11 | SCIM auto-deprovisioning (if on SSO) | Dokploy | ⬜ |
 | 12 | Roles follow least privilege / Custom Roles in use | Dokploy | ⬜ |
@@ -252,7 +253,7 @@ http:
 | 19 | Rate limiting on public-facing services | Traefik | ⬜ |
 | 20 | Isolated Deployments enabled per project (Compose) | Traefik | ⬜ |
 | 21 | Databases use Internal Credentials only | Database | ⬜ |
-| 22 | Backups encrypted at rest in S3 | Database | ⬜ |
+| 22 | Backups encrypted by the destination (key saved outside Dokploy) and at rest in S3 | Database | ⬜ |
 | 23 | Restore tested within the last quarter | Database | ⬜ |
 | 24 | Logs shipped to an external system | Observability | ⬜ |
 | 25 | Alerting on auth failures / deployment failures | Observability | ⬜ |

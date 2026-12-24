@@ -14,7 +14,7 @@ const AccordionItem = React.forwardRef<
 >(({ className, ...props }, ref) => (
 	<AccordionPrimitive.Item
 		ref={ref}
-		className={cn("border-b", className)}
+		className={cn("border-b border-border", className)}
 		{...props}
 	/>
 ));
@@ -28,14 +28,14 @@ const AccordionTrigger = React.forwardRef<
 		<AccordionPrimitive.Trigger
 			ref={ref}
 			className={cn(
-				"group flex flex-1 items-center justify-between py-4 font-medium transition-all hover:underline [&[data-state=open]>svg]:rotate-180",
+				"group flex flex-1 items-center justify-between gap-4 py-4 text-[15px] font-medium text-foreground/90 transition-colors hover:text-foreground",
 				className,
 			)}
 			{...props}
 		>
 			{children}
-			<PlusIcon className="h-4 w-4 shrink-0 transition-transform duration-200  group-data-[state=open]:hidden" />
-			<Minus className="h-4 w-4 shrink-0 transition-transform duration-200 group-data-[state=closed]:hidden" />
+			<PlusIcon className="size-4 shrink-0 text-muted-foreground group-data-[state=open]:hidden" />
+			<Minus className="size-4 shrink-0 text-muted-foreground group-data-[state=closed]:hidden" />
 		</AccordionPrimitive.Trigger>
 	</AccordionPrimitive.Header>
 ));
@@ -50,7 +50,12 @@ const AccordionContent = React.forwardRef<
 		className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
 		{...props}
 	>
-		<div className={cn("pb-4 pt-0 text-muted-foreground", className)}>
+		<div
+			className={cn(
+				"pb-5 pt-0 pr-8 text-sm leading-relaxed text-muted-foreground",
+				className,
+			)}
+		>
 			{children}
 		</div>
 	</AccordionPrimitive.Content>

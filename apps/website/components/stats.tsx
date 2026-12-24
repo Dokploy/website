@@ -1,8 +1,13 @@
 "use client";
 
-import { HandCoins, Users } from "lucide-react";
+import { ArrowUpRight, HandCoins, Users } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useId } from "react";
+import {
+	LandingHeading,
+	LandingSection,
+	SectionBg,
+} from "./landing/primitives";
 import NumberTicker from "./ui/number-ticker";
 
 const defaultStats = {
@@ -47,39 +52,49 @@ export function StatsSection() {
 	}, []);
 
 	return (
-		<div className="flex flex-col gap-10 px-4 py-20 lg:py-40 ">
-			<div className="mx-auto max-w-2xl md:text-center">
-				<h2 className="text-center font-display text-3xl  tracking-tight sm:text-4xl">
-					Stats You Didn't Ask For (But Secretly Love to See)
-				</h2>
-				<p className="mt-4 text-center text-lg tracking-tight text-muted-foreground">
-					Just a few numbers to show we're not *completely* making this up.
-					Turns out, Dokploy has actually helped a few people—who knew?
-				</p>
-			</div>
-			<div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-2 md:grid-cols-3 md:gap-2 lg:grid-cols-4">
+		<LandingSection bg={<SectionBg pattern="diag" accent="#fb923c" />}>
+			<LandingHeading
+				label="Stats"
+				accent="#fb923c"
+				title="Stats You Didn't Ask For (But Secretly Love to See)"
+				description="Just a few numbers to show we're not completely making this up. Turns out, Dokploy has actually helped a few people—who knew?"
+			/>
+			<div className="mt-14 grid grid-cols-1 border border-border bg-[#0a0a0a] sm:grid-cols-2 lg:grid-cols-4">
 				{getGrid({ githubStars, dockerDownloads, contributors }).map(
-					(feature, index) => (
-						<div
+					(feature, i) => (
+						<a
 							key={feature.title}
-							className="relative overflow-hidden rounded-3xl bg-gradient-to-b  from-neutral-900 to-neutral-950 p-6"
+							href={feature.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							className={`group relative flex flex-col p-6 transition-colors hover:bg-[#111] ${i > 0 ? "border-t border-border sm:border-t-0 " : ""}${i % 2 === 1 ? "sm:border-l " : ""}${i === 2 ? "sm:border-t lg:border-l lg:border-t-0 " : ""}${i === 3 ? "sm:border-t lg:border-t-0" : ""}`}
 						>
-							<Grid size={20} seed={index + 1} />
-
-							<p className="relative z-20 flex flex-row items-center gap-4 text-base font-bold text-white">
+							<div className="flex items-start justify-between">
+								<span className="flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground [&_svg]:size-4 [&_svg]:fill-current [&_svg]:stroke-current">
+									{feature.icon}
+								</span>
+								<ArrowUpRight className="size-4 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
+							</div>
+							<p className="mt-6 whitespace-nowrap text-3xl font-medium tabular-nums tracking-[-0.045em] text-foreground xl:text-[34px]">
+								<NumberTicker value={feature.value} />
+								{feature.suffix}
+							</p>
+							<p className="mt-1 text-sm font-medium text-muted-foreground">
 								{feature.title}
-								{feature.icon}
 							</p>
-							<p className="relative z-20 mt-4 text-base font-normal text-neutral-400">
-								{feature.description}
-							</p>
-							{feature.component}
-						</div>
+						</a>
 					),
 				)}
 			</div>
-		</div>
+		</LandingSection>
 	);
+}
+
+/** Rounds a count down for display: 39,133 → 39 + "k+", 17,498,860 → 17 + "M+". */
+function compact(n: number): { value: number; suffix: string } {
+	if (n >= 1_000_000) return { value: Math.floor(n / 1_000_000), suffix: "M+" };
+	if (n >= 1_000) return { value: Math.floor(n / 1_000), suffix: "k+" };
+	return { value: Math.floor(n / 10) * 10, suffix: "+" };
 }
 
 function getGrid({
@@ -93,59 +108,36 @@ function getGrid({
 }) {
 	return [
 		{
-			title: "GitHub Stars",
-			description: `With over ${(githubStars / 1000).toFixed(1)}k stars on GitHub, Dokploy is trusted by developers worldwide. Explore our repositories and join our community!`,
+			title: "GitHub stars",
+			href: "https://github.com/dokploy/dokploy",
+			...compact(githubStars),
 			icon: (
-				<svg aria-hidden="true" className="h-6 w-6 fill-white">
-					<path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+				<svg aria-hidden="true" viewBox="0 0 24 24">
+					<path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943" />
 				</svg>
-			),
-			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold  tracking-tighter">
-					<NumberTicker value={githubStars} />+
-				</p>
 			),
 		},
 		{
-			title: "DockerHub Downloads",
-			description: `Downloaded over ${Math.floor(dockerDownloads / 1000000)}M times, Dokploy has become a go-to solution for seamless deployments. Discover our presence on DockerHub.`,
+			title: "Docker Hub downloads",
+			href: "https://hub.docker.com/r/dokploy/dokploy",
+			...compact(dockerDownloads),
 			icon: (
-				<svg
-					stroke="currentColor"
-					fill="currentColor"
-					strokeWidth="0"
-					viewBox="0 0 640 512"
-					xmlns="http://www.w3.org/2000/svg"
-					className="h-6 w-6 fill-white"
-				>
+				<svg aria-hidden="true" viewBox="0 0 640 512">
 					<path d="M349.9 236.3h-66.1v-59.4h66.1v59.4zm0-204.3h-66.1v60.7h66.1V32zm78.2 144.8H362v59.4h66.1v-59.4zm-156.3-72.1h-66.1v60.1h66.1v-60.1zm78.1 0h-66.1v60.1h66.1v-60.1zm276.8 100c-14.4-9.7-47.6-13.2-73.1-8.4-3.3-24-16.7-44.9-41.1-63.7l-14-9.3-9.3 14c-18.4 27.8-23.4 73.6-3.7 103.8-8.7 4.7-25.8 11.1-48.4 10.7H2.4c-8.7 50.8 5.8 116.8 44 162.1 37.1 43.9 92.7 66.2 165.4 66.2 157.4 0 273.9-72.5 328.4-204.2 21.4.4 67.6.1 91.3-45.2 1.5-2.5 6.6-13.2 8.5-17.1l-13.3-8.9zm-511.1-27.9h-66v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1v-59.4zm78.1 0h-66.1v59.4h66.1v-59.4zm-78.1-72.1h-66.1v60.1h66.1v-60.1z" />
 				</svg>
 			),
-			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold  tracking-tighter">
-					<NumberTicker value={dockerDownloads} />+
-				</p>
-			),
 		},
 		{
-			title: "Community Contributors",
-			description: `Thanks to our growing base of over ${contributors} contributors, Dokploy continues to thrive, with valuable contributions from developers around the world.`,
-			icon: <Users className="h-6 w-6 stroke-white" />,
-			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl !font-semibold  tracking-tighter">
-					<NumberTicker value={contributors} />+
-				</p>
-			),
+			title: "Contributors",
+			href: "https://github.com/dokploy/dokploy/graphs/contributors",
+			...compact(contributors),
+			icon: <Users className="!fill-none" />,
 		},
 		{
 			title: "Sponsors",
-			description: `More than ${defaultStats.sponsors} companies/individuals have sponsored Dokploy, ensuring a steady flow of support and resources. Join our community!`,
-			icon: <HandCoins className="h-6 w-6 stroke-white" />,
-			component: (
-				<p className="mt-4 whitespace-pre-wrap text-2xl  !font-semibold tracking-tighter">
-					<NumberTicker value={defaultStats.sponsors} />+
-				</p>
-			),
+			href: "https://github.com/sponsors/Siumauricio",
+			...compact(defaultStats.sponsors),
+			icon: <HandCoins className="!fill-none" />,
 		},
 	];
 }

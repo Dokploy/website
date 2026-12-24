@@ -14,8 +14,8 @@ Passkeys are a passwordless sign-in method based on WebAuthn. Instead of typing 
 ### Registering a passkey
 
 1. Go to **Settings → Profile**.
-2. In the **Passkeys** section, click add and follow your browser's prompt (fingerprint, face, PIN, or security key).
-3. Give it a recognizable name — you can register several (e.g. laptop + phone) and remove them individually at any time.
+2. In the **Security** block, click **Manage passkeys** on the **Passkeys** row.
+3. Enter a **Passkey Name**, click **Add Passkey** and follow your browser's prompt (fingerprint, face, PIN, or security key). You can register several (e.g. laptop + phone) and remove them individually at any time.
 
 ### Signing in
 
@@ -32,8 +32,9 @@ On the login page, use the passkey option and pick the credential — no passwor
 ### Enabling 2FA
 
 1. Go to **Settings → Profile**.
-2. In the **2FA** section, click enable and scan the QR code with your authenticator app.
-3. Confirm with a generated code, and store the backup codes somewhere safe — they are the recovery path if you lose the authenticator.
+2. In the **Security** block, click **Enable 2FA** on the **Two-factor authentication** row.
+3. Enter your current **Password** and, optionally, an **Issuer** (the name shown in your authenticator app), then scan the QR code with your authenticator app.
+4. Confirm with a generated code, and store the backup codes somewhere safe — they are the recovery path if you lose the authenticator.
 
 Once enabled, password sign-ins require the current code from your app. The code field on the login page works with password manager autofill (for example Bitwarden) and submits automatically once all six digits are entered.
 
@@ -44,5 +45,72 @@ Once enabled, password sign-ins require the current code from your app. The code
 - Using both gives you a secure fallback chain: passkey for daily use, password + 2FA if a device is unavailable.
 
 <Callout type="info">
-  Organization owners on Dokploy Cloud and self-hosted instances with SSO can additionally enforce sign-in through their identity provider — see the SSO documentation.
+  Lost your authenticator? An administrator with server access can [reset 2FA](/docs/core/reset-password#reset-2fa).
 </Callout>
+
+## Organization Security Policies
+
+The organization owner can apply security rules to every member in **Settings → Members → Security**. These settings are available on self-hosted instances and Dokploy Cloud.
+
+<ImageZoom src="/assets/images/features/members-security.webp" alt="Security tab in Settings → Members with the Verify identity for sensitive actions toggle and the Sign-in requirement selector" width={1920} height={930} className="rounded-lg"/>
+
+### Sign-in requirement
+
+Choose which sign-in methods members must use to access the organization:
+
+| Option | Effect |
+|--------|--------|
+| **None** | Members can sign in with any method enabled on the server. |
+| **Two-factor authentication** | Members who have a password must set up 2FA before they can use the organization. Members without a password (SSO or social sign-in only) are not affected. |
+| **Passkey** | Members must sign in with a passkey or with the organization's SSO. Password and social sign-ins are blocked until they sign in again with a passkey. |
+
+Before applying a requirement, Dokploy shows which members don't meet it yet. Sessions that don't comply are blocked right away, including current ones. Existing API keys keep working, so revoke them if those members should lose access until they comply. The **Members** tab shows whether each member meets the requirement: members who don't are marked **Not compliant** (hover the label to see how many API keys they still have).
+
+A few rules apply:
+
+- **Per organization**: the requirement is checked against the organization the user is currently working in. Belonging to a strict organization doesn't restrict the user's other organizations.
+- **Passkey sessions**: with **Passkey**, the session itself must have started with a passkey or with the organization's own SSO provider. Password (with or without 2FA) and social sign-ins don't count, even if the user has a passkey registered.
+- **Exemptions**: API keys and impersonated sessions are not checked.
+- **Owner first**: the owner can only select a requirement their own account already meets. Changing it requires [identity verification](#verify-identity-for-sensitive-actions) when that is enabled, and the change (before and after values) is recorded in the [audit log](/docs/core/enterprise/audit-logs).
+- **New sign-in factors**: while a user belongs to a passkey organization, registering passkeys or enabling 2FA is refused unless the current session already meets that requirement, so a stolen password can't be used to enroll new factors.
+
+<Callout type="warn">
+  When you select **Passkey**, keep two-factor authentication enabled on your own account. Signing in with your password and authenticator code is how you register a new passkey if you lose yours.
+</Callout>
+
+#### What blocked members see
+
+Members who don't meet the requirement are sent to a **Two-factor authentication required** or **Passkey required** page instead of the dashboard. From there they can:
+
+- **Set up 2FA**, for a two-factor requirement.
+- **Sign in with passkey**, **Register a passkey**, or **Continue with SSO** (when the organization has an SSO provider), for a passkey requirement.
+- Pick another organization under **Or continue in another organization** and **Switch** to it, or **Make default** so they land there on their next sign-in.
+- **Sign out**.
+
+Until they comply, API requests made with their session, WebSocket connections (logs, terminals, monitoring) and Git provider setup routes are rejected for that organization.
+
+### Verify identity for sensitive actions
+
+When enabled, members must confirm their identity before deleting resources or changing access. This setting is off by default, and only the organization owner can change it.
+
+When a protected action needs confirmation, Dokploy opens a **Confirm your identity** dialog with the methods available for the account:
+
+- **Password**: if the member has two-factor authentication enabled, they must also enter the 6-digit **Authenticator code**. Backup codes are not accepted here.
+- **Use a passkey**, **Continue with SSO**, or (on Dokploy Cloud) **Continue with GitHub** / **Continue with Google**: these sign the member in again. The page reloads afterwards, and the action has to be retried.
+
+When SSO is enforced, the password and passkey options are not offered, so members confirm by signing in through SSO.
+
+A confirmation lasts 5 minutes, and a session that signed in less than 5 minutes ago counts as confirmed. After 5 failed password attempts within 5 minutes, Dokploy rejects new attempts with "Too many failed attempts. Try again in a few minutes." Requests made with API keys are not affected. Impersonated sessions can't confirm, so they can't run protected actions.
+
+Protected actions include:
+
+- **Deleting resources**: projects, environments, applications, Docker Compose services, databases, remote servers, cluster workers, Docker volumes and files inside them, backups and volume backups, and the organization itself.
+- **Restoring backups**: database and volume backup restores.
+- **Server and Docker maintenance**: the Docker cleanup actions (clean unused volumes, Docker prune and clean all), and the SSH settings and authorized keys in a remote server's **Security** tab.
+- **Credentials and integrations**: creating, editing or deleting SSH keys, registries, S3 destinations, DNS providers (and their records) and Secrets Providers, plus changes to Git providers (GitHub, GitLab, Bitbucket, Gitea, Azure DevOps).
+- **Members and access**: inviting members, canceling invitations, creating users with a password, changing roles and permissions, removing users, creating and deleting API keys, creating, editing or deleting custom roles, and accepting an ownership transfer.
+- **Organization security settings**: this toggle, the sign-in requirement, Enforce SSO, SSO providers and trusted origins, SCIM tokens and providers, Forward Auth settings, and activating or deactivating the license key.
+
+### Enforce SSO
+
+On self-hosted instances with an Enterprise license, the owner can also require every member to sign in through SSO. See [Self-hosted Restrictions](/docs/core/enterprise/self-hosted-restrictions). Enforce SSO also blocks passkey sign-in.

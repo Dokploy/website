@@ -8,10 +8,15 @@ _openapi:
     - depth: 2
       title: Admin setup Monitoring
       url: '#admin-setup-monitoring'
+    - depth: 2
+      title: Admin get Agent Settings
+      url: '#admin-get-agent-settings'
   structuredData:
     headings:
       - content: Admin setup Monitoring
         id: admin-setup-monitoring
+      - content: Admin get Agent Settings
+        id: admin-get-agent-settings
     contents: []
 ---
 
@@ -22,7 +27,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/admin.setupMonitoring","method":"post"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/admin.setupMonitoring","method":"post"},{"path":"/admin.getAgentSettings","method":"get"}]} showTitle showDescription />
     </>
   );
 }

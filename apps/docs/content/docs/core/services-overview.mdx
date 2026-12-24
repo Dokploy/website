@@ -1,38 +1,21 @@
 ---
-title: Overview
-description: "See every service, backup, domain and deployment of your organization in one place."
+title: Deployments
+description: "See every application and Docker Compose deployment of your organization in one place."
 ---
 
-The **Overview** page in the sidebar lists resources across all your projects, so you do not have to open each project to find something. It has four tabs.
+The **Deployments** page lists the deployments of every application and Docker Compose service across all your projects, so you don't have to open each service to check what is building or what failed.
 
-## Services
+To open it, click **View all** next to **Recent deployments** on the **Projects** page, or open the command palette (`⌘J` / `Ctrl+J`) and select **Deployments**.
 
-Every application, Docker Compose service and database of the organization in a single list. Search by name and filter by:
+The table shows the **Service**, the **Deployment** title, its **Status**, the **Duration** and **When** it ran. Click a service name to open its **Deployments** tab. Use the search box to filter by service name, project name or deployment title, and switch between these views:
 
-- **Project**
-- **Type**
-- **Status**
-- **Server** — including the Dokploy server on self-hosted instances
-
-Click a service to open it.
-
-## Backups
-
-The history of backup runs across all services — database backups and volume backups — with their date, service, destination, kind and status. Filter by **destination** or **service** to check, for example, that last night's backups to a given bucket all succeeded.
-
-This tab is visible to users who can read both backups and volume backups.
-
-## Domains
-
-Every domain configured on any service. Filter by **project**, by **status** (enabled or disabled), by **SSL** (HTTPS only or HTTP only) and by **port**. Useful to find which service owns a domain, or which domains still run without HTTPS.
-
-This tab requires permission to read domains.
-
-## Deployments
-
-All application and Compose deployments in one place, with two sub-tabs:
-
-- **Deployments**: the deployment history. Search by name, project, environment or server, and filter by status (**Running**, **Done**, **Error**, **Cancelled**) and type (**Application** or **Compose**).
+- **All**: the full deployment history.
+- **Building**: deployments that are running right now.
+- **Failed**: deployments that ended with an error.
 - **Queue**: the deployment jobs waiting or running. See [Deployments Queue](/docs/core/deployments-queue).
 
-This tab requires permission to read deployments.
+This page requires permission to read deployments. Members only see deployments of the services they have access to.
+
+<Callout type="info">
+  To find a service, project or settings page quickly, use the command palette (`⌘J` / `Ctrl+J`) instead.
+</Callout>

@@ -5,6 +5,8 @@ description: "Connect AWS Route53 to create A/CNAME records for your domains fro
 
 import { Callout } from "fumadocs-ui/components/callout";
 
+<IntegrationHero provider="route53" />
+
 ## Create IAM Credentials
 
 Create an IAM user (or role) with programmatic access and a least-privilege policy for the hosted zones Dokploy should manage:
@@ -35,7 +37,7 @@ In **Settings → DNS Providers**, add a provider, choose **AWS Route53** and fi
 - **Name**: the identifier for this provider, e.g. `route53-main`.
 - **Access Key ID / Secret Access Key**: the IAM credentials.
 
-Use **Test Connection** to validate the credentials before saving.
+Use **Test** to validate the credentials before saving.
 
 <Callout type="info">
   Route53 is a global service, so there is no region field — Dokploy talks to it directly. There is also no custom endpoint override: this integration only works against real AWS, not LocalStack or other Route53-compatible emulators.

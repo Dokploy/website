@@ -1,7 +1,6 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
-import { Testimonials } from "@/components/Testimonials";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
@@ -15,7 +14,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/comparison")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: ComparisonPage,
 });
 
@@ -101,27 +100,21 @@ function ComparisonPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
 				<Container className="relative z-10">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Dokploy vs.
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-6 text-pretty text-lg text-muted-foreground">
 							Read our comparison pages to discover why so many people are
 							choosing Dokploy.
 						</p>
 
-						<Button className="mt-10 rounded-full" asChild>
+						<Button size="lg" className="mt-10" asChild>
 							<Link
 								href="https://app.dokploy.com/register"
 								target="_blank"
@@ -135,22 +128,22 @@ function ComparisonPage() {
 			</section>
 
 			{/* Competitor comparison cards */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
-					<div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
+					<div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
 						{competitors.map((competitor) => (
 							<Link
 								key={competitor.name}
 								href={competitor.href}
-								className="group rounded-xl border border-border/50 bg-card p-8 transition hover:border-border hover:bg-muted/30"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
 								<div className="flex items-center justify-between">
-									<h2 className="text-xl font-semibold text-white">
+									<h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
 										Dokploy vs. {competitor.name}
 									</h2>
-									<ArrowRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:translate-x-1" />
+									<ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-foreground" />
 								</div>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{competitor.description}
 								</p>
 							</Link>
@@ -160,27 +153,27 @@ function ComparisonPage() {
 			</section>
 
 			{/* Why Dokploy is the best PaaS solution */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Why Dokploy is the best PaaS solution for scaling teams
 						</h2>
 					</div>
 
-					<div className="mx-auto mt-16 grid max-w-6xl gap-8 sm:grid-cols-2">
+					<div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
 						{whyDokploy.map((item) => (
 							<div
 								key={item.title}
-								className="group rounded-2xl border border-border/30 bg-gradient-to-b from-gray-900/50 to-black p-8 transition hover:border-border/60"
+								className="group bg-background p-8 transition-colors hover:bg-card"
 							>
-								<div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 transition group-hover:bg-primary/20">
-									<item.icon className="h-6 w-6 text-primary" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<item.icon className="size-4" />
 								</div>
-								<h3 className="mb-3 text-xl font-semibold text-white">
+								<h3 className="mb-2 text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{item.title}
 								</h3>
-								<p className="leading-relaxed text-muted-foreground">
+								<p className="text-sm leading-relaxed text-muted-foreground">
 									{item.description}
 								</p>
 							</div>
@@ -188,9 +181,6 @@ function ComparisonPage() {
 					</div>
 				</Container>
 			</section>
-
-			{/* Testimonials */}
-			<Testimonials />
 
 			{/* Final CTA */}
 			<CallToAction />

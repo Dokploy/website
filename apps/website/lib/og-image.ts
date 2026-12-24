@@ -100,7 +100,6 @@ export async function generateOGImage({
 							fontSize: "32px",
 							fontWeight: 700,
 							color: "#fff",
-							zIndex: 1,
 						},
 						children: label,
 					},
@@ -132,7 +131,6 @@ export async function generateOGImage({
 							flexDirection: "column",
 							gap: "24px",
 							position: "relative",
-							zIndex: 1,
 						},
 						children: [
 							{

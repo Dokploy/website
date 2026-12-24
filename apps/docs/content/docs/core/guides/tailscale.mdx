@@ -88,7 +88,7 @@ We need to modify this command to:
 - Enable SSH access with the `--ssh` flag
 - Advertise the Docker subnet with `--advertise-routes` flag
 
-Replace `subnet-of-docker` with the subnet you copied in Step 2:
+Replace the subnet in `--advertise-routes` with the one you copied in Step 2:
 
 ```bash
 curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up --ssh --advertise-routes=10.254.0.0/24 --auth-key=tskey-auth-something-random
@@ -174,8 +174,12 @@ Now you can access Dokploy and your applications through the Tailscale network.
 
 2. Or use the Tailscale hostname (if MagicDNS is enabled):
    ```
-   http://your-server-name.tailscale.ts.net:3000
+   http://<server-name>.<tailnet-name>.ts.net:3000
    ```
+
+<Callout type="warn">
+  Dokploy only accepts sign-in requests from trusted origins: `http://<server-ip>:3000` (the server IP set in Dokploy), `https://<domain>` (the domain in **Settings → Web Server → Server Domain**), and, with an Enterprise license, the origins in **Settings → SSO → Trusted origins**. A Tailscale IP or MagicDNS name is not one of them by default, so signing in through it may fail. See [Using Cloudflare Access](/docs/core/guides/cloudflare-tunnels#using-cloudflare-access-zero-trust-with-dokploy) for the ways to add an origin.
+</Callout>
 
 #### Access via SSH
 
@@ -198,7 +202,7 @@ Replace `100.100.100.100` with your server's Tailscale IP address.
 Once Tailscale is set up, you can access your Dokploy applications through the Tailscale network:
 
 1. **Using Tailscale IP**: Access applications directly using your server's Tailscale IP and the port configured in Dokploy
-2. **Using Tailscale DNS**: Use your server's Tailscale hostname (e.g., `your-server.tailscale.ts.net`)
+2. **Using Tailscale DNS**: Use your server's Tailscale hostname (e.g., `<server-name>.<tailnet-name>.ts.net`)
 
 ### Example: Accessing an Application
 
@@ -231,7 +235,7 @@ With MagicDNS enabled, you can access your server using its hostname.
 For example, to access the Dokploy dashboard (which runs on port 3000):
 
 ```
-http://your-server-name.tailscale.ts.net:3000
+http://<server-name>.<tailnet-name>.ts.net:3000
 ```
 
 ### Using Custom Domains with MagicDNS
@@ -287,12 +291,24 @@ Before locking down public access, verify you can SSH using your Tailscale IP:
 
 If you can successfully connect, you're ready to proceed.
 
-### Step 2: Enable UFW
+### Step 2: Allow Tailscale Traffic
 
-UFW comes pre-installed on Ubuntu. Enable it:
+Before enabling the firewall, allow all traffic on the Tailscale interface (`tailscale0`):
 
 ```bash
-sudo ufw enable
+sudo ufw allow in on tailscale0
+```
+
+This ensures all Tailscale connections work properly, including:
+- SSH access
+- Dokploy dashboard (port 3000)
+- Traefik (ports 80/443)
+- All your applications
+
+Keep public SSH open as a fallback until you have confirmed that everything works over Tailscale:
+
+```bash
+sudo ufw allow 22/tcp
 ```
 
 ### Step 3: Configure Default Rules
@@ -304,19 +320,15 @@ sudo ufw default deny incoming
 sudo ufw default allow outgoing
 ```
 
-### Step 4: Allow Tailscale Traffic
+### Step 4: Enable UFW
 
-Allow all traffic on the Tailscale interface (`tailscale0`):
+UFW comes pre-installed on Ubuntu. Enable it:
 
 ```bash
-sudo ufw allow in on tailscale0
+sudo ufw enable
 ```
 
-This ensures all Tailscale connections work properly, including:
-- SSH access
-- Dokploy dashboard (port 3000)
-- Traefik (ports 80/443)
-- All your applications
+UFW warns that enabling it may disrupt existing SSH connections. Because `tailscale0` and port 22 are already allowed, your sessions stay connected.
 
 ### Step 5: Review and Remove Public Access Rules
 
@@ -331,7 +343,15 @@ You might see rules like:
 To                          Action      From
 --                         ------      ----
 Anywhere on tailscale0     ALLOW       Anywhere                  
+22/tcp                     ALLOW       Anywhere
 Anywhere (v6) on tailscale0 ALLOW       Anywhere (v6)       
+22/tcp (v6)                ALLOW       Anywhere (v6)
+```
+
+Open a new SSH session over the Tailscale IP to confirm it still works, then remove the public SSH rule:
+
+```bash
+sudo ufw delete allow 22/tcp
 ```
 
 Since we're using Tailscale for all access, your server is now configured to only accept connections through the Tailscale network. This means:

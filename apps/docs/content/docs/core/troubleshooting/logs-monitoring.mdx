@@ -3,13 +3,33 @@ title: Logs & Monitoring
 description: Fix logs and monitoring that aren't loading on worker nodes or remote servers.
 ---
 
-## Logs and Monitoring Not Working After Changing Application Placement?
+import { Callout } from "fumadocs-ui/components/callout";
 
-This is expected behavior. If the application is running on a different node (worker), the UI won't have access to logs or monitoring, as they're not on the same node.
+## Logs Not Showing After Changing Application Placement?
+
+If the application runs on a different Swarm node (a worker), the default **Native** log mode can't find its container, because it only looks at containers on the server Dokploy is connected to.
+
+Open the service's **Logs** tab and switch the toggle next to the container selector from **Native** to **Swarm**. Swarm mode reads the logs through the Swarm service (`docker service logs`), which works from the manager for tasks running on any node. It also shows the task error if a task failed to start.
+
+<Callout type="info">
+Metrics come from the Dokploy monitoring agent, not from the log viewer. See [Monitoring](/docs/core/monitoring) for how the agent is deployed on each server.
+</Callout>
 
 ## Logs Not Loading When Deploying to a Remote Server?
 
 There are a few potential reasons for this:
 
-1. **Slow Server:**: If the server is too slow, it may struggle to handle concurrent requests, leading to SSL handshake errors.
+1. **Slow Server:** If the server is too slow, it may struggle to handle concurrent requests, leading to SSL handshake errors.
 2. **Insufficient Disk Space:** If the server doesn't have enough disk space, the logs may not load.
+
+To check the server, open **Infrastructure**, select the server, and go to **Docker → Disk Usage** or **Docker → Health**.
+
+## Monitoring Shows No Data?
+
+Metrics are pushed by the `dokploy-agent` service on each server; no inbound port is needed. Open **Infrastructure**, select the server, and go to **Monitoring**:
+
+- If you see **Monitoring is not set up**, click **Deploy agent**.
+- If the agent hasn't reported or the server shows as down, check that the server is online, then click **Redeploy agent**.
+- If you see **The agent can't reach the panel**, the agent is running but its reports fail, and Dokploy shows the error. On self-hosted, remote agents report through Dokploy's SSH connection to the server, so check that Dokploy can reach the server over SSH, then redeploy the agent.
+
+See [Monitoring → Troubleshooting](/docs/core/monitoring#troubleshooting) for more.

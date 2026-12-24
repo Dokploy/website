@@ -6,34 +6,28 @@ description: Learn how to configure zero downtime deployments in Dokploy.
 
 Dokploy allows you to configure zero downtime deployments, which means that you can deploy your application without any downtime.
 
-By default when you create a new deployment it will stop the latest running container and start the new one. This is the default behavior of Docker Swarm and this leads to Bad Gateway since
-the containers are initializing at the same time,
-but Dokploy allows you to configure zero downtime deployments.
+By default Dokploy updates applications with the `start-first` order (the new container starts before the old one stops). But without a health check, Docker Swarm considers the new container ready as soon as it starts, so traffic can reach it while your application is still initializing, and that leads to a Bad Gateway. Adding a health check lets Docker Swarm wait until the new container is healthy before switching traffic.
 
 ## Steps to configure Zero Downtime Deployments
 
 Let's suppose we have a NodeJS application that has a health check route `/health` that returns a 200 status code and running in the port 3000.
 
-1. In your application is necessary to have a `Path` or `Health Route` to be able to achieve zero downtime deployments eg. in the case of a NodeJS app you can have a route `/health` that returns a 200 status code.
-2. Go to `Advanced` Tab and go to Cluster Settings and enter to `Swarm Settings`
-3. There are a couple options that you can use, in this case we will focus on `Health Check`.
-4. Paste this code in the health check field:
-Make sure the API Route exists in your application
+<ImageZoom src="/assets/images/features/zero-downtime-health-check.webp" alt="Health check dialog in Swarm settings with a curl test command, interval, timeout, start period and retries" width={1282} height={1156} className="rounded-lg"/>
 
-```json
-{
-  "Test": [
-    "CMD",
-    "curl",
-    "-f",
-    "http://localhost:3000/health"
-  ],
-  "Interval": 30000000000,
-  "Timeout": 10000000000,
-  "StartPeriod": 30000000000,
-  "Retries": 3
-}
-```
+1. In your application is necessary to have a `Path` or `Health Route` to be able to achieve zero downtime deployments eg. in the case of a NodeJS app you can have a route `/health` that returns a 200 status code.
+2. Open the application, go to the **Settings** tab and scroll to the **Deploy** section. In the **Swarm** card you'll find the Swarm settings.
+3. There are a couple options that you can use, in this case we will focus on `Health check`.
+4. Click **Health check** and fill in the form. Make sure the API Route exists in your application:
+
+| Field | Value |
+| :---- | :---- |
+| **Test** | One argument per row: `CMD`, `curl`, `-f`, `http://localhost:3000/health`. You can also paste a JSON array such as `["CMD", "curl", "-f", "http://localhost:3000/health"]`. |
+| **Interval** | `30` (seconds) |
+| **Timeout** | `10` (seconds) |
+| **Start period** | `30` (seconds) |
+| **Retries** | `3` |
+
+Durations are entered in seconds. Dokploy converts them to the nanoseconds Docker expects.
 
 ## Example
 
@@ -49,28 +43,21 @@ Make sure the API Route exists in your application
 
 If you want to test that there is no zero downtime yet, you can simply deploy the application and then create another deployment and while doing the deployment reload the page in the path /health and you will see that a bad gateway will appear.
 
-Now go to the advanced section of our application, and go to the Swarm Settings section, we are going to modify the first section of Healtchecks.
+Now open the application's **Settings** tab, go to the **Deploy** section and, in the **Swarm** card, click **Health check**.
 
-We will use this configuration specifically, paste and save it
+Use these values and click save:
 
-```json
-{
-  "Test": [
-    "CMD",
-    "curl",
-    "-f",
-    "http://localhost:3000/health"
-  ],
-  "Interval": 30000000000,
-  "Timeout": 10000000000,
-  "StartPeriod": 30000000000,
-  "Retries": 3
-}
-```
+- **Test**: `CMD`, `curl`, `-f`, `http://localhost:3000/health` (one argument per row)
+- **Interval**: `30`
+- **Timeout**: `10`
+- **Start period**: `30`
+- **Retries**: `3`
 
 This configuration basically tells to Docker to do:
 
-Make a request inside the container to http://localhost:3000/health and then we are also saying to make in interval of 30000000000 nanosec, and also makes 3 retries before switching to the new container
+Make a request inside the container to http://localhost:3000/health every 30 seconds, and also makes 3 retries before switching to the new container.
+
+Redeploy the application to apply the health check.
 
 that would be all, Now you have Zero Downtime Deployments 🎊.
 

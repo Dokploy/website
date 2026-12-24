@@ -35,39 +35,33 @@ This method uses Docker Swarm's built-in rollback feature, which automatically r
 
 Let's suppose we have a NodeJS application that has a health check route `/health` that returns a 200 status code and running in the port 3000.
 
+<ImageZoom src="/assets/images/features/rollbacks-swarm-rollback-config.webp" alt="Rollback config dialog in Swarm settings with parallelism, max failure ratio, delay, monitor, failure action and order" width={1282} height={856} className="rounded-lg"/>
+
 1. In your application is necessary to have a `Path` or `Health Route` to be able to achieve zero downtime deployments eg. in the case of a NodeJS app you can have a route `/health` that returns a 200 status code.
-2. Go to `Advanced` Tab and go to Cluster Settings and enter to `Swarm Settings`
-3. There are a couple options that you can use, in this case we will focus on `Health Check` and `Update Config`.
-4. Paste this code in the health check field:
-Make sure the API Route exists in your application
+2. Open the application, go to the **Settings** tab and scroll to the **Deploy** section. In the **Swarm** card you'll find the Swarm settings.
+3. There are a couple options that you can use, in this case we will focus on `Health check` and `Update config`.
+4. Click **Health check** and fill in the form. Make sure the API Route exists in your application:
 
-```json
-{
-  "Test": [
-    "CMD",
-    "curl",
-    "-f",
-    "http://localhost:3000/health"
-  ],
-  "Interval": 30000000000,
-  "Timeout": 10000000000,
-  "StartPeriod": 30000000000,
-  "Retries": 3
-}
-```
-5. Now in the `Update Config`
+| Field | Value |
+| :---- | :---- |
+| **Test** | One argument per row: `CMD`, `curl`, `-f`, `http://localhost:3000/health`. You can also paste a JSON array such as `["CMD", "curl", "-f", "http://localhost:3000/health"]`. |
+| **Interval** | `30` (seconds) |
+| **Timeout** | `10` (seconds) |
+| **Start period** | `30` (seconds) |
+| **Retries** | `3` |
 
-Now when the application is getting unhealthy response from the health check, the container will rollback to the previous version.
+Durations are entered in seconds. Dokploy converts them to the nanoseconds Docker expects.
 
-Paste the following code:
-```json
-{
-  "Parallelism": 1,
-  "Delay": 10000000000,
-  "FailureAction": "rollback",
-  "Order": "start-first"
-}
-```
+5. Now click **Update config** and set:
+
+| Field | Value |
+| :---- | :---- |
+| **Parallelism** | `1` |
+| **Delay** | `10` (seconds) |
+| **Failure action** | Rollback |
+| **Order** | Start first |
+
+Now when the application is getting unhealthy response from the health check, the container will rollback to the previous version. Changes apply on the next deploy.
 
 ## Registry-based Rollback to Specific Versions
 
@@ -106,10 +100,12 @@ To use registry-based rollbacks, you need:
 
 To start saving deployment images to your registry for rollbacks:
 
+<ImageZoom src="/assets/images/features/rollbacks-registry-settings.webp" alt="Rollback settings dialog with the rollback toggle and registry selector" width={898} height={608} className="rounded-lg"/>
+
 1. Navigate to your application
-2. Go to **Deployments** → **Rollback Settings**
-3. Enable the **Rollback** option
-4. Select the registry you want to use for rollbacks
+2. Go to the **Deployments** tab, open the options menu (`...`) and click **Rollback settings**
+3. Enable **Enable rollbacks**
+4. Select the **Registry** you want to use for rollbacks
 5. Click on **Save**
 
 Once enabled, Dokploy will:

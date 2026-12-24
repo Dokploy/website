@@ -8,18 +8,47 @@ description: "Official tools and community goodies that can be used with Dokploy
 1. **Dokploy CLI**: Manage your Dokploy server from the terminal [Github](https://github.com/Dokploy/cli) · [Docs](/docs/cli)
 2. **Dokploy SDK**: The official SDK package for Dokploy [Github](https://github.com/Dokploy/sdk)
 3. **Dokploy MCP**: The official MCP server for Dokploy, to manage your server from AI agents and editors [Github](https://github.com/Dokploy/mcp)
+4. **Terraform provider**: Manage Dokploy resources as code with Terraform or OpenTofu [Github](https://github.com/Dokploy/terraform-provider-dokploy) · [Docs](/docs/core/terraform)
+5. **Pulumi provider**: Manage Dokploy resources as code from TypeScript, Python, Go or .NET [Github](https://github.com/Dokploy/pulumi-dokploy) · [Docs](/docs/core/pulumi)
 
 ## Community
 
-1. **Ansible Dokploy**: Ansible role to deploy Dokploy [Ansible Role](https://github.com/jacobtipp/ansible-dokploy)
-2. **Dokploy Oracle infrastructure**: Deploy Dokploy on Oracle infrastructure [Github](https://github.com/statickidz/dokploy-oci-free)
-3. **Dokploy Deploy Action 1**: Automatic Dokploy deployments on Github [Github](https://github.com/benbristow/dokploy-deploy-action)
-4. **Dokploy Deploy Action 2**: Automatic Dokploy deployments on Github [Github](https://github.com/jmischler72/dokploy-deploy-action)
-5. **Dokploy Deploy Action 3**: Automatic Dokploy deployments on Github (Support both `application` and `compose` deployment) [Github](https://github.com/nhridoy/dokploy-deploy-action)
-6. **Dokploy JS Sdk**: Community Dokploy JS SDK [Github](https://github.com/quiint/dokploy.js)
-7. **Templates Collection** : Docker compose collection for Dokploy [Github](https://github.com/benbristow/dokploy-compose-templates)
-8. **Dokploy Port Updater**: Dokploy Port Updater [Github](https://github.com/clockradios/dokploy-port-updater)
-9. **Dokli TUI**: Dokli TUI [Github](https://github.com/jonykalavera/dokli)
-10. **nix-dokploy**: A NixOS module that runs Dokploy using declarative systemd units [Github](https://github.com/el-kurto/nix-dokploy)
+These projects are built and maintained by the community, not by the Dokploy team. Review them before giving them access to your server or an API key.
+
+### Installation and infrastructure
+
+- **Ansible Dokploy**: Ansible role to install Dokploy [GitHub](https://github.com/jacobtipp/ansible-dokploy)
+- **nix-dokploy**: NixOS module that runs Dokploy with declarative systemd units [GitHub](https://github.com/el-kurto/nix-dokploy)
+- **Dokploy on Oracle Cloud**: Deploy Dokploy and worker nodes on the Oracle Cloud Free Tier [GitHub](https://github.com/statickidz/dokploy-oci-free)
+- **Dokploy Terraform (Hetzner)**: Provision a Hetzner VPS with Dokploy preinstalled using Terraform [GitHub](https://github.com/florestankorp/dokploy-terraform)
+- **Dokploy Wizard**: Installer for a fresh Ubuntu VPS with Dokploy, Cloudflare Tunnel and optional Cloudflare Access and Tailscale [GitHub](https://github.com/borealBytes/dokploy-wizard)
+- **Hetzner Zero Trust VPS**: Hardened Dokploy on Hetzner with no public ports, SSH over Tailscale and traffic through Cloudflare Tunnel [GitHub](https://github.com/marton-harangi/Hetzner-Zero-Trust-VPS)
+
+### CI/CD
+
+- **Dokploy Deploy Action** (benbristow): Trigger Dokploy deployments from GitHub Actions [GitHub](https://github.com/benbristow/dokploy-deploy-action)
+- **Dokploy Deploy Action** (jmischler72): Trigger Dokploy deployments from GitHub Actions [GitHub](https://github.com/jmischler72/dokploy-deploy-action)
+- **Dokploy Deploy Action** (nhridoy): GitHub Action that supports both `application` and `compose` deployments [GitHub](https://github.com/nhridoy/dokploy-deploy-action)
+- **Dokploy Deploy Action** (qbix-tech): GitHub Action for applications and Docker Compose projects [GitHub](https://github.com/qbix-tech/dokploy-deploy-action)
+- **Aspire Hosting Dokploy**: Deploy a .NET Aspire application to Dokploy with `aspire deploy` [GitHub](https://github.com/Cosmic-Chimps/aspire-hosting-dokploy)
+- **alchemy-dokploy**: Dokploy provider for [Alchemy](https://alchemy.run), to declare projects, applications and databases in TypeScript [GitHub](https://github.com/fayimora/alchemy-dokploy)
+
+### Clients and dashboards
+
+- **Dokli**: CLI and TUI for Dokploy [GitHub](https://github.com/jonykalavera/dokli)
+- **Dokploy for VS Code** (devpanda0): Browse services, stream logs and trigger deploys from VS Code [GitHub](https://github.com/devpanda0/dokploy-vscode)
+- **Dokploy for VS Code** (blackmann): Monitor deployments and logs in VS Code, matched to your workspace's Git remote [GitHub](https://github.com/blackmann/dokploy-vscode)
+- **Dokploy Mobile**: Unofficial mobile app to check projects, deployments and logs from your phone [GitHub](https://github.com/AbdullahNoori/dokploy-mobile)
+- **3Dokploy**: Live, read-only isometric 3D view of your Dokploy projects and services [GitHub](https://github.com/suleyman/3dokploy)
+- **DokerBoy**: Telegram bot for the Dokploy API [GitHub](https://github.com/Sadiqush/DokerBoy)
+- **Dokploy JS SDK**: Community JavaScript SDK [GitHub](https://github.com/quiint/dokploy.js)
+
+### Templates and utilities
+
+- **Templates Collection**: Docker Compose configs for self-hosted tools, compatible with Dokploy [GitHub](https://github.com/benbristow/dokploy-compose-templates)
+- **Grafana observability stack**: Docker Compose stack with Grafana, Tempo, Loki and Alloy, ready for Dokploy [GitHub](https://github.com/quochuydev/dokploy-grafana-compose)
+- **Docker Auto Update**: Scheduled job that pulls new images and redeploys services when they change [GitHub](https://github.com/elidickinson/dokploy-docker-auto-update)
+- **Dokploy to Pangolin**: Registers new Dokploy deployments as routes in [Pangolin](https://pangolin.net) [GitHub](https://github.com/zedensix/dokploy-to-pangolin)
+- **Dokploy Port Updater**: Port updater for Dokploy [GitHub](https://github.com/clockradios/dokploy-port-updater)
 
 Want to submit your own? [Submit a PR](https://github.com/Dokploy/website/blob/main/README.md)

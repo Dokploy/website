@@ -35,11 +35,12 @@ By default, any user who can authenticate against the configured identity provid
 
 ## Setting Up the Authentication Proxy
 
-1. Go to **Dashboard → Settings → SSO**.
-2. Under **Application Authentication**, find the server you want to protect applications on (this can be a remote server or, if self-hosted, the local Dokploy server).
-3. Set the **auth domain** (e.g. `auth.acme.com`) and choose your TLS/certificate settings (Let's Encrypt, **Custom Resolver**, or **None**).
-4. Click **Deploy** and select which OIDC provider to use for this server.
-5. Once deployed, Dokploy shows a **callback URL** — register it with your identity provider if it isn't already covered by your OIDC application configuration.
+1. Go to **Settings → SSO**.
+2. Under **Application authentication**, find the server you want to protect applications on (this can be a remote server or, if self-hosted, the local Dokploy server) and click **Set up** (or **Configure** if it's already running).
+3. In the **Auth proxy · \<server\>** dialog, set the **Auth domain** (e.g. `auth.acme.com`, or click the generator button to use an `sslip.io` domain), the **HTTPS** toggle, and the **Certificate** (**None**, **Let's Encrypt** or **Custom resolver**).
+4. Pick the OIDC provider under **Identity provider**.
+5. Register the **Callback URL** the dialog shows with your identity provider if it isn't already covered by your OIDC application configuration.
+6. Click **Deploy**.
 
 <Callout type="info">
   Only one auth domain and one OIDC provider can be configured per server. To use different providers for different applications, deploy them on different servers.
@@ -50,7 +51,7 @@ By default, any user who can authenticate against the configured identity provid
 Once the authentication proxy is running on a server:
 
 1. Go to your **Application → Domains** tab.
-2. Click the shield icon next to the domain you want to protect.
+2. Click the shield icon next to the domain you want to protect. This opens the **SSO Authentication** dialog.
 3. Toggle **Protect this domain with SSO**.
 
 The domain's Traefik configuration is updated immediately to require authentication. You can enable or disable protection independently for each domain, an application with multiple domains can have SSO enabled on some and not others.
@@ -87,11 +88,11 @@ The restrictions apply to all SSO-protected domains of the application and to it
 You can also protect all preview deployment domains for an application. Instead of toggling each domain individually, enable it once in the preview settings:
 
 1. Go to **Application → Preview Deployments → Settings**.
-2. Toggle **Protect previews with SSO**.
+2. Toggle **Protect with SSO**.
 
 Every existing and future preview domain gets the forward-auth middleware, including the application's [access restrictions](#restricting-access-by-email-group-or-domain). The preview wildcard domain must be under the same base domain as the auth domain. See [Preview Deployments: SSO Protection](/docs/core/applications/preview-deployments#sso-protection) for full details.
 
 ## Removing Protection
 
 - To stop protecting a single domain, toggle it off from the same **Domains** tab.
-- To tear down the authentication proxy for an entire server, go back to **Settings → SSO → Application Authentication** and click **Remove** for that server. This removes the `dokploy-forward-auth` service, applications on that server will no longer be able to enable SSO protection until it's redeployed.
+- To tear down the authentication proxy for an entire server, go back to **Settings → SSO → Application authentication** and click the remove (trash) button for that server. This removes the `dokploy-forward-auth` service, applications on that server will no longer be able to enable SSO protection until it's redeployed.

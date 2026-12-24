@@ -1,15 +1,22 @@
 ---
 title: Security
-description: "Security features of Dokploy"
+description: "Hardening recommendations for remote servers: firewall, SSH and Fail2ban."
 ---
 
-Dokploy provides comprehensive security recommendations to protect your remote server. Our security checks ensure your server follows best practices for a secure deployment environment.
+import { Callout } from "fumadocs-ui/components/callout";
+
+These are baseline recommendations to protect a remote server. To apply most of them from Dokploy, open **Infrastructure → &lt;remote server&gt; → Security**: it lets you install and configure Fail2ban, review exposed ports and the UFW status, change SSH settings, and check pending updates and login activity. See [Security Management](/docs/core/remote-servers/security-management).
+
+<Callout type="info">
+  Earlier versions had a read-only **Security** audit in the Setup Server dialog that checked these items. It is no longer shown: the **Security** tab replaces it.
+</Callout>
 
 ## Security Recommendations
 
 ### Operating System
-- Currently supports Ubuntu/Debian OS (Experimental)
 - Regular system updates recommended
+- In the Security tab, **Install & enable** for Fail2ban works on Debian-based (Ubuntu, Debian, Raspbian, Pop!_OS, Linux Mint, Zorin), RHEL-based (CentOS, Fedora, RHEL, Oracle Linux, Rocky, AlmaLinux, Amazon Linux), Arch and SUSE (SLES, openSUSE Leap/Tumbleweed) servers. If Fail2ban is already installed, other distributions work too.
+- The pending updates check only works on servers that use `apt` (Debian and Ubuntu)
 
 ### UFW (Uncomplicated Firewall)
 UFW is an essential security component that manages incoming and outgoing network traffic.
@@ -54,15 +61,17 @@ Fail2Ban helps prevent brute force attacks by temporarily banning IPs that show 
 - ✅ SSH protection should be enabled
 - ✅ Use aggressive mode for enhanced security
 
-## Security Status Check
+In the Security tab, **Install & enable** on the **Fail2ban** tab installs it with SSH protection.
 
-Dokploy automatically validates these security configurations and provides recommendations:
+## Security Tab
+
+The **Exposed ports** sub-tab of the **Security** tab shows the UFW status, its default incoming policy and the ports listening on a public interface:
 
 <ImageZoom
   src="/assets/images/server-security.webp"
-  alt="Security"
-  width={1000}
-  height={600}
+  alt="Exposed ports sub-tab of the Security tab with the UFW status and the listening ports"
+  width={1650}
+  height={1140}
 />
 
 

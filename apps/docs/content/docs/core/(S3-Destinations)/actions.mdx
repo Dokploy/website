@@ -5,7 +5,7 @@ description: 'Manage S3 destinations.'
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-The S3 Destinations section are essential for backing up your databases.
+S3 destinations are where Dokploy stores backups: database, Docker Compose, volume and web server backups.
 
 ## Actions:
 
@@ -16,20 +16,31 @@ The S3 Destinations section are essential for backing up your databases.
 
 ### Create
 
-In order to create a new S3 Bucket, you need to fill the form.
+Go to **Settings → S3 Destinations** and click **Add destination**. Fill the form:
 
 - **Name**: This could be anything you want, it will be the name.
-- **Access Key**: This is the access key that you will use to access your bucket.
-- **Secret Key**: This is the secret key that you will use to access your bucket.
-- **Bucket**: This is the bucket that you will use to access your bucket.
-- **Region**: This is the region that you will use to access your bucket.
-- **Endpoint**: This is the endpoint that you will use to access your bucket.   
-
+- **Provider**: The S3-compatible provider, e.g. Amazon Web Services (AWS) S3, Cloudflare R2 Storage, DigitalOcean Spaces, Google Cloud Storage, Minio Object Storage, Scaleway Object Storage and many more. Dokploy uses it to configure rclone for that provider.
+- **Access key ID**: The access key used to access your bucket.
+- **Secret access key**: The secret key used to access your bucket.
+- **Bucket**: The name of your bucket.
+- **Region**: The region of your bucket, e.g. `us-east-1`.
+- **Endpoint**: The S3 endpoint of your provider. Optional for AWS: leave it empty to use the default regional AWS endpoint.
 - **Encrypt backups** (optional): Encrypts backups before they are uploaded to this destination. See [Encryption](#encryption).
+- **Additional flags** (optional, under **Advanced**): Extra [rclone](https://rclone.org/s3/) flags, e.g. `--s3-sign-accept-encoding=false`. Click **Add flag** for each one.
+
+Click **Add destination** to save it.
 
 <Callout type='info'>
- There is a Button `Test` that will test the connection to your bucket, if it is correct it will show you a success message.
+ The **Test** button checks the connection to your bucket and shows a success message if it is correct. On Dokploy Cloud, and for destinations without access keys, pick the server to test from in the **Test from…** selector next to it.
 </Callout>
+
+### Authenticating with an IAM role (no access keys)
+
+On self-hosted instances, the organization **owner** can leave both **Access key ID** and **Secret access key** empty. Dokploy then authenticates with the IAM role (such as an AWS EC2 instance profile) or the environment credentials of the server that runs the backup.
+
+- The credentials must be available on each server that runs backups with this destination.
+- For the Dokploy server, the instance owner must turn on **Use this server's IAM role** at the top of **Settings → S3 Destinations**. It can be enabled for one organization at a time; turning it on in another organization moves it there.
+- On AWS EC2, set the IMDSv2 hop limit to 2 or more so the Dokploy container can reach the role, and scope the role to your backup buckets only.
 
 ## Encryption
 

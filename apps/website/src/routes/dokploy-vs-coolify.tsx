@@ -1,8 +1,7 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
-import { Testimonials } from "@/components/Testimonials";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { ComparisonStats } from "@/components/comparison-stats";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Button } from "@/components/ui/button";
 import Image from "@/components/ui/image";
 import Link from "@/components/ui/link";
@@ -26,7 +25,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/dokploy-vs-coolify")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: DokployVsCoolifyPage,
 });
 
@@ -147,40 +146,38 @@ function DokployVsCoolifyPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
 				<Container className="relative z-10">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Dokploy vs. Coolify
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-6 text-pretty text-lg text-muted-foreground">
 							If you're looking for a self-hosted, open deployment solution that
 							lets you run applications on your own VPS or hardware, Dokploy and
 							Coolify are the two leading options. But which should you choose?
 						</p>
 
-						<div className="mt-16 grid gap-8 sm:grid-cols-2">
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Dokploy</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+						<div className="mt-12 grid gap-4 sm:grid-cols-2">
+							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Dokploy
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									For a polished, intuitive, open deployment solution with
 									powerful automation, AI, monitoring and integration features –
 									designed for developers who want control without complexity –
 									choose Dokploy.
 								</p>
 							</div>
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Coolify</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
+								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+									Coolify
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									For an open source deployment tool that's geared toward indie
 									devs and OSS hobbyists, with an accessible, less polished
 									approach that suits individuals over businesses, choose
@@ -189,7 +186,7 @@ function DokployVsCoolifyPage() {
 							</div>
 						</div>
 
-						<Button className="mt-10 rounded-full" asChild>
+						<Button size="lg" className="mt-10" asChild>
 							<Link
 								href="https://app.dokploy.com/register"
 								target="_blank"
@@ -203,52 +200,52 @@ function DokployVsCoolifyPage() {
 			</section>
 
 			{/* Dokploy vs Coolify at a glance */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Dokploy vs. Coolify at a glance
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Read our comprehensive Coolify vs. Dokploy features comparison
 							before you make your decision.
 						</p>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">Feature</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Dokploy
-									</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Coolify
-									</th>
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium">Feature</th>
+									<th className="px-4 py-3 text-center font-medium">Dokploy</th>
+									<th className="px-4 py-3 text-center font-medium">Coolify</th>
 								</tr>
 							</thead>
 							<tbody>
 								{featureComparisonRows.map((row) => (
 									<tr
 										key={row.feature}
-										className="border-b border-border/50 hover:bg-muted/30"
+										className="border-t border-border transition-colors hover:bg-card/60"
 									>
-										<td className="px-4 py-3 text-sm">{row.feature}</td>
+										<td className="px-4 py-3 text-sm text-foreground">
+											{row.feature}
+										</td>
 										<td className="px-4 py-3 text-center">
 											{row.dokploy ? (
-												<Check className="mx-auto h-5 w-5 text-green-500" />
+												<Check className="mx-auto size-4 text-emerald-500" />
 											) : (
-												<X className="mx-auto h-5 w-5 text-muted-foreground/50" />
+												<X className="mx-auto size-4 text-muted-foreground/60" />
 											)}
 										</td>
 										<td className="px-4 py-3 text-center">
 											{row.coolify === true ? (
-												<Check className="mx-auto h-5 w-5 text-green-500" />
+												<Check className="mx-auto size-4 text-emerald-500" />
 											) : row.coolify === "limited" ? (
-												<span className="text-xs text-amber-500">Limited</span>
+												<span className="rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-amber-500/90">
+													Limited
+												</span>
 											) : (
-												<X className="mx-auto h-5 w-5 text-muted-foreground/50" />
+												<X className="mx-auto size-4 text-muted-foreground/60" />
 											)}
 										</td>
 									</tr>
@@ -260,10 +257,10 @@ function DokployVsCoolifyPage() {
 			</section>
 
 			{/* Why you should choose Dokploy */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Why you should choose Dokploy
 						</h2>
 					</div>
@@ -277,19 +274,19 @@ function DokployVsCoolifyPage() {
 								}`}
 							>
 								<div className="flex-1">
-									<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-										<item.icon className="h-6 w-6" />
+									<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
+										<item.icon className="size-4" />
 									</div>
-									<h3 className="text-xl font-semibold text-white">
+									<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
 										{item.title}
 									</h3>
-									<p className="mt-3 text-muted-foreground">
+									<p className="mt-3 leading-relaxed text-muted-foreground">
 										{item.description}
 									</p>
 								</div>
 								<div className="flex-1">
 									{index === 0 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-build-logs.webp"
 												alt="Dokploy deployment panel showing build and deployment logs"
@@ -299,7 +296,7 @@ function DokployVsCoolifyPage() {
 											/>
 										</div>
 									) : index === 1 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-monitoring-dashboard.webp"
 												alt="Dokploy monitoring dashboard showing CPU, memory and disk metrics"
@@ -309,7 +306,7 @@ function DokployVsCoolifyPage() {
 											/>
 										</div>
 									) : index === 2 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-provider-settings.webp"
 												alt="Dokploy deploy settings with GitHub, GitLab, Bitbucket and other providers"
@@ -319,7 +316,7 @@ function DokployVsCoolifyPage() {
 											/>
 										</div>
 									) : index === 3 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-projects-dashboard.webp"
 												alt="Dokploy projects dashboard with services grid and environment selector"
@@ -329,7 +326,7 @@ function DokployVsCoolifyPage() {
 											/>
 										</div>
 									) : index === 4 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-backups.webp"
 												alt="Dokploy scheduled database backups with S3 destination"
@@ -339,7 +336,7 @@ function DokployVsCoolifyPage() {
 											/>
 										</div>
 									) : index === 5 ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
+										<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
 											<Image
 												src="/images/dokploy-audit-logs.webp"
 												alt="Dokploy audit logs tracking deployments in governed environments"
@@ -349,7 +346,7 @@ function DokployVsCoolifyPage() {
 											/>
 										</div>
 									) : (
-										<div className="aspect-video rounded-xl border border-border/50 bg-muted/30" />
+										<div className="aspect-video rounded-xl border border-border bg-card" />
 									)}
 								</div>
 							</div>
@@ -359,29 +356,29 @@ function DokployVsCoolifyPage() {
 			</section>
 
 			{/* Dokploy integrates with the leading solutions */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Dokploy integrates with the leading solutions
 						</h2>
 					</div>
 
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto">
+					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
 						<table className="w-full border-collapse">
 							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">
-										Category
-									</th>
-									<th className="px-4 py-4 text-left font-semibold">Dokploy</th>
-									<th className="px-4 py-4 text-left font-semibold">Coolify</th>
+								<tr className="bg-card text-[13px] text-muted-foreground">
+									<th className="px-4 py-3 text-left font-medium">Category</th>
+									<th className="px-4 py-3 text-left font-medium">Dokploy</th>
+									<th className="px-4 py-3 text-left font-medium">Coolify</th>
 								</tr>
 							</thead>
 							<tbody>
 								{integrationRows.map((row) => (
-									<tr key={row.category} className="border-b border-border/50">
-										<td className="px-4 py-3 font-medium">{row.category}</td>
+									<tr key={row.category} className="border-t border-border">
+										<td className="px-4 py-3 text-sm font-medium text-foreground">
+											{row.category}
+										</td>
 										<td className="px-4 py-3 text-sm text-muted-foreground">
 											{row.dokploy}
 										</td>
@@ -397,13 +394,13 @@ function DokployVsCoolifyPage() {
 			</section>
 
 			{/* Why Dokploy is perfect for teams */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-3xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Why Dokploy is perfect for teams of any size
 						</h2>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-6 text-pretty text-lg text-muted-foreground">
 							Empower every team, from solo developers to enterprise engineering
 							squads, with a deployment platform built for collaboration and
 							control. Dokploy's organizational and project structuring features
@@ -418,9 +415,6 @@ function DokployVsCoolifyPage() {
 
 			{/* Thousands have chosen Dokploy - Stats */}
 			<ComparisonStats />
-
-			{/* Testimonials */}
-			<Testimonials />
 
 			{/* Final CTA */}
 			<CallToAction />

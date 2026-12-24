@@ -15,18 +15,20 @@ SCIM provisioning is an Enterprise feature. It requires a valid [license key](/d
 
 - **SCIM complements [SSO](/docs/core/enterprise/sso)**: SSO handles *authentication* (how users log in), while SCIM handles the *user lifecycle* (which users exist and whether they are active). They are configured independently — you can use SCIM with or without SSO.
 - Each SCIM connection is identified by a **provider ID** you choose (e.g. `okta`) and authenticated with a **Bearer token** that Dokploy generates for you.
-- The token is scoped to the **organization** it was created in. Users provisioned by your IdP are added to that organization with the **Member** role.
+- The token is scoped to the **organization** it was created in. Users provisioned by your IdP are added to that organization with the organization's [default role](/docs/core/enterprise/custom-roles#default-role) (**Member** unless an owner changed it under **Settings → Members → Roles**).
 
 ## Configure Dokploy
 
-1. Go to **Settings** → **SSO** and click **Manage SCIM**.
-2. Copy the **SCIM 2.0 endpoint URL**. It has the form:
+<ImageZoom src="/assets/images/features/scim-dialog.webp" alt="SCIM provisioning dialog with the endpoint URL and the field to generate a token for a new provider" width={1154} height={604} className="rounded-lg"/>
+
+1. Go to **Settings → SSO** (Enterprise group) and click the **SCIM** button to open the **SCIM provisioning** dialog.
+2. Copy the **Endpoint URL**. It has the form:
 
    ```
    https://your-dokploy-domain.com/api/auth/scim/v2
    ```
 
-3. Under **Generate token for a new provider**, enter a unique **provider ID** for this IdP connection — lowercase letters, numbers, and dashes (e.g. `okta`, `entra`, `jumpcloud`) — and click **Generate**.
+3. In the **New provider** field, enter a unique **provider ID** for this IdP connection — lowercase letters, numbers, and dashes (e.g. `okta`, `entra`, `jumpcloud`) — and click **Generate token**.
 4. Copy the generated **Bearer token**.
 
 <Callout type="warn">
@@ -75,20 +77,20 @@ Dokploy implements the SCIM 2.0 **User** resource:
 The discovery endpoints (`/ServiceProviderConfig`, `/Schemas`, `/ResourceTypes`) are also available so IdPs can auto-detect capabilities.
 
 <Callout type="info">
-The **Groups** resource is not supported. All provisioned users join the organization with the **Member** role — to grant broader access, change their role manually or assign a [custom role](/docs/core/enterprise/custom-roles) in Dokploy.
+The **Groups** resource is not supported. All provisioned users join the organization with its [default role](/docs/core/enterprise/custom-roles#default-role) — to grant different access, change their role manually or assign a [custom role](/docs/core/enterprise/custom-roles) in Dokploy.
 </Callout>
 
 ## User lifecycle
 
 | Action in your IdP | Effect in Dokploy |
 |---|---|
-| Assign / provision a user | User account is created and added to your organization as **Member** |
+| Assign / provision a user | User account is created and added to your organization with the default role |
 | Update profile (name, email) | The user's attributes are updated |
 | Suspend / deactivate (`active: false`) | User is marked **Deactivated** and all their sessions are revoked |
 | Reactivate (`active: true`) | Access is restored |
 | Unassign / deprovision (`DELETE`) | User is removed from your organization |
 
-You can see each member's **Status** (Active / Deactivated) in the users table under **Settings** → **Users**.
+Deactivated members show a **Deactivated** pill on their row under **Settings → Members**.
 
 ## Limitations
 

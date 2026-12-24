@@ -45,40 +45,25 @@ Before setting up a build server, ensure you have:
 
 ### Step 1: Add a New Server
 
-Navigate to **Dashboard → Remote Servers → Add Server -> Build Type (Build Server)** in your Dokploy dashboard.
+Go to **Infrastructure** and click **+** (Add server) in the server list. In the **New server** dialog, set **Type** to **Build**. Then either:
 
-Fill in the server details:
-- **Name**: A descriptive name (e.g., "Build Server - EU")
-- **IP Address**: The public IP address of your build server
-- **Port**: SSH port (default is 22)
-- **Username**: SSH username (usually `root` or your custom user)
-- **SSH Key**: Select the SSH key to use for authentication
+- **Run a command** (recommended): enter a name, click **Generate command** and run it on the server as root. Keep **Run setup on connect** on to install everything automatically.
+- **Manual (SSH)**: fill in the **Name**, **SSH key**, **IP address**, **Port** (default `22`) and **Username** (usually `root` or a user with passwordless `sudo`), then click **Create**.
 
-### Step 2: Setup the Build Server
-
-After creating the server, you need to install Docker and configure it:
-
-1. Click on the server you just created
-2. Click on **Setup Server ->**
-3. Follow the setup instructions:
-   - **Automatic Setup**: Copy the command and run it on your server
-   - **Manual Setup**: Follow the step-by-step instructions if automatic setup fails
+See [Deploy Server](/docs/core/remote-servers/instructions#add-the-server) for both flows in detail.
 
 <Callout type="warn">
   Make sure your build server has enough disk space for Docker images. Build processes can consume significant storage. To prevent disk space issues, you can:
-  - Enable **Docker Cleanup** in the server settings to automatically remove unused images
+  - Keep **Docker cleanup** enabled on the server (it is on by default) to remove unused images daily
   - Create a **Scheduled Job** to periodically clean up Docker images (e.g., `docker image prune -af`)
 </Callout>
 
-### Step 3: Configure as Build Server
+### Step 2: Set Up the Build Server
 
-Once you have access to the server, you need to configure it as a build server:
+If the setup didn't run on connect, open the server in **Infrastructure**, open the ⋯ menu in the header and click **Setup server**:
 
-1. Go to the **Deployments** tab
-2. Click on the **Setup Server** button
-3. A modal will appear showing the commands being executed on the server to configure everything necessary
-4. Once the setup process finishes, navigate to the **Validate** tab
-5. Verify that all status items show as green, indicating the build server is ready
+1. On the **1. Setup** tab, click **Setup server**. A window shows the commands being executed on the server.
+2. Once the setup finishes, open the **2. Check** tab and verify that every item is green. See [Validate](/docs/core/remote-servers/validate).
 
 <Callout type="info">
   The build server setup only installs build dependencies and tools. No Docker containers or active processes are deployed. The following tools are installed: **Nixpacks**, **Docker**, **Railpack**, and **Heroku Buildpacks**.
@@ -88,22 +73,18 @@ Once you have access to the server, you need to configure it as a build server:
 
 ### Configure an Application to Use a Build Server
 
-When creating or editing an application:
+After creating the application:
 
-1. Go to the **Advanced** tab
-2. In the **Build Server** section:
-   - **Enable Custom Build Server**: Toggle this on
-   - **Select Build Server**: Choose your build server from the dropdown
+<ImageZoom src="/assets/images/features/build-server-selector.webp" alt="Build server card in the application settings with the Server and Registry selectors" width={1600} height={376} className="rounded-lg"/>
 
-3. **Configure Registry** (required for build servers):
-   - Go to **Settings → Registries**
-   - Add a Docker registry (Docker Hub, GHCR, etc.)
-   - Configure your registry credentials
+1. Add a Docker registry (Docker Hub, GHCR, etc.) in **Settings → Registries**, if you don't have one yet.
+2. Open the application and go to the **Build** tab.
+3. In the **Build server** card, choose:
+   - **Server**: the build server to use.
+   - **Registry**: the registry where the built image is pushed.
+4. Click **Save**.
 
-4. **Select Registry in Application**:
-   - In your application's **Advanced** tab
-   - Under **Cluster Settings**
-   - Select the registry where built images will be pushed
+Set both back to **None** to build on the deployment server again.
 
 <Callout type="info">
   A registry is required when using build servers because the built image needs to be stored somewhere accessible to your deployment servers.

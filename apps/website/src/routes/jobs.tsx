@@ -1,6 +1,5 @@
 import { Container } from "@/components/Container";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
-import { Badge } from "@/components/ui/badge";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
@@ -14,7 +13,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/jobs")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: JobsPage,
 });
 
@@ -27,31 +26,32 @@ const OPEN_POSITIONS: {
 
 function JobsPage() {
 	return (
-		<div className="relative bg-black">
-			<AnimatedGridPattern
-				numSquares={30}
-				maxOpacity={0.1}
-				height={40}
-				width={40}
-				duration={3}
-				repeatDelay={1}
-				className="[mask-image:radial-gradient(800px_circle_at_50%_0%,white,transparent)] absolute inset-x-0 top-0 h-[120%] skew-y-12"
-			/>
-
+		<div className="relative bg-background">
 			{/* Hero */}
-			<section className="relative z-10 border-b border-border/30 py-20 sm:py-28">
-				<Container>
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
+				<Container className="relative">
 					<div className="mx-auto max-w-3xl text-center">
-						<h1 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+						<h1 className="hero-in text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Join our company and help redefine how the world deploys software.
 						</h1>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p
+							className="hero-in mt-6 text-balance text-lg text-muted-foreground"
+							style={{ animationDelay: "60ms" }}
+						>
 							We&apos;re a small, focused team building tools that developers
 							actually love. If you care about open source, developer
 							experience, and shipping things that matter — you&apos;ll fit
 							right in.
 						</p>
-						<Button asChild size="lg" className="mt-8">
+						<Button
+							asChild
+							size="lg"
+							className="hero-in mt-10"
+							style={{ animationDelay: "120ms" }}
+						>
 							<Link href="#open-positions">See open positions</Link>
 						</Button>
 					</div>
@@ -59,55 +59,54 @@ function JobsPage() {
 			</section>
 
 			{/* Open Positions */}
-			<section
-				id="open-positions"
-				className="relative z-10 border-b border-border/30 py-16 sm:py-20"
-			>
+			<section id="open-positions" className="relative py-24 sm:py-32">
 				<Container>
-					<h2 className="mb-8 text-xl font-semibold text-white sm:text-2xl">
-						Open positions
-					</h2>
+					<div className="mx-auto max-w-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
+							Open positions
+						</h2>
 
-					{OPEN_POSITIONS.length > 0 ? (
-						<div className="flex flex-col gap-4">
-							{OPEN_POSITIONS.map((position) => (
-								<div
-									key={position.title}
-									className="flex flex-col gap-4 rounded-2xl border border-border/50 bg-black/80 p-6 sm:flex-row sm:items-center sm:justify-between"
-								>
-									<div className="flex flex-col gap-1">
-										<div className="flex flex-wrap items-center gap-3">
-											<h3 className="text-base font-semibold text-white">
-												{position.title}
-											</h3>
-											<Badge
-												variant="secondary"
-												className="flex items-center gap-1 text-xs"
+						<div className="mt-10">
+							{OPEN_POSITIONS.length > 0 ? (
+								<div className="divide-y divide-border overflow-hidden rounded-xl border border-border">
+									{OPEN_POSITIONS.map((position) => (
+										<div
+											key={position.title}
+											className="flex flex-col gap-4 bg-background p-6 transition-colors hover:bg-card sm:flex-row sm:items-center sm:justify-between"
+										>
+											<div className="flex flex-col gap-1.5">
+												<div className="flex flex-wrap items-center gap-3">
+													<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+														{position.title}
+													</h3>
+													<span className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+														<MapPin className="size-3" />
+														{position.region}
+													</span>
+												</div>
+												<p className="text-sm leading-relaxed text-muted-foreground">
+													{position.description}
+												</p>
+											</div>
+											<Link
+												href={position.href}
+												className="inline-flex h-9 shrink-0 items-center gap-2 rounded-md border border-input bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-accent"
 											>
-												<MapPin className="h-3 w-3" />
-												{position.region}
-											</Badge>
+												Learn more
+												<ArrowRight className="size-4" />
+											</Link>
 										</div>
-										<p className="text-sm text-muted-foreground">
-											{position.description}
-										</p>
-									</div>
-									<Button asChild variant="outline" className="shrink-0">
-										<Link href={position.href}>
-											Learn more
-											<ArrowRight className="ml-2 h-4 w-4" />
-										</Link>
-									</Button>
+									))}
 								</div>
-							))}
+							) : (
+								<div className="rounded-xl border border-dashed border-border bg-card/50 p-12 text-center">
+									<p className="text-sm text-muted-foreground">
+										No open positions at the moment. Check back soon.
+									</p>
+								</div>
+							)}
 						</div>
-					) : (
-						<div className="rounded-2xl border border-border/50 bg-black/80 p-12 text-center">
-							<p className="text-muted-foreground">
-								No open positions at the moment. Check back soon.
-							</p>
-						</div>
-					)}
+					</div>
 				</Container>
 			</section>
 		</div>

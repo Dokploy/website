@@ -9,32 +9,30 @@ This page covers the account controls that are not about credentials. For passwo
 
 ## Sessions
 
-**Settings → Sessions** lists sign-in sessions with their IP address, device, status (active or expired), start time and expiry.
+**Settings → Sessions** lists sign-in sessions with their IP address, device, start time and expiry. Switch between **Active** and **Expired** sessions, and search by IP, browser or email. Your current session is marked **This device**.
 
 - **Every user** sees their own sessions.
-- **The organization owner** sees the sessions of every member of the organization.
+- **The organization owner** sees the sessions of every member of the organization, and can filter them by user.
 
-Click **Revoke Session** to force a logout. Use it when a device is lost, when someone leaves the team, or when you see a session you do not recognize — in that case also change your password.
+Click the revoke button on a session to force a logout. Use it when a device is lost, when someone leaves the team, or when you see a session you do not recognize — in that case also change your password. **Sign out other sessions** signs you out on every device except the current one.
 
-You can search by IP or device and filter by status.
-
-## Linked Accounts
+## Connected Accounts
 
 <Callout type="info">
-  Linked accounts are available on **Dokploy Cloud**, where Google and GitHub sign-in are offered.
+  Connected accounts are available on **Dokploy Cloud**, where Google and GitHub sign-in are offered.
 </Callout>
 
-In **Settings → Profile** you can link your **Google** or **GitHub** account to sign in with it instead of your password.
+In the **Connected accounts** block of **Settings → Profile** you can link your **Google** or **GitHub** account to sign in with it instead of your password.
 
 You can unlink a provider as long as another sign-in method remains on the account, so you cannot lock yourself out.
 
 ## Delete Your Account
 
 <Callout type="info">
-  Self-service account deletion is available on **Dokploy Cloud** for organization **owners**. On self-hosted instances, users are removed by an owner or admin from **Settings → Users**.
+  Self-service account deletion is available on **Dokploy Cloud** for organization **owners**. On self-hosted instances, users are removed by an owner or admin from **Settings → Members** (see [Removing a member](#removing-a-member)).
 </Callout>
 
-In **Settings → Profile**, the **Delete account** card permanently removes your account and all the data associated with it:
+In **Settings → Profile**, the **Danger zone** block permanently removes your account and all the data associated with it:
 
 - Active subscriptions are cancelled immediately. Invoices already issued are kept for accounting.
 - Every organization you own is deleted, including its projects, services, environments, domains and server connections.
@@ -46,3 +44,17 @@ To confirm, enter your password (if the account has one) and the confirmation co
 <Callout type="warn">
   This action cannot be undone. Deleting the account does not stop the containers on your servers — remove those yourself if you no longer need them.
 </Callout>
+
+## Removing a Member
+
+Owners and admins remove members from **Settings → Members**: open the member's ⋯ menu and choose **Delete user** (self-hosted) or **Remove from organization** (Dokploy Cloud). Admins can't remove the owner or other admins.
+
+The dialog lists everything assigned to that user. Reassign, stop, start or delete what you need first; anything you leave stays as it is and keeps running. Git providers the user connected move to the organization owner, so services deploying from them keep working.
+
+## Allow Impersonation
+
+<Callout type="info">
+  Available on **Dokploy Cloud** only.
+</Callout>
+
+In **Settings → Profile → Security**, the **Allow impersonation** toggle lets Dokploy Cloud support temporarily access your account to troubleshoot issues. It is off unless you turn it on.

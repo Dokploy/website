@@ -18,6 +18,12 @@ _openapi:
       title: Settings reload Traefik
       url: '#settings-reload-traefik'
     - depth: 2
+      title: Settings certificate Conflicts
+      url: '#settings-certificate-conflicts'
+    - depth: 2
+      title: Settings fix Certificate Conflicts
+      url: '#settings-fix-certificate-conflicts'
+    - depth: 2
       title: Settings toggle Dashboard
       url: '#settings-toggle-dashboard'
     - depth: 2
@@ -39,9 +45,6 @@ _openapi:
       title: Settings clean All
       url: '#settings-clean-all'
     - depth: 2
-      title: Settings clean Monitoring
-      url: '#settings-clean-monitoring'
-    - depth: 2
       title: Settings get Docker Disk Usage
       url: '#settings-get-docker-disk-usage'
     - depth: 2
@@ -59,6 +62,9 @@ _openapi:
     - depth: 2
       title: Settings update Remote Servers Only
       url: '#settings-update-remote-servers-only'
+    - depth: 2
+      title: Settings update S3 Env Auth
+      url: '#settings-update-s3-env-auth'
     - depth: 2
       title: Settings update Builds Concurrency
       url: '#settings-update-builds-concurrency'
@@ -120,6 +126,12 @@ _openapi:
       title: Settings write Traefik Env
       url: '#settings-write-traefik-env'
     - depth: 2
+      title: Settings get Panel Port Status
+      url: '#settings-get-panel-port-status'
+    - depth: 2
+      title: Settings toggle Panel Port
+      url: '#settings-toggle-panel-port'
+    - depth: 2
       title: Settings have Traefik Dashboard Port Enabled
       url: '#settings-have-traefik-dashboard-port-enabled'
     - depth: 2
@@ -131,6 +143,12 @@ _openapi:
     - depth: 2
       title: Settings is Cloud
       url: '#settings-is-cloud'
+    - depth: 2
+      title: Settings is Admin Present
+      url: '#settings-is-admin-present'
+    - depth: 2
+      title: Settings get Post Hog Config
+      url: '#settings-get-post-hog-config'
     - depth: 2
       title: Settings is User Subscribed
       url: '#settings-is-user-subscribed'
@@ -153,6 +171,12 @@ _openapi:
       title: Settings get Traefik Ports
       url: '#settings-get-traefik-ports'
     - depth: 2
+      title: Settings get Traefik Overview
+      url: '#settings-get-traefik-overview'
+    - depth: 2
+      title: Settings update Traefik
+      url: '#settings-update-traefik'
+    - depth: 2
       title: Settings update Log Cleanup
       url: '#settings-update-log-cleanup'
     - depth: 2
@@ -171,6 +195,10 @@ _openapi:
         id: settings-clean-all-deployment-queue
       - content: Settings reload Traefik
         id: settings-reload-traefik
+      - content: Settings certificate Conflicts
+        id: settings-certificate-conflicts
+      - content: Settings fix Certificate Conflicts
+        id: settings-fix-certificate-conflicts
       - content: Settings toggle Dashboard
         id: settings-toggle-dashboard
       - content: Settings clean Unused Images
@@ -185,8 +213,6 @@ _openapi:
         id: settings-clean-docker-prune
       - content: Settings clean All
         id: settings-clean-all
-      - content: Settings clean Monitoring
-        id: settings-clean-monitoring
       - content: Settings get Docker Disk Usage
         id: settings-get-docker-disk-usage
       - content: Settings save SSH Private Key
@@ -199,6 +225,8 @@ _openapi:
         id: settings-update-docker-cleanup
       - content: Settings update Remote Servers Only
         id: settings-update-remote-servers-only
+      - content: Settings update S3 Env Auth
+        id: settings-update-s3-env-auth
       - content: Settings update Builds Concurrency
         id: settings-update-builds-concurrency
       - content: Settings update Enforce SSO
@@ -239,6 +267,10 @@ _openapi:
         id: settings-read-traefik-env
       - content: Settings write Traefik Env
         id: settings-write-traefik-env
+      - content: Settings get Panel Port Status
+        id: settings-get-panel-port-status
+      - content: Settings toggle Panel Port
+        id: settings-toggle-panel-port
       - content: Settings have Traefik Dashboard Port Enabled
         id: settings-have-traefik-dashboard-port-enabled
       - content: Settings have Activate Requests
@@ -247,6 +279,10 @@ _openapi:
         id: settings-toggle-requests
       - content: Settings is Cloud
         id: settings-is-cloud
+      - content: Settings is Admin Present
+        id: settings-is-admin-present
+      - content: Settings get Post Hog Config
+        id: settings-get-post-hog-config
       - content: Settings is User Subscribed
         id: settings-is-user-subscribed
       - content: Settings health
@@ -261,6 +297,10 @@ _openapi:
         id: settings-update-traefik-ports
       - content: Settings get Traefik Ports
         id: settings-get-traefik-ports
+      - content: Settings get Traefik Overview
+        id: settings-get-traefik-overview
+      - content: Settings update Traefik
+        id: settings-update-traefik
       - content: Settings update Log Cleanup
         id: settings-update-log-cleanup
       - content: Settings get Log Cleanup Status
@@ -277,7 +317,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/settings.getWebServerSettings","method":"get"},{"path":"/settings.reloadServer","method":"post"},{"path":"/settings.cleanAllDeploymentQueue","method":"post"},{"path":"/settings.reloadTraefik","method":"post"},{"path":"/settings.toggleDashboard","method":"post"},{"path":"/settings.cleanUnusedImages","method":"post"},{"path":"/settings.cleanUnusedVolumes","method":"post"},{"path":"/settings.cleanStoppedContainers","method":"post"},{"path":"/settings.cleanDockerBuilder","method":"post"},{"path":"/settings.cleanDockerPrune","method":"post"},{"path":"/settings.cleanAll","method":"post"},{"path":"/settings.cleanMonitoring","method":"post"},{"path":"/settings.getDockerDiskUsage","method":"get"},{"path":"/settings.saveSSHPrivateKey","method":"post"},{"path":"/settings.assignDomainServer","method":"post"},{"path":"/settings.cleanSSHPrivateKey","method":"post"},{"path":"/settings.updateDockerCleanup","method":"post"},{"path":"/settings.updateRemoteServersOnly","method":"post"},{"path":"/settings.updateBuildsConcurrency","method":"post"},{"path":"/settings.updateEnforceSSO","method":"post"},{"path":"/settings.readTraefikConfig","method":"get"},{"path":"/settings.updateTraefikConfig","method":"post"},{"path":"/settings.readWebServerTraefikConfig","method":"get"},{"path":"/settings.updateWebServerTraefikConfig","method":"post"},{"path":"/settings.readMiddlewareTraefikConfig","method":"get"},{"path":"/settings.updateMiddlewareTraefikConfig","method":"post"},{"path":"/settings.getUpdateData","method":"post"},{"path":"/settings.updateServer","method":"post"},{"path":"/settings.getDokployVersion","method":"get"},{"path":"/settings.getReleaseTag","method":"get"},{"path":"/settings.readDirectories","method":"get"},{"path":"/settings.updateTraefikFile","method":"post"},{"path":"/settings.readTraefikFile","method":"get"},{"path":"/settings.getIp","method":"get"},{"path":"/settings.updateServerIp","method":"post"},{"path":"/settings.getOpenApiDocument","method":"get"},{"path":"/settings.readTraefikEnv","method":"get"},{"path":"/settings.writeTraefikEnv","method":"post"},{"path":"/settings.haveTraefikDashboardPortEnabled","method":"get"},{"path":"/settings.haveActivateRequests","method":"get"},{"path":"/settings.toggleRequests","method":"post"},{"path":"/settings.isCloud","method":"get"},{"path":"/settings.isUserSubscribed","method":"get"},{"path":"/settings.health","method":"get"},{"path":"/settings.checkInfrastructureHealth","method":"get"},{"path":"/settings.setupGPU","method":"post"},{"path":"/settings.checkGPUStatus","method":"get"},{"path":"/settings.updateTraefikPorts","method":"post"},{"path":"/settings.getTraefikPorts","method":"get"},{"path":"/settings.updateLogCleanup","method":"post"},{"path":"/settings.getLogCleanupStatus","method":"get"},{"path":"/settings.getDokployCloudIps","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/settings.getWebServerSettings","method":"get"},{"path":"/settings.reloadServer","method":"post"},{"path":"/settings.cleanAllDeploymentQueue","method":"post"},{"path":"/settings.reloadTraefik","method":"post"},{"path":"/settings.certificateConflicts","method":"get"},{"path":"/settings.fixCertificateConflicts","method":"post"},{"path":"/settings.toggleDashboard","method":"post"},{"path":"/settings.cleanUnusedImages","method":"post"},{"path":"/settings.cleanUnusedVolumes","method":"post"},{"path":"/settings.cleanStoppedContainers","method":"post"},{"path":"/settings.cleanDockerBuilder","method":"post"},{"path":"/settings.cleanDockerPrune","method":"post"},{"path":"/settings.cleanAll","method":"post"},{"path":"/settings.getDockerDiskUsage","method":"get"},{"path":"/settings.saveSSHPrivateKey","method":"post"},{"path":"/settings.assignDomainServer","method":"post"},{"path":"/settings.cleanSSHPrivateKey","method":"post"},{"path":"/settings.updateDockerCleanup","method":"post"},{"path":"/settings.updateRemoteServersOnly","method":"post"},{"path":"/settings.updateS3EnvAuth","method":"post"},{"path":"/settings.updateBuildsConcurrency","method":"post"},{"path":"/settings.updateEnforceSSO","method":"post"},{"path":"/settings.readTraefikConfig","method":"get"},{"path":"/settings.updateTraefikConfig","method":"post"},{"path":"/settings.readWebServerTraefikConfig","method":"get"},{"path":"/settings.updateWebServerTraefikConfig","method":"post"},{"path":"/settings.readMiddlewareTraefikConfig","method":"get"},{"path":"/settings.updateMiddlewareTraefikConfig","method":"post"},{"path":"/settings.getUpdateData","method":"post"},{"path":"/settings.updateServer","method":"post"},{"path":"/settings.getDokployVersion","method":"get"},{"path":"/settings.getReleaseTag","method":"get"},{"path":"/settings.readDirectories","method":"get"},{"path":"/settings.updateTraefikFile","method":"post"},{"path":"/settings.readTraefikFile","method":"get"},{"path":"/settings.getIp","method":"get"},{"path":"/settings.updateServerIp","method":"post"},{"path":"/settings.getOpenApiDocument","method":"get"},{"path":"/settings.readTraefikEnv","method":"get"},{"path":"/settings.writeTraefikEnv","method":"post"},{"path":"/settings.getPanelPortStatus","method":"get"},{"path":"/settings.togglePanelPort","method":"post"},{"path":"/settings.haveTraefikDashboardPortEnabled","method":"get"},{"path":"/settings.haveActivateRequests","method":"get"},{"path":"/settings.toggleRequests","method":"post"},{"path":"/settings.isCloud","method":"get"},{"path":"/settings.isAdminPresent","method":"get"},{"path":"/settings.getPostHogConfig","method":"get"},{"path":"/settings.isUserSubscribed","method":"get"},{"path":"/settings.health","method":"get"},{"path":"/settings.checkInfrastructureHealth","method":"get"},{"path":"/settings.setupGPU","method":"post"},{"path":"/settings.checkGPUStatus","method":"get"},{"path":"/settings.updateTraefikPorts","method":"post"},{"path":"/settings.getTraefikPorts","method":"get"},{"path":"/settings.getTraefikOverview","method":"get"},{"path":"/settings.updateTraefik","method":"post"},{"path":"/settings.updateLogCleanup","method":"post"},{"path":"/settings.getLogCleanupStatus","method":"get"},{"path":"/settings.getDokployCloudIps","method":"get"}]} showTitle showDescription />
     </>
   );
 }

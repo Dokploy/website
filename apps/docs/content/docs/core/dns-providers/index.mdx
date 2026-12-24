@@ -5,6 +5,8 @@ description: "Connect Cloudflare, AWS Route53, Porkbun, Infomaniak or OVHcloud t
 
 import { Callout } from "fumadocs-ui/components/callout";
 
+<IntegrationHero provider="dns" />
+
 ## What are DNS Providers?
 
 DNS Providers let you connect Dokploy to your DNS host so you can browse your zones and create the record a domain needs, instead of switching to your DNS provider's dashboard by hand.
@@ -23,26 +25,30 @@ Supported providers:
 
 ## Creating a Provider
 
-Go to **Settings → DNS Providers** and click to add a provider. Pick the provider, give it a name, and fill in the credentials — see the provider pages for exact steps. Use **Test Connection** to validate the credentials before saving.
+Go to **Settings → DNS Providers** and click **Add provider**. In the **Add DNS provider** dialog, pick the provider, give it a name, and fill in the credentials — see the provider pages for exact steps. Use **Test** to validate the credentials, then click **Add provider** to save.
+
+<ImageZoom src="/assets/images/features/dns-providers-add-dialog.webp" alt="Add DNS provider dialog with Cloudflare, AWS Route53, Porkbun, Infomaniak and OVHcloud options and an API token field" width={1154} height={636} className="rounded-lg"/>
 
 Credentials are masked in the UI after saving; leaving a masked field untouched on an edit keeps the stored value. The provider type is locked once created — to switch providers, create a new one.
 
 ## Managing Records
 
-From the provider list, click **View Domains** to open the zones your credentials can see. Click a zone to expand its records:
+From the provider list, click **View zones** (the arrow on the provider's row) to open the zones your credentials can see. Click a zone to open its records page, where you can search records, filter them by type and sort the table by type, name, value or TTL:
 
 - Records of type **A**, **AAAA**, **CNAME**, **MX**, **TXT**, **NS**, **SRV**, **CAA** and **PTR** are editable and deletable from Dokploy.
 - Any other record type returned by the provider is listed read-only.
 
-To add a record, click **Add Record** and fill in:
+To add a record, click **Add record**. The **New record** panel opens; fill in:
 
 - **Type**: one of the editable record types above.
 - **Name**: the hostname, e.g. `app.example.com`. Use `@` for the zone's root/apex domain.
-- **Content**: the label changes with the type — **IPv4 address** for A, **IPv6 address** for AAAA, **Target** for CNAME, **Mail server** for MX, and so on. MX, SRV and CAA values are written in one field, priority first (for example `10 mail.example.com`). For A records, an optional **Fill from server** dropdown auto-fills the value with the IP of a server registered in Dokploy.
-- **Proxied** (Cloudflare only): available on A, AAAA and CNAME records. Proxied records always use automatic TTL.
+- **Content**: the label changes with the type — **IPv4 address** for A, **IPv6 address** for AAAA, **Target** for CNAME, **Mail server** for MX, and so on. MX, SRV and CAA values are written in one field, priority first (for example `10 mail.example.com`). For A records, an optional **Fill from server** dropdown auto-fills the value with the IP of this Dokploy server or another server registered in Dokploy.
+- **Proxy status** (Cloudflare only): **DNS only** or **Proxied**, available on A, AAAA and CNAME records. Proxied records always use automatic TTL.
 - **TTL** (optional): leave empty for the provider's automatic/default TTL.
 
-**Add Record** never replaces a record with different content. If a record with the same type and name already exists but points somewhere else, the new one is added next to it, for example a second TXT record for a site verification next to your SPF record. (A name can only have one CNAME record, so the provider rejects a second one.) If a record with the same type, name and content already exists, it is updated instead of duplicated. To change the value of an existing record, edit that record.
+Then click **Create**. To change an existing record, click **Edit record** (pencil icon) on its row and click **Update**.
+
+**Add record** never replaces a record with different content. If a record with the same type and name already exists but points somewhere else, the new one is added next to it, for example a second TXT record for a site verification next to your SPF record. (A name can only have one CNAME record, so the provider rejects a second one.) If a record with the same type, name and content already exists, it is updated instead of duplicated. To change the value of an existing record, edit that record.
 
 <Callout type="warn">
   Deleting a record from this screen removes it from the actual DNS provider, not just from Dokploy — the confirmation dialog calls this out explicitly.

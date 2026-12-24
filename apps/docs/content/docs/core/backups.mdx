@@ -1,11 +1,13 @@
 ---
 title: Backups
-description: 'Learn how to create and restore backups of your Dokploy applications and services.'
+description: 'Learn how to create and restore backups of your Dokploy instance (web server): its database and file system.'
 ---
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-Dokploy provides a comprehensive backup and restore system that saves your entire Dokploy file system and database to ensure your data is safe and recoverable.
+Dokploy provides a backup and restore system for the Dokploy instance itself (the web server): it saves the Dokploy file system and database to ensure your data is safe and recoverable.
+
+This page covers the Dokploy instance backup. To back up your services, see [database backups](/docs/core/databases/backups) and [volume backups](/docs/core/volume-backups).
 
 ## Prerequisites
 
@@ -13,12 +15,16 @@ Before using the backup feature, you need to have an S3 destination configured i
 
 ## Creating Backups
 
+<ImageZoom src="/assets/images/features/web-server-settings.webp" alt="Web Server settings page with the Backups section listing a scheduled Dokploy backup to S3" width={1600} height={775} className="rounded-lg"/>
+
 To create a backup:
 
-1. Navigate to Web Server → Backups
-2. Select "Create Backup"
-3. Choose your S3 destination
-4. Configure the backup schedule using cron syntax (optional)
+1. Go to **Settings → Web Server** and find the **Backups** card
+2. Click **Add backup**
+3. Choose your S3 **Destination**
+4. Configure the backup **Schedule** using cron syntax (5 or 6 fields, e.g. `0 0 * * *`, or an alias like `@daily`). Invalid or incomplete expressions are rejected when you save
+5. Optionally set a **Prefix** (folder in the bucket), a **File name** and **Keep latest** (how many recent backups to keep; leave empty to keep all)
+6. Click **Add backup** in the dialog
 
 When a backup is created, Dokploy will:
 - Back up the PostgreSQL database (`dokploy-postgres`)
@@ -34,13 +40,15 @@ The encryption key is stored in the Dokploy database, which is inside this backu
 
 ## Restoring Backups
 
+<ImageZoom src="/assets/images/features/backups-web-server-restore-dialog.webp" alt="Restore backup dialog for the Dokploy server with destination, backup file and database name fields" width={1154} height={728} className="rounded-lg"/>
+
 To restore a backup:
 
-1. Navigate to Web Server → Backups
-2. Select "Restore Backup"
-3. Choose the S3 destination containing your backup
-4. Browse and select the backup file you want to restore
-5. Review the summary of files to be restored
+1. Go to **Settings → Web Server** and find the **Backups** card
+2. Click **Restore**. The **Restore backup** dialog opens
+3. Choose the **Destination** containing your backup
+4. Browse and select the **Backup file** you want to restore
+5. Review the summary of files to be restored and click **Restore**
 
 During restoration, Dokploy will:
 - Clear the existing `/etc/dokploy` directory and replace it with the backup contents
@@ -57,7 +65,7 @@ After restoration is complete, you may need to log in again. If necessary, you c
 After restoring a backup, especially if you're restoring to a different server, consider the following:
 
 1. If your server IP has changed:
-   - Update the IP address in Web Server → Server → Update IP
+   - Update the IP address in **Infrastructure → Dokploy Server → Server** (actions menu) **→ Update Server IP**
    - Reconfigure Git providers if they were set up using IP addresses
    - Update your DNS records to point to the new IP
    - Recreate Traefik.me domains if you're using them

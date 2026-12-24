@@ -11,19 +11,21 @@ Network management lets you create your own Docker networks, attach them to spec
 
 ## Managing Networks
 
-Go to **Docker → Networks**. If you have remote servers, use the server selector at the top of the page — networks belong to one server.
+Go to **Infrastructure**, pick the server in the server list and open the **Networks** tab. Networks belong to one server. Build servers have no Networks tab.
 
 The table lists the networks Dokploy knows about, with search and a driver filter. From here you can:
 
-- **Create** a network.
+- **Add network**.
 - **View the config** of a network (the output of `docker network inspect`).
 - **Delete** a network.
-- **Verify** that every network in the list still exists in Docker.
+- **Verify** that every network in the list still exists in Docker, and **Recreate** one that is missing.
 - **Sync** networks between Docker and Dokploy.
 
-Managing networks requires access to the **Docker** section.
+Managing networks requires the **Docker** permission.
 
 ### Creating a Network
+
+<ImageZoom src="/assets/images/features/networks-create-dialog.webp" alt="Add network dialog with name, bridge driver, internal, attachable, IPv4 and IPv6 options" width={1154} height={856} className="rounded-lg"/>
 
 | Field | Description |
 | --- | --- |
@@ -32,8 +34,8 @@ Managing networks requires access to the **Docker** section.
 | **MTU** (optional) | Maximum transmission unit. Leave empty to use Docker's default. |
 | **Internal** | Containers on this network cannot reach external networks. |
 | **Attachable** | Allows standalone containers to attach (overlay networks only). |
-| **Enable IPv4 / Enable IPv6** | Address families enabled on the network. |
-| **IPAM** | Optional IPAM driver and one or more subnet / IP range / gateway entries, e.g. `172.20.0.0/16`. |
+| **IPv4 / IPv6** | Address families enabled on the network. |
+| **IPAM driver** and **Subnets** | Optional IPAM driver and one or more subnet / IP range / gateway entries, e.g. `172.20.0.0/16`. |
 
 <Callout type="info">
   Networks are immutable. To change one, delete it and create it again.
@@ -49,14 +51,19 @@ Networks created outside Dokploy (with the Docker CLI, or by a Compose file) are
 
 ## Attaching Networks to a Service
 
-Open a service and go to **Advanced → Networks**:
+Open a service and go to the **Networking** tab → **Networks** card:
+
+<ImageZoom src="/assets/images/features/networks-service-card.webp" alt="Networks card in the service settings with the Detach from dokploy-network toggle and the network selector" width={1600} height={454} className="rounded-lg"/>
 
 1. Select one or more networks from the list.
 2. Save, then **redeploy** the service — network changes take effect on the next deploy.
 
 Services attached to the same network can reach each other by service name.
 
-For Docker Compose, the same card lets you attach networks **per service** of the compose file.
+For Docker Compose, the same card lets you attach networks **per service** of the compose file. Click **Refresh** to re-read the services after changing the compose file. Each service also has two switches:
+
+- **Detach dokploy-network**: see below. While **Attach to dokploy-network without a domain** is on, it is disabled, unless the compose uses [Isolated Deployment](/docs/core/docker-compose/utilities#isolated-deployments).
+- **Attach to dokploy-network without a domain**: joins the service to `dokploy-network` even though it has no domain. It is hidden when the compose uses Isolated Deployment.
 
 ### Detach from dokploy-network
 
@@ -70,8 +77,8 @@ If a service is detached and has no other network attached, Dokploy keeps it on 
 
 ## Example: Isolating a Database
 
-1. In **Docker → Networks**, create an `overlay` network called `backend`.
-2. On the database, go to **Advanced → Networks**, attach `backend` and enable **Detach from dokploy-network**. Redeploy.
+1. In **Infrastructure → &lt;server&gt; → Networks**, create an `overlay` network called `backend`.
+2. On the database, go to **Networking → Networks**, attach `backend` and enable **Detach from dokploy-network**. Redeploy.
 3. On the application that uses the database, attach `backend` and leave it on `dokploy-network` so its domain keeps working. Redeploy.
 
 The application reaches the database by its internal host name, and no other service on the server can.

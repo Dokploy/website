@@ -1,4 +1,4 @@
-FROM node:24.4-alpine AS base
+FROM node:26.15.1-alpine AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN npm install -g pnpm@10.22.0

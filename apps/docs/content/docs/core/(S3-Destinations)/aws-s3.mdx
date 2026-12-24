@@ -4,6 +4,8 @@ description: 'Configure S3 buckets for backup storage. This includes setting up 
 ---
 import { Callout } from 'fumadocs-ui/components/callout';
 
+<IntegrationHero provider="aws-s3" />
+
 
 AWS provides a simple and cost-effective way to store and retrieve data. It is a cloud-based service that allows you to store and retrieve data from anywhere in the world. This is a great option for storing backups, as it is easy to set up and manage.
 
@@ -12,7 +14,7 @@ AWS provides a simple and cost-effective way to store and retrieve data. It is a
 3. Click on `Policies` in the left menu.
 4. Click on `Create Policy`.
 5. Select `JSON` and paste the following policy:
-Make sure to replace the bucket name with your bucket name.
+Make sure to replace `bucket-name` with your bucket name in both `Resource` entries.
 ```json
 {
   "Version": "2012-10-17",
@@ -31,15 +33,14 @@ Make sure to replace the bucket name with your bucket name.
         "s3:PutObject",
         "s3:DeleteObject"
       ],
-      // Make sure to set the name of your bucket
       "Resource": "arn:aws:s3:::bucket-name/*"
     }
   ]
 }
 ```
-6. Click on `Review Policy`.
+6. Click on `Next`.
 7. Assign a name to the policy.
-8. Click on `Create Policy`.
+8. Click on `Create policy`.
 9. Click on User Group and assign a Name.
 10. Click on `Add User to Group`.
 11. Add the user you want to assign to the group.
@@ -48,16 +49,21 @@ Make sure to replace the bucket name with your bucket name.
 14. Go to `Users` and select the user you've assigned to the group.
 15. Go to Security Credentials.
 16. Click on `Create Access Key`.
-17. Select `Programmatic Access`.
-18. Click on `Create New Access Key`.
+17. Select a use case such as `Application running outside AWS` and confirm.
+18. Click on `Create access key`.
 
 Now copy the following variables:
 
-- `Access Key` -> `Access Key (Dokploy)` = eg. `AK2AV244NFLS5JTUZ554`
-- `Secret Key` -> `Secret Key (Dokploy)` = eg. `I0GWCo9fSGOr7z6Lh+NvHmSsaE+62Vwk2ua2CEwR`
+- `Provider (Dokploy)` = `Amazon Web Services (AWS) S3`
+- `Access Key` -> `Access key ID (Dokploy)` = eg. `AK2AV244NFLS5JTUZ554`
+- `Secret Key` -> `Secret access key (Dokploy)` = eg. `I0GWCo9fSGOr7z6Lh+NvHmSsaE+62Vwk2ua2CEwR`
 - `Bucket` -> `Bucket (Dokploy)` = eg. `dokploy-backups` use the name of the bucket you created.
 - `Region` -> `Region (Dokploy)` = eg. `us-east-1, us-west-2, etc` it will depend on the region you are using.
 - `Endpoint` -> `Endpoint (Dokploy) (Optional)` = eg. `https://s3.<region>.amazonaws.com` you will find this endpoint in the Bucket Card at the Home Page.
 
 
 Test the connection and you should see a success message.
+
+<Callout type='info'>
+If Dokploy runs on EC2 (or another environment with AWS credentials), the organization owner can skip the access key and use the instance's IAM role instead: attach the policy above to the role and leave both keys empty. See [Authenticating with an IAM role](/docs/core/actions#authenticating-with-an-iam-role-no-access-keys).
+</Callout>

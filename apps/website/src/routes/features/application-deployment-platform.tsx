@@ -1,13 +1,13 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
 import { CustomerLogos } from "@/components/CustomerLogos";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import {
 	Accordion,
 	AccordionContent,
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
 import { Button } from "@/components/ui/button";
 import Image from "@/components/ui/image";
 import Link from "@/components/ui/link";
@@ -59,7 +59,7 @@ const metadata: Metadata = {
 export const Route = createFileRoute(
 	"/features/application-deployment-platform",
 )({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: ApplicationDeploymentPlatformPage,
 });
 
@@ -294,7 +294,7 @@ const aiDeploymentFeatures = [
 		icon: Bot,
 		title: "AI agents via MCP",
 		description:
-			"Dokploy's MCP server lets AI agents trigger deployments, query app state, and manage services without a custom integration.",
+			"Dokploy's built-in MCP server lets AI agents trigger deployments, query app state, and manage services. Paste one URL and sign in, no custom integration or API key.",
 	},
 	{
 		icon: Shield,
@@ -362,28 +362,22 @@ function ApplicationDeploymentPlatformPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
-				<Container className="relative z-10">
+			<section className="relative overflow-hidden bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
+				<Container className="relative">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							The Ultimate Application Deployment Platform
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
 							Deploy any type of application with our straightforward deployment
 							tool. Benefit from multiple build types, Docker Compose support,
 							and our native Git integration.
 						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button className="rounded-full" asChild>
+						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+							<Button size="lg" asChild>
 								<Link
 									href="https://app.dokploy.com/register"
 									aria-label="Get Started with Dokploy"
@@ -393,14 +387,12 @@ function ApplicationDeploymentPlatformPage() {
 								</Link>
 							</Button>
 							<Button
-								className="rounded-full bg-[#5965F2] hover:bg-[#4A55E0]"
+								size="lg"
+								variant="outline"
+								className="bg-background/60 backdrop-blur-md"
 								asChild
 							>
-								<Link
-									href="/contact"
-									aria-label="Contact Us"
-									className="text-white"
-								>
+								<Link href="/contact" aria-label="Contact Us">
 									Contact Us
 								</Link>
 							</Button>
@@ -409,31 +401,33 @@ function ApplicationDeploymentPlatformPage() {
 				</Container>
 			</section>
 
-			<CustomerLogos className="border-b border-border/30" />
+			<CustomerLogos className="border-b border-border" />
 
 			{/* Professional features for every developer */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Professional features for every developer
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Take advantage of flexible features that empower everyone, no
 							matter your build strategy or the size of your team.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{professionalFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -443,44 +437,46 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* AI deployment */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Deploy the apps your teams are already building with AI
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							AI coding tools are changing how applications get written. Dokploy
 							handles the deployment side, from AI-generated code to a live URL,
 							powered by your existing workflows.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
 						{aiDeploymentFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-lg font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
 						))}
 					</div>
-					<div className="mx-auto mt-16 max-w-2xl rounded-xl border border-border/50 bg-card p-8 text-center">
-						<h3 className="text-xl font-semibold">
+					<div className="mx-auto mt-14 max-w-2xl rounded-xl border border-border bg-card p-8 text-center">
+						<h3 className="text-lg font-medium tracking-[-0.02em] text-foreground">
 							Need a governed environment for AI tools?
 						</h3>
-						<p className="mt-3 text-muted-foreground">
+						<p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
 							See how Dokploy handles sandboxed deploys, non-technical users,
 							and enterprise security for AI-built apps.
 						</p>
 						<div className="mt-6">
-							<Button className="rounded-full" asChild>
+							<Button asChild>
 								<Link href="/enterprise">Deploy AI tools with Dokploy</Link>
 							</Button>
 						</div>
@@ -489,18 +485,18 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Ship from GitHub, Bitbucket, and more */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-3xl text-center">
 						<div className="mb-6 flex justify-center">
-							<div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/20 text-primary">
-								<GitBranch className="h-7 w-7" />
+							<div className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground">
+								<GitBranch className="size-5" />
 							</div>
 						</div>
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Ship from GitHub, Bitbucket, and more
 						</h2>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
 							Connect a repo from any popular version control system and deploy
 							on push with webhooks. We support GitHub, GitLab, Gitea,
 							Bitbucket, Docker registries, and generic Git providers. Control
@@ -511,28 +507,30 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Automate deployments and test changes */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Automate deployments and test changes
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Keep application deployments hands-off, while still staying in
 							control of what ships and when.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-3">
 						{automationFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6 text-center"
+								className="group rounded-xl border border-border bg-card p-6 text-center transition-colors hover:border-input"
 							>
-								<div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mx-auto mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-lg font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -542,28 +540,28 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Host Dokploy where your business needs it */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Host Dokploy where your business needs it
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Choose a deployment option that suits your business–on your
 							infrastructure or ours. Dokploy runs on major Linux operating
 							systems.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-4xl gap-8 sm:grid-cols-2">
+					<div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-2">
 						{deploymentOptions.map((option) => (
 							<div
 								key={option.title}
-								className="rounded-xl border border-border/50 bg-card p-8"
+								className="group rounded-xl border border-border bg-card p-8 transition-colors hover:border-input"
 							>
-								<div className="mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<option.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<option.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{option.title}
 								</h3>
 								<ul className="mt-4 space-y-2">
@@ -572,7 +570,7 @@ function ApplicationDeploymentPlatformPage() {
 											key={item}
 											className="flex items-center gap-2 text-sm text-muted-foreground"
 										>
-											<span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+											<span className="size-1 shrink-0 rounded-full bg-muted-foreground/60" />
 											{item}
 										</li>
 									))}
@@ -584,36 +582,38 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Deploy your app in a few simple steps */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Deploy your app in a few simple steps with Dokploy
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Getting web applications from code to a live URL takes minutes,
 							not days. Here are the 5 steps in the deployment process:
 						</p>
 					</div>
-					<ol className="mx-auto mt-16 max-w-3xl space-y-6">
+					<ol className="mx-auto mt-14 max-w-3xl space-y-4">
 						{deploymentSteps.map((step, index) => (
 							<li
 								key={step.title}
-								className="flex gap-5 rounded-xl border border-border/50 bg-card p-6"
+								className="group flex gap-5 rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<step.icon className="h-6 w-6" />
+								<div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<step.icon className="size-4" />
 								</div>
 								<div className="min-w-0 flex-1">
-									<h3 className="text-lg font-semibold">
+									<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 										{index + 1}. {step.title}
 									</h3>
-									<p className="mt-2 text-sm text-muted-foreground">
+									<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 										{step.description}
 									</p>
 									{index === 0 && (
-										<div className="mt-4 flex items-center gap-3 rounded-lg border border-border/50 bg-black px-4 py-3 font-mono text-sm text-white">
-											<span className="select-none text-primary">$</span>
+										<div className="mt-4 flex items-center gap-3 rounded-lg border border-border bg-background px-3.5 py-2.5 font-mono text-[13px] text-foreground">
+											<span className="select-none text-muted-foreground/50">
+												$
+											</span>
 											<code className="flex-1 overflow-x-auto whitespace-nowrap">
 												{INSTALL_COMMAND}
 											</code>
@@ -627,24 +627,24 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Hundreds of templates */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-3xl text-center">
 						<div className="mb-6 flex justify-center">
-							<div className="flex h-14 w-14 items-center justify-center rounded-xl bg-primary/20 text-primary">
-								<LayoutTemplate className="h-7 w-7" />
+							<div className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground">
+								<LayoutTemplate className="size-5" />
 							</div>
 						</div>
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Hundreds of templates to get started
 						</h2>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
 							Deploy popular open-source apps in one click with Dokploy
 							Templates, a ready-to-run library of pre-configured apps you can
 							deploy fast, without rebuilding the same stack from scratch.
 						</p>
 						<div className="mt-8">
-							<Button className="rounded-full" asChild>
+							<Button asChild>
 								<Link href="/templates">Check out our templates</Link>
 							</Button>
 						</div>
@@ -653,9 +653,14 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Dashboard screenshot */}
-			<section className="border-b border-border/30 py-12 sm:py-16">
+			<section className="border-b border-border py-16 sm:py-20">
 				<Container>
-					<div className="mx-auto max-w-6xl overflow-hidden rounded-xl border border-border/50 shadow-2xl">
+					<div className="mx-auto max-w-6xl overflow-hidden rounded-xl border border-border bg-card shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]">
+						<div className="flex h-10 items-center gap-1.5 border-b border-border px-3">
+							<span className="size-2.5 rounded-full bg-border" />
+							<span className="size-2.5 rounded-full bg-border" />
+							<span className="size-2.5 rounded-full bg-border" />
+						</div>
 						<Image
 							src="/dashboard.webp"
 							alt="Dokploy dashboard showing projects and deployed services"
@@ -670,30 +675,30 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Everything you need in a deployment platform */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Everything you need in a deployment platform
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Dokploy is the software deployment platform for shipping anything
 							from a single service to a full multi-container stack.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{platformFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{feature.title}
 								</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -703,13 +708,13 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* What is an application deployment tool? */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-3xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							What is an application deployment tool?
 						</h2>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
 							An application deployment tool automates the process of getting
 							software from a code repository to a running service. Instead of
 							copying files to servers and configuring everything by hand, teams
@@ -723,31 +728,31 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Deployment environments and strategies */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Deployment environments and strategies
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Use deployment strategies that keep you shipping safely across the
 							whole development lifecycle, from first commit to production
 							environments.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{environmentFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{feature.title}
 								</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -757,17 +762,17 @@ function ApplicationDeploymentPlatformPage() {
 			</section>
 
 			{/* Application deployment FAQs */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Application deployment FAQs
 						</h2>
 					</div>
 					<Accordion
 						type="single"
 						collapsible
-						className="mx-auto mt-12 w-full max-w-3xl"
+						className="mx-auto mt-10 w-full max-w-3xl border-t border-border"
 					>
 						{faqs.map((faq, index) => (
 							<AccordionItem value={`faq-${index}`} key={index}>

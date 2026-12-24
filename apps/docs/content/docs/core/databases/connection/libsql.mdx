@@ -5,11 +5,11 @@ description: This guide covers how to connect to a libSQL database running in Do
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-libSQL is reached over HTTP with basic authentication, using the **Database User** and **Database Password** of the service.
+libSQL is reached over HTTP with basic authentication, using the **User** and **Password** of the service.
 
 ## From Another Service in Dokploy
 
-Use the **Internal Connection URL** from the **General** tab. The host is the service's app name and the port is `8080`:
+Use the **URL** from the **Internal connection** card of the **Connection** tab. The host is the service's app name and the port is `8080`:
 
 ```bash
 LIBSQL_URL=http://<app-name>:8080
@@ -20,8 +20,8 @@ LIBSQL_PASSWORD=<password>
 ## From Your Machine
 
 1. Go to your `libSQL` database.
-2. In **External Credentials**, enter the `External Port (Internet)`, make sure the port is not in use by another service, e.g. `8080`, and click `Save`.
-3. Dokploy displays the `External Connection URL`, e.g. `http://libsql:password@1.2.3.4:8080`.
+2. In the **Connection** tab, under **Public access**, enter the `HTTP` port, make sure the port is not in use by another service, e.g. `8080`, and click `Save`.
+3. Dokploy displays the public `URL`, e.g. `http://libsql:password@1.2.3.4:8080`.
 
 You can then check the connection with `curl`:
 

@@ -13,13 +13,21 @@ Watch paths functionality is available for both standalone applications and Dock
 
 The following source control providers are supported:	
 
-- GitHub	
-- GitLab	
-- Bitbucket	
-- Gitea	
-- Git (works with Bitbucket, Github, and GitLab repositories)	
+- GitHub (only with the **On Push** trigger type)
+- GitLab
+- Bitbucket
+- Gitea
+- Git (Public Git URL source): works when the webhook comes from GitHub, GitLab or Gitea. For applications, Soft Serve webhooks are also supported.
+
+Azure DevOps is not supported: its source form has no watch paths field, so every push to the configured branch triggers a deployment.
+
+<Callout type="info">
+  With the GitHub provider, the **Watch Paths** field is only shown when **Trigger Type** is **On Push**. Deployments with **On Tag** run on every new tag and ignore watch paths.
+</Callout>
 
 ## Basic Usage	
+
+<ImageZoom src="/assets/images/features/watch-paths-source.webp" alt="Source settings of an application with the repository URL, branch, build path and two watch paths: src/** and package.json" width={1600} height={859} className="rounded-lg"/>
 
 Let's say you have a project with the following directory structure:	
 
@@ -45,7 +53,7 @@ Watch Paths works out of the box with zero configuration when using GitHub as yo
 - [GitHub Integration](/docs/core/github)
 - [Gitea Integration](/docs/core/gitea)
 
-Note: When using the Git provider, the functionality will only work with GitHub, GitLab, Bitbucket, or Gitea repositories.
+Note: When using the Git provider, changed files are only read from GitHub, GitLab and Gitea webhooks (and Soft Serve for applications). With other webhooks, such as Bitbucket, no changed files are detected, so a push never matches the watch paths and the deployment is skipped. Use the Bitbucket provider instead.
 
 ## Pattern Matching Features
 

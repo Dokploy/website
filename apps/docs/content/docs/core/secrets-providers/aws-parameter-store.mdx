@@ -5,6 +5,8 @@ description: "Use AWS Systems Manager Parameter Store parameters in your Dokploy
 
 import { Callout } from "fumadocs-ui/components/callout";
 
+<IntegrationHero provider="aws-parameter-store" />
+
 ## Create IAM Credentials
 
 Create an IAM user (or use an existing one) with programmatic access and a least-privilege policy for the parameters Dokploy should reach:
@@ -28,12 +30,12 @@ Create an IAM user (or use an existing one) with programmatic access and a least
 ```
 
 - `ssm:GetParameters` resolves references at deploy time.
-- `ssm:DescribeParameters` powers **Test Connection** and the autocomplete. Without it the connection test fails, but references you type by hand still resolve.
+- `ssm:DescribeParameters` powers **Test connection** and the autocomplete. Without it the connection test fails, but references you type by hand still resolve.
 - `SecureString` parameters encrypted with a customer-managed KMS key also need `kms:Decrypt` on that key.
 
 ## Configuration
 
-In **Settings → Secrets → Add Provider**, choose **AWS Parameter Store** and fill in:
+In **Settings → Secrets → Add provider**, choose **AWS Parameter Store** and fill in:
 
 - **Name**: the identifier used in references, e.g. `aws-ssm`.
 - **Region**: the region your parameters live in, e.g. `us-east-1`.
@@ -41,7 +43,7 @@ In **Settings → Secrets → Add Provider**, choose **AWS Parameter Store** and
 - **Endpoint** (optional): a custom endpoint for VPC endpoints or API-compatible emulators (e.g. LocalStack). Leave empty for regular AWS.
 - **Discovery path** (optional): limits parameter browsing and autocomplete to one hierarchy, e.g. `/production/my-app`. It must start with `/`.
 
-Use **Test Connection** to validate the credentials before saving, then assign the projects/environments where the provider may be used.
+Use **Test connection** to validate the credentials before saving, then assign the projects/environments where the provider may be used.
 
 <Callout type="warn">
   The discovery path only narrows what the autocomplete lists. It is not a security boundary — the IAM policy decides which parameters the provider can read.

@@ -15,27 +15,67 @@ Dokploy supports four types of scheduled jobs:
 3. **Server Jobs**: Run scripts on remote servers (executed on the host)
 4. **Dokploy Server Jobs**: Execute tasks at the container level within the Dokploy container. These jobs can interact with commands inside the Dokploy container (e.g., `docker ps`, `docker image prune`), but they are not executed directly on the host system
 
+## Where to Find Schedules
+
+- **Application and Compose jobs**: open the service and go to **Settings → Schedules**.
+- **Server and Dokploy Server jobs**: go to **Infrastructure**, open a server and select the **Schedules** tab. Opening the **Dokploy Server** creates Dokploy Server jobs; any other server creates Server jobs.
+
+Click **Add schedule** to open the **New schedule** dialog.
+
+## Schedule Fields
+
+| Field | Description |
+| --- | --- |
+| **Service** | Compose jobs only. The service whose container runs the command. Use the refresh button to load the services from the repository. |
+| **Name** | A label for the job, e.g. `Nightly cleanup`. |
+| **Description** | Optional. |
+| **Schedule** | A cron expression. Use the preset picker for common values: Every minute, Every 15 min, Hourly, Daily, Weekdays, Weekly, Monthly. |
+| **Timezone** | The timezone used to evaluate the cron expression. Defaults to **UTC**. |
+| **Command** | Application and Compose jobs. The command to run, with a shell selector: `bash` (default) or `sh`. |
+| **Script** | Server and Dokploy Server jobs. A script edited in the built-in editor. |
+| **Enabled** | Run the job on its schedule. Disabled jobs show a **Paused** badge. |
+
+Click **Create** to save the job.
+
+<Callout type="info">
+Dokploy validates the cron expression before saving. It must have 5 or 6 fields (e.g. `0 0 * * *`) or be an alias like `@daily`; incomplete expressions such as `* *` are rejected, and so are unknown timezones. A job saved with an invalid expression before this check was added must be fixed the next time you edit it, even to disable it.
+</Callout>
+
+## Running and Monitoring Jobs
+
+Each job in the **Scheduled tasks** list has these actions:
+
+- **Runs** (clipboard icon): lists every execution with its status and log output.
+- **Run now** (play icon): runs the job immediately, without waiting for the schedule.
+- **Edit** and **Delete**.
+
+A job that has not been executed yet shows a **Never run** badge.
+
 ## Container-based Jobs (Application and Compose)
 
 For application and compose jobs, you can run single commands that will be executed inside the target container. Dokploy internally uses Docker exec to run these commands:
 
+<ImageZoom src="/assets/images/features/schedule-jobs-create-dialog.webp" alt="New schedule dialog for an application with name, cron schedule, timezone and command" width={1026} height={1084} className="rounded-lg"/>
+
 ```bash
-docker exec -it <container_id> <command>
+docker exec <container_id> bash -c "<command>"
 ```
 
+The command runs without a TTY, using the shell you selected (`bash` or `sh`). If the image doesn't include `bash` (for example Alpine-based images), select `sh`.
+
 ### Example
-Assuming you with a nginx container and you want to check the nginx version in a container:
-1. Create a new schedule job
+Assuming you have an nginx container and you want to check the nginx version in it:
+1. Click **Add schedule**
 2. Set the command to: `nginx -v`
 3. Configure your desired schedule using cron syntax
-4. Save and monitor the execution logs
+4. Click **Create** and check the output in **Runs**
 
 <Callout>
 The target container must be running for the job to execute successfully.
 </Callout>
 
 <Callout >
-For docker compose jobs, is required to not change the COMPOSE_PROJECT_NAME environment variable, since this is used to identify the project.
+For Docker Compose jobs, don't change the `COMPOSE_PROJECT_NAME` environment variable: Dokploy uses it to identify the project.
 </Callout>
 
 ## Server-based Jobs (Server and Dokploy Server)
@@ -43,6 +83,8 @@ For docker compose jobs, is required to not change the COMPOSE_PROJECT_NAME envi
 ### Server Jobs
 
 For remote servers, you can write bash scripts to perform various tasks. These scripts are executed directly on the host system and can use any command or tool available on the target server.
+
+<ImageZoom src="/assets/images/features/schedule-jobs-server-dialog.webp" alt="New schedule dialog for a server with name, cron schedule, timezone and a bash script editor" width={1282} height={1500} className="rounded-lg"/>
 
 ### Dokploy Server Jobs
 
@@ -87,7 +129,7 @@ backup_file="database_${backup_date}.backup"
 container_name=$(docker ps --filter "name=clickhouse" --format "{{.Names}}")
 
 # Add your backup commands here
-docker exec -it $container_name clickhouse-client --query "BACKUP DATABASE mydb TO '/backups/$backup_file'"
+docker exec $container_name clickhouse-client --query "BACKUP DATABASE mydb TO '/backups/$backup_file'"
 
 # Upload to S3 (if needed)
 # aws s3 cp /backups/$backup_file s3://your-bucket/backups/

@@ -8,16 +8,14 @@ function FeatureCell({ value }: { value: FeatureValue }) {
 	if (value === true) {
 		return (
 			<div className="flex justify-center">
-				<Check className="h-5 w-5 text-primary" />
+				<Check className="size-4 text-emerald-500" />
 			</div>
 		);
 	}
 	if (value === false) {
-		return <div className="text-center text-muted-foreground">—</div>;
+		return <div className="text-center text-muted-foreground/60">—</div>;
 	}
-	return (
-		<div className="text-center text-sm text-muted-foreground">{value}</div>
-	);
+	return <div className="text-center text-sm text-foreground/90">{value}</div>;
 }
 
 export function PricingFeatureTable() {
@@ -33,37 +31,37 @@ export function PricingFeatureTable() {
 	);
 
 	return (
-		<div className="overflow-x-auto rounded-lg border border-border/50">
+		<div className="overflow-x-auto rounded-xl border border-border">
 			<div className="min-w-[600px]">
 				{/* Header */}
-				<div className="grid grid-cols-4 border-b border-border/50 bg-muted/10">
-					<div className="p-3 text-sm font-medium text-muted-foreground">
-						Features
+				<div className="grid grid-cols-4 bg-card text-[13px] font-medium text-muted-foreground">
+					<div className="px-4 py-3">Features</div>
+					<div className="px-4 py-3 text-center text-foreground">Hobby</div>
+					<div className="px-4 py-3 text-center text-foreground">Startup</div>
+					<div className="px-4 py-3 text-center text-foreground">
+						Enterprise
 					</div>
-					<div className="p-3 text-center text-sm font-medium">Hobby</div>
-					<div className="p-3 text-center text-sm font-medium">Startup</div>
-					<div className="p-3 text-center text-sm font-medium">Enterprise</div>
 				</div>
 				{Object.entries(grouped).map(([category, rows]) => (
 					<React.Fragment key={category}>
-						<div className="border-b border-border/50 bg-muted/20 px-3 py-2">
-							<span className="text-sm font-semibold">{category}</span>
+						<div className="border-t border-border bg-card/50 px-4 py-2.5">
+							<span className="app-label">{category}</span>
 						</div>
 						{rows.map((row) => (
 							<div
 								key={`${row.category}-${row.feature}`}
-								className="grid grid-cols-4 border-b border-border/30 items-center px-3 py-2 last:border-b-0 hover:bg-muted/5"
+								className="grid grid-cols-4 items-center border-t border-border transition-colors hover:bg-card/60"
 							>
-								<div className="text-sm text-muted-foreground">
+								<div className="px-4 py-3 text-sm text-muted-foreground">
 									{row.feature}
 								</div>
-								<div className="py-2">
+								<div className="px-4 py-3">
 									<FeatureCell value={row.hobby as FeatureValue} />
 								</div>
-								<div className="py-2">
+								<div className="px-4 py-3">
 									<FeatureCell value={row.startup as FeatureValue} />
 								</div>
-								<div className="py-2">
+								<div className="px-4 py-3">
 									<FeatureCell value={row.enterprise as FeatureValue} />
 								</div>
 							</div>

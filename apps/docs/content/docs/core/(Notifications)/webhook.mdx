@@ -3,6 +3,9 @@ title: Webhook
 description: 'Configure webhook notifications for your applications.'
 ---
 
+<IntegrationHero provider="webhook" />
+
+
 Webhook notifications are a generic way to receive notifications from Dokploy to any HTTP endpoint. You can choose to receive notifications for specific events or all events. Notifications are sent in JSON format.
 
 ## Webhook Notifications
@@ -10,7 +13,8 @@ Webhook notifications are a generic way to receive notifications from Dokploy to
 To start receiving webhook notifications, you need to fill the form with the following details:
 
 - **Name**: Enter any name you want.
-- **Webhook URL**: Enter the webhook URL where you want to receive notifications. eg. `https://your-endpoint.com/webhook`
+- **Webhook URL**: Enter the webhook URL where you want to receive notifications. eg. `https://your-endpoint.com/webhook`. Dokploy sends a `POST` request with the event payload.
+- **Headers** (optional, under **Advanced**): Extra request headers as key/value pairs, e.g. `Authorization: Bearer <token>`. Click **Add header** for each one. `Content-Type: application/json` is always sent.
 
 ## Testing Your Webhook
 
@@ -23,19 +27,50 @@ For testing purposes, you can use [Webhook.site](https://webhook.site) to genera
 5. Paste the webhook URL you copied
 6. Click on **Test** to send a test notification
 7. Check your Webhook.site page to see the JSON payload
-8. Click on **Create** to save the notification
+8. Click on **Add notification** to save the notification
 
 ## JSON Format
 
-Dokploy sends notifications in JSON format. The payload structure includes information about the event type, timestamp, and relevant details about the action that triggered the notification.
+Dokploy sends notifications in JSON format. Every payload includes `title`, `message`, `timestamp` (ISO 8601) and `date` (the server's locale format). The rest of the fields depend on the event.
 
-**Example notification payload:**
+**Test notification payload:**
 
 ```json
 {
   "title": "Test Notification",
   "message": "Hi, From Dokploy 👋",
   "timestamp": "2025-12-07T19:41:53.470Z"
+}
+```
+
+### Event payloads
+
+| Event | Fields (besides `title`, `message`, `timestamp`, `date`) |
+| --- | --- |
+| **App deployed** | `projectName`, `applicationName`, `applicationType`, `buildLink`, `domains` (comma-separated hosts), `status: "success"`, `type: "build"` |
+| **Build failed** | `projectName`, `applicationName`, `applicationType`, `errorMessage`, `buildLink`, `status: "error"`, `type: "build"` |
+| **Database backup** | `projectName`, `applicationName`, `databaseType`, `databaseName`, `type` and `status` (`"success"` or `"error"`), `errorMessage` |
+| **Volume backup** | `projectName`, `applicationName`, `volumeName`, `serviceType`, `type` and `status` (`"success"` or `"error"`), `errorMessage`, `backupSize` |
+| **Dokploy backup** | `backupType`, `backupSize` (when available), `errorMessage` (on failure), `status` (`"success"` or `"error"`), `type: "dokploy-backup"` |
+| **Docker cleanup** | `cleanupMessage`, `status: "success"`, `type: "docker-cleanup"` |
+| **Dokploy restarted** | `status: "success"`, `type: "dokploy-restart"` |
+| **Server threshold reached** | `serverName`, `type` (`"CPU"` or `"Memory"`), `currentValue`, `threshold`, `status: "alert"`, `alertType: "server-threshold"` |
+
+**Example `Build failed` payload:**
+
+```json
+{
+  "title": "Build Error",
+  "message": "Build failed with errors",
+  "projectName": "my-project",
+  "applicationName": "api",
+  "applicationType": "application",
+  "errorMessage": "...",
+  "buildLink": "https://dokploy.example.com/...",
+  "timestamp": "2026-12-07T19:41:53.470Z",
+  "date": "12/7/2026, 7:41:53 PM",
+  "status": "error",
+  "type": "build"
 }
 ```
 

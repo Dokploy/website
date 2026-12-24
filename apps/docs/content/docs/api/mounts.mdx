@@ -15,6 +15,9 @@ _openapi:
       title: Mounts one
       url: '#mounts-one'
     - depth: 2
+      title: Mounts read File Content
+      url: '#mounts-read-file-content'
+    - depth: 2
       title: Mounts update
       url: '#mounts-update'
     - depth: 2
@@ -31,6 +34,8 @@ _openapi:
         id: mounts-remove
       - content: Mounts one
         id: mounts-one
+      - content: Mounts read File Content
+        id: mounts-read-file-content
       - content: Mounts update
         id: mounts-update
       - content: Mounts all Named By Application Id
@@ -47,7 +52,7 @@ export default function Layout(props) {
   return (
     <>
       {props.children}
-      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/mounts.create","method":"post"},{"path":"/mounts.remove","method":"post"},{"path":"/mounts.one","method":"get"},{"path":"/mounts.update","method":"post"},{"path":"/mounts.allNamedByApplicationId","method":"get"},{"path":"/mounts.listByServiceId","method":"get"}]} showTitle showDescription />
+      <OpenAPIPage document="./public/openapi.json" webhooks={[]} operations={[{"path":"/mounts.create","method":"post"},{"path":"/mounts.remove","method":"post"},{"path":"/mounts.one","method":"get"},{"path":"/mounts.readFileContent","method":"get"},{"path":"/mounts.update","method":"post"},{"path":"/mounts.allNamedByApplicationId","method":"get"},{"path":"/mounts.listByServiceId","method":"get"}]} showTitle showDescription />
     </>
   );
 }

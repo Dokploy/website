@@ -5,6 +5,8 @@ description: "Use Azure Key Vault secrets in your Dokploy environment variables.
 
 import { Callout } from "fumadocs-ui/components/callout";
 
+<IntegrationHero provider="azure" />
+
 Dokploy authenticates with an **App Registration** (service principal) using the OAuth2 client credentials flow.
 
 ## Create an App Registration
@@ -21,19 +23,19 @@ On your Key Vault:
 - **Access policies model**: add a policy granting the app `Get` and `List` on secrets.
 
 <Callout type="warn">
-  RBAC role assignments can take a few minutes to propagate. If Test Connection fails with a permission error right after assigning the role, wait a moment and retry.
+  RBAC role assignments can take a few minutes to propagate. If **Test connection** fails with a permission error right after assigning the role, wait a moment and retry.
 </Callout>
 
 ## Configuration
 
-In **Settings → Secrets → Add Provider**, choose **Azure Key Vault** and fill in:
+In **Settings → Secrets → Add provider**, choose **Azure Key Vault** and fill in:
 
 - **Name**: the identifier used in references, e.g. `azure-kv`.
 - **Vault URI**: e.g. `https://my-vault.vault.azure.net`.
 - **Tenant ID**: the Directory (tenant) ID.
 - **Client ID / Client Secret**: from the App Registration.
 
-Use **Test Connection** to validate everything before saving, then assign the projects/environments where the provider may be used.
+Use **Test connection** to validate everything before saving, then assign the projects/environments where the provider may be used.
 
 ## Reference Format
 

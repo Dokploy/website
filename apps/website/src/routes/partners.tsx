@@ -1,11 +1,12 @@
 import { Container } from "@/components/Container";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { PartnerForm } from "@/components/PartnerForm";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
-import { Badge } from "@/components/ui/badge";
+import { SectionHeading } from "@/components/SectionHeading";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
+import clsx from "clsx";
 import { Check } from "lucide-react";
 
 const metadata: Metadata = {
@@ -15,7 +16,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/partners")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: PartnersPage,
 });
 
@@ -68,28 +69,30 @@ const PROGRAMS = [
 
 function PartnersPage() {
 	return (
-		<div className="relative bg-black">
-			<AnimatedGridPattern
-				numSquares={30}
-				maxOpacity={0.1}
-				height={40}
-				width={40}
-				duration={3}
-				repeatDelay={1}
-				className="[mask-image:radial-gradient(800px_circle_at_50%_0%,white,transparent)] absolute inset-x-0 top-0 h-[120%] skew-y-12"
-			/>
+		<div className="relative bg-background">
 			{/* Hero */}
-			<section className="relative z-10 border-b border-border/30 py-20 sm:py-28">
-				<Container>
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
+				<Container className="relative">
 					<div className="mx-auto max-w-3xl text-center">
-						<h1 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+						<h1 className="hero-in text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Partner with Dokploy
 						</h1>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p
+							className="hero-in mt-6 text-balance text-lg text-muted-foreground"
+							style={{ animationDelay: "60ms" }}
+						>
 							Join our partner program to unlock premium features, earn revenue
 							through referrals, and scale your agency operations.
 						</p>
-						<Button asChild size="lg" className="mt-8">
+						<Button
+							asChild
+							size="lg"
+							className="hero-in mt-10"
+							style={{ animationDelay: "120ms" }}
+						>
 							<Link href="#get-started">Become a Partner</Link>
 						</Button>
 					</div>
@@ -97,27 +100,37 @@ function PartnersPage() {
 			</section>
 
 			{/* Program cards */}
-			<section className="relative z-10 border-b border-border/30 py-16 sm:py-20">
+			<section className="relative border-b border-border py-24 sm:py-32">
 				<Container>
-					<div className="grid gap-8 md:grid-cols-3">
+					<div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
 						{PROGRAMS.map((program) => (
 							<div
 								key={program.title}
-								className="flex flex-col rounded-2xl border border-border/50 bg-black/80 p-6"
+								className="flex flex-col rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<Badge variant={program.badgeVariant} className="mb-4 w-fit">
+								<span
+									className={clsx(
+										"mb-5 inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em]",
+										program.badgeVariant === "default"
+											? "text-foreground"
+											: "text-muted-foreground",
+									)}
+								>
+									{program.badgeVariant === "default" && (
+										<span className="size-1.5 rounded-full bg-emerald-500" />
+									)}
 									{program.badge}
-								</Badge>
-								<h2 className="text-xl font-semibold text-white">
+								</span>
+								<h2 className="text-lg font-medium tracking-[-0.01em] text-foreground">
 									{program.title}
 								</h2>
-								<p className="mt-2 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{program.description}
 								</p>
-								<ul className="mt-4 flex flex-col gap-2 text-sm text-muted-foreground">
+								<ul className="mt-5 flex flex-col gap-2.5 border-t border-border pt-5 text-sm text-muted-foreground">
 									{program.features.map((f) => (
-										<li key={f} className="flex items-center gap-2">
-											<Check className="h-4 w-4 shrink-0 text-primary" />
+										<li key={f} className="flex items-center gap-2.5">
+											<Check className="size-4 shrink-0 text-emerald-500" />
 											{f}
 										</li>
 									))}
@@ -134,16 +147,14 @@ function PartnersPage() {
 			</section>
 
 			{/* Get Started / Form */}
-			<section id="get-started" className="relative z-10 py-16 sm:py-24">
+			<section id="get-started" className="relative py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl">
-						<h2 className="text-center text-2xl font-semibold text-white sm:text-3xl">
-							Get Started
-						</h2>
-						<p className="mt-3 text-center text-muted-foreground">
-							Join our partner program and start growing with Dokploy.
-						</p>
-						<div className="mt-10 rounded-xl border border-border/50 bg-black/80 p-6 sm:p-8">
+						<SectionHeading
+							title="Get Started"
+							description="Join our partner program and start growing with Dokploy."
+						/>
+						<div className="mt-12 rounded-xl border border-border bg-card p-6 sm:p-8">
 							<PartnerForm />
 						</div>
 					</div>

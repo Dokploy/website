@@ -62,8 +62,8 @@ For Cloudflare Tunnels to work properly with Dokploy:
 
 1. Create a new application
 2. Select Docker Provider and set the Image name as `cloudflare/cloudflared`
-3. Go to the Environments tab and add the token you copied: `TUNNEL_TOKEN="TOKEN-YOU-COPIED"`
-4. Go to the Advanced tab, in the Arguments field add 2 entries: first `tunnel`, second `run`, then click save
+3. Go to the **Environment** section and add the token you copied: `TUNNEL_TOKEN="TOKEN-YOU-COPIED"`
+4. Go to the **Deploy** section, and in the **Arguments** field of the **Start command** card add 2 entries: first `tunnel`, second `run`, then click save
 5. Deploy the application. You should see the container in healthy status in the logs section
 
 
@@ -176,44 +176,35 @@ The root cause is that Better Auth (Dokploy's auth library) validates the `Origi
 
 ### Required configuration
 
-You need to configure three things:
+Dokploy trusts these origins automatically:
 
-**1. Set a stable `BETTER_AUTH_SECRET`**
+- `https://<host>`, where `<host>` is the domain set in **Settings → Web Server → Server Domain**
+- `http://<server-ip>:3000`
+- The origin of `BETTER_AUTH_URL`, if you set that environment variable on the `dokploy` service
 
-Make sure this value is set and does not change between restarts. If it is missing or rotates, sessions are invalidated and auth flows may break.
+**1. Configure the server domain in the Dokploy UI**
 
-```bash
-BETTER_AUTH_SECRET=your-random-secret-here
-```
-
-Generate a secure value with:
-
-```bash
-openssl rand -hex 32
-```
-
-**2. Add your domain to trusted origins**
-
-Set the `BETTER_AUTH_TRUSTED_ORIGINS` environment variable to include all origins that can reach Dokploy:
-
-```bash
-BETTER_AUTH_TRUSTED_ORIGINS=http://localhost:3000,http://<internal-ip>:3000,https://dokploy.example.com
-```
-
-Replace `dokploy.example.com` with your actual public domain.
-
-**3. Configure Web Server settings in the Dokploy UI**
-
-Go to **Settings → Server** and set:
-- **Host**: `dokploy.example.com` (your public domain)
+Go to **Settings → Web Server**, and in the **Server Domain** card set:
+- **Domain**: `dokploy.example.com` (your public domain)
 - **HTTPS**: enabled
 
-This ensures Dokploy includes your domain as a trusted origin automatically.
+This adds your domain as a trusted origin automatically.
 
-<Callout type="info">
-  After applying these changes, redeploy the Dokploy service so the new environment variables take effect.
-</Callout>
+**2. Add any other origins (optional)**
+
+If you also reach Dokploy through other origins, you can add them:
+
+- With an Enterprise license, add them under **Settings → SSO → Trusted origins**.
+- Otherwise, set `BETTER_AUTH_URL` to the origin you use to access Dokploy, then update the service:
+
+```bash
+docker service update --env-add BETTER_AUTH_URL=https://dokploy.example.com dokploy
+```
 
 <Callout type="warn">
-  If you access Dokploy through multiple origins (public domain, internal IP, Tailscale), make sure all of them are listed in `BETTER_AUTH_TRUSTED_ORIGINS`.
+  Don't set or change `BETTER_AUTH_SECRET`. Since v0.29.3 the installer creates it as a Docker secret (`dokploy_auth_secret`, read through `BETTER_AUTH_SECRET_FILE`), so it is already stable across restarts. Setting a different value invalidates sessions and breaks the decryption of stored secrets. Older installations can migrate with `curl -sSL https://dokploy.com/security/0.29.3.sh | bash`.
+</Callout>
+
+<Callout type="info">
+  Don't rely on the `BETTER_AUTH_TRUSTED_ORIGINS` environment variable: Dokploy rebuilds the list of trusted origins on every auth request from the sources listed above.
 </Callout>

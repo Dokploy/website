@@ -105,11 +105,11 @@ CMD ["pnpm", "start"]
 
 8. Now when you make a commit to your repository, the workflow will be triggered and the application will build and push to `Dockerhub`.
 9. Now let's create application in Dokploy.
-10. In `Source Type` select `Docker`
-11. In the docker image field enter `namespace/example:latest`
+10. In the **Source** section of the **Settings** tab, select `Docker image`
+11. In the **Docker Image** field enter `namespace/example:latest`
 12. Click on `Save`.
 13. Click on `Deploy`.
-14. Go to `Domains` and click `Dices` icon to generate a domain and the port set to `3000`.
+14. Go to **Settings → Networking**, click **Add domain**, click the dice button to generate a domain, set the container port to `3000` and click **Add domain**.
 15. Now you can access your application.
 
 ### Auto deploy
@@ -118,8 +118,8 @@ When using Dockerhub as a registry you can also enable auto deploy, this will au
 
 To setup auto deploys for Dockerhub, follow the steps below:
 
-1. Go to your application and select `Deployments` tab.
-2. Copy the `Webhook URL`.
+1. Go to your application and select the **Deployments** tab.
+2. Open the options menu (`...`) and click **Copy webhook URL**.
 3. Go to your Dockerhub repository and select `Webhooks` tab.
 4. Set a name for the webhook and paste the `Webhook URL` copied in step 2.
 5. That's it, now every time you push to your repository, your application will trigger a deployment in dokploy.
@@ -170,40 +170,30 @@ When using Dokploy you can also configure healthchecks and rollbacks, this will 
  
 In the repo we are using from the `Step 1.` we have a healthcheck endpoint `/health` that returns a 200 status code and running in the port 3000.
 
-Go to `Advanced` Tab and go to Cluster Settings and enter to `Swarm Settings`
+Open the application's **Settings** tab and go to the **Deploy** section. The **Swarm** card lists the Swarm settings.
 
-There are a couple options that you can use, in this case we will focus on `Health Check` and `Update Config`.
+There are a couple options that you can use, in this case we will focus on `Health check` and `Update config`.
 
-Make sure the API Route exists in your application
+Click **Health check** and fill in the form. Make sure the API Route exists in your application:
 
-```json
-{
-  "Test": [
-    "CMD",
-    "curl",
-    "-f",
-    "http://localhost:3000/health"
-  ],
-  "Interval": 30000000000,
-  "Timeout": 10000000000,
-  "StartPeriod": 30000000000,
-  "Retries": 3
-}
-```
+| Field | Value |
+| :---- | :---- |
+| **Test** | `CMD`, `curl`, `-f`, `http://localhost:3000/health` (one argument per row) |
+| **Interval** | `30` (seconds) |
+| **Timeout** | `10` (seconds) |
+| **Start period** | `30` (seconds) |
+| **Retries** | `3` |
 
-Now in the `Update Config`
+Now click **Update config** and set:
 
-Now when the application is getting unhealthy response from the health check, the container will rollback to the previous version.
+| Field | Value |
+| :---- | :---- |
+| **Parallelism** | `1` |
+| **Delay** | `10` (seconds) |
+| **Failure action** | Rollback |
+| **Order** | Start first |
 
-Paste the following code:
-```json
-{
-  "Parallelism": 1,
-  "Delay": 10000000000,
-  "FailureAction": "rollback",
-  "Order": "start-first"
-}
-```
+Now when the application is getting unhealthy response from the health check, the container will rollback to the previous version. Durations are entered in seconds; Dokploy converts them to the nanoseconds Docker expects. Changes apply on the next deploy.
 
 
 Now you everything a production ready application with automated deployments, zero downtime, rollbacks and healthchecks.

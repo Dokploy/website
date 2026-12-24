@@ -27,7 +27,7 @@ By default the OpenApi base url is `http://localhost:3000/api`, you need to repl
 
 ### Authentication
 
-The API uses API keys for authentication. You can generate one by going to the `/dashboard/settings/profile` page, in the **API/CLI Keys** section, and clicking `Generate New Key`. Send the key in the `x-api-key` header of every request.
+The API uses API keys for authentication. Create one in **Settings → Profile**, in the **API keys** block, with **Add API key**, and choose what it can do under **Permissions** (see [API Key Permissions](#api-key-permissions)). Send the key in the `x-api-key` header of every request.
 
 Let's take a example of authenticated request:
 ```bash
@@ -78,3 +78,24 @@ then you will get the something like this:
   }
 ]
 ```
+
+## API Key Permissions
+
+When you create a key, **Permissions** sets what it can do:
+
+| Type | Allows |
+| --- | --- |
+| **Full access** | Everything you can do in the organization. Keys created before permissions existed keep this. |
+| **Read-only** | View services, deployments and logs. Secrets are redacted. |
+| **Choose permissions** (shown as **Custom**) | What a [member](/docs/core/permissions) can do on services, plus the capabilities you tick: creating and deleting projects, environments and services, **Docker**, **Traefik files**, **SSH keys** and **Git providers**. |
+| **Use a role** (shown as **Custom role**, Enterprise) | The permissions of one of the organization's [custom roles](/docs/core/enterprise/custom-roles). Changes to the role apply to the key right away. |
+
+Every type except **Full access** can also be scoped with **Limit to specific projects**: pick the projects, environments and services the key can reach. Without it, the key reaches every project you can.
+
+Good to know:
+
+- A key only narrows its owner's permissions. A request succeeds only if both you and the key are allowed to do it.
+- Restricted keys (anything but **Full access**) can't create other API keys, manage users, organizations or billing, or open WebSocket connections (terminals, live logs).
+- A key's permissions can't be edited after creation. Delete it and create a new one instead.
+- Services added later to a selected project aren't included automatically, except those the key creates itself.
+- A **Use a role** key stops working if the Enterprise license expires or its owner is no longer an owner or admin. A role used by a key can't be deleted.

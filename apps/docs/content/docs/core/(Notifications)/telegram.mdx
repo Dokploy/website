@@ -3,6 +3,9 @@ title: Telegram
 description: 'Configure telegram notifications for your applications.'
 ---
 
+<IntegrationHero provider="telegram" />
+
+
 
 Telegram notifications are a great way to stay up to date with important events in your Dokploy panel. You can choose to receive notifications for specific events or all events.
 
@@ -13,18 +16,19 @@ For start receiving telegram notifications, you need to fill the form with the f
 - **Name**: Enter any name you want.
 - **Bot Token**: Enter the bot token. eg. `123456789:ABCdefGHIjklMNOPqrstUVWXYZ`
 - **Chat ID**: Enter the chat ID. eg. `123456789`
+- **Message thread ID** (optional, under **Advanced**): Send to a specific topic in a group. eg. `11`
 
 To Setup the telegram notifications, follow these steps:
 
-1. Go to `https://telegram.me/botfather` and click on `Start Bot`.
-2. Type `/newbot` and click on `Start`.
+1. Go to `https://telegram.me/botfather` and click on `Start`.
+2. Send the `/newbot` command.
 3. Set a name for your bot, eg. `dokploy_bot` make sure the name ends with `_bot`.
 4. Copy the `Bot Token` and paste it in Dokploy `Telegram` Modal section.
 5. Now you need to get the Chat ID, or create a new Channel
 6. Search this bot in the search bar `@userinfobot`.
 7. Type `/start` and it will return the chat ID.
-8. Copy the `Chat ID` and paste it in Dokploy `Telegram` Modal section.
+8. Copy the `Chat ID` and paste it in Dokploy `Telegram` Modal section. To post into a topic of a group with topics enabled, also set the **Message thread ID** under **Advanced**.
 9. Click on test to make sure everything is working.
-10. Click on `Create` to save the notification.
+10. Click on `Add notification` to save the notification.
 
 Error details, for example from a failed build or backup, are cut to the first 3,000 characters to fit Telegram's message size limit. Open the logs in Dokploy for the full output.

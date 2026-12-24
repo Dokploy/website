@@ -1,0 +1,82 @@
+---
+title: Azure DevOps
+description: 'Connect Azure DevOps (Azure Repos) to Dokploy with a personal access token, deploy from your repositories and set up automatic deployments with a service hook.'
+---
+
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<IntegrationHero provider="azure-devops" />
+
+Dokploy connects to Azure DevOps with a **personal access token (PAT)**. It works with Azure DevOps Services (`dev.azure.com`) and with Azure DevOps Server. Dokploy lists the Git repositories of every project in the organization (or collection) that the token can read.
+
+## Create a personal access token
+
+1. In Azure DevOps, open **User settings → Personal access tokens**.
+2. Click **New Token**.
+3. Give it a name, e.g. `Dokploy`, select the organization and an expiry date.
+4. Under **Scopes**, select **Code → Read**.
+5. Create the token and copy it. Azure DevOps only shows it once.
+
+## Add the provider in Dokploy
+
+1. In Dokploy, go to **Settings → Git** and click **Add provider**.
+2. Select **Azure DevOps**.
+3. Fill in the fields:
+
+| Field | Description |
+|-------|-------------|
+| **Name** | A name to identify this provider in Dokploy, e.g. `my-azure-devops`. |
+| **Access token** | The personal access token you created above. |
+| **Organization URL** | The URL of your organization, e.g. `https://dev.azure.com/my-organization`. For Azure DevOps Server, use the collection URL. |
+
+4. Click **Test connection** to check the token and URL.
+5. Click **Add Azure DevOps**.
+6. You can now use your Azure DevOps repositories in **Applications** and **Docker Compose** services: in the service, go to **Settings → Source**, choose **Repository**, then **Azure DevOps**, and select the **Azure DevOps Account**, **Repository** and **Branch**. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose) and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
+
+To change the provider later, click the **Edit** (pencil) icon on it in **Settings → Git**. Leave **Access token** empty to keep the current token.
+
+<Callout type="info">
+When a personal access token expires, Dokploy can't list or clone repositories anymore. Create a new token and update **Access token** in the provider.
+</Callout>
+
+## Setup Automatic Deployments
+
+Dokploy doesn't create the webhook for you. To deploy on each push, add a **service hook** to your Azure DevOps project. This works for:
+
+1. **Applications**
+2. **Docker Compose**
+
+The steps are the same for both services.
+
+1. In the service, go to **Settings → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
+2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
+3. In Azure DevOps, open the project and go to **Project settings → Service hooks**.
+4. Create a new subscription and choose **Web Hooks**.
+5. Select the **Code pushed** trigger. You can filter it to the repository and branch of your service.
+6. Set **URL** to the webhook URL you copied.
+7. Finish the wizard to save the subscription.
+
+Now every push to the configured branch triggers a deployment.
+
+<Callout type="warn">
+[Watch paths](/docs/core/watch-paths) aren't available for Azure DevOps. Every push to the configured branch triggers a deployment.
+</Callout>
+
+## Clarification on Automatic Deployments
+
+Dokploy only deploys pushes to the branch you have selected in the service.
+
+For example, suppose you have an application set up like this:
+
+Repository: `my-app`
+Branch: `feature`
+
+If you push to another branch, e.g. `main`, Dokploy won't deploy your application, because the application has `feature` as its branch.
+
+<Callout>
+If you want several environments from the same repository (e.g. development, staging and production), create one application per environment in Dokploy and select a different branch in each of them.
+</Callout>
+
+## Managing the provider
+
+You can share the provider with your organization with the **Shared** switch. See [Managing Git providers](/docs/core/providers#managing-git-providers). **Excluded repositories** isn't available for Azure DevOps providers.

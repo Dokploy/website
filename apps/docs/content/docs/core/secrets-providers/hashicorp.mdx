@@ -5,11 +5,13 @@ description: "Use HashiCorp Vault or OpenBao KV v2 secrets in your Dokploy envir
 
 import { Callout } from "fumadocs-ui/components/callout";
 
+<IntegrationHero provider="hashicorp" />
+
 Dokploy talks to the KV version 2 secrets engine. The same provider works with **HashiCorp Vault** and **[OpenBao](https://openbao.org)** (the open-source fork) — their APIs are identical.
 
 ## Configuration
 
-In **Settings → Secrets → Add Provider**, choose **HashiCorp Vault / OpenBao** and fill in:
+In **Settings → Secrets → Add provider**, choose **HashiCorp Vault / OpenBao** and fill in:
 
 - **Name**: the identifier used in references, e.g. `prod-vault`.
 - **Vault URL**: the address of your Vault/OpenBao server, e.g. `https://vault.example.com:8200`. It must be reachable from your Dokploy server.
@@ -17,7 +19,7 @@ In **Settings → Secrets → Add Provider**, choose **HashiCorp Vault / OpenBao
 - **KV Mount**: the mount path of the KV v2 engine. Defaults to `secret`.
 - **Namespace** (optional): for Vault Enterprise or OpenBao namespaces, e.g. `admin`.
 
-Use **Test Connection** to validate the token before saving, then assign the projects/environments where the provider may be used.
+Use **Test connection** to validate the token before saving, then assign the projects/environments where the provider may be used.
 
 <Callout type="info">
   Create a token from a policy that only grants read/list on the paths Dokploy needs, for example:

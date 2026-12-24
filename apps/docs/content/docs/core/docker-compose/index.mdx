@@ -14,9 +14,17 @@ Dokploy provides two methods for creating Docker Compose configurations:
 - **Docker Compose**: Ideal for standard Docker Compose configurations.
 - **Stack**: Geared towards orchestrating applications using Docker Swarm. Note that some Docker Compose features, such as `build`, are not available in this mode.
 
-### General
+### Service panel
 
-Configure the source of your code, the way your application is built, and also manage actions like deploying, updating, and deleting your application, and stopping it.
+When you click a compose service on the project canvas, Dokploy opens its service panel. The header has a terminal button, a **More actions** menu (Redeploy, Reload, Start, Stop, Move to…, Duplicate…, Delete service) and the **Deploy** button. Press `Esc` to close the panel.
+
+The panel has these tabs: **Deployments**, **Containers**, **Logs**, **Monitoring**, **Environment** and **Settings**. The **Settings** tab is split into sections: Source, Networking, Deploy, Volumes, Backups, Schedules, Volume backups, Patches and Danger zone.
+
+There are no per-tab keyboard shortcuts. Press `Cmd + J` (macOS) or `Ctrl + J` (Windows/Linux) to open the search, where you can jump to any service, project or page.
+
+### Source
+
+Configure the source of your compose file (see [Providers](/docs/core/providers)) and toggle **Autodeploy**. Use **Preview Compose** to see the compose file Dokploy will deploy, after it adds the domains and other settings.
 
 ### Environment
 
@@ -45,17 +53,37 @@ services:
 ```
 </Callout>
 
+For compose services that use a Git provider, the Environment tab has a **Create .env file** switch. When it's on, Dokploy writes these variables next to the compose file on every deploy. Turn it off to keep the repository's own `.env` file.
+
 ### Monitoring
 
-Monitor each service individually within Dokploy. If your application consists of multiple services, each can be monitored separately to ensure optimal performance.
+Shows CPU, Memory, Network and Disk I/O charts for each service of your compose, read from the metrics stored by the monitoring agent, so you can see history even if you weren't on the page. Use the range selector to choose `Last hour` (default), `Last 12 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`. Pick the container to inspect from the selector next to the range.
+
+If the monitoring agent isn't running, the tab shows **Monitoring is not set up** with a **Deploy agent** button. See [Monitoring](/docs/core/monitoring) for how the agent works.
+
+<Callout type="info">
+  On self-hosted Dokploy, the Monitoring tab isn't shown for services that run on a remote server.
+</Callout>
+
+### Containers
+
+The **Containers** tab lists the containers of the compose with their state. For each container you can view its logs and, from the actions menu, open a **Terminal**, or **Restart**, **Start**, **Stop** or **Kill** it.
 
 ### Logs
 
-Access detailed logs for each service through the Dokploy log viewer, which can help in troubleshooting and ensuring the stability of your services.
+Access the logs of each service of your compose through the Dokploy log viewer. Select the container first, then use:
+
+- **Filter logs**: search box that only shows lines containing the text.
+- **Line count**: how many lines to load: `100` (default), `300`, `500`, `1000` or `5000`, or type a custom number.
+- **Since**: `All time` (default), `Last hour`, `Last 6 hours`, `Last 24 hours`, `Last 7 days` or `Last 30 days`. The same menu has a switch to show or hide timestamps.
+- **Type**: filter by detected level: `Info`, `Success`, `Warning`, `Debug` or `Error`.
+- **Pause / Resume**: stop the live stream while you read; new lines are buffered and shown when you resume.
+- **Copy** and **Download**: copy the filtered lines to the clipboard or download them as a `.log.txt` file.
+- **Analyze logs with AI**: send the filtered lines to one of your AI providers for a summary of the problem. See [AI](/docs/core/ai).
 
 ### File Explorer
 
-To browse the file system of any running container in your compose, go to **Docker → Containers**, open the actions menu of the container and click `Browse Files`. You can navigate directories, preview and edit text files, download or delete files, and use `Upload File` to add new ones. Named volumes can be browsed the same way from **Docker → Volumes**.
+To browse the file system of any running container in your compose, go to **Infrastructure**, open the server, then **Docker → Containers**. Open the actions menu of the container and click `Browse Files`. You can navigate directories, preview and edit text files, download or delete files, and use `Upload File` to add new ones. Named volumes can be browsed the same way from **Docker → Volumes**.
 
 Files outside persistent volumes are usually ephemeral and can disappear after a restart or a new deployment. The file explorer requires access to the Docker section.
 
@@ -63,30 +91,37 @@ Files outside persistent volumes are usually ephemeral and can disappear after a
 
 You can view the last 10 deployments of your application. When you deploy your application in real time, a new deployment record will be created and it will gradually show you how your application is being built.
 
-We also offer a button to cancel deployments that are in queue, and a `Kill Build` button to stop a build that is already in progress.
+The deployment options menu (`...`) has **Copy webhook URL** and **Regenerate webhook**, so that you can trigger your own deployments by pushing to your Git provider (see [Auto Deploy](/docs/core/auto-deploy)), plus **Kill build**, **Cancel queued deployments** and **Clear deployments**.
 
-We provide a webhook so that you can trigger your own deployments by pushing to your GitHub, Gitea, GitLab, Bitbucket repository.
+### Networking
 
-### Advanced
+The **Networking** section of the **Settings** tab has the **Domains** card (see [Domains](/docs/core/docker-compose/domains)) and the **Networks** card, where you attach custom networks to each service of the compose (see [Networks](/docs/core/networks)).
 
-This section provides advanced configuration options for experienced users. It includes tools for custom commands within the container and volumes.
+### Deploy
 
+The **Deploy** section of the **Settings** tab has:
+
+- **Pull latest images on deploy** (Docker Compose only): Adds `--pull always` to the default command, so Docker pulls the latest version of every image on each deploy.
 - **Command**: Dokploy has a defined command to run the Docker Compose file, ensuring complete control through the UI. However, you can override it with a custom command. Note that the custom command fully replaces the default one (it does not append to it), so if you only need extra flags like `--force-recreate`, you must write the full command based on the default shown in the UI. The command always starts with `docker`, so a custom command like `compose -p <app-name> -f <compose-path> up -d --build --remove-orphans --force-recreate` will run as `docker compose ...`.
   
   <Callout type="info" title="Using Private Registries with Docker Stack">
-  If you're deploying with **Docker Stack** (Docker Swarm mode) using **replicas** and a **private registry**, you need to add the `--with-registry-auth` flag to ensure that registry credentials are properly distributed to all nodes in your swarm.
-  
-  Without this flag, worker nodes may fail to pull images from private registries, resulting in authentication errors like "no such image" or "docker authentication failed".
-  
-  This flag ensures that Docker shares the registry credentials with all swarm nodes during deployment, enabling them to authenticate and pull images from your private registry (GitHub Container Registry, Docker Hub private repos, etc.).
+  For **Docker Stack**, the default command is `docker stack deploy ... --prune --with-registry-auth`. The `--with-registry-auth` flag shares your registry credentials with all swarm nodes, so worker nodes can pull images from private registries (GitHub Container Registry, Docker Hub private repos, etc.).
+
+  If you replace the command with a custom one, keep `--with-registry-auth`. Without it, worker nodes may fail to pull images, resulting in authentication errors like "no such image" or "docker authentication failed".
   </Callout>
 
-- **Volumes**: To ensure data persistence across deployments, configure storage volumes for your application.
+- **Resource Limits** (Enterprise): shown when the server has a [resource profile](/docs/core/enterprise/resource-limits) or an override is set. The CPU and memory limits are applied to every container after each deploy, and a custom **Command** is refused while they apply. Users with the override permission can set per-container limits for this compose instead.
+- **Isolated deployment** (Deprecated): Only shown for services that already have it enabled. Use the **Networks** card in the Networking section to attach networks per service instead, and turn it off once you have migrated. See [Utilities](/docs/core/docker-compose/utilities#isolated-deployments).
+- **Import template**: Paste a template's **Base64 configuration** and click **Load** to review and import its compose file, domains and mounts.
+
+### Volumes
+
+To ensure data persistence across deployments, configure storage for your compose in the **Volumes** section. For compose services you can create file mounts.
 
 <ImageZoom
   src="/assets/images/compose/overview.webp"
   width={800}
-  height={630}
+  height={388}
   quality={100}
   priority
   alt="home og image"
@@ -159,13 +194,13 @@ volumes:
 | Best for config files | ✅ Yes | ⚠️ Possible but less common |
 | Best for databases | ⚠️ Possible | ✅ Recommended |
 
-**Important:** If you need to use files from your repository (configuration files, scripts, etc.), you must move them to Dokploy's File Mounts (via Advanced → Mounts) instead of mounting them directly from the repository. When using AutoDeploy, Dokploy performs a `git clone` on each deployment, which clears the repository directory. Mounting files directly from your repository using relative paths (e.g., `./` or `./config/file.conf`) will cause them to be lost or empty in subsequent deployments. See the [Troubleshooting guide](/docs/core/troubleshooting/volumes-mounts#using-files-from-your-repository) for more details.
+**Important:** If you need to use files from your repository (configuration files, scripts, etc.), you must move them to Dokploy's File Mounts (via **Settings → Volumes**) instead of mounting them directly from the repository. When using AutoDeploy, Dokploy performs a `git clone` on each deployment, which clears the repository directory. Mounting files directly from your repository using relative paths (e.g., `./` or `./config/file.conf`) will cause them to be lost or empty in subsequent deployments. See the [Troubleshooting guide](/docs/core/troubleshooting/volumes-mounts#using-files-from-your-repository) for more details.
 
 </Callout>
 
 ## Deleting a Compose Service
 
-You can delete a Compose service from its page, by right-clicking it on the project page and choosing **Delete**, or with **Bulk Actions** on the project page. Each of these dialogs has a checkbox to also delete the volumes of the service, unticked by default:
+To delete a Compose service, open it, click the **More actions** menu (`...`) in the header and choose **Delete service**. Type the service name to confirm. The dialog has an **Also delete its volumes** checkbox, unticked by default:
 
 - **Unticked**: the containers and networks are removed, and the Docker volumes are kept.
 - **Ticked**: Dokploy runs `docker compose down --volumes`, which also removes the volumes created by your compose file. Their data can't be recovered.
@@ -176,21 +211,6 @@ The checkbox has no effect on services deployed as a Docker Stack, since `docker
   The service folder on the server is always deleted, including the `../files` folder. Data stored in bind mounts under `../files` is lost even when the volumes checkbox is unticked, so back it up first if you need it.
 </Callout>
 
-## Keyboard Shortcuts
+## Danger zone
 
-To help speed up navigating there are some built in keyboard shortcuts for
-navigating tabs on docker compose pages. Similar to GitHub these are all prefixed
-with the `g` key so to use them press `g` and then the shortcut key.
-
-| Key | Tab                 |
-| --- | ------------------- |
-| `g` | General             |
-| `e` | Environment         |
-| `u` | Domains             |
-| `d` | Deployments         |
-| `b` | Backups             |
-| `s` | Schedules           |
-| `v` | Volume Backups      |
-| `l` | Logs                |
-| `m` | Monitoring          |
-| `a` | Advanced            |
+For services deployed with Docker Compose (not Stack), the **Danger zone** section has **Deploy with fresh volumes**. It stops the compose, deletes all its volumes and their data, and redeploys it from a clean state. Type the compose name to confirm. This can't be undone, and it isn't available while a deployment is running.

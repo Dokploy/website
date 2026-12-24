@@ -1,5 +1,5 @@
 import { Container } from "@/components/Container";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
@@ -19,13 +19,13 @@ import {
 } from "lucide-react";
 
 const metadata: Metadata = {
-	title: "Server & Container Monitoring | Network, CPU, Memory Monitoring Tool",
+	title: "Server & Container Monitoring: CPU, Memory, Network",
 	description:
 		"Keep systems running with server and container monitoring: real-time network monitoring, memory monitoring, and CPU monitoring, as well as alerts.",
 };
 
 export const Route = createFileRoute("/features/container-server-monitoring")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: ContainerServerMonitoringPage,
 });
 
@@ -166,30 +166,29 @@ function ContainerServerMonitoringPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
-				<Container className="relative z-10">
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
+				<Container className="relative">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Real-Time Container Monitoring and Alerts
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
 							Monitor your server, CPU, memory, and network usage in real-time
 							across all your deployments for full visibility.
 						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button className="rounded-full" asChild>
+						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+							<Button size="lg" asChild>
 								<Link href="/contact">Contact sales</Link>
 							</Button>
-							<Button variant="outline" className="rounded-full" asChild>
+							<Button
+								size="lg"
+								variant="outline"
+								className="bg-background/60 backdrop-blur-md"
+								asChild
+							>
 								<Link
 									href="https://docs.dokploy.com/docs/core"
 									target="_blank"
@@ -204,28 +203,30 @@ function ContainerServerMonitoringPage() {
 			</section>
 
 			{/* Ensure continuous operation */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Ensure continuous operation with monitoring
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Prevent disruption by setting up a monitoring dashboard and custom
 							alerts.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
 						{monitoringFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -235,30 +236,30 @@ function ContainerServerMonitoringPage() {
 			</section>
 
 			{/* Configure alerts */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Configure alerts so you never miss an issue
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Set thresholds, receive notifications where you work, and stay in
 							control of your infrastructure at all times.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-3">
 						{alertFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{feature.title}
 								</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -268,22 +269,22 @@ function ContainerServerMonitoringPage() {
 			</section>
 
 			{/* No setup required */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Set up server monitoring in a few clicks
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Use Dokploy&apos;s container monitoring dashboard once you&apos;ve
 							set up your server and enabled monitoring on it.
 						</p>
 					</div>
-					<div className="mx-auto mt-12 max-w-xl rounded-xl border border-border/50 bg-card p-8 text-center">
-						<p className="font-mono text-sm text-muted-foreground">
+					<div className="mx-auto mt-12 max-w-xl rounded-xl border border-border bg-card p-8 text-center">
+						<p className="rounded-lg border border-border bg-background px-3.5 py-2.5 font-mono text-[13px] text-foreground">
 							Remote servers → Select your server → Setup Server → Monitoring
 						</p>
-						<p className="mt-4 text-sm text-muted-foreground">
+						<p className="mt-4 text-sm leading-relaxed text-muted-foreground">
 							Save the monitoring settings and metrics start flowing.
 						</p>
 					</div>
@@ -291,20 +292,20 @@ function ContainerServerMonitoringPage() {
 			</section>
 
 			{/* Deployment options */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Host Dokploy where your business needs it
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Choose a deployment option that suits your business&mdash;on your
 							infrastructure or ours.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-3xl gap-8 sm:grid-cols-2">
-						<div className="rounded-xl border border-border/50 bg-card p-6">
-							<h3 className="text-xl font-semibold text-white">
+					<div className="mx-auto mt-14 grid max-w-3xl gap-4 sm:grid-cols-2">
+						<div className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input">
+							<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 								On-Premise Deployment
 							</h3>
 							<ul className="mt-4 space-y-2 text-sm text-muted-foreground">
@@ -314,8 +315,8 @@ function ContainerServerMonitoringPage() {
 								<li>No external dependencies</li>
 							</ul>
 						</div>
-						<div className="rounded-xl border border-border/50 bg-card p-6">
-							<h3 className="text-xl font-semibold text-white">
+						<div className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input">
+							<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 								Cloud Deployment
 							</h3>
 							<ul className="mt-4 space-y-2 text-sm text-muted-foreground">
@@ -330,28 +331,30 @@ function ContainerServerMonitoringPage() {
 			</section>
 
 			{/* Configuration options */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Multiple configuration options
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Set up your Dokploy dashboard to suit your needs with different
 							configuration options.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
 						{configFeatures.map((feature) => (
 							<div
 								key={feature.title}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</div>
@@ -361,23 +364,23 @@ function ContainerServerMonitoringPage() {
 			</section>
 
 			{/* FAQs */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
+			<section className="border-b border-border bg-background py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Container and server monitoring FAQs
 						</h2>
 					</div>
-					<div className="mx-auto mt-16 max-w-3xl space-y-8">
+					<div className="mx-auto mt-14 max-w-3xl space-y-4">
 						{faqs.map((faq) => (
 							<div
 								key={faq.question}
-								className="rounded-xl border border-border/50 bg-card p-6"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<h3 className="text-lg font-semibold text-white">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
 									{faq.question}
 								</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{faq.answer}
 								</p>
 							</div>
@@ -387,29 +390,31 @@ function ContainerServerMonitoringPage() {
 			</section>
 
 			{/* Related Features */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Container and Server monitoring tool
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Take advantage of Dokploy&apos;s comprehensive container and
 							server monitoring software alongside the rest of the platform.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-3">
 						{relatedFeatures.map((feature) => (
 							<Link
 								key={feature.title}
 								href={feature.href}
-								className="rounded-xl border border-border/50 bg-card p-6 transition hover:border-border"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<feature.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<feature.icon className="size-4" />
 								</div>
-								<h3 className="text-lg font-semibold">{feature.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{feature.description}
 								</p>
 							</Link>
@@ -419,21 +424,21 @@ function ContainerServerMonitoringPage() {
 			</section>
 
 			{/* CTA */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Ready to keep your systems running?
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							Get real-time visibility into your servers and containers with
 							Dokploy&apos;s built-in monitoring.
 						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button className="rounded-full" asChild>
+						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+							<Button asChild>
 								<Link href="/contact">Contact sales</Link>
 							</Button>
-							<Button variant="outline" className="rounded-full" asChild>
+							<Button variant="outline" asChild>
 								<Link
 									href="https://docs.dokploy.com/docs/core"
 									target="_blank"

@@ -13,12 +13,12 @@ In a project environment, click **Create Service → Database** and select **lib
 
 | Field | Description |
 | --- | --- |
-| **Sqld Node** | `primary` (default) or `replica`. |
-| **Sqld Primary URL** | Only for replicas, and required there: the URL of the primary node to replicate from. |
-| **Enable Namespaces** | Starts `sqld` with `--enable-namespaces`, so one server can host several isolated databases. |
-| **Database User** | Defaults to `libsql`. |
-| **Database Password** | Used together with the user for HTTP basic authentication. |
-| **Docker Image** | Defaults to `ghcr.io/tursodatabase/libsql-server:v0.24.32`. |
+| **Node** | Primary (default) or Replica. |
+| **Primary URL** | Only for replicas, and required there: the URL of the primary node to replicate from. |
+| **User** | Defaults to `libsql`. |
+| **Password** | Used together with the user for HTTP basic authentication. |
+| **Docker image** | Defaults to `ghcr.io/tursodatabase/libsql-server:v0.24.32`. |
+| **Namespaces** | Starts `sqld` with `--enable-namespaces`, so one server can host several isolated databases. |
 
 Dokploy creates a named volume `<app-name>-data` mounted at `/var/lib/sqld`, so the data survives redeploys.
 
@@ -32,10 +32,10 @@ The container listens on three ports:
 | `5001` | gRPC — used by replicas to replicate from a primary. |
 | `5000` | Admin API. |
 
-The **General** tab shows two blocks:
+The **Connection** tab shows two cards:
 
-- **Internal Credentials**: the user, password, node type, internal host and an **Internal Connection URL** (`http://<user>:<password>@<app-name>:8080`) for services on the same Docker network. Primary nodes also show an **Internal Replication Connection URL** on port `5001`.
-- **External Credentials**: set an **External Port (Internet)** to publish the HTTP API on the server. Once it is saved you can also publish the **External Admin Port** and, on primary nodes, the **External GRPC Port**.
+- **Internal connection**: the host, ports, user, password, node type, a **URL** (`http://<user>:<password>@<app-name>:8080`) for services on the same Docker network, and a **Replication** URL on port `5001`.
+- **Public access**: set the **HTTP**, **Admin** and, on primary nodes, **gRPC** ports to publish them on the server, then click **Save**. Dokploy shows the public **URL** and, on primary nodes, the public **Replication** URL.
 
 <Callout type="warn">
   A replica cannot publish an external gRPC port — only primary nodes accept replication connections.
@@ -47,8 +47,8 @@ See [Connect to libSQL](/docs/core/databases/connection/libsql) for a client exa
 
 To add a read replica:
 
-1. On the primary, copy the **Internal Replication Connection URL**. If the replica runs on another server, publish the **External GRPC Port** on the primary and use the external gRPC URL instead.
-2. Create a second libSQL service with **Sqld Node** set to `replica` and paste that URL in **Sqld Primary URL**.
+1. On the primary, copy the **Replication** URL from **Internal connection**. If the replica runs on another server, publish the **gRPC** port in **Public access** on the primary and use its public **Replication** URL instead.
+2. Create a second libSQL service with **Node** set to Replica and paste that URL in **Primary URL**.
 
 ## Backups
 
@@ -56,4 +56,4 @@ libSQL has the same **Backups** tab as the other SQL databases: scheduled backup
 
 ## Other Tabs
 
-**Environment**, **Logs**, **Monitoring** and **Advanced** (custom command, resources, volumes, Swarm settings, networks) work the same as for every other database. See [Databases](/docs/core/databases).
+**Environment**, **Logs**, **Monitoring** and **Settings** (Image & command, Resources, Volumes, Networking, Danger zone) work the same as for every other database. libSQL has no Swarm card. See [Databases](/docs/core/databases).

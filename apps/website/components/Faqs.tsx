@@ -4,127 +4,108 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Container } from "./Container";
+import { LandingHeading, LandingSection } from "./landing/primitives";
 
 const faqs = [
 	{
 		question: "What is Dokploy?",
 		answer:
-			"Dokploy is a stable, easy-to-use deployment solution designed to simplify the application management process. Think of Dokploy as an open source, self-hostable alternative to platforms like Heroku, Vercel, and Netlify.",
+			"Dokploy is an open source platform for deploying apps and databases on your own servers. You get the experience of Heroku, Vercel or Netlify, with Docker underneath and no lock-in to a provider.",
 	},
 	{
-		question: "How does the self-hosted version of Dokploy work?",
+		question: "Is Dokploy free?",
 		answer:
-			"Dokploy is open source and free to self-host. You run the Dokploy UI on your own infrastructure and you are responsible for its maintenance and updates.",
+			"Yes. Dokploy is open source and free to self-host, with unlimited apps, databases, servers and users. You install it with one command and handle its updates yourself. Dokploy Cloud and Enterprise are the paid options.",
 	},
 	{
-		question: "Do I need to provide my own server for Dokploy Cloud?",
+		question:
+			"What is the difference between Dokploy Cloud and Dokploy Connect?",
 		answer:
-			"Yes. With Dokploy Cloud you provide your own server (e.g., a VPS from Hetzner, Hostinger, AWS, etc.), and we manage the Dokploy UI infrastructure for you.",
+			"Both run the Dokploy dashboard for you, so there is nothing to install or update. With Dokploy Cloud we also create the server, and its price is included, from $19.99 a month. With Dokploy Connect you bring a server from any provider (Hetzner, AWS, DigitalOcean and so on), pay them for it, and pay Dokploy from $4.50 a month per server.",
 	},
 	{
-		question: "What happens if I need more than one server?",
+		question: "Can I use more than one server?",
 		answer:
-			"You can add as many servers as you need. Each additional server costs $4.50/month on the Hobby plan. On the Startup plan, 3 servers are included in the base price, and you can add more at $4.50/month each.",
+			"Yes. On Connect Hobby each server costs $4.50 a month. Connect Startup is $15 a month with 3 servers included, then $4.50 for each extra one. On Dokploy Cloud each server is a separate size you pick, and you can mix Cloud servers and your own servers in the same organization.",
 	},
 	{
-		question: "Is there a limit on the number of deployments?",
+		question: "What happens if I go over my server limit?",
 		answer:
-			"No, there is no limit on the number of deployments in any of the plans.",
+			"The servers you added most recently are deactivated. Your apps keep their data, but you can't create services on an inactive server until you upgrade or remove another server.",
 	},
 	{
-		question: "What happens if I exceed my purchased server limit?",
+		question: "Is there a limit on apps or deployments?",
 		answer:
-			"The most recently added servers will be deactivated. You won't be able to create services on inactive servers until they are reactivated.",
+			"No. Every plan, including the free self-hosted version, has unlimited apps, databases and deployments. Paid plans differ in users, organizations, environments and support.",
+	},
+	{
+		question: "Do my code and data stay on my servers?",
+		answer:
+			"Yes. Your apps, databases and volumes run on your servers. On Dokploy Cloud and Connect, the hosted dashboard only orchestrates deployments and collects metrics from a lightweight agent.",
+	},
+	{
+		question: "What can I deploy?",
+		answer:
+			"Anything that runs in Docker, in any language or framework. Build from GitHub, GitLab, Bitbucket, Gitea, Azure DevOps or any Git repository with Nixpacks, Railpack, Dockerfiles, Heroku and Paketo buildpacks or static builds, deploy a Docker image, run Docker Compose stacks, or start from hundreds of one-click templates.",
+	},
+	{
+		question: "Which databases are supported?",
+		answer:
+			"PostgreSQL, MySQL, MariaDB, MongoDB, Redis and libSQL, with scheduled backups to any S3-compatible storage and one-click restores. You can also back up Docker volumes.",
+	},
+	{
+		question: "Does Dokploy work with AI tools?",
+		answer:
+			"Yes. Dokploy has a built-in MCP server: paste your instance URL into Claude, Cursor or VS Code, sign in, and the assistant can create projects, deploy and read logs with your permissions. You can connect your own AI provider to explain failed deployments, and Sandboxes give AI agents isolated containers to run the code they write.",
+	},
+	{
+		question: "Can I manage Dokploy as code?",
+		answer:
+			"Yes. Everything in the dashboard is available through the REST API, the CLI and the TypeScript SDK, and there are official Terraform and Pulumi providers.",
+	},
+	{
+		question: "What does Enterprise add?",
+		answer:
+			"SSO with OIDC and SAML, SCIM provisioning, audit logs, custom roles, priority support with an SLA, and MSA and DPA agreements. It is available on Dokploy Cloud, and as a license key for self-hosted installs (which also adds white labeling), so you can upgrade an existing install without migrating.",
 	},
 	{
 		question: "What kind of support do you offer?",
 		answer:
-			"The open source version and the Hobby plan include community support via Discord. The Startup plan adds email and chat support, and the Enterprise plan includes priority support and dedicated services.",
-	},
-	{
-		question: "What's the catch on the paid plans?",
-		answer:
-			"Nothing. Once you link your server (VPS) to your account, you can deploy unlimited applications and databases with unlimited deployments on every plan. The Hobby plan is limited to 1 user, 1 organization, and 1 backup per database, while Startup and Enterprise remove those limits.",
-	},
-	{
-		question: "Why Choose Dokploy?",
-		answer:
-			"Dokploy offers simplicity, flexibility, and speed in application deployment and management.",
-	},
-	{
-		question: "Is it open source?",
-		answer:
-			"Yes. Dokploy is open source and free to self-host. Dokploy Cloud and the Enterprise features are paid options.",
-	},
-	{
-		question: "Can I use Dokploy to deploy AI-built apps?",
-		answer:
-			"Yes. Dokploy works with code from any source, including apps built with AI coding tools. You can deploy using your existing Git, Docker, and Compose workflows, or create a sandbox environment to give teams a governed space where they can ship AI-built apps with SSO, audit logs, and multitenancy built in.",
-	},
-	{
-		question: "What types of languages can I deploy with Dokploy?",
-		answer:
-			"Dokploy does not restrict programming languages. You are free to choose your preferred language and framework.",
-	},
-	{
-		question: "How do I request a feature or report a bug?",
-		answer:
-			"To request a feature or report a bug, please create an issue on our GitHub repository or ask in our Discord channel.",
+			"Community support on Discord and GitHub for everyone. Connect Startup adds email and chat support, and Enterprise adds priority support with an SLA.",
 	},
 	{
 		question: "Do you track the usage of Dokploy?",
 		answer:
-			"The self-hosted version of Dokploy does not send any telemetry. Dokploy Cloud uses product analytics to understand how the platform is used and improve it.",
-	},
-	{
-		question:
-			"Are there any user forums or communities where I can interact with other users?",
-		answer:
-			"Yes, we have active GitHub discussions and Discord where you can share ideas, ask for help, and connect with other users.",
+			"The self-hosted version does not send any telemetry. Dokploy Cloud uses product analytics to understand how the platform is used and improve it.",
 	},
 	{
 		question: "Do you offer refunds?",
 		answer:
-			"We do not offer refunds. However, you can cancel your subscription at any time. Feel free to try our open-source version for free before making a purchase.",
+			"We do not offer refunds, but you can cancel any time from Settings → Billing and keep access until the end of the period you paid for. You can try the open source version for free first.",
 	},
 	{
-		question: "What types of applications can I deploy with Dokploy?",
+		question: "How do I request a feature or report a bug?",
 		answer:
-			"You can deploy any application that can be Dockerized, with no limits. Dokploy supports builds from Git repositories and Docker images using Dockerfiles, Nixpacks, Railpack, Heroku and Paketo Buildpacks, or static site builds.",
-	},
-	{
-		question: "How does Dokploy handle database management?",
-		answer:
-			"Dokploy supports multiple database systems including Postgres, MySQL, MariaDB, MongoDB, Redis, and libSQL, providing tools for easy deployment, management, and scheduled backups directly from the dashboard.",
+			"Open an issue on GitHub, or ask in GitHub Discussions or on Discord, where you can also get help from other users.",
 	},
 ];
 
 export function Faqs() {
 	return (
-		<section
-			id="faqs"
-			aria-labelledby="faq-title"
-			className="relative overflow-hidden bg-black py-20 sm:py-32"
-		>
-			<Container className="relative flex flex-col gap-10">
-				<div className="mx-auto w-full justify-center lg:mx-0">
-					<h2
-						id="faq-title"
-						className="text-center font-display text-3xl tracking-tight text-primary sm:text-4xl"
-					>
-						Frequently asked questions
-					</h2>
-					<p className="mt-4 text-center text-lg tracking-tight text-muted-foreground">
-						If you can't find what you're looking for, please submit an issue
-						through our GitHub repository or ask questions on our Discord.
-					</p>
+		<LandingSection id="faqs">
+			<div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+				<div className="lg:sticky lg:top-24 lg:self-start" id="faq-title">
+					<LandingHeading
+						label="FAQ"
+						accent="#818cf8"
+						title="Frequently asked questions"
+						description="If you can't find what you're looking for, please submit an issue through our GitHub repository or ask questions on our Discord."
+					/>
 				</div>
-
 				<Accordion
 					type="single"
 					collapsible
-					className="mx-auto  w-full max-w-3xl"
+					className="w-full border-t border-border"
 				>
 					{faqs.map((faq, columnIndex) => (
 						<AccordionItem value={`${columnIndex}`} key={columnIndex}>
@@ -135,7 +116,7 @@ export function Faqs() {
 						</AccordionItem>
 					))}
 				</Accordion>
-			</Container>
-		</section>
+			</div>
+		</LandingSection>
 	);
 }

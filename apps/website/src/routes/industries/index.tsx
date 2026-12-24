@@ -1,7 +1,7 @@
 import { CallToAction } from "@/components/CallToAction";
 import { Container } from "@/components/Container";
 import { CustomerLogos } from "@/components/CustomerLogos";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { Button } from "@/components/ui/button";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
@@ -26,7 +26,7 @@ const metadata: Metadata = {
 };
 
 export const Route = createFileRoute("/industries/")({
-	head: () => buildHead(metadata),
+	head: ({ match }) => buildHead(metadata, { path: match.pathname }),
 	component: IndustriesPage,
 });
 
@@ -86,28 +86,22 @@ function IndustriesPage() {
 	return (
 		<div className="min-h-screen bg-background">
 			{/* Hero Section */}
-			<section className="relative overflow-hidden bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
-				/>
+			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
+				<div className="absolute inset-0">
+					<HeroBackdrop />
+				</div>
 				<Container className="relative z-10">
 					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
+						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
 							Deployment solutions for your industry
 						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
+						<p className="mt-6 text-pretty text-lg text-muted-foreground">
 							Dokploy gives teams in regulated and fast-moving industries a
 							governed platform to deploy, review, and operate applications on
 							infrastructure they control.
 						</p>
 						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button className="rounded-full" asChild>
+							<Button size="lg" asChild>
 								<Link
 									href="https://app.dokploy.com/register"
 									target="_blank"
@@ -116,7 +110,7 @@ function IndustriesPage() {
 									Get Started
 								</Link>
 							</Button>
-							<Button variant="outline" className="rounded-full" asChild>
+							<Button size="lg" variant="outline" asChild>
 								<Link href="/contact">Contact Sales</Link>
 							</Button>
 						</div>
@@ -124,32 +118,34 @@ function IndustriesPage() {
 				</Container>
 			</section>
 
-			<CustomerLogos className="border-b border-border/30" />
+			<CustomerLogos className="border-b border-border" />
 
 			{/* Industries grid */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
+			<section className="border-b border-border py-24 sm:py-32">
 				<Container>
 					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
+						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
 							Explore Dokploy by industry
 						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
+						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
 							The same deployment platform, adapted to the workflows,
 							governance, and infrastructure requirements of your sector.
 						</p>
 					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
 						{industries.map((industry) => (
 							<Link
 								key={industry.title}
 								href={industry.href}
-								className="rounded-xl border border-border/50 bg-card p-6 transition hover:border-border"
+								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<industry.icon className="h-6 w-6" />
+								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
+									<industry.icon className="size-4" />
 								</div>
-								<h3 className="text-xl font-semibold">{industry.title}</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
+								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
+									{industry.title}
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 									{industry.description}
 								</p>
 							</Link>

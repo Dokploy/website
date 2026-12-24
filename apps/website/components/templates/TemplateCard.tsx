@@ -9,7 +9,7 @@ export function TemplateCard({ template }: TemplateCardProps) {
 	return (
 		<Link
 			href={`/templates/${template.id}`}
-			className="group flex flex-col gap-3 rounded-lg border border-border bg-background p-5 transition-colors hover:border-primary/50 hover:bg-muted/30"
+			className="group flex flex-col gap-3 rounded-xl border border-border bg-card p-5 transition-colors hover:border-input"
 		>
 			<div className="flex items-center gap-3">
 				<img
@@ -19,13 +19,13 @@ export function TemplateCard({ template }: TemplateCardProps) {
 					height={40}
 					loading="lazy"
 					decoding="async"
-					className="h-10 w-10 shrink-0 rounded-md object-contain"
+					className="size-10 shrink-0 rounded-md border border-border bg-background object-contain p-1"
 				/>
 				<div className="min-w-0">
-					<h3 className="truncate font-semibold text-foreground group-hover:text-primary">
+					<h3 className="truncate text-[15px] font-medium tracking-[-0.01em] text-foreground">
 						{template.name}
 					</h3>
-					<p className="text-xs text-muted-foreground">
+					<p className="font-mono text-[11px] text-muted-foreground">
 						Version: {template.version}
 					</p>
 				</div>
@@ -38,7 +38,7 @@ export function TemplateCard({ template }: TemplateCardProps) {
 					{template.tags.slice(0, 3).map((tag) => (
 						<span
 							key={tag}
-							className="rounded-full border border-border bg-muted px-2 py-0.5 text-xs text-muted-foreground"
+							className="rounded-full border border-border bg-background px-2 py-0.5 text-[11px] text-muted-foreground"
 						>
 							{tag}
 						</span>

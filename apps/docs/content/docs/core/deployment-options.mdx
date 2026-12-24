@@ -9,7 +9,7 @@ Dokploy gives you three ways to run your applications. All of them use the same 
 
 1. **Dokploy Server**: everything runs on the same machine where the Dokploy UI is installed.
 2. **Remote Servers**: independent servers connected via SSH, each running its own apps.
-3. **Swarm Nodes (Cluster)**: servers joined to the Dokploy server's Docker Swarm to replicate applications across machines.
+3. **Swarm Nodes (Cluster)**: servers joined to the Docker Swarm of the Dokploy server or of a remote server, to replicate applications across machines.
 
 ## Dokploy Server
 
@@ -30,10 +30,10 @@ This is the default. When you install Dokploy, the UI, the builds, and your appl
 
 ## Swarm Nodes (Cluster)
 
-The [Cluster](/docs/core/cluster) feature joins additional servers as worker or manager nodes of the Dokploy server's Docker Swarm. Traefik on the manager load-balances traffic to the nodes where your application replicas run.
+The [Cluster](/docs/core/cluster) feature joins additional servers as worker or manager nodes of a server's Docker Swarm. That server can be the Dokploy server or any remote deploy server, since each one runs its own Swarm. Traefik on the manager load-balances traffic to the nodes where your application replicas run.
 
 - **Replication**: run multiple replicas of the same application across machines, with load balancing handled by Traefik.
-- **Requirements**: a Docker registry (images must be pushed so other nodes can pull them) and servers with the same architecture as the Dokploy server.
+- **Requirements**: a Docker registry (images must be pushed so other nodes can pull them) and servers with the same architecture as the manager.
 - **Trade-offs**: more setup and operational complexity, and Dokploy does not perform automatic storage cleanup on the extra nodes.
 - **Best for**: horizontally scaling the same application for high availability.
 
@@ -46,7 +46,7 @@ The [Cluster](/docs/core/cluster) feature joins additional servers as worker or 
 | **Docker registry required**     | No             | Only for build servers    | Yes                     |
 | **Isolation between servers**    | —              | High (fully independent)  | Low (shared cluster)    |
 | **Replicas across servers**      | No             | No                        | Yes                     |
-| **Automatic storage cleanup**    | Yes            | Yes (configurable)        | No                      |
+| **Automatic storage cleanup**    | Yes (on by default, can be turned off) | Yes (on by default, can be turned off) | No |
 | **Setup complexity**             | None           | Low                       | High                    |
 
 ## Which one should I choose?

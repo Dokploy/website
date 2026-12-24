@@ -31,10 +31,10 @@ Concurrent builds are fully available in the open-source version — no license 
 
 ## Configuring Concurrency
 
-1. Go to **Dashboard → Settings → Deployments**.
-2. Under **Dokploy Server**, set the concurrency for the local server.
-3. Under **Remote Servers**, set the concurrency for each remote or build server individually.
+1. Go to **Settings → Builds** (in the **Platform** group).
+2. The list shows the Dokploy server first, then each remote or build server.
+3. Enter the number of concurrent builds for a server and click **Save** on that row.
 
-<ImageZoom src="/assets/images/ui/concurrent-builds.webp" alt="Per-server concurrency configuration under Settings > Deployments" width={1600} height={775} className="rounded-lg"/>
+<ImageZoom src="/assets/images/ui/concurrent-builds.webp" alt="Per-server concurrency configuration under Settings > Builds" width={1600} height={775} className="rounded-lg"/>
 
 Each server's concurrency is configured independently, so you can, for example, keep the Dokploy server at 1 while increasing concurrency on a dedicated [build server](/docs/core/remote-servers/build-server) with more resources.

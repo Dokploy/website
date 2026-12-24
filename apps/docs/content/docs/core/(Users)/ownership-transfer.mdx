@@ -23,7 +23,7 @@ The new owner must be a member of one of the organizations you own and not be de
 <Steps>
 <Step>
 
-Go to **Settings → Profile**. The **Instance Ownership** card is only shown to the instance owner.
+Go to **Settings → Profile**. The **Ownership** block is only shown to the instance owner.
 
 </Step>
 <Step>
@@ -38,14 +38,14 @@ Enter your password to confirm. Dokploy creates the invitation and copies its li
 </Step>
 <Step>
 
-Send the link to the new owner. They can also find the invitation under the notification bell in the sidebar.
+Send the link to the new owner. The link points to `/ownership-transfer` on your Dokploy instance.
 
 </Step>
 </Steps>
 
 Nothing changes until the new owner accepts. The invitation expires after 48 hours.
 
-While the invitation is pending, the card shows who it was sent to, with buttons to copy the link again or cancel the transfer. Only one invitation can be pending at a time. To send it to someone else, cancel it and start again.
+While the invitation is pending, the block shows who it was sent to, with buttons to copy the link again or cancel the transfer. Only one invitation can be pending at a time. To send it to someone else, cancel it and start again.
 
 <Callout type="warn">
 If your account has no password, for example because you only sign in with SSO, you can't transfer ownership from the dashboard. Use the [command line](#transfer-from-the-command-line) instead.
@@ -53,7 +53,7 @@ If your account has no password, for example because you only sign in with SSO, 
 
 ## Accept the transfer
 
-The new owner signs in with the account the invitation was sent to, then opens the link or clicks **Instance ownership transfer** under the notification bell.
+The new owner signs in with the account the invitation was sent to, then opens the link.
 
 The page shows which organizations will be transferred. Click **Accept Ownership** to take over, or **Decline** to leave ownership with the current owner.
 
@@ -65,7 +65,7 @@ When the new owner accepts, Dokploy applies all of these changes together. If an
 - The new owner becomes the owner of every organization the previous owner owned, and is added to any of those organizations they weren't a member of.
 - The previous owner stays in those organizations as a **member**. The new owner can change their role and permissions like any other member's.
 - The previous owner's Git providers and pending invitations in those organizations move to the new owner. Deployments keep working even if the previous owner's account is deleted later.
-- The Dokploy backups configured in **Settings → Server** move to the new owner.
+- The Dokploy backups configured in **Settings → Web Server** move to the new owner.
 - The enterprise license key, enterprise features and SSO trusted origins move to the new owner. If both accounts have a license key, a valid license is kept over an invalid one.
 
 The previous owner can't undo the transfer. The new owner can transfer it back.
