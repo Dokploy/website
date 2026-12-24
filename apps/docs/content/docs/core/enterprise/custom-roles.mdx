@@ -82,7 +82,7 @@ Access to the Traefik file system configuration.
 
 Access to API keys and CLI usage. Members need it to see the **API keys** block in their profile.
 
-- **Read** — View and use API keys and CLI.
+- **Read** — View and use API keys and CLI, and connect AI clients through the [MCP URL](/docs/core/mcp#built-in-mcp-url).
 
 ### Volumes
 
@@ -329,6 +329,10 @@ Members of a restricted role:
 You can also pick a custom role directly in the **Invite member** dialog.
 
 The user will immediately have access based on the permissions defined in their new role.
+
+## Using a Custom Role on an API Key
+
+Owners and admins can also give a custom role to an [API key](/docs/core/api-keys#use-a-role), so the key gets exactly that role's permissions. Changes to the role apply to the key right away, and the role can't be deleted while a key uses it.
 
 ## Best Practices
 

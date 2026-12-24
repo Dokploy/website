@@ -1,0 +1,95 @@
+---
+title: API Keys
+description: "Create API keys for scripts, CI and integrations, and limit what each key can do."
+---
+
+import { Callout } from "fumadocs-ui/components/callout";
+
+An API key lets the [API](/docs/api), the [CLI](/docs/cli), the [SDK](/docs/core/sdk) and other integrations act on Dokploy as you. By default a key can do everything you can do in the organization. You can also limit it to certain permissions and projects.
+
+<Callout type="info">
+  Permissions on API keys are available from **v0.32.0**. Keys created before that version keep full access.
+</Callout>
+
+## Create an API Key
+
+Owners and admins can always create API keys. Members need the **API & CLI** permission (see [Permissions](/docs/core/permissions)).
+
+1. Go to **Settings → Profile** and find the **API keys** block.
+2. Click **Add API key** and enter a **Name**. The prefix and expiration are optional.
+3. If you belong to several organizations, pick the **Organization** the key acts on.
+4. Under **Permissions**, choose [what the key can do](#permissions).
+5. Click **Create key** and copy it. Dokploy shows it only once.
+
+A key's permissions can't be edited later. To change them, create a new key and delete the old one.
+
+## Permissions
+
+| Option | What the key can do |
+| --- | --- |
+| **Full access** (default) | Everything you can do in the organization. |
+| **Read-only** | View services, deployments and logs. It can't change anything, and secrets stay hidden. |
+| **Choose permissions** | Work on services, plus the capabilities you pick. |
+| **Use a role** (Enterprise) | The permissions of one of your organization's [custom roles](/docs/core/enterprise/custom-roles). |
+
+Permissions only narrow what a key can do. A key never exceeds your own access, so if you lose access to a project, your keys lose it too.
+
+### Read-only
+
+Read-only keys can only call endpoints that read data. Environment variables, passwords, tokens, Compose files and similar fields come back as `[redacted]`, and endpoints that return the content of a file are blocked.
+
+<Callout type="warn">
+  Logs are returned as they are. If your application prints secrets, a read-only key can read them there.
+</Callout>
+
+### Choose permissions
+
+The key gets the [default permissions of a member](/docs/core/permissions#what-members-can-do-by-default): deploy, manage environment variables, domains, backups and schedules, and read logs. On top of that you can turn on:
+
+- **Create** and **Delete** for projects, environments and services.
+- Access to **Docker**, **Traefik files**, **SSH keys** and **Git providers**.
+
+### Use a role
+
+The key gets exactly the permissions of a custom role, and later changes to the role apply to the key right away. This option requires an Enterprise license and is only available to owners and admins.
+
+The key stops working if the license is no longer valid or if you stop being an owner or admin. A role can't be deleted while an API key uses it.
+
+## Limit a Key to Specific Projects
+
+With any option other than **Full access**, turn on **Limit to specific projects** and select the projects, environments or services the key can reach.
+
+- Resources the key creates are added to its list, so it can keep working with them.
+- Resources that anyone else creates later are not added, even inside a selected project.
+
+Projects and roles are listed only for your active organization. To pick them for another one, switch to it first.
+
+## What Limited Keys Can't Do
+
+Whatever permissions you choose, only a key with **Full access** can manage your account, API keys, organization members and settings, the license or billing. Other keys get a `403` error:
+
+```text
+This action requires an API key with full access
+```
+
+The `dokploy auth` command of the CLI needs a key with **Full access** too. To use a limited key with the CLI, set it with [environment variables](/docs/cli/authentication#option-2-environment-variables).
+
+## Which One to Choose
+
+| Use case | Suggested key |
+| --- | --- |
+| Deploy one application from CI | **Choose permissions** with no extra capabilities, limited to that service |
+| Dashboards and status checks | **Read-only** |
+| Terraform or Pulumi creating projects and services | **Choose permissions** with the create and delete capabilities it needs |
+| Automation that manages members or API keys | **Full access**, with an expiration date |
+
+## Advanced Limits
+
+- **Rate limit**: maximum requests per time window. On Dokploy Cloud, every key is limited to 300 requests per minute.
+- **Usage quota**: total requests allowed, optionally refilled over time. Leave it empty for unlimited use.
+
+A key over either limit gets a `429` response.
+
+## Delete a Key
+
+In **Settings → Profile → API keys**, click the delete button next to the key. Anything using it stops working. Each key with limited permissions shows them next to its name.

@@ -27,7 +27,7 @@ By default the OpenApi base url is `http://localhost:3000/api`, you need to repl
 
 ### Authentication
 
-The API uses API keys for authentication. You can generate one by going to the `/dashboard/settings/profile` page, in the **API/CLI Keys** section, and clicking `Generate New Key`. Send the key in the `x-api-key` header of every request.
+The API uses API keys for authentication. You can generate one by going to the `/dashboard/settings/profile` page, in the **API keys** block, and clicking **Add API key**. A key can have full access, be read-only or be limited to certain permissions and projects (see [API Keys](/docs/core/api-keys)). Send the key in the `x-api-key` header of every request.
 
 Let's take a example of authenticated request:
 ```bash

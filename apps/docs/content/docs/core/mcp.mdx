@@ -5,21 +5,141 @@ description: "Connect AI assistants such as Claude, Cursor or VS Code to your Do
 
 import { Callout } from "fumadocs-ui/components/callout";
 
-The Dokploy MCP server exposes the Dokploy API as tools for the [Model Context Protocol](https://modelcontextprotocol.io). Once it is connected, an AI assistant can create projects, deploy applications, read logs, manage databases and domains, and so on, on your behalf.
+The [Model Context Protocol](https://modelcontextprotocol.io) (MCP) lets an AI assistant work with Dokploy on your behalf: create projects, deploy applications, read logs, manage databases and domains, and so on.
 
-It is published as [`@dokploy/mcp`](https://www.npmjs.com/package/@dokploy/mcp) and works with both self-hosted Dokploy and Dokploy Cloud. The source lives in [Dokploy/mcp](https://github.com/Dokploy/mcp).
+There are two ways to connect:
 
-## Requirements
+| | [Built-in MCP URL](#built-in-mcp-url) | [`@dokploy/mcp` package](#dokploymcp-package) |
+| --- | --- | --- |
+| **Runs on** | Your Dokploy server | Your machine (Node.js or Docker) |
+| **Sign-in** | Your Dokploy account, in the browser | An API key |
+| **Tools** | A selected set for everyday work | Almost the whole API, with presets to reduce it |
+| **Best for** | Most users | API areas the built-in server doesn't cover, clients without remote MCP support, or access limited by an [API key's permissions](/docs/core/api-keys#permissions) |
+
+## Built-in MCP URL
+
+<Callout type="info">
+  Available from **v0.32.0**.
+</Callout>
+
+Dokploy serves its own MCP endpoint. There is nothing to install and no API key to copy: you give the URL to your AI client, sign in to Dokploy and approve the connection.
+
+### Enable it
+
+The endpoint is off by default, and only the instance owner can turn it on.
+
+1. Go to **Settings → Web Server** and set a [domain](/docs/core/web-server) with **HTTPS** for Dokploy, if you haven't yet.
+2. In the **MCP** card, turn on **Enable MCP**.
+3. Copy the **URL for your AI client**. It looks like this:
+
+```text
+https://dokploy.example.com/api/mcp
+```
+
+### Connect your AI client
+
+Use a client that supports remote MCP servers over HTTP with OAuth.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http dokploy https://dokploy.example.com/api/mcp
+```
+
+Then run `/mcp` inside Claude Code, select `dokploy` and authenticate.
+
+**Claude (web and desktop)**
+
+Add a custom connector in Claude's connector settings and paste the URL. Claude connects from the internet, so your Dokploy domain must be publicly reachable.
+
+**Cursor** (`~/.cursor/mcp.json`)
+
+```json
+{
+	"mcpServers": {
+		"dokploy": {
+			"url": "https://dokploy.example.com/api/mcp"
+		}
+	}
+}
+```
+
+**VS Code** (`.vscode/mcp.json`)
+
+```json
+{
+	"servers": {
+		"dokploy": {
+			"type": "http",
+			"url": "https://dokploy.example.com/api/mcp"
+		}
+	}
+}
+```
+
+### Approve the connection
+
+The client opens Dokploy in your browser. Sign in if needed, choose the **Organization** the app will work in and click **Allow**. Each connection works in one organization.
+
+Members need the **API & CLI** permission in that organization (see [Permissions](/docs/core/permissions)).
+
+<Callout type="warn">
+  Apps choose their own name. Before you click **Allow**, check the address the page says you will be sent to, and continue only if you started the connection.
+</Callout>
+
+### What a connected app can do
+
+A connected app acts as you, with your permissions in the chosen organization. Its tools cover:
+
+- **Projects and environments**: list and create.
+- **Applications and Compose services**: create, configure, deploy, start and stop, edit environment variables and read logs.
+- **Templates**: search them and create services from them.
+- **Databases** (PostgreSQL, MySQL, MariaDB, MongoDB and Redis): create, deploy, start, stop and read logs.
+- **Domains**: list, create, change and delete.
+- **Deployments**: list them and read build logs.
+- **GitHub**: list connected accounts, repositories and branches.
+- **Servers**: list them.
+
+It has no tools to delete projects, services or databases, and it can't manage users, API keys, the organization, SSO, the license or billing.
+
+Environment variable values, passwords, tokens and keys are replaced with `[REDACTED]` before they reach the assistant. It can still add, change or remove a variable without reading the others.
+
+<Callout type="warn">
+  Compose files and logs are sent to the assistant almost as they are; only credentials inside URLs are removed from logs. Keep secrets in environment variables, not in the Compose file.
+</Callout>
+
+### Disconnect an app
+
+Go to **Settings → Profile → Connected apps** and click **Disconnect**. The app loses access immediately. The block appears only when you have at least one connected app.
+
+To block every app at once, the instance owner can turn off **Enable MCP**. Connections are not deleted, so they can work again if it is turned back on.
+
+### Troubleshooting
+
+| Problem | Solution |
+| --- | --- |
+| **Enable MCP** can't be turned on | Set a domain with HTTPS for Dokploy in **Settings → Web Server**. |
+| The URL answers `404` | MCP is turned off, or Dokploy no longer has a domain with HTTPS. |
+| The URL answers `401` | Expected before signing in. API keys don't work here, so remove any `x-api-key` header and use the client's sign-in. |
+| "You don't have API access in this organization" | Ask an owner or admin for the **API & CLI** permission. |
+| The organization requires 2FA or a passkey | Set it up or sign in with it in Dokploy, then connect again. |
+| The connection request expired or is not valid | Go back to the AI client and start the connection again. |
+
+## `@dokploy/mcp` Package [#dokploymcp-package]
+
+This MCP server runs on your machine and exposes the Dokploy API as tools. It is published as [`@dokploy/mcp`](https://www.npmjs.com/package/@dokploy/mcp) and works with both self-hosted Dokploy and Dokploy Cloud. The source lives in [Dokploy/mcp](https://github.com/Dokploy/mcp).
+
+### Requirements
 
 - Node.js 18 or newer (or Docker).
 - An MCP client: Cursor, VS Code, Claude Desktop, Claude Code, Windsurf, Zed or any other.
-- A Dokploy **API key**. Create one in **Settings → Profile**, in the **API keys** card (**Add API key**).
+- A Dokploy **API key**. Create one in **Settings → Profile**, in the **API keys** block (see [API Keys](/docs/core/api-keys)).
 
 <Callout type="warn">
-  The MCP server acts with the permissions of the user who created the API key. An assistant connected with an owner's key can delete projects. Create the key from a user whose role matches what you want the assistant to be able to do.
+  The MCP server can do whatever the API key allows. An assistant connected with an owner's **Full access** key can delete projects. From v0.32.0, create a **Read-only** key or [choose its permissions](/docs/core/api-keys#permissions) and projects instead.
 </Callout>
 
-## Configuration
+### Configuration
 
 Most clients use the same JSON shape. Replace the URL and the key with your own:
 
@@ -56,7 +176,7 @@ claude mcp add dokploy-mcp -- npx -y @dokploy/mcp
 
 and provide `DOKPLOY_URL` and `DOKPLOY_API_KEY` as environment variables.
 
-## Environment Variables
+### Environment Variables
 
 | Variable | Required | Description |
 | --- | --- | --- |
@@ -72,7 +192,7 @@ and provide `DOKPLOY_URL` and `DOKPLOY_API_KEY` as environment variables.
 | `DOKPLOY_RETRY_ATTEMPTS` | No | Number of retry attempts. Defaults to `3`. |
 | `DOKPLOY_RETRY_DELAY` | No | Delay between retries in milliseconds. Defaults to `1000`. |
 
-## Limiting the Tools
+### Limiting the Tools
 
 By default the server exposes every Dokploy API endpoint as a tool — several hundred of them. Some clients and models become slower or less reliable with very large tool lists, so start with a preset and widen it when you need more:
 
@@ -90,7 +210,7 @@ By default the server exposes every Dokploy API endpoint as a tool — several h
 
 Every tool carries annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`) so clients can ask for confirmation before destructive actions.
 
-## HTTP Mode
+### HTTP Mode
 
 The server uses stdio by default, which is what desktop clients expect. To run it as an HTTP service instead:
 
@@ -102,7 +222,7 @@ MCP_TRANSPORT=http npx -y @dokploy/mcp
 
 It then serves the Streamable HTTP transport on `/mcp` (and the legacy SSE transport on `/sse` with `POST /messages`), with a health check on `/health`.
 
-## Docker
+### Docker
 
 The repository includes a Dockerfile that supports both stdio and HTTP mode. Build the image from the [source](https://github.com/Dokploy/mcp):
 
@@ -142,6 +262,7 @@ docker run --rm -p 3000:3000 \
 
 ## Related
 
+- [API Keys](/docs/core/api-keys): create keys and limit what they can do.
 - [API](/docs/api): the REST API the MCP server wraps.
 - [CLI](/docs/cli): manage Dokploy from your terminal.
 - [SDK](/docs/core/sdk): call the API from TypeScript.

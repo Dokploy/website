@@ -3,6 +3,8 @@ title: Authentication
 description: A guide to authenticating with the Dokploy CLI
 ---
 
+import { Callout } from "fumadocs-ui/components/callout";
+
 The Dokploy CLI authenticates with an API key. You need the URL of your Dokploy server and an API key generated from the dashboard.
 
 ## Creating an API Key
@@ -17,6 +19,7 @@ Go to **Settings → Profile**, find the **API keys** block and click **Add API 
 | **Prefix** (optional) | A prefix added to the generated key. |
 | **Expires** | By default, a key never expires. Setting an expiration date is recommended if the key will be used by a script, CI job, or anything outside your own machine. |
 | **Organization** | The organization the key acts on. The CLI works on this organization's resources, so create one key per organization. |
+| **Permissions** | What the key can do: full access (default), read-only, the permissions you choose or a custom role. See [API Keys](/docs/core/api-keys#permissions). Available from v0.32.0. |
 | **Advanced limits** (optional) | **Rate limit** (max requests per time window, self-hosted) and **Usage quota** (total requests, optionally refilled over time). Leave them empty for unlimited use. |
 
 After you save, Dokploy shows the key once. Copy it and store it safely: treat it like a password.
@@ -41,6 +44,10 @@ The key is stored in plain text. With a global npm install, writing this file ma
 | --- | --- |
 | `-u, --url <url>` | URL of your Dokploy server |
 | `-t, --token <token>` | API key generated in your Dokploy dashboard |
+
+<Callout type="warn">
+  The `auth` command only accepts keys with **Full access**, because it checks them by reading your account. To use a key with [limited permissions](/docs/core/api-keys#permissions), set it with environment variables or a `.env` file.
+</Callout>
 
 ### Option 2: Environment variables
 

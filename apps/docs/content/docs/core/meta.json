@@ -48,6 +48,7 @@
 		"custom-ai-providers",
 		"mcp",
 		"---Automation---",
+		"api-keys",
 		"sdk",
 		"terraform",
 		"pulumi",
