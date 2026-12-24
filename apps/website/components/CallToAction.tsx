@@ -17,7 +17,17 @@ const BOX_COLORS = [
 	"#4f5668",
 ];
 
-export function CallToAction() {
+interface CallToActionProps {
+	title?: string;
+	description?: string;
+	showContactSales?: boolean;
+}
+
+export function CallToAction({
+	title = "Unlock Your Deployment Potential with Dokploy Cloud",
+	description = "Skip running the control plane yourself—Dokploy Cloud hosts and updates the dashboard for you. Connect your own servers, deploy and manage Docker containers, and secure your traffic with Traefik.",
+	showContactSales = false,
+}: CallToActionProps) {
 	const [count, setCount] = useState(16);
 	const frame = useRef<number | null>(null);
 
@@ -75,22 +85,30 @@ export function CallToAction() {
 		>
 			<div className="relative z-[2] mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
 				<h2 className="text-balance text-4xl font-medium tracking-[-0.045em] text-foreground sm:text-6xl sm:leading-[1.02]">
-					Unlock Your Deployment Potential with Dokploy Cloud
+					{title}
 				</h2>
 				<p className="max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
-					Skip running the control plane yourself—Dokploy Cloud hosts and
-					updates the dashboard for you. Connect your own servers, deploy and
-					manage Docker containers, and secure your traffic with Traefik.
+					{description}
 				</p>
-				<Link
-					href="https://app.dokploy.com/register"
-					aria-label="Create a Dokploy Cloud account"
-					target="_blank"
-					className="group mt-2 inline-flex h-10 items-center gap-1.5 rounded-lg bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-neutral-300"
-				>
-					Create an account
-					<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-				</Link>
+				<div className="mt-2 flex flex-col items-center gap-3 sm:flex-row">
+					<Link
+						href="https://app.dokploy.com/register"
+						aria-label="Create a Dokploy Cloud account"
+						target="_blank"
+						className="group inline-flex h-10 items-center gap-1.5 rounded-lg bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-neutral-300"
+					>
+						Create an account
+						<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+					</Link>
+					{showContactSales && (
+						<Link
+							href="/contact"
+							className="inline-flex h-10 items-center rounded-lg border border-[#333] px-5 text-sm font-medium text-foreground transition-colors hover:border-white/25 hover:bg-neutral-900"
+						>
+							Talk to sales
+						</Link>
+					)}
+				</div>
 			</div>
 
 			<div

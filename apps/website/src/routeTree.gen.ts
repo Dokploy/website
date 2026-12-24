@@ -16,6 +16,7 @@ import { Route as DeployAiRouteImport } from './routes/deploy-ai'
 import { Route as DokployVsCaproverRouteImport } from './routes/dokploy-vs-caprover'
 import { Route as DokployVsCoolifyRouteImport } from './routes/dokploy-vs-coolify'
 import { Route as DokployVsDokkuRouteImport } from './routes/dokploy-vs-dokku'
+import { Route as DokployVsEasypanelRouteImport } from './routes/dokploy-vs-easypanel'
 import { Route as DokployVsPortainerRouteImport } from './routes/dokploy-vs-portainer'
 import { Route as DokployVsRailwayRouteImport } from './routes/dokploy-vs-railway'
 import { Route as DokployVsRenderRouteImport } from './routes/dokploy-vs-render'
@@ -96,6 +97,11 @@ const DokployVsCoolifyRoute = DokployVsCoolifyRouteImport.update({
 const DokployVsDokkuRoute = DokployVsDokkuRouteImport.update({
   id: '/dokploy-vs-dokku',
   path: '/dokploy-vs-dokku',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DokployVsEasypanelRoute = DokployVsEasypanelRouteImport.update({
+  id: '/dokploy-vs-easypanel',
+  path: '/dokploy-vs-easypanel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DokployVsPortainerRoute = DokployVsPortainerRouteImport.update({
@@ -345,6 +351,7 @@ export interface FileRoutesByFullPath {
   '/dokploy-vs-caprover': typeof DokployVsCaproverRoute
   '/dokploy-vs-coolify': typeof DokployVsCoolifyRoute
   '/dokploy-vs-dokku': typeof DokployVsDokkuRoute
+  '/dokploy-vs-easypanel': typeof DokployVsEasypanelRoute
   '/dokploy-vs-portainer': typeof DokployVsPortainerRoute
   '/dokploy-vs-railway': typeof DokployVsRailwayRoute
   '/dokploy-vs-render': typeof DokployVsRenderRoute
@@ -400,6 +407,7 @@ export interface FileRoutesByTo {
   '/dokploy-vs-caprover': typeof DokployVsCaproverRoute
   '/dokploy-vs-coolify': typeof DokployVsCoolifyRoute
   '/dokploy-vs-dokku': typeof DokployVsDokkuRoute
+  '/dokploy-vs-easypanel': typeof DokployVsEasypanelRoute
   '/dokploy-vs-portainer': typeof DokployVsPortainerRoute
   '/dokploy-vs-railway': typeof DokployVsRailwayRoute
   '/dokploy-vs-render': typeof DokployVsRenderRoute
@@ -456,6 +464,7 @@ export interface FileRoutesById {
   '/dokploy-vs-caprover': typeof DokployVsCaproverRoute
   '/dokploy-vs-coolify': typeof DokployVsCoolifyRoute
   '/dokploy-vs-dokku': typeof DokployVsDokkuRoute
+  '/dokploy-vs-easypanel': typeof DokployVsEasypanelRoute
   '/dokploy-vs-portainer': typeof DokployVsPortainerRoute
   '/dokploy-vs-railway': typeof DokployVsRailwayRoute
   '/dokploy-vs-render': typeof DokployVsRenderRoute
@@ -513,6 +522,7 @@ export interface FileRouteTypes {
     | '/dokploy-vs-caprover'
     | '/dokploy-vs-coolify'
     | '/dokploy-vs-dokku'
+    | '/dokploy-vs-easypanel'
     | '/dokploy-vs-portainer'
     | '/dokploy-vs-railway'
     | '/dokploy-vs-render'
@@ -568,6 +578,7 @@ export interface FileRouteTypes {
     | '/dokploy-vs-caprover'
     | '/dokploy-vs-coolify'
     | '/dokploy-vs-dokku'
+    | '/dokploy-vs-easypanel'
     | '/dokploy-vs-portainer'
     | '/dokploy-vs-railway'
     | '/dokploy-vs-render'
@@ -623,6 +634,7 @@ export interface FileRouteTypes {
     | '/dokploy-vs-caprover'
     | '/dokploy-vs-coolify'
     | '/dokploy-vs-dokku'
+    | '/dokploy-vs-easypanel'
     | '/dokploy-vs-portainer'
     | '/dokploy-vs-railway'
     | '/dokploy-vs-render'
@@ -679,6 +691,7 @@ export interface RootRouteChildren {
   DokployVsCaproverRoute: typeof DokployVsCaproverRoute
   DokployVsCoolifyRoute: typeof DokployVsCoolifyRoute
   DokployVsDokkuRoute: typeof DokployVsDokkuRoute
+  DokployVsEasypanelRoute: typeof DokployVsEasypanelRoute
   DokployVsPortainerRoute: typeof DokployVsPortainerRoute
   DokployVsRailwayRoute: typeof DokployVsRailwayRoute
   DokployVsRenderRoute: typeof DokployVsRenderRoute
@@ -776,6 +789,13 @@ declare module '@tanstack/react-router' {
       path: '/dokploy-vs-dokku'
       fullPath: '/dokploy-vs-dokku'
       preLoaderRoute: typeof DokployVsDokkuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dokploy-vs-easypanel': {
+      id: '/dokploy-vs-easypanel'
+      path: '/dokploy-vs-easypanel'
+      fullPath: '/dokploy-vs-easypanel'
+      preLoaderRoute: typeof DokployVsEasypanelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dokploy-vs-portainer': {
@@ -1111,6 +1131,7 @@ const rootRouteChildren: RootRouteChildren = {
   DokployVsCaproverRoute: DokployVsCaproverRoute,
   DokployVsCoolifyRoute: DokployVsCoolifyRoute,
   DokployVsDokkuRoute: DokployVsDokkuRoute,
+  DokployVsEasypanelRoute: DokployVsEasypanelRoute,
   DokployVsPortainerRoute: DokployVsPortainerRoute,
   DokployVsRailwayRoute: DokployVsRailwayRoute,
   DokployVsRenderRoute: DokployVsRenderRoute,

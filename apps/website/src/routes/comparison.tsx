@@ -61,6 +61,12 @@ const competitors = [
 		description:
 			"See how Dokploy's Docker-native, full-stack deployment compares to Vercel's serverless, frontend-first platform.",
 	},
+	{
+		name: "Easypanel",
+		href: "/dokploy-vs-easypanel",
+		description:
+			"See why Dokploy is the best Easypanel alternative for teams that need flexible deployment and the ability to scale.",
+	},
 ];
 
 const whyDokploy = [

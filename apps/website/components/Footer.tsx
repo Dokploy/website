@@ -100,6 +100,10 @@ const footerSections = [
 				href: "/dokploy-vs-vercel",
 				label: "Dokploy vs. Vercel",
 			},
+			{
+				href: "/dokploy-vs-easypanel",
+				label: "Dokploy vs. Easypanel",
+			},
 			{ href: "/blog", label: "Blog" },
 			{
 				href: "https://docs.dokploy.com/docs/core",
