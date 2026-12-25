@@ -1457,6 +1457,20 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "triggerTags": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -2789,6 +2803,20 @@
                           "push",
                           "tag"
                         ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "triggerTags": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
                       },
                       {
                         "type": "null"
@@ -9527,6 +9555,20 @@
                           "push",
                           "tag"
                         ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "triggerTags": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
                       },
                       {
                         "type": "null"
@@ -54028,6 +54070,83 @@
         }
       }
     },
+    "/settings.demo": {
+      "get": {
+        "operationId": "settings-demo",
+        "tags": [
+          "settings"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/settings.isAdminPresent": {
       "get": {
         "operationId": "settings-isAdminPresent",
@@ -60249,6 +60368,28 @@
                           "appId",
                           "env"
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
+                        ]
                       }
                     ],
                     "type": "object"
@@ -60630,6 +60771,28 @@
                           "token",
                           "appId",
                           "env"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
                         ]
                       }
                     ],
@@ -61259,6 +61422,28 @@
                           "token",
                           "appId",
                           "env"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
                         ]
                       }
                     ],
@@ -70788,6 +70973,13 @@
           },
           {
             "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "action",
             "schema": {
               "type": "string",
@@ -70800,7 +70992,20 @@
                 "redeploy",
                 "login",
                 "logout",
-                "download"
+                "restore",
+                "download",
+                "run",
+                "start",
+                "stop",
+                "reload",
+                "rebuild",
+                "move",
+                "export",
+                "import",
+                "open",
+                "enable",
+                "disable",
+                "reset"
               ]
             }
           },
@@ -70815,7 +71020,6 @@
                 "environment",
                 "deployment",
                 "user",
-                "invitation",
                 "customRole",
                 "domain",
                 "certificate",
@@ -70823,9 +71027,57 @@
                 "server",
                 "sshKey",
                 "gitProvider",
+                "destination",
                 "notification",
                 "settings",
-                "session"
+                "session",
+                "port",
+                "redirect",
+                "security",
+                "schedule",
+                "backup",
+                "volumeBackup",
+                "docker",
+                "swarm",
+                "previewDeployment",
+                "organization",
+                "invitation",
+                "cluster",
+                "mount",
+                "application",
+                "compose",
+                "network",
+                "vaultProvider",
+                "dnsProvider",
+                "sandbox",
+                "telemetryProvider",
+                "ai",
+                "resourceLimitProfile",
+                "apiKey",
+                "sso",
+                "scim",
+                "licenseKey",
+                "whitelabeling",
+                "cloudServer",
+                "billing",
+                "tag",
+                "terminal",
+                "auditLog",
+                "password",
+                "twoFactor",
+                "passkey"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failed",
+                "denied"
               ]
             }
           },
@@ -70929,6 +71181,94 @@
         }
       }
     },
+    "/auditLog.one": {
+      "get": {
+        "operationId": "auditLog-one",
+        "tags": [
+          "auditLog"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auditLog.export": {
       "get": {
         "operationId": "auditLog-export",
@@ -70964,6 +71304,13 @@
           },
           {
             "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "action",
             "schema": {
               "type": "string",
@@ -70976,7 +71323,20 @@
                 "redeploy",
                 "login",
                 "logout",
-                "download"
+                "restore",
+                "download",
+                "run",
+                "start",
+                "stop",
+                "reload",
+                "rebuild",
+                "move",
+                "export",
+                "import",
+                "open",
+                "enable",
+                "disable",
+                "reset"
               ]
             }
           },
@@ -70991,7 +71351,6 @@
                 "environment",
                 "deployment",
                 "user",
-                "invitation",
                 "customRole",
                 "domain",
                 "certificate",
@@ -70999,9 +71358,57 @@
                 "server",
                 "sshKey",
                 "gitProvider",
+                "destination",
                 "notification",
                 "settings",
-                "session"
+                "session",
+                "port",
+                "redirect",
+                "security",
+                "schedule",
+                "backup",
+                "volumeBackup",
+                "docker",
+                "swarm",
+                "previewDeployment",
+                "organization",
+                "invitation",
+                "cluster",
+                "mount",
+                "application",
+                "compose",
+                "network",
+                "vaultProvider",
+                "dnsProvider",
+                "sandbox",
+                "telemetryProvider",
+                "ai",
+                "resourceLimitProfile",
+                "apiKey",
+                "sso",
+                "scim",
+                "licenseKey",
+                "whitelabeling",
+                "cloudServer",
+                "billing",
+                "tag",
+                "terminal",
+                "auditLog",
+                "password",
+                "twoFactor",
+                "passkey"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failed",
+                "denied"
               ]
             }
           },
@@ -71017,6 +71424,27 @@
             "name": "to",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "csv",
+                "tsv",
+                "json"
+              ]
             }
           }
         ],
@@ -71133,7 +71561,13 @@
                       "application",
                       "compose",
                       "server",
-                      "dokploy-server"
+                      "dokploy-server",
+                      "postgres",
+                      "mysql",
+                      "mariadb",
+                      "mongo",
+                      "redis",
+                      "libsql"
                     ]
                   },
                   "command": {
@@ -71152,6 +71586,42 @@
                     ]
                   },
                   "composeId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "postgresId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mysqlId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mariadbId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mongoId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "redisId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "libsqlId": {
                     "type": [
                       "string",
                       "null"
@@ -71289,7 +71759,13 @@
                       "application",
                       "compose",
                       "server",
-                      "dokploy-server"
+                      "dokploy-server",
+                      "postgres",
+                      "mysql",
+                      "mariadb",
+                      "mongo",
+                      "redis",
+                      "libsql"
                     ]
                   },
                   "command": {
@@ -71308,6 +71784,42 @@
                     ]
                   },
                   "composeId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "postgresId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mysqlId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mariadbId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mongoId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "redisId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "libsqlId": {
                     "type": [
                       "string",
                       "null"
@@ -71513,7 +72025,13 @@
                 "application",
                 "compose",
                 "server",
-                "dokploy-server"
+                "dokploy-server",
+                "postgres",
+                "mysql",
+                "mariadb",
+                "mongo",
+                "redis",
+                "libsql"
               ]
             },
             "required": true
