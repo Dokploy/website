@@ -11,6 +11,8 @@
 		"application",
 		"databases",
 		"project",
-		"environment"
+		"environment",
+		"---Community tools---",
+		"dokploytools"
 	]
 }
