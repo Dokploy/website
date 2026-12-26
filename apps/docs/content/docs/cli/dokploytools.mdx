@@ -1,0 +1,50 @@
+---
+title: dokploytools (dpt)
+description: Check service status across multiple Dokploy panels from one terminal.
+---
+
+If you run staging and production on separate Dokploy panels, you can use [dokploytools](https://github.com/arian24b/dokploytools) (`dpt`) to check both in one command. This community-maintained CLI is independent of the [official Dokploy CLI](/docs/cli).
+
+## Install
+
+Install the prebuilt binary from [PyPI](https://pypi.org/project/dokploytools/) with [uv](https://docs.astral.sh/uv/getting-started/installation/). The package provides both `dokploytools` and its short alias `dpt`.
+
+```bash
+uv tool install dokploytools
+dpt version
+```
+
+## Connect two panels
+
+[Create an API key](/docs/cli/authentication#creating-an-api-key) on each panel. In Bash, replace the example URLs with your panel URLs and paste each key at the prompt. The prompts hide your keys and keep them out of shell history.
+
+```bash
+export DOKPLOY_STAGING_URL=https://staging.example.com
+export DOKPLOY_PROD_URL=https://prod.example.com
+read -rsp "Staging API key: " DOKPLOY_STAGING_KEY && echo
+read -rsp "Production API key: " DOKPLOY_PROD_KEY && echo
+export DOKPLOY_STAGING_KEY DOKPLOY_PROD_KEY
+```
+
+These variables define two panels named `staging` and `prod` for the current shell session. `dpt` does not save these keys to its configuration file.
+
+## Check projects and services
+
+Start by listing projects on staging only.
+
+```bash
+dpt projects staging
+```
+
+Omit the panel name to see service status across **all configured panels**. Each row shows the project, environment, service and status.
+
+```bash
+dpt status
+```
+
+To inspect one project on production, replace `shop` with your project name. Add `--json` for output you can process in a script.
+
+```bash
+dpt status prod --project shop
+dpt status prod --project shop --json
+```
