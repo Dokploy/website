@@ -1,0 +1,36 @@
+---
+title: Mailkube
+description: 'Configure Mailkube notifications for your applications.'
+---
+
+<IntegrationHero provider="mailkube" />
+
+Mailkube notifications send email through your [Mailkube](https://mailkube.com) account, so you hear about the events you pick from your Dokploy panel.
+
+## Mailkube Notifications
+
+To start receiving Mailkube notifications, fill the form with the following details:
+
+- **Name**: Enter any name you want.
+- **API Key**: Enter your Mailkube API key. It starts with `mk_`.
+- **From Address**: Enter the email address used as the sender. It must be on the domain the API key was created for.
+- **To Address**: Enter the email address(es) that will receive the notifications. You can add multiple addresses.
+
+To set up Mailkube notifications, follow these steps:
+
+1. Go to [Mailkube](https://app.mailkube.com) and create an account if you don't have one.
+2. Add and [verify your sending domain](https://docs.mailkube.com/docs/domains).
+3. Open [API keys](https://app.mailkube.com/domain/credentials#api) and create a key for that domain. Copy it, it is shown once.
+4. Go to Dokploy `Notifications` and select `Mailkube` as the notification provider.
+5. Enter the API key, a from address on your verified domain, and the recipient addresses.
+6. Click on `Test` to make sure everything is working.
+7. Click on `Add notification` to save the notification.
+
+## Good to know
+
+- A key works for one domain. A from address on another domain is refused.
+- If you set a source-IP allowlist on the key, add your Dokploy server's IP address. Mailkube answers a request from outside the list as an invalid key.
+- On the Free plan a message can have up to 4 recipients, so keep the To addresses to 4 or fewer.
+- Mailkube checks the links in every message and refuses one that links to more than 20 domains or to a blocklisted domain. A build failure email carries the end of the build log, so a log full of URLs can be refused. Dokploy writes the refusal to its server log and does not retry.
+
+For more information, you can read the [Mailkube documentation](https://docs.mailkube.com).

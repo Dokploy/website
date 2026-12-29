@@ -29,6 +29,7 @@ import {
 	DiscordIcon,
 	GotifyIcon,
 	LarkIcon,
+	MailkubeIcon,
 	MattermostIcon,
 	NtfyIcon,
 	PushoverIcon,
@@ -136,6 +137,7 @@ const PROVIDERS: Record<string, Provider> = {
 	ntfy: { name: "ntfy", category: NOTIFY, icon: NtfyIcon },
 	pushover: { name: "Pushover", category: NOTIFY, icon: PushoverIcon },
 	resend: { name: "Resend", category: NOTIFY, icon: ResendIcon },
+	mailkube: { name: "Mailkube", category: NOTIFY, icon: MailkubeIcon },
 	email: {
 		name: "Email (SMTP)",
 		category: NOTIFY,
