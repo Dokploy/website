@@ -30,42 +30,42 @@ const STEPS: Step[] = [
 	{
 		title: "Create a project",
 		text: "A project groups the apps, databases and environments of one product. Start with Create Project.",
-		hotspot: { x: 80.19, y: 16.54, w: 9.47, h: 4.44 },
+		hotspot: { x: 84.56, y: 9, w: 9.47, h: 4.44 },
 	},
 	{
 		title: "Add a service",
 		text: "Add an application from Git, a database, a Docker Compose stack or a one-click template.",
-		hotspot: { x: 83.06, y: 17.11, w: 14.5, h: 3.11 },
+		hotspot: { x: 34.5, y: 26.67, w: 31, h: 6.51 },
 	},
 	{
 		title: "Connect your repository",
 		text: "Use GitHub, GitLab, Bitbucket, Gitea or any Git URL. With Autodeploy on, every push to the branch deploys.",
-		hotspot: { x: 41.16, y: 42.44, w: 46.77, h: 6.89 },
+		hotspot: { x: 51.08, y: 43.78, w: 47.55, h: 6.89 },
 	},
 	{
 		title: "Choose how to build",
 		text: "Nixpacks detects your stack. You can also use Railpack, a Dockerfile, Heroku or Paketo buildpacks, or a static build.",
-		hotspot: { x: 42.48, y: 44.5, w: 18, h: 4.44 },
+		hotspot: { x: 52.14, y: 43.61, w: 18, h: 4.44 },
 	},
 	{
 		title: "Deploy",
 		text: "One click builds and starts the app. Every deployment keeps its logs and commit, so you can see what changed.",
-		hotspot: { x: 87.54, y: 9, w: 5.08, h: 3.56 },
+		hotspot: { x: 87.98, y: 10.44, w: 5.08, h: 3.56 },
 	},
 	{
 		title: "Add a domain with HTTPS",
 		text: "Point a domain at your server and Dokploy gets a Let's Encrypt certificate for it.",
-		hotspot: { x: 42.54, y: 42.67, w: 44.02, h: 6.89 },
+		hotspot: { x: 51.14, y: 40.89, w: 47.42, h: 6.89 },
 	},
 	{
 		title: "Back up your database",
 		text: "Schedule database backups to any S3-compatible storage and restore them in one click.",
-		hotspot: { x: 91.12, y: 24.17, w: 6.82, h: 3.11 },
+		hotspot: { x: 90.71, y: 25.5, w: 7.91, h: 4 },
 	},
 	{
 		title: "Watch your servers",
 		text: "CPU, memory, disk and network for every server, local or remote, in one dashboard.",
-		hotspot: { x: 18.29, y: 52.3, w: 39.13, h: 26.44 },
+		hotspot: { x: 14, y: 44.74, w: 35.63, h: 26.44 },
 	},
 ];
 

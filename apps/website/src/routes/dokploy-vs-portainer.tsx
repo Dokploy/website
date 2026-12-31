@@ -398,8 +398,8 @@ function DokployVsPortainerPage() {
 						<Image
 							src="/images/dokploy-audit-logs.webp"
 							alt="Dokploy audit logs tracking every deployment and user action"
-							width={1200}
-							height={750}
+							width={1440}
+							height={698}
 							className="w-full object-cover"
 							sizes="(max-width: 768px) 100vw, 1200px"
 						/>

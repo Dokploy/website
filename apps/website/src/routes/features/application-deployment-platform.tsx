@@ -664,8 +664,8 @@ function ApplicationDeploymentPlatformPage() {
 						<Image
 							src="/dashboard.webp"
 							alt="Dokploy dashboard showing projects and deployed services"
-							width={1200}
-							height={750}
+							width={1440}
+							height={698}
 							className="w-full object-cover"
 							sizes="(max-width: 768px) 100vw, 1200px"
 							priority={false}
