@@ -12,12 +12,12 @@ When using Docker Compose, there are **two ways** to configure domains for your 
 The easiest way to configure domains is using Dokploy's native domain management feature. This method allows you to configure domains directly through the Dokploy UI without manually editing your Docker Compose file.
 
 <Callout type="info">
-  **Recommended**: Since v0.7.0, Dokploy supports domains natively. You can configure your domains directly in the Dokploy UI through the **Domains** card in the **Settings → Networking** section of your Docker Compose application. This is the simplest and most user-friendly approach.
+  **Recommended**: Since v0.7.0, Dokploy supports domains natively. You can configure your domains directly in the Dokploy UI through the **Domains** card in the **General → Networking** section of your Docker Compose application. This is the simplest and most user-friendly approach.
 </Callout>
 
 To use this method:
 1. Navigate to your Docker Compose application in Dokploy
-2. Go to the **Settings** tab and find the **Domains** card in the **Networking** section
+2. Go to the **General** tab and find the **Domains** card in the **Networking** section
 3. Click **Add domain**, select the **Service**, configure your domain and click **Add domain**
 4. Redeploy the compose to apply the changes
 5. Dokploy will automatically handle the routing configuration
@@ -26,7 +26,7 @@ To use this method:
 
 At runtime, during the deployment phase, Dokploy automatically adds Traefik labels internally to your Docker Compose file. You don't need to manually add these labels - Dokploy handles this automatically based on the domains you configure in the UI.
 
-<ImageZoom src="/assets/images/features/compose-domains-add-dialog.webp" alt="Add domain dialog for a Docker Compose service with the service selector, host, path and container port" width={1154} height={1056} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/compose-domains-add-dialog.webp" alt="Add domain dialog for a Docker Compose service with the service selector, host, path and container port" width={1154} height={1058} className="rounded-lg"/>
 
 **Example:**
 
@@ -160,7 +160,7 @@ volumes:
 First, we'll add the dokploy-network to our services:
 
 <Callout type="info">
-  **Tip**: You can also manage networks per service from the UI, in the **Networks** card of **Settings → Networking**. See [Networks](/docs/core/networks#attaching-networks-to-a-service). The older **Isolated Deployments** feature is deprecated.
+  **Tip**: You can also manage networks per service from the UI, in the **Networks** card of **General → Networking**. See [Networks](/docs/core/networks#attaching-networks-to-a-service). The older **Isolated Deployments** feature is deprecated.
 </Callout>
 
 ```yaml
@@ -319,7 +319,7 @@ networks:
 1. **Port Exposure**: Use `expose` instead of `ports` to limit port access to the container network, avoiding exposure to the host machine.
 2. **DNS Configuration**: Ensure you create `A` records pointing to your domain in your DNS Provider Settings.
 3. **HTTPS**: For HTTPS, you can use Let's Encrypt or other SSL/TLS certificates.
-4. **Networks**: As an alternative to manually adding services to `dokploy-network`, you can attach networks per service in the **Networks** card of **Settings → Networking** (see [Networks](/docs/core/networks#attaching-networks-to-a-service)). The older [Isolated Deployments](/docs/core/docker-compose/utilities#isolated-deployments) feature is deprecated.
+4. **Networks**: As an alternative to manually adding services to `dokploy-network`, you can attach networks per service in the **Networks** card of **General → Networking** (see [Networks](/docs/core/networks#attaching-networks-to-a-service)). The older [Isolated Deployments](/docs/core/docker-compose/utilities#isolated-deployments) feature is deprecated.
 
 ### Deployment
 

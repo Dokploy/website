@@ -159,7 +159,7 @@ security_opt:
 
 ## 4. Dokploy
 
-- ⬜ **2FA or passkeys** for every member with panel access — see [Account Security](/docs/core/account-security). Passkeys are phishing-resistant and preferred for day-to-day sign-in. Enforce it org-wide in **Settings → Members → Security → Sign-in requirement** (**Two-factor authentication** or **Passkey**; owner only, no license required).
+- ⬜ **2FA or passkeys** for every member with panel access — see [Account Security](/docs/core/account-security). Passkeys are phishing-resistant and preferred for day-to-day sign-in. Enforce it org-wide in **Settings → Organization → Members → Security → Sign-in requirement** (**Two-factor authentication** or **Passkey**; owner only, no license required).
 - ⬜ **SSO/OIDC or SAML** if you have an IdP (Enterprise) — see [SSO](/docs/core/enterprise/sso). Enterprise lets you **force SSO** for the organization, disabling password-based sign-in so every member authenticates through your IdP (and inherits whatever MFA policy you enforce there). Combine with [SCIM Provisioning](/docs/core/enterprise/scim) to auto-deprovision users the moment they leave your IdP, rather than relying on someone remembering to remove them from Dokploy.
 - ⬜ **Least-privilege roles.** Use the built-in Member permissions (see [Permissions](/docs/core/permissions)) or, on Enterprise, [Custom Roles](/docs/core/enterprise/custom-roles) scoped per project/environment. Don't hand out Admin by default.
 - ⬜ **Secrets Providers** instead of raw values in env vars — see [Secrets Providers](/docs/core/secrets-providers). Values are fetched at deploy time and never stored in the Dokploy database; your vault stays the source of truth, and rotation there takes effect on the next deploy.

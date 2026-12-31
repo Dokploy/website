@@ -105,11 +105,11 @@ CMD ["pnpm", "start"]
 
 8. Now when you make a commit to your repository, the workflow will be triggered and the application will build and push to `Dockerhub`.
 9. Now let's create application in Dokploy.
-10. In the **Source** section of the **Settings** tab, select `Docker image`
+10. In the **Source** section of the **General** tab, select `Docker image`
 11. In the **Docker Image** field enter `namespace/example:latest`
 12. Click on `Save`.
 13. Click on `Deploy`.
-14. Go to **Settings → Networking**, click **Add domain**, click the dice button to generate a domain, set the container port to `3000` and click **Add domain**.
+14. Go to **General → Networking**, click **Add domain**, click the dice button to generate a domain, set the container port to `3000` and click **Add domain**.
 15. Now you can access your application.
 
 ### Auto deploy
@@ -170,7 +170,7 @@ When using Dokploy you can also configure healthchecks and rollbacks, this will 
  
 In the repo we are using from the `Step 1.` we have a healthcheck endpoint `/health` that returns a 200 status code and running in the port 3000.
 
-Open the application's **Settings** tab and go to the **Deploy** section. The **Swarm** card lists the Swarm settings.
+Open the application's **General** tab and go to the **Deploy** section. In the **Swarm** card, expand **Advanced service spec** to see the Swarm settings.
 
 There are a couple options that you can use, in this case we will focus on `Health check` and `Update config`.
 

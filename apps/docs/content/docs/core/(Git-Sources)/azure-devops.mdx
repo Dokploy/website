@@ -19,7 +19,7 @@ Dokploy connects to Azure DevOps with a **personal access token (PAT)**. It work
 
 ## Add the provider in Dokploy
 
-1. In Dokploy, go to **Settings → Git** and click **Add provider**.
+1. In Dokploy, go to **Settings → Integrations → Git** and click **Add provider**.
 2. Select **Azure DevOps**.
 3. Fill in the fields:
 
@@ -31,9 +31,9 @@ Dokploy connects to Azure DevOps with a **personal access token (PAT)**. It work
 
 4. Click **Test connection** to check the token and URL.
 5. Click **Add Azure DevOps**.
-6. You can now use your Azure DevOps repositories in **Applications** and **Docker Compose** services: in the service, go to **Settings → Source**, choose **Repository**, then **Azure DevOps**, and select the **Azure DevOps Account**, **Repository** and **Branch**. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose) and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
+6. You can now use your Azure DevOps repositories in **Applications** and **Docker Compose** services: in the service, go to **General → Source**, choose **Repository**, then **Azure DevOps**, and select the **Azure DevOps Account**, **Repository** and **Branch**. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose) and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
 
-To change the provider later, click the **Edit** (pencil) icon on it in **Settings → Git**. Leave **Access token** empty to keep the current token.
+To change the provider later, click the **Edit** (pencil) icon on it in **Settings → Integrations → Git**. Leave **Access token** empty to keep the current token.
 
 <Callout type="info">
 When a personal access token expires, Dokploy can't list or clone repositories anymore. Create a new token and update **Access token** in the provider.
@@ -48,7 +48,7 @@ Dokploy doesn't create the webhook for you. To deploy on each push, add a **serv
 
 The steps are the same for both services.
 
-1. In the service, go to **Settings → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
+1. In the service, go to **General → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
 2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
 3. In Azure DevOps, open the project and go to **Project settings → Service hooks**.
 4. Create a new subscription and choose **Web Hooks**.

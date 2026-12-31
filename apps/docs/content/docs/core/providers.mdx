@@ -5,7 +5,7 @@ description: Learn how to use providers in your application or docker compose.
 
 Dokploy offers several deployment methods, streamlining the process whether you're utilizing GitHub, any Git provider, Docker, or automated deployments.
 
-You choose the source of a service in its **Settings → Source**:
+You choose the source of a service in its **General → Source**:
 
 1. GitHub
 2. GitLab
@@ -19,7 +19,7 @@ You choose the source of a service in its **Settings → Source**:
 
 ## GitHub, GitLab, Bitbucket, Gitea, Azure DevOps
 
-Connect the provider first in **Settings → Git**, then select it in the service. Follow the guide for each provider:
+Connect the provider first in **Settings → Integrations → Git**, then select it in the service. Follow the guide for each provider:
 
 1.  [GitHub](/docs/core/github) guide.
 2.  [GitLab](/docs/core/gitlab) guide.
@@ -29,7 +29,7 @@ Connect the provider first in **Settings → Git**, then select it in the servic
 
 ## Managing Git providers
 
-All Git providers are listed in **Settings → Git**. Click **Add provider** to connect a new one. Each provider in the list has these actions:
+All Git providers are listed in **Settings → Integrations → Git**. Click **Add provider** to connect a new one. Each provider in the list has these actions:
 
 - **Edit** (pencil icon): change the provider's settings. Most providers also have a **Test connection** button here.
 - **Shared** switch: share the provider with everyone in your organization ("Let everyone in the organization use it"). Only the user who added the provider sees this switch. Other members see a shared provider as **Shared with you** and can use its repositories in their services. When you delete a shared provider, every member loses access to it.
@@ -101,7 +101,7 @@ See [Docker Registry](/docs/core/docker) for details.
 
 ## Upload (Applications)
 
-You can upload a `.zip` file directly from your computer and deploy it. In the application, go to **Settings → Source** and choose **Upload**. The form has two fields:
+You can upload a `.zip` file directly from your computer and deploy it. In the application, go to **General → Source** and choose **Upload**. The form has two fields:
 
 - **Build path**: the folder inside the archive to build from, e.g. `/` (the root of the archive) or `apps/api`. It works like **Build Path** for a repository. It can only contain letters, numbers and `.` `_` `-` `@` `+` `/`, with no spaces and no `..`.
 - **Zip file**: the archive to deploy. Only `.zip` files are accepted.
@@ -124,4 +124,4 @@ You specify a docker compose file directly in the code editor and trigger a depl
 
 ## Automatic deployments
 
-To deploy on each push, turn on the **Autodeploy** switch in the service's **Settings → Source**. GitHub services deploy through the GitHub App. For the other sources, copy the webhook URL from the **Deployments** tab (**⋯** menu → **Copy webhook URL**) and add it to your repository or registry. See [Auto Deploy](/docs/core/auto-deploy).
+To deploy on each push, turn on the **Autodeploy** switch in the service's **General → Source**. GitHub services deploy through the GitHub App. For the other sources, copy the webhook URL from the **Deployments** tab (**⋯** menu → **Copy webhook URL**) and add it to your repository or registry. See [Auto Deploy](/docs/core/auto-deploy).

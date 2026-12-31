@@ -3,7 +3,7 @@ title: Advanced
 description: Reference for the Build, Networking, Deploy and Volumes settings of an application.
 ---
 
-This page describes the settings of an application in detail. Open the application and go to the **Settings** tab. The settings are grouped in sections:
+This page describes the settings of an application in detail. Open the application and go to the **General** tab. The settings are grouped in sections:
 
 - **Build**: build type and [Build Server](#build-server).
 - **Networking**: Domains, [Ports](#ports), [Redirects](#redirects), [Security](#security), Networks and [Traefik](#traefik).
@@ -59,7 +59,7 @@ Always click 'Redeploy' after modifying the Swarm settings to apply the changes.
 
 ### Swarm Settings
 
-Below the replicas and registry, the **Swarm** card lists the Docker Swarm settings. Each row shows **Default** or **Custom**. Click a row to open its form. Changes apply on the next deploy.
+Below the replicas and registry, the **Swarm** card lists the Docker Swarm settings under **Advanced service spec** (click it to expand). Each row shows **Default** or **Custom**. Click a row to open its form. Changes apply on the next deploy.
 
 All durations in these forms are entered in **seconds** (decimals are allowed). Dokploy converts them to the nanoseconds the Docker API expects.
 

@@ -55,7 +55,7 @@ Click **Enable GPU** (or **Reconfigure GPU** if it is already enabled) and confi
 
 ## Using the GPU in a Service
 
-Once the node is configured, the NVIDIA runtime is the default, so containers on that server can see the GPUs. In a cluster with several nodes, pin GPU workloads to the right node with a placement constraint in the service's **Deploy** tab → **Swarm** card → **Placement**:
+Once the node is configured, the NVIDIA runtime is the default, so containers on that server can see the GPUs. In a cluster with several nodes, pin GPU workloads to the right node with a placement constraint in the service's **General → Deploy** section → **Swarm** card → **Advanced service spec** → **Placement**:
 
 ```
 node.labels.gpu==true

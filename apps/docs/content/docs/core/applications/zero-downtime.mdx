@@ -15,7 +15,7 @@ Let's suppose we have a NodeJS application that has a health check route `/healt
 <ImageZoom src="/assets/images/features/zero-downtime-health-check.webp" alt="Health check dialog in Swarm settings with a curl test command, interval, timeout, start period and retries" width={1282} height={1156} className="rounded-lg"/>
 
 1. In your application is necessary to have a `Path` or `Health Route` to be able to achieve zero downtime deployments eg. in the case of a NodeJS app you can have a route `/health` that returns a 200 status code.
-2. Open the application, go to the **Settings** tab and scroll to the **Deploy** section. In the **Swarm** card you'll find the Swarm settings.
+2. Open the application, go to the **General** tab and scroll to the **Deploy** section. In the **Swarm** card, expand **Advanced service spec** to see the Swarm settings.
 3. There are a couple options that you can use, in this case we will focus on `Health check`.
 4. Click **Health check** and fill in the form. Make sure the API Route exists in your application:
 
@@ -43,7 +43,7 @@ Durations are entered in seconds. Dokploy converts them to the nanoseconds Docke
 
 If you want to test that there is no zero downtime yet, you can simply deploy the application and then create another deployment and while doing the deployment reload the page in the path /health and you will see that a bad gateway will appear.
 
-Now open the application's **Settings** tab, go to the **Deploy** section and, in the **Swarm** card, click **Health check**.
+Now open the application's **General** tab, go to the **Deploy** section and, in the **Swarm** card, expand **Advanced service spec** and click **Health check**.
 
 Use these values and click save:
 

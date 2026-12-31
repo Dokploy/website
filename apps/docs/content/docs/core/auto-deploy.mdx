@@ -12,7 +12,7 @@ Auto deploy is only valid for the following services:
 
 ## Requirement: Autodeploy switch
 
-Every webhook-based deployment requires the service's **Autodeploy** switch to be on. You find it in the service's **Settings → Source**. If it is off, Dokploy rejects the webhook with "Automatic deployments are disabled".
+Every webhook-based deployment requires the service's **Autodeploy** switch to be on. You find it in the service's **General → Source**. If it is off, Dokploy rejects the webhook with "Automatic deployments are disabled".
 
 ## Github
 
@@ -42,14 +42,14 @@ For the other sources, you add a webhook in your Git provider or registry that p
 
 ### Configuration Steps
 
-1. **Enable Autodeploy**: In your service, go to **Settings → Source** and turn on the **Autodeploy** switch.
+1. **Enable Autodeploy**: In your service, go to **General → Source** and turn on the **Autodeploy** switch.
 2. **Obtain Webhook URL**: Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**. From the same menu, **Regenerate webhook** creates a new URL and invalidates the old one.
 
 <ImageZoom
   src="/assets/webhook-url.webp"
   alt="Webhook URL"
   width={1000}
-  height={500}
+  height={485}
 />
 
 3. **Configure Your Repository**:
@@ -80,7 +80,7 @@ For the other sources, you add a webhook in your Git provider or registry that p
 
 To setup auto deploys for Docker Hub, follow the steps below:
 
-1. In your application, make sure **Autodeploy** is on in **Settings → Source**.
+1. In your application, make sure **Autodeploy** is on in **General → Source**.
 2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
 3. Go to your Docker Hub repository and select the `Webhooks` tab.
 4. Set a name for the webhook and paste the webhook URL copied in step 2.
@@ -92,7 +92,7 @@ The deployment will trigger only if the `Tag` matches the one specified in Dokpl
 
 Applications that deploy an image from `ghcr.io` can redeploy when a new version of the image is published to GitHub Packages:
 
-1. In your application, make sure **Autodeploy** is on in **Settings → Source**.
+1. In your application, make sure **Autodeploy** is on in **General → Source**.
 2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
 3. In GitHub, open the repository (or organization) that publishes the package and go to **Settings → Webhooks → Add webhook**.
 4. Set **Payload URL** to the webhook URL and **Content type** to `application/json`.

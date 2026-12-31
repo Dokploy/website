@@ -11,23 +11,23 @@ Dokploy connects to GitHub through a **GitHub App** that it creates for you. You
 
 ## Add the provider
 
-1. In Dokploy, go to **Settings → Git** and click **Add provider**.
+1. In Dokploy, go to **Settings → Integrations → Git** and click **Add provider**.
 2. Select **GitHub**. You can use these options:
    - **Organization**: turn this switch on to create the app on a GitHub organization instead of your personal account, then enter the **Organization name**.
    - **Advanced → GitHub URL**: for **GitHub Enterprise**, enter your instance URL, e.g. `https://github.acme.com`. Leave the default for GitHub.com.
    - **Already have one?**: opens your GitHub App installations if you already created a Dokploy app.
 3. Click **Create GitHub App**. GitHub opens the app creation page with the permissions and webhook already filled in. You can change the suggested app name; it must be unique on GitHub.
-4. Create the app on GitHub. You are redirected back to **Settings → Git**.
+4. Create the app on GitHub. You are redirected back to **Settings → Integrations → Git**.
 5. The provider shows **Action required**. Click the **Install GitHub App** icon on it.
 6. Choose the repositories Dokploy can access, either all repositories or only some of them.
 7. Click **Install & Authorize**. You are redirected back to Dokploy.
-8. You can now use your GitHub repositories in **Applications** and **Docker Compose** services: in the service, go to **Settings → Source**, choose **Repository**, then **GitHub**, and select the account, repository and branch. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose), **Watch Paths** and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
+8. You can now use your GitHub repositories in **Applications** and **Docker Compose** services: in the service, go to **General → Source**, choose **Repository**, then **GitHub**, and select the account, repository and branch. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose), **Watch Paths** and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
 
-To rename the provider or check it, click the **Edit** (pencil) icon on it in **Settings → Git**. The dialog has **Name**, **App name** and a **Test connection** button.
+To rename the provider or check it, click the **Edit** (pencil) icon on it in **Settings → Integrations → Git**. The dialog has **Name**, **App name** and a **Test connection** button.
 
 ## Automatic Deployments
 
-The GitHub App sends push events to Dokploy, so you don't need to add a webhook yourself. Automatic deployments only run when the **Autodeploy** switch is on in the service's **Settings → Source**.
+The GitHub App sends push events to Dokploy, so you don't need to add a webhook yourself. Automatic deployments only run when the **Autodeploy** switch is on in the service's **General → Source**.
 
 In the source settings of a GitHub service, **Trigger Type** controls what deploys the service:
 
@@ -57,7 +57,7 @@ If you want several environments from the same repository (e.g. development, sta
 
 ## Managing the provider
 
-From **Settings → Git** you can also:
+From **Settings → Integrations → Git** you can also:
 
 - **Share** the provider with everyone in your organization, with the **Shared** switch on the provider. Only the user who added the provider sees the switch.
 - Hide repositories with **Excluded repositories**, so they can't be selected as the source of a service.

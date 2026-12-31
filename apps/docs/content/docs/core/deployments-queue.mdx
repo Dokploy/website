@@ -9,7 +9,7 @@ Every deployment of an application or Docker Compose service goes through a queu
 
 ## Following Deployments
 
-Open the **Deployments** page: click **View all** next to **Recent deployments** on the projects home, or search for "Deployments" in the command palette (⌘/Ctrl + J). It has a search box and four views:
+Open **Overview** in the sidebar and select the **Deployments** tab. You can also click **View all** next to **Recent deployments** on **Home**, or search for "Deployments" in the command palette (⌘/Ctrl + K). It has a search box and four views:
 
 - **All**, **Building** and **Failed** show the deployment history of every application and Compose service, filtered by status. Search matches the service name, project name or deployment title.
 - **Queue** shows the jobs in the queue with their job ID, label, type, state, the time they were added, processed and finished, and the error if they failed. Each row links to its service.
@@ -36,7 +36,7 @@ To stop a deployment that is already building, use **Kill build**. To also disca
 
 On Dokploy Cloud, a running deployment can additionally be cancelled:
 
-- From the **Queue** view of the **Deployments** page, with the **Cancel** button on an active job.
+- From the **Queue** view of **Overview → Deployments**, with the **Cancel** button on an active job.
 - From the service's **Deployments** tab: when the most recent deployment has been running for more than 10 minutes, a warning banner offers a **Cancel deployment** button.
 
 ## Cleaning the Whole Queue

@@ -19,7 +19,7 @@ Dokploy currently supports a range of popular database systems, ensuring compati
 
 ### Default images
 
-When you create a database, Dokploy fills in the **Docker image** with these defaults. You can change it in the create dialog or later in **Settings → Deploy → Image & command**.
+When you create a database, Dokploy fills in the **Docker image** with these defaults. You can change it in the create dialog or later in **General → Deploy → Image & command**.
 
 | Database | Default image |
 | --- | --- |
@@ -38,7 +38,7 @@ When you create a MongoDB database you can turn on **Replica sets**. Dokploy the
 
 Click a database on the project canvas to open its service panel. The header has a terminal button, a **More actions** menu and the **Deploy** button. Press `Esc` to close it, or `Cmd/Ctrl + J` to search for any service, project or page.
 
-Tabs: **Connection**, **Logs**, **Monitoring**, **Environment**, **Settings** (sections Deploy, Volumes, Networking, Danger zone) and **Backups**.
+Tabs: **General** (sections Deploy, Volumes, Networking, Schedules, Danger zone), **Connection**, **Logs**, **Monitoring**, **Environment** and **Backups**.
 
 ## Connection
 
@@ -99,7 +99,7 @@ Files outside persistent volumes are usually ephemeral and can disappear after a
 
 ### Enabling Redis Persistence (AOF)
 
-A Redis database runs with Redis' default persistence (RDB snapshots, no append-only file). To enable the AOF, override the start command in **Settings → Deploy → Image & command**.
+A Redis database runs with Redis' default persistence (RDB snapshots, no append-only file). To enable the AOF, override the start command in **General → Deploy → Image & command**.
 
 - **Command**: `/bin/sh`
 - **Arguments** (one entry each): `-c`, then `redis-server --requirepass "$REDIS_PASSWORD" --appendonly yes --save 3600 1`

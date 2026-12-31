@@ -33,7 +33,7 @@ You can create a server in North America (New York, San Francisco, Atlanta, Toro
 You can create a managed server in two places:
 
 - **During onboarding**: choose **Dokploy Cloud**, pick a size and a region, and pay.
-- **Any time later**: go to **Settings → Cloud Servers**.
+- **Any time later**: go to **Settings → Billing → Cloud Servers**.
 
 After the payment, Dokploy creates the server and installs everything it needs. The onboarding shows the progress and moves on by itself when the server is ready.
 
@@ -43,7 +43,7 @@ Each size includes an amount of outbound transfer per month. Dokploy emails you 
 
 ## Managing a server
 
-Each server in **Settings → Cloud Servers** shows its status. Expand it to see its details: CPU, RAM, storage, price, included transfer and bandwidth used, location, OS, public and private IP, SSH access and the linked Dokploy server.
+Each server in **Settings → Billing → Cloud Servers** shows its status. Expand it to see its details: CPU, RAM, storage, price, included transfer and bandwidth used, location, OS, public and private IP, SSH access and the linked Dokploy server.
 
 From the server's row you can:
 
@@ -55,7 +55,7 @@ From the server's row you can:
 
 ## Changing the size
 
-You can move a server to a bigger size from **Settings → Cloud Servers** with **Upgrade server**. Before confirming, Dokploy shows the prorated amount due today and the new monthly price; the price difference is prorated for the rest of the billing period.
+You can move a server to a bigger size from **Settings → Billing → Cloud Servers** with **Upgrade server**. Before confirming, Dokploy shows the prorated amount due today and the new monthly price; the price difference is prorated for the rest of the billing period.
 
 <Callout type="warn">
   The server is offline for a few minutes while it is resized. The disk grows with the new size, so an upgrade can't be undone.
@@ -63,7 +63,7 @@ You can move a server to a bigger size from **Settings → Cloud Servers** with 
 
 ## Firewall
 
-Each managed server has an optional firewall that you can turn on and configure from **Settings → Cloud Servers**. Servers of the same organization share a private network.
+Each managed server has an optional firewall that you can turn on and configure from **Settings → Billing → Cloud Servers**. Servers of the same organization share a private network.
 
 ## Payments
 
@@ -75,7 +75,7 @@ If a renewal payment fails:
 2. One day later, you get a final notice.
 3. **Two days after the failed payment**, the server and all its data are deleted.
 
-Updating the payment method in **Settings → Billing** before that date keeps the server.
+Updating the payment method in **Settings → Billing → Dokploy Connect** before that date keeps the server.
 
 <Callout type="warn">
   Deleting a managed server deletes all its data. Set up [backups](/docs/core/backups) for your databases and volumes if you need to keep them.
@@ -83,6 +83,6 @@ Updating the payment method in **Settings → Billing** before that date keeps t
 
 ## Deleting a server
 
-Delete a server from **Settings → Cloud Servers**. A server that still has services must be emptied first: delete its services or move them to another server.
+Delete a server from **Settings → Billing → Cloud Servers**. A server that still has services must be emptied first: delete its services or move them to another server.
 
 The unused part of the current billing period is added to your account as credit for future invoices.

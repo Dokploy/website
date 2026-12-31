@@ -7,7 +7,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 The machine Dokploy is installed on is managed from two places:
 
-- **Settings → Web Server**: the panel domain, maintenance (version, server IP, daily Docker cleanup, updates) and backups of Dokploy itself.
+- **Settings → Instance → Web Server**: the panel domain, maintenance (version, server IP, daily Docker cleanup, updates) and backups of Dokploy itself.
 - **Infrastructure → Dokploy Server**: the **Server**, **Traefik** and **Space** menus in the page header, plus the server's tabs (Docker, Networks, Traefik, Requests…).
 
 <Callout type="info">
@@ -16,12 +16,11 @@ The machine Dokploy is installed on is managed from two places:
 
 <ImageZoom src="/assets/images/features/web-server-settings.webp" alt="Web Server settings page with the server domain, HTTPS with Let's Encrypt, maintenance details and backups" width={1600} height={775} className="rounded-lg"/>
 
-## Settings → Web Server
+## Settings → Instance → Web Server
 
 - **Server Domain**: the **Domain** of the panel, the **Let's Encrypt Email**, and **HTTPS** with a certificate provider (**Let's Encrypt** or **No certificate**).
 - **Maintenance**: the Dokploy **Version**, the **Server IP**, the **Daily** Docker cleanup toggle and [updates](#updates).
 - **Backups**: scheduled backups of Dokploy itself. See [Backups](/docs/core/backups).
-- **MCP** (instance owner only): turns on the built-in MCP server for AI clients. Requires a domain with HTTPS. See [MCP Server](/docs/core/mcp).
 
 ## Server Menu
 
@@ -88,10 +87,10 @@ Manual Docker cleanups for the server:
 
 **Clean all** and the daily cleanup never remove volumes: volumes are only pruned when you run **Clean unused volumes** yourself. While `dokploy-traefik` is stopped, the container and system prune steps are skipped so Traefik can still be started.
 
-The **Daily** Docker cleanup (in **Settings → Web Server → Maintenance**) is **on by default**. It runs the same cleanup as **Clean all** every day: stopped containers, unused images, build cache and system resources. It can remove images built for Compose services that only run on demand, so turn it off if you rely on those.
+The **Daily** Docker cleanup (in **Settings → Instance → Web Server → Maintenance**) is **on by default**. It runs the same cleanup as **Clean all** every day: stopped containers, unused images, build cache and system resources. It can remove images built for Compose services that only run on demand, so turn it off if you rely on those.
 
 <Callout type="info">
-  If **Verify identity for sensitive actions** is enabled in **Settings → Members → Security**, destructive actions such as **Clean all** ask you to confirm with your password, a passkey or a new sign-in first.
+  If **Verify identity for sensitive actions** is enabled in **Settings → Organization → Members → Security**, destructive actions such as **Clean all** ask you to confirm with your password, a passkey or a new sign-in first.
 </Callout>
 
 ## Updates
@@ -112,4 +111,4 @@ When request logging is active in **Infrastructure → Dokploy Server → Reques
 ## Related
 
 - [Backups](/docs/core/backups): back up and restore Dokploy itself.
-- [Concurrent Builds](/docs/core/concurrent-builds): **Settings → Builds**.
+- [Concurrent Builds](/docs/core/concurrent-builds): **Settings → Instance → Builds**.

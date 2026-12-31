@@ -7,41 +7,46 @@ This page is a visual tour of the Dokploy dashboard. Use it to get familiar with
 
 ## Navigation
 
-The top bar has three areas:
+The sidebar on the left has these pages:
 
-- **Projects**: your projects and their services. This is the page you land on after signing in.
+- **Home**: the page you land on after signing in, with your projects, service types and **Recent deployments**.
+- **Projects**: your projects and their services.
+- **Overview**: every service, domain, deployment and backup across your projects, in the **Services**, **Domains**, **Deployments** and **Backups** tabs.
 - **Infrastructure**: the Dokploy server and your remote servers, with server-level tools such as monitoring, Docker, Traefik and sandboxes.
-- **Settings**: your account, organization, integrations and platform settings.
+
+Below them, the **Settings** heading lists the organization, integration and instance settings in collapsible groups (see [Settings](#settings)).
+
+Click your name at the bottom of the sidebar to open the account menu: **Profile**, **Sessions**, the theme switcher and **Log out**.
 
 ### Command palette
 
-Press `⌘J` (macOS) or `Ctrl+J` (Windows/Linux), or click **Search or jump to…** in the top bar, to open the command palette. Search services, projects or settings pages and jump straight to them, or go to **Projects**, **Deployments**, **Infrastructure** or **Settings**.
+Press `⌘K` (macOS) or `Ctrl+K` (Windows/Linux), or click **Search...** in the top bar, to open the command palette. Search services, projects or settings pages and jump straight to them, or go to **Home**, **Projects**, **Overview**, **Deployments**, **Infrastructure** or **Profile**.
 
 ## Projects
 
-Projects group your services. Each project can hold applications, databases and Docker Compose services, organized per environment. The **Projects** page lists them, together with your **Recent deployments**:
+Projects group your services. Each project can hold applications, databases and Docker Compose services, organized per environment. The **Projects** page lists them, and **Home** shows your **Recent deployments**:
 
 <ImageZoom src="/assets/images/ui/home.webp" alt="Dokploy home dashboard with projects, services and recent deployments" width={1600} height={775} className="rounded-lg"/>
 
 <ImageZoom src="/assets/images/ui/projects.webp" alt="Projects list" width={1600} height={775} className="rounded-lg"/>
 
-Inside a project, the **Canvas** view shows every service with its live status. The **Variables** view holds the shared variables, and **Settings** holds the project settings. Click a service to open its panel, and use **Create** to add a new application, database, Docker Compose service or template.
+Inside a project, the **Canvas** view shows every service with its live status, and the **Grid** view lists them as cards. The **Variables and settings** menu (layers icon) in the header opens the shared **Variables** and the project **Settings**. Click a service to open its panel, and use **Create** to add a new application, database, Docker Compose service or template.
 
 <ImageZoom src="/assets/images/ui/project-services.webp" alt="Project services grid" width={1600} height={775} className="rounded-lg"/>
 
 ### Environments
 
-Every project supports multiple environments (for example `production` and `staging`), each with its own set of services and shared variables. Switch between them from the environment selector in the header, and manage them in the project's **Settings** view. See [Environments](/docs/core/environments).
+Every project supports multiple environments (for example `production` and `staging`), each with its own set of services and shared variables. Switch between them from the environment selector in the header, and manage them in the project settings (**Variables and settings** menu → **Settings**). See [Environments](/docs/core/environments).
 
 <ImageZoom src="/assets/images/ui/environments.webp" alt="Environment selector with production and staging" width={1600} height={775} className="rounded-lg"/>
 
 ### Deployments
 
-The [Deployments](/docs/core/services-overview) page lists the deployments of every service in your organization, with **All**, **Building**, **Failed** and **Queue** views. Open it with **View all** next to **Recent deployments**, or from the command palette.
+The **Deployments** tab of **Overview** lists the deployments of every service in your organization, with **All**, **Building**, **Failed** and **Queue** views. Open it from **Overview** in the sidebar, with **View all** next to **Recent deployments** on **Home**, or from the command palette. See [Deployments](/docs/core/services-overview).
 
 ## Applications
 
-The application panel centralizes everything about a deployed app. It has **Deployments**, **Logs**, **Monitoring** and **Environment** tabs, plus settings sections: **Source**, **Build**, **Networking**, **Deploy**, **Volumes**, **Preview deployments**, **Schedules**, **Volume backups** and **Patches**.
+The application panel centralizes everything about a deployed app. It has a **General** tab with the settings sections, plus **Deployments**, **Logs**, **Monitoring** and **Environment** tabs. The **General** sections are **Source**, **Build**, **Networking**, **Deploy**, **Volumes**, **Preview deployments**, **Schedules**, **Volume backups** and **Patches**.
 
 ### Source
 
@@ -89,9 +94,9 @@ Start command, resources, high availability and Swarm settings live in the **Dep
 
 Pick how the image is built (Nixpacks, Railpack, Dockerfile, Heroku or Paketo Buildpacks, or Static) and, optionally, a dedicated build server so builds don't load your production nodes:
 
-<ImageZoom src="/assets/images/features/build-type-selector.webp" alt="Build type selector with Nixpacks selected" width={1882} height={612} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/build-type-selector.webp" alt="Build type selector with Nixpacks selected" width={1882} height={559} className="rounded-lg"/>
 
-<ImageZoom src="/assets/images/features/build-server-selector.webp" alt="Build server and registry selector" width={1882} height={442} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/build-server-selector.webp" alt="Build server and registry selector" width={1882} height={392} className="rounded-lg"/>
 
 ### Rollbacks & Zero Downtime
 
@@ -105,13 +110,13 @@ Keep previous images to roll back in one click, and use Swarm health checks and 
 
 Run 2+ replicas across nodes with rolling updates. Dokploy checks the requirements for you:
 
-<ImageZoom src="/assets/images/features/high-availability-card.webp" alt="High availability card with requirement checks" width={1882} height={772} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/high-availability-card.webp" alt="High availability card with requirement checks" width={1882} height={697} className="rounded-lg"/>
 
 ### Networks
 
 Attach services to custom Docker networks or detach them from the shared `dokploy-network`:
 
-<ImageZoom src="/assets/images/features/networks-service-card.webp" alt="Service networks settings" width={1882} height={534} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/networks-service-card.webp" alt="Service networks settings" width={1882} height={484} className="rounded-lg"/>
 
 ### Volume Backups
 
@@ -215,7 +220,7 @@ Create Docker networks per server and attach services to them:
 
 ## Settings
 
-Settings are grouped into **Account** (Profile, Sessions), **Organization** (Members, Tags), **Integrations** (Git, Registries, DNS Providers, S3 Destinations, Notifications, AI, Logs & Metrics), **Security** (Secrets, SSH Keys, Certificates), **Platform** (Web Server, Builds), **Billing** (Cloud only) and **Enterprise** (License, SSO, Audit Logs, Whitelabeling). The sections you see depend on your role and on whether you use Cloud or self-hosted.
+Under the **Settings** heading of the sidebar, settings are grouped into **Integrations** (Git, Registries, DNS Providers, S3 Destinations, Notifications, AI, Logs & Metrics), **Security** (Secrets, SSH Keys, Certificates), **Instance** (Web Server, Builds), **Organization** (Members, Tags), **Billing** (Dokploy Connect, Cloud Servers, Invoices; Cloud only) and **Enterprise** (License, SSO, Audit Logs, Resource Limits, Whitelabeling). Click a group to expand it. Your **Profile** and **Sessions** are in the account menu at the bottom of the sidebar. The sections you see depend on your role and on whether you use Cloud or self-hosted.
 
 ### Web Server
 
@@ -275,7 +280,7 @@ Configure AI providers to enable AI-assisted features:
 
 <ImageZoom src="/assets/images/ui/settings-ai.webp" alt="AI settings" width={1600} height={775} className="rounded-lg"/>
 
-<ImageZoom src="/assets/images/features/ai-add-provider-dialog.webp" alt="Add AI provider dialog" width={1154} height={924} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/ai-add-provider-dialog.webp" alt="Add AI provider dialog" width={1154} height={926} className="rounded-lg"/>
 
 ### Secrets
 
@@ -283,7 +288,7 @@ Reference secrets from HashiCorp Vault, OpenBao, Infisical, Doppler, AWS, Azure,
 
 <ImageZoom src="/assets/images/features/secrets-providers-list.webp" alt="Secrets providers list" width={1920} height={930} className="rounded-lg"/>
 
-<ImageZoom src="/assets/images/features/secrets-providers-add-dialog.webp" alt="Add secrets provider dialog" width={1154} height={1332} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/secrets-providers-add-dialog.webp" alt="Add secrets provider dialog" width={1154} height={1547} className="rounded-lg"/>
 
 ### DNS Providers
 

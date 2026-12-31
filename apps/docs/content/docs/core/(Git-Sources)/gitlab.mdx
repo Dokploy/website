@@ -12,7 +12,7 @@ Dokploy connects to GitLab through an OAuth application. You can use your person
 
 ## Add the provider
 
-In Dokploy, go to **Settings → Git**, click **Add provider** and select **GitLab**. The form has these fields:
+In Dokploy, go to **Settings → Integrations → Git**, click **Add provider** and select **GitLab**. The form has these fields:
 
 | Field | Description |
 |-------|-------------|
@@ -33,11 +33,11 @@ Follow these steps:
 6. Copy the **Application ID** and **Secret** from GitLab into the Dokploy form.
 7. (Optional) To use groups, open **Advanced** and fill in **Groups**. To find a group slug, open the group in GitLab and look at the URL: for `https://gitlab.com/dokploy-panel/frontend`, the slug is `dokploy-panel/frontend`.
 8. Click **Add GitLab**.
-9. The provider shows **Action required** in **Settings → Git**. Click the **Authorize GitLab** icon on it.
+9. The provider shows **Action required** in **Settings → Integrations → Git**. Click the **Authorize GitLab** icon on it.
 10. In GitLab, click **Authorize**. You are redirected back to Dokploy.
-11. You can now use your GitLab repositories in **Applications** and **Docker Compose** services: in the service, go to **Settings → Source**, choose **Repository**, then **GitLab**, and select the account, repository and branch. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose), **Watch Paths** and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
+11. You can now use your GitLab repositories in **Applications** and **Docker Compose** services: in the service, go to **General → Source**, choose **Repository**, then **GitLab**, and select the account, repository and branch. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose), **Watch Paths** and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
 
-To edit the provider or check it, click the **Edit** (pencil) icon on it in **Settings → Git**, then **Test connection**.
+To edit the provider or check it, click the **Edit** (pencil) icon on it in **Settings → Integrations → Git**, then **Test connection**.
 
 ## Setup Automatic Deployments
 
@@ -48,7 +48,7 @@ Dokploy doesn't create the GitLab webhook for you. To deploy on each push, add a
 
 The steps are the same for both services.
 
-1. In the service, go to **Settings → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
+1. In the service, go to **General → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
 2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
 3. In GitLab, open the repository.
 4. In the left menu, go to **Settings → Webhooks**.

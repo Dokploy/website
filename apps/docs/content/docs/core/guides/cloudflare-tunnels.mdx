@@ -178,13 +178,13 @@ The root cause is that Better Auth (Dokploy's auth library) validates the `Origi
 
 Dokploy trusts these origins automatically:
 
-- `https://<host>`, where `<host>` is the domain set in **Settings → Web Server → Server Domain**
+- `https://<host>`, where `<host>` is the domain set in **Settings → Instance → Web Server → Server Domain**
 - `http://<server-ip>:3000`
 - The origin of `BETTER_AUTH_URL`, if you set that environment variable on the `dokploy` service
 
 **1. Configure the server domain in the Dokploy UI**
 
-Go to **Settings → Web Server**, and in the **Server Domain** card set:
+Go to **Settings → Instance → Web Server**, and in the **Server Domain** card set:
 - **Domain**: `dokploy.example.com` (your public domain)
 - **HTTPS**: enabled
 
@@ -194,7 +194,7 @@ This adds your domain as a trusted origin automatically.
 
 If you also reach Dokploy through other origins, you can add them:
 
-- With an Enterprise license, add them under **Settings → SSO → Trusted origins**.
+- With an Enterprise license, add them under **Settings → Enterprise → SSO → Trusted origins**.
 - Otherwise, set `BETTER_AUTH_URL` to the origin you use to access Dokploy, then update the service:
 
 ```bash

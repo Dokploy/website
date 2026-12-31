@@ -25,7 +25,7 @@ Volume Backups require Docker named volumes. If you're using bind mounts (like `
 ### For Applications
 
 1. Navigate to your application
-2. Go to **Settings** → **Volumes**
+2. Go to **General** → **Volumes**
 3. Click **Add volume** and select the **Volume** type
 
 ### For Docker Compose
@@ -80,7 +80,7 @@ Since N8N uses SQLite (stored in the `n8n_data` volume), we can't use Dokploy's 
 <ImageZoom src="/assets/images/features/volume-backups-create-dialog.webp" alt="New volume backup dialog with name, volume, cron schedule, S3 destination, prefix and keep fields" width={1026} height={1036} className="rounded-lg"/>
 
 1. Deploy your N8N template
-2. Go to **Settings** → **Volume backups**
+2. Go to **General** → **Volume backups**
 3. Click **Add backup** and fill in the **New volume backup** dialog:
 
 | Setting | Value | Description |
@@ -124,7 +124,7 @@ The **Stop service during backup** switch gives you two approaches:
 
 <ImageZoom src="/assets/images/features/volume-backups-restore-dialog.webp" alt="Restore volume backup dialog with destination, backup file and volume name fields" width={1026} height={840} className="rounded-lg"/>
 
-1. Go to **Settings** → **Volume backups**
+1. Go to **General** → **Volume backups**
 2. Click **Restore**. The **Restore volume backup** dialog opens
 3. Choose the **Destination** where the backup is stored
 4. Select the **Backup file** you want to restore

@@ -38,7 +38,7 @@ Let's suppose we have a NodeJS application that has a health check route `/healt
 <ImageZoom src="/assets/images/features/rollbacks-swarm-rollback-config.webp" alt="Rollback config dialog in Swarm settings with parallelism, max failure ratio, delay, monitor, failure action and order" width={1282} height={856} className="rounded-lg"/>
 
 1. In your application is necessary to have a `Path` or `Health Route` to be able to achieve zero downtime deployments eg. in the case of a NodeJS app you can have a route `/health` that returns a 200 status code.
-2. Open the application, go to the **Settings** tab and scroll to the **Deploy** section. In the **Swarm** card you'll find the Swarm settings.
+2. Open the application, go to the **General** tab and scroll to the **Deploy** section. In the **Swarm** card, expand **Advanced service spec** to see the Swarm settings.
 3. There are a couple options that you can use, in this case we will focus on `Health check` and `Update config`.
 4. Click **Health check** and fill in the form. Make sure the API Route exists in your application:
 
