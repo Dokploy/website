@@ -16,7 +16,7 @@ S3 destinations are where Dokploy stores backups: database, Docker Compose, volu
 
 ### Create
 
-Go to **Settings → S3 Destinations** and click **Add destination**. Fill the form:
+Go to **Settings → Integrations → S3 Destinations** and click **Add destination**. Fill the form:
 
 - **Name**: This could be anything you want, it will be the name.
 - **Provider**: The S3-compatible provider, e.g. Amazon Web Services (AWS) S3, Cloudflare R2 Storage, DigitalOcean Spaces, Google Cloud Storage, Minio Object Storage, Scaleway Object Storage and many more. Dokploy uses it to configure rclone for that provider.
@@ -39,7 +39,7 @@ Click **Add destination** to save it.
 On self-hosted instances, the organization **owner** can leave both **Access key ID** and **Secret access key** empty. Dokploy then authenticates with the IAM role (such as an AWS EC2 instance profile) or the environment credentials of the server that runs the backup.
 
 - The credentials must be available on each server that runs backups with this destination.
-- For the Dokploy server, the instance owner must turn on **Use this server's IAM role** at the top of **Settings → S3 Destinations**. It can be enabled for one organization at a time; turning it on in another organization moves it there.
+- For the Dokploy server, the instance owner must turn on **Use this server's IAM role** at the top of **Settings → Integrations → S3 Destinations**. It can be enabled for one organization at a time; turning it on in another organization moves it there.
 - On AWS EC2, set the IMDSv2 hop limit to 2 or more so the Dokploy container can reach the role, and scope the role to your backup buckets only.
 
 ## Encryption

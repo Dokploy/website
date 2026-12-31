@@ -29,10 +29,10 @@ Dokploy handles domains differently depending on whether you're using Applicatio
 
 For **Applications**, Dokploy creates a unique configuration file for each domain you create or update. These files are managed automatically and can be viewed in:
 
-<ImageZoom src="/assets/images/features/domains-service-card.webp" alt="Domains card in the application settings listing store.acme.com with HTTPS enabled" width={1600} height={275} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/domains-service-card.webp" alt="Domains card in the application settings listing store.acme.com with HTTPS enabled" width={1600} height={196} className="rounded-lg"/>
 
 - **Traefik File System**: **Infrastructure** → server → **Traefik**
-- **Application settings**: In the application's **Settings** tab, the **Traefik** card at the bottom of the **Networking** section shows the Traefik configuration
+- **Application settings**: In the application's **General** tab, the **Traefik** card at the bottom of the **Networking** section shows the Traefik configuration
 
 Each domain configuration follows this structure:
 
@@ -97,9 +97,9 @@ We recommend this if you want to have a HTTPS domain, you need to buy a domain f
 
 Associate custom domains with your application to make it accessible over the internet.
 
-Open the service, go to the **Settings** tab and, in the **Networking** section, click **Add domain** in the **Domains** card. Fill in the dialog and click **Add domain**.
+Open the service, go to the **General** tab and, in the **Networking** section, click **Add domain** in the **Domains** card. Fill in the dialog and click **Add domain**.
 
-<ImageZoom src="/assets/images/features/domains-add-domain-dialog.webp" alt="Add domain dialog with host, path, container port, HTTPS and certificate provider fields" width={1154} height={1040} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/domains-add-domain-dialog.webp" alt="Add domain dialog with host, path, container port, HTTPS and certificate provider fields" width={1154} height={1042} className="rounded-lg"/>
 
 - **Service** (Docker Compose only): The compose service the domain routes to.
 - **Host**: The domain name that you want to link to your application (e.g., `api.dokploy.com`). Click the dice button (**Generate sslip.io domain**) next to the field to generate a free sslip.io domain.
@@ -249,7 +249,7 @@ Here, `external-secure` could be exposed to the public internet, while `internal
 
 ### Important Clarification on Container Ports
 
-The "Container Port" specified in the domain settings is exclusively for routing traffic to the correct application container through Traefik, and does not expose the port directly to the internet. This is fundamentally different from the port settings in the **Settings → Networking → Ports** section, which are used to directly expose application ports. The container port in the domain settings ensures that Traefik can internally direct traffic to the specified port within the container based on the domain configuration.
+The "Container Port" specified in the domain settings is exclusively for routing traffic to the correct application container through Traefik, and does not expose the port directly to the internet. This is fundamentally different from the port settings in the **General → Networking → Ports** section, which are used to directly expose application ports. The container port in the domain settings ensures that Traefik can internally direct traffic to the specified port within the container based on the domain configuration.
 
 ## Static Build Type
 
@@ -268,6 +268,6 @@ For example, if your domain is `example.com`, you can add a CNAME record to your
 
 Create the domain in dokploy, using the host `www.example.com`
 
-Now in dokploy, go to the application's **Settings → Networking → Redirects**, add a redirect with the **Redirect to non-www** preset and click on save.
+Now in dokploy, go to the application's **General → Networking → Redirects**, add a redirect with the **Redirect to non-www** preset and click on save.
 
 now everytime you access `www.example.com` it will redirect to `example.com`

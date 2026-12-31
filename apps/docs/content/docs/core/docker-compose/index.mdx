@@ -18,7 +18,7 @@ Dokploy provides two methods for creating Docker Compose configurations:
 
 When you click a compose service on the project canvas, Dokploy opens its service panel. The header has a terminal button, a **More actions** menu (Redeploy, Reload, Start, Stop, Move to…, Duplicate…, Delete service) and the **Deploy** button. Press `Esc` to close the panel.
 
-The panel has these tabs: **Deployments**, **Containers**, **Logs**, **Monitoring**, **Environment** and **Settings**. The **Settings** tab is split into sections: Source, Networking, Deploy, Volumes, Backups, Schedules, Volume backups, Patches and Danger zone.
+The panel has these tabs: **General**, **Deployments**, **Containers**, **Logs**, **Monitoring** and **Environment**. The **General** tab is split into sections: Source, Networking, Deploy, Volumes, Backups, Schedules, Volume backups, Patches and Danger zone.
 
 There are no per-tab keyboard shortcuts. Press `Cmd + J` (macOS) or `Ctrl + J` (Windows/Linux) to open the search, where you can jump to any service, project or page.
 
@@ -95,11 +95,11 @@ The deployment options menu (`...`) has **Copy webhook URL** and **Regenerate we
 
 ### Networking
 
-The **Networking** section of the **Settings** tab has the **Domains** card (see [Domains](/docs/core/docker-compose/domains)) and the **Networks** card, where you attach custom networks to each service of the compose (see [Networks](/docs/core/networks)).
+The **Networking** section of the **General** tab has the **Domains** card (see [Domains](/docs/core/docker-compose/domains)) and the **Networks** card, where you attach custom networks to each service of the compose (see [Networks](/docs/core/networks)).
 
 ### Deploy
 
-The **Deploy** section of the **Settings** tab has:
+The **Deploy** section of the **General** tab has:
 
 - **Pull latest images on deploy** (Docker Compose only): Adds `--pull always` to the default command, so Docker pulls the latest version of every image on each deploy.
 - **Command**: Dokploy has a defined command to run the Docker Compose file, ensuring complete control through the UI. However, you can override it with a custom command. Note that the custom command fully replaces the default one (it does not append to it), so if you only need extra flags like `--force-recreate`, you must write the full command based on the default shown in the UI. The command always starts with `docker`, so a custom command like `compose -p <app-name> -f <compose-path> up -d --build --remove-orphans --force-recreate` will run as `docker compose ...`.
@@ -194,7 +194,7 @@ volumes:
 | Best for config files | ✅ Yes | ⚠️ Possible but less common |
 | Best for databases | ⚠️ Possible | ✅ Recommended |
 
-**Important:** If you need to use files from your repository (configuration files, scripts, etc.), you must move them to Dokploy's File Mounts (via **Settings → Volumes**) instead of mounting them directly from the repository. When using AutoDeploy, Dokploy performs a `git clone` on each deployment, which clears the repository directory. Mounting files directly from your repository using relative paths (e.g., `./` or `./config/file.conf`) will cause them to be lost or empty in subsequent deployments. See the [Troubleshooting guide](/docs/core/troubleshooting/volumes-mounts#using-files-from-your-repository) for more details.
+**Important:** If you need to use files from your repository (configuration files, scripts, etc.), you must move them to Dokploy's File Mounts (via **General → Volumes**) instead of mounting them directly from the repository. When using AutoDeploy, Dokploy performs a `git clone` on each deployment, which clears the repository directory. Mounting files directly from your repository using relative paths (e.g., `./` or `./config/file.conf`) will cause them to be lost or empty in subsequent deployments. See the [Troubleshooting guide](/docs/core/troubleshooting/volumes-mounts#using-files-from-your-repository) for more details.
 
 </Callout>
 

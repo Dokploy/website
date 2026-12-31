@@ -5,7 +5,7 @@ description: 'Configure your SSH keys to access your servers or clone Private Re
 
 import { Callout } from 'fumadocs-ui/components/callout';
 
-SSH keys are managed in one place: **Settings → SSH Keys** (in the **Security** group).
+SSH keys are managed in one place: **Settings → Security → SSH Keys**.
 
 SSH Keys can be used for two purposes:
 
@@ -32,7 +32,7 @@ You can also create a key without leaving the New server dialog: click **New key
 Private keys are encrypted in the database using `ENCRYPTION_KEY`, or `BETTER_AUTH_SECRET` if it isn't set.
 
 <Callout type='warn'>
-    If that secret changes or is lost (for example, restoring on a new server without it), encrypted keys stop working and must be created again. To avoid this, enable **Include encryption key** on the web server backup in **Settings → Web Server → Backups**: restoring that backup restores the key, so encrypted SSH keys keep working. Anyone with the backup file can then decrypt them, so store it safely.
+    If that secret changes or is lost (for example, restoring on a new server without it), encrypted keys stop working and must be created again. To avoid this, enable **Include encryption key** on the web server backup in **Settings → Instance → Web Server → Backups**: restoring that backup restores the key, so encrypted SSH keys keep working. Anyone with the backup file can then decrypt them, so store it safely.
 </Callout>
 
 Keys created before this change stay in plaintext and keep working. Create them again to encrypt them.

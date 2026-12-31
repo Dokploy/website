@@ -178,7 +178,7 @@ Now you can access Dokploy and your applications through the Tailscale network.
    ```
 
 <Callout type="warn">
-  Dokploy only accepts sign-in requests from trusted origins: `http://<server-ip>:3000` (the server IP set in Dokploy), `https://<domain>` (the domain in **Settings → Web Server → Server Domain**), and, with an Enterprise license, the origins in **Settings → SSO → Trusted origins**. A Tailscale IP or MagicDNS name is not one of them by default, so signing in through it may fail. See [Using Cloudflare Access](/docs/core/guides/cloudflare-tunnels#using-cloudflare-access-zero-trust-with-dokploy) for the ways to add an origin.
+  Dokploy only accepts sign-in requests from trusted origins: `http://<server-ip>:3000` (the server IP set in Dokploy), `https://<domain>` (the domain in **Settings → Instance → Web Server → Server Domain**), and, with an Enterprise license, the origins in **Settings → Enterprise → SSO → Trusted origins**. A Tailscale IP or MagicDNS name is not one of them by default, so signing in through it may fail. See [Using Cloudflare Access](/docs/core/guides/cloudflare-tunnels#using-cloudflare-access-zero-trust-with-dokploy) for the ways to add an origin.
 </Callout>
 
 #### Access via SSH

@@ -24,7 +24,7 @@ Dokploy connects to Bitbucket Cloud with an **Atlassian API token**. You can use
 
 ## Add the provider in Dokploy
 
-1. In Dokploy, go to **Settings → Git** and click **Add provider**.
+1. In Dokploy, go to **Settings → Integrations → Git** and click **Add provider**.
 2. Select **Bitbucket**.
 3. Fill in the fields:
 
@@ -45,8 +45,8 @@ For **Workspace**, use the workspace slug as it appears in the URL (e.g. `dokplo
 </Callout>
 
 4. Click **Add Bitbucket**.
-5. To check the connection, click the **Edit** (pencil) icon on the provider in **Settings → Git**, then click **Test connection**.
-6. You can now use your Bitbucket repositories in **Applications** and **Docker Compose** services: in the service, go to **Settings → Source**, choose **Repository**, then **Bitbucket**, and select the account, repository and branch. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose), **Watch Paths** and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
+5. To check the connection, click the **Edit** (pencil) icon on the provider in **Settings → Integrations → Git**, then click **Test connection**.
+6. You can now use your Bitbucket repositories in **Applications** and **Docker Compose** services: in the service, go to **General → Source**, choose **Repository**, then **Bitbucket**, and select the account, repository and branch. You can also set the **Build Path** (applications) or **Compose Path** (Docker Compose), **Watch Paths** and **Enable Submodules** (see [Git submodules](/docs/core/providers#git-submodules)).
 
 ## Migrating from App Passwords
 
@@ -55,10 +55,10 @@ Earlier versions of Dokploy connected to Bitbucket with **App Passwords**. Atlas
 - Since September 9, 2025, you can no longer create new App Passwords.
 - Existing App Passwords stop working on July 28, 2026. Atlassian ran brownouts from June 9, 2026, which is the date Dokploy's edit dialog shows.
 
-Providers that still use an App Password (and have no API token) show a **Deprecated** badge in **Settings → Git**. To migrate one:
+Providers that still use an App Password (and have no API token) show a **Deprecated** badge in **Settings → Integrations → Git**. To migrate one:
 
 1. [Create an API token](#create-an-api-token) with the scopes above.
-2. In **Settings → Git**, click the **Edit** (pencil) icon on the deprecated provider.
+2. In **Settings → Integrations → Git**, click the **Edit** (pencil) icon on the deprecated provider.
 3. Fill in **Email** with your Atlassian account email and **API token** with the new token. The old value stays under **Advanced → App password**; when an API token is set, Dokploy uses the token.
 4. Click **Test connection**, then **Save**.
 
@@ -73,7 +73,7 @@ Dokploy doesn't create the Bitbucket webhook for you. To deploy on each push, ad
 
 The steps are the same for both services.
 
-1. In the service, go to **Settings → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
+1. In the service, go to **General → Source** and make sure the **Autodeploy** switch is on. If it is off, Dokploy ignores the webhook.
 2. Go to the **Deployments** tab, open the **⋯** menu and click **Copy webhook URL**.
 3. In Bitbucket, open the repository.
 4. Go to **Repository settings → Webhooks**.

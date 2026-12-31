@@ -7,7 +7,7 @@ import { Callout } from 'fumadocs-ui/components/callout';
 
 An environment is a group of services inside a project. Each environment has its own applications, databases and Docker Compose services, and its own [environment variables](/docs/core/variables#environment-level-variables). Use environments to run several copies of the same stack side by side, for example `production`, `staging` and `development`.
 
-Every service belongs to exactly one environment. When you open a project, the **Canvas**, **Variables** and **Create** actions all work on the environment that is currently selected.
+Every service belongs to exactly one environment. When you open a project, the **Canvas** and **Grid** views, **Variables** and **Create** all work on the environment that is currently selected.
 
 ## The default environment
 
@@ -33,7 +33,7 @@ The selected environment is kept in the URL (`?environmentId=…`), so you can b
 ## Creating an environment
 
 1. Open the project.
-2. Open the environment switcher and click **New environment**, or go to the project's **Settings** view and click **New environment** in the **Environments** section.
+2. Open the environment switcher and click **New environment**, or open the **Variables and settings** menu (layers icon) in the project header, choose **Settings** and click **New environment** in the **Environments** section.
 3. Enter a **Name** (e.g. `staging`) and an optional **Description**.
 4. Click **Create environment**.
 
@@ -45,7 +45,7 @@ On Dokploy Cloud, the number of environments per project depends on your plan.
 
 ## Managing environments
 
-The **Environments** section of the project's **Settings** view lists every environment with its description and number of services. Open the **⋯** menu of an environment for these actions:
+The **Environments** section of the project settings (**Variables and settings** menu → **Settings**) lists every environment with its description and number of services. Open the **⋯** menu of an environment for these actions:
 
 - **Edit**: change the **Name** and **Description**. Not available for the default environment.
 - **Duplicate**: create a new environment named `<name>-copy`, e.g. `staging-copy`. The copy gets the description and the environment variables of the original. **Services aren't copied**: the new environment is empty.
@@ -61,7 +61,7 @@ To delete a whole project, every service in all of its environments must be dele
 
 ## Environment variables
 
-Each environment has its own set of shared variables. Open the project's **Variables** view: it shows the project variables, which are shared by every environment, and the variables of the environment selected in the header. Services reference environment variables with `${{environment.NAME}}`.
+Each environment has its own set of shared variables. Open the **Variables and settings** menu (layers icon) in the project header and choose **Variables**: it shows the project variables, which are shared by every environment, and the variables of the environment selected in the header. Services reference environment variables with `${{environment.NAME}}`.
 
 See [Environment-Level Variables](/docs/core/variables#environment-level-variables) for details and examples.
 
@@ -75,7 +75,7 @@ From a service's **More actions** menu:
 ## Permissions
 
 - **Owners** and **admins** can see, create and delete every environment.
-- **Members** only see the environments that are assigned to them in **Settings → Members → Edit permissions → Projects**. To create or delete environments, a member needs the **Create** or **Delete** permission for **Environments**, and access to the project. A member who creates an environment gets access to it automatically.
+- **Members** only see the environments that are assigned to them in **Settings → Organization → Members → Edit permissions → Projects**. To create or delete environments, a member needs the **Create** or **Delete** permission for **Environments**, and access to the project. A member who creates an environment gets access to it automatically.
 - Editing the environment variables needs permission to write environment variables.
 
 See [Permissions](/docs/core/permissions) for details.

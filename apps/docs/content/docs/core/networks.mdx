@@ -51,9 +51,9 @@ Networks created outside Dokploy (with the Docker CLI, or by a Compose file) are
 
 ## Attaching Networks to a Service
 
-Open a service and go to the **Networking** tab → **Networks** card:
+Open a service and go to **General → Networking** → **Networks** card:
 
-<ImageZoom src="/assets/images/features/networks-service-card.webp" alt="Networks card in the service settings with the Detach from dokploy-network toggle and the network selector" width={1600} height={454} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/networks-service-card.webp" alt="Networks card in the service settings with the Detach from dokploy-network toggle and the network selector" width={1600} height={412} className="rounded-lg"/>
 
 1. Select one or more networks from the list.
 2. Save, then **redeploy** the service — network changes take effect on the next deploy.
@@ -78,7 +78,7 @@ If a service is detached and has no other network attached, Dokploy keeps it on 
 ## Example: Isolating a Database
 
 1. In **Infrastructure → &lt;server&gt; → Networks**, create an `overlay` network called `backend`.
-2. On the database, go to **Networking → Networks**, attach `backend` and enable **Detach from dokploy-network**. Redeploy.
+2. On the database, go to **General → Networking** → **Networks** card, attach `backend` and enable **Detach from dokploy-network**. Redeploy.
 3. On the application that uses the database, attach `backend` and leave it on `dokploy-network` so its domain keeps working. Redeploy.
 
 The application reaches the database by its internal host name, and no other service on the server can.

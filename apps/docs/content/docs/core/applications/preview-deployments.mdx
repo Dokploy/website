@@ -19,7 +19,7 @@ We recommend not using pull request previews for public repositories, since exte
 
 ## Configuration
 
-Open the application, go to **Settings → Preview deployments** and click **Configure**. The **Preview deployments** dialog has these settings:
+Open the application, go to **General → Preview deployments** and click **Configure**. The **Preview deployments** dialog has these settings:
 
 | Setting | Description |
 | :------ | :---------- |
@@ -78,7 +78,7 @@ With it off, previews mount the same volumes and bind mounts as the application.
 
 ## Creating a Preview
 
-Open the application, go to **Settings → Preview deployments** and click **Create preview**.
+Open the application, go to **General → Preview deployments** and click **Create preview**.
 
 - For applications connected to a Git repository, enter a **Branch** (for example `feature/login`). It works with every Git provider.
 - For applications that use a Docker image, enter a **Tag** (for example `pr-42`). The preview uses the application's own image and registry credentials, only the tag changes.
@@ -91,7 +91,7 @@ If the branch or tag already has a preview, it is updated instead of creating a 
 
 ### Creating previews from the API
 
-Use `previewDeployment.create` to deploy a preview from CI. Generate an API key in **Settings → Profile** (the **API keys** card) and send it in the `x-api-key` header. Send `branch` for Git applications or `tag` for Docker applications.
+Use `previewDeployment.create` to deploy a preview from CI. Generate an API key in the **API keys** card of your **Profile** (click your name at the bottom of the sidebar, then **Profile**) and send it in the `x-api-key` header. Send `branch` for Git applications or `tag` for Docker applications.
 
 ```bash
 curl -s -X POST "$DOKPLOY_URL/api/previewDeployment.create" \
@@ -182,14 +182,14 @@ Use **Rebuild** when you need to:
 ## SSO Protection
 
 <Callout type="info">
-  This is an **Enterprise** feature. It requires a valid enterprise license, an OIDC provider configured under [Settings → SSO](/docs/core/enterprise/sso), and the authentication proxy deployed on the server. See [Application Authentication](/docs/core/enterprise/sso/application-authentication) for setup instructions.
+  This is an **Enterprise** feature. It requires a valid enterprise license, an OIDC provider configured under [Settings → Enterprise → SSO](/docs/core/enterprise/sso), and the authentication proxy deployed on the server. See [Application Authentication](/docs/core/enterprise/sso/application-authentication) for setup instructions.
 </Callout>
 
 You can protect preview deployments behind your identity provider so that only authenticated users can access them. When enabled, every preview domain gets the same forward-auth middleware used by [Application Authentication](/docs/core/enterprise/sso/application-authentication).
 
 ### Enabling SSO on Previews
 
-1. Open the application and go to **Settings → Preview deployments**, then click **Configure**.
+1. Open the application and go to **General → Preview deployments**, then click **Configure**.
 2. Toggle **Protect with SSO**.
 
 Existing previews are updated immediately. New previews inherit the setting when they are created.

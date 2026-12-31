@@ -10,7 +10,7 @@ Quickly set up a domain for development or testing purposes without needing to r
 
 #### Steps to Generate a Domain
 
-1. Open the service, go to the **Settings** tab and find the **Domains** card in the **Networking** section.
+1. Open the service, go to the **General** tab and find the **Domains** card in the **Networking** section.
 2. Click **Add domain**.
 3. Click the dice button (**Generate sslip.io domain**) next to the `Host` field. It will generate a free domain for you.
 4. Path is `/`.
@@ -22,4 +22,4 @@ Quickly set up a domain for development or testing purposes without needing to r
 
 ### Important Clarification on Container Ports
 
-The "Container Port" specified in the domain settings is exclusively for routing traffic to the correct application container through Traefik, and does not expose the port directly to the internet. This is fundamentally different from the port settings in the **Settings → Networking → Ports** section, which are used to directly expose application ports. The container port in the domain settings ensures that Traefik can internally direct traffic to the specified port within the container based on the domain configuration.
+The "Container Port" specified in the domain settings is exclusively for routing traffic to the correct application container through Traefik, and does not expose the port directly to the internet. This is fundamentally different from the port settings in the **General → Networking → Ports** section, which are used to directly expose application ports. The container port in the domain settings ensures that Traefik can internally direct traffic to the specified port within the container based on the domain configuration.

@@ -11,7 +11,7 @@ Custom Roles let Enterprise users go beyond the default **Owner**, **Admin**, an
 
 In the free version, Dokploy provides three built-in roles: **Owner**, **Admin**, and **Member**. Members have a limited, fixed set of permissions. With Enterprise, you can create **custom roles** that combine any of the available permissions below, then assign those roles to users in your organization.
 
-To manage custom roles, go to **Settings → Members → Roles**. The tab is visible to the owner and admins.
+To manage custom roles, go to **Settings → Organization → Members → Roles**. The tab is visible to the owner and admins.
 
 ## Available Permissions
 
@@ -230,7 +230,7 @@ View server and service metrics (CPU, RAM, disk).
 
 - **Read** — View monitoring metrics.
 
-The host **Monitoring** page in the sidebar needs both **Monitoring → Read** and **Docker → Read**, because its data comes from Docker. A role with only Monitoring Read (such as the **Deployer** preset) still sees the Monitoring tab of each service, but not the host Monitoring page.
+The host **Monitoring** page of a server (**Infrastructure** → server → **Monitoring**) needs both **Monitoring → Read** and **Docker → Read**, because its data comes from Docker. A role with only Monitoring Read (such as the **Deployer** preset) still sees the Monitoring tab of each service, but not the host Monitoring page.
 
 ### Logs & Metrics
 
@@ -283,7 +283,7 @@ Using AI features requires **Read**. Without it, the **AI Assistant** in the cre
 
 ## Creating a Custom Role
 
-1. Go to **Settings → Members → Roles**.
+1. Go to **Settings → Organization → Members → Roles**.
 2. Click **Add role**.
 3. Enter a **Role name** (e.g. `developer`, `viewer`, `deployer`).
 4. Optionally, **Start from a preset**, then adjust the permissions:
@@ -303,7 +303,7 @@ The owner can choose the **Default role** at the top of the **Roles** tab: Membe
 
 You can limit which domains members of a custom role can use.
 
-1. Go to **Settings → Members → Roles** and add or edit a role.
+1. Go to **Settings → Organization → Members → Roles** and add or edit a role.
 2. Expand **Domain restrictions** and add one wildcard per line in **Allowed domains**, e.g. `*.lab.example.com`.
 3. Optionally enable **Require HTTPS**.
 4. Click **Save**.
@@ -327,7 +327,7 @@ Members of a restricted role:
 
 ## Assigning a Custom Role
 
-1. Go to **Settings → Members**.
+1. Go to **Settings → Organization → Members**.
 2. Open the member's ⋯ menu and choose **Change role**.
 3. Pick the custom role you created.
 4. Click **Save**.

@@ -7,7 +7,7 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 High availability runs your application as at least 2 replicas spread across the nodes of your Docker Swarm cluster. If a container crashes or a worker node goes down, the other replicas keep serving traffic while Swarm starts a replacement on a healthy node.
 
-It's available for **applications** deployed on a cluster with 2 or more nodes. You turn it on from the **High availability** card in the **Deploy** section of the application's **Settings** tab.
+It's available for **applications** deployed on a cluster with 2 or more nodes. You turn it on from the **High availability** card in the **Deploy** section of the application's **General** tab.
 
 ## What it protects against
 
@@ -43,7 +43,7 @@ Swarm balances per connection, not per request. Traefik keeps connections to the
 Dokploy checks every requirement before it lets you enable high availability. All of them must pass.
 
 1. **No volumes or file mounts.** Mounts live on the disk of a single node, so a replica on another node would start with empty data. Store files in a database or object storage (S3) instead.
-2. **The image can be pulled by every node.** Applications deployed from a Docker image already meet this. Applications built by Dokploy (Git, Dockerfile, Nixpacks, etc.) need a **Registry** selected in the **Swarm** card (Settings → Deploy), so the image is pushed and the other nodes can pull it. See [Cluster](/docs/core/cluster) to configure one.
+2. **The image can be pulled by every node.** Applications deployed from a Docker image already meet this. Applications built by Dokploy (Git, Dockerfile, Nixpacks, etc.) need a **Registry** selected in the **Swarm** card (**General → Deploy**), so the image is pushed and the other nodes can pull it. See [Cluster](/docs/core/cluster) to configure one.
 3. **At least 2 nodes available.** Nodes must be `Ready` and `Active`. With **Workers only** enabled, you need at least 2 worker nodes.
 4. **A health check.** Without a health check, Swarm sends traffic to a new container as soon as it starts, before the application is ready, and it can't detect a broken deploy to roll it back.
 5. **Replicated mode.** If the **Mode** Swarm setting is set to global, switch it back to replicated.
@@ -51,7 +51,7 @@ Dokploy checks every requirement before it lets you enable high availability. Al
 
 ## Add a health check
 
-Open the application's **Settings** tab, go to the **Deploy** section and, in the **Swarm** card, click **Health check**. Set a command that succeeds only when the application is ready to serve requests. For example, for an application listening on port 3000 with a `/health` route:
+Open the application's **General** tab, go to the **Deploy** section and, in the **Swarm** card, expand **Advanced service spec** and click **Health check**. Set a command that succeeds only when the application is ready to serve requests. For example, for an application listening on port 3000 with a `/health` route:
 
 | Field | Value |
 | --- | --- |
@@ -65,13 +65,13 @@ The command runs inside the container, so the tool it uses (`curl`, `wget`, etc.
 
 ## Enable high availability
 
-1. Open the application, go to the **Settings** tab and scroll to the **Deploy** section.
+1. Open the application, go to the **General** tab and scroll to the **Deploy** section.
 2. In the **High availability** card, check that every requirement shows a green check. Fix the ones in red.
 3. Optional: turn on **Workers only** (see below).
 4. Click **Enable**.
 5. Click **Deploy** to apply the changes.
 
-<ImageZoom src="/assets/images/features/high-availability-card.webp" alt="High availability card listing the requirements checklist, the Workers only toggle and the Enable button" width={1600} height={656} className="rounded-lg"/>
+<ImageZoom src="/assets/images/features/high-availability-card.webp" alt="High availability card listing the requirements checklist, the Workers only toggle and the Enable button" width={1600} height={592} className="rounded-lg"/>
 
 When you enable it, Dokploy sets these Swarm settings for the application:
 
@@ -111,7 +111,7 @@ Rebalance doesn't build or deploy a new version: it uses the same image and sett
 
 ## Set up a domain
 
-Nothing changes compared to a regular application. Create an `A` record that points the domain to the IP address of the manager node and add the domain in **Settings → Networking → Domains**. Let's Encrypt certificates work as usual.
+Nothing changes compared to a regular application. Create an `A` record that points the domain to the IP address of the manager node and add the domain in **General → Networking → Domains**. Let's Encrypt certificates work as usual.
 
 ## What to expect when something fails
 

@@ -7,10 +7,10 @@ import { Callout } from "fumadocs-ui/components/callout";
 
 Application Authentication puts a Single Sign-On login gate in front of your deployed applications. Once enabled on a domain, visitors must authenticate with your identity provider before Traefik forwards their request to your app.
 
-<ImageZoom src="/assets/images/ui/application-authentication.webp" alt="Application Authentication configuration under Settings > SSO" width={1600} height={775} className="rounded-lg"/>
+<ImageZoom src="/assets/images/ui/application-authentication.webp" alt="Application Authentication configuration under Settings → Enterprise → SSO" width={1600} height={775} className="rounded-lg"/>
 
 <Callout type="info">
-  This is an **Enterprise** feature and requires a valid enterprise license, plus an OIDC identity provider already configured under [Settings → SSO](/docs/core/enterprise/sso).
+  This is an **Enterprise** feature and requires a valid enterprise license, plus an OIDC identity provider already configured under [Settings → Enterprise → SSO](/docs/core/enterprise/sso).
 </Callout>
 
 ## How It Works
@@ -29,13 +29,13 @@ By default, any user who can authenticate against the configured identity provid
 ## Prerequisites
 
 - A valid **Enterprise license**.
-- An **OIDC provider** already registered under [Settings → SSO](/docs/core/enterprise/sso). SAML providers are not supported for this feature — only OIDC.
+- An **OIDC provider** already registered under [Settings → Enterprise → SSO](/docs/core/enterprise/sso). SAML providers are not supported for this feature — only OIDC.
 - A domain you control to use as the shared **auth domain** (e.g. `auth.acme.com`), pointed via DNS to the target server.
 - The auth domain must share the **same base domain** as any application domain you want to protect (e.g. `auth.acme.com` can protect `app.acme.com`, but not `app.other.com`), since the authentication cookie is scoped to that shared base domain.
 
 ## Setting Up the Authentication Proxy
 
-1. Go to **Settings → SSO**.
+1. Go to **Settings → Enterprise → SSO**.
 2. Under **Application authentication**, find the server you want to protect applications on (this can be a remote server or, if self-hosted, the local Dokploy server) and click **Set up** (or **Configure** if it's already running).
 3. In the **Auth proxy · \<server\>** dialog, set the **Auth domain** (e.g. `auth.acme.com`, or click the generator button to use an `sslip.io` domain), the **HTTPS** toggle, and the **Certificate** (**None**, **Let's Encrypt** or **Custom resolver**).
 4. Pick the OIDC provider under **Identity provider**.
@@ -50,7 +50,7 @@ By default, any user who can authenticate against the configured identity provid
 
 Once the authentication proxy is running on a server:
 
-1. Go to your **Application → Domains** tab.
+1. Open the application and go to **General → Networking**, **Domains** card.
 2. Click the shield icon next to the domain you want to protect. This opens the **SSO Authentication** dialog.
 3. Toggle **Protect this domain with SSO**.
 
@@ -64,7 +64,7 @@ The domain's Traefik configuration is updated immediately to require authenticat
 
 You can limit which users can access an SSO-protected application.
 
-1. Go to **Application → Domains** and click the shield icon on an SSO-protected domain.
+1. In the application's **General → Networking** section, click the shield icon in the **Domains** card on an SSO-protected domain.
 2. Under **Access restrictions**, add entries (one per line) to any of:
    - **Allowed emails**, e.g. `jane@acme.com`
    - **Allowed groups**, e.g. `engineering`
@@ -87,12 +87,12 @@ The restrictions apply to all SSO-protected domains of the application and to it
 
 You can also protect all preview deployment domains for an application. Instead of toggling each domain individually, enable it once in the preview settings:
 
-1. Go to **Application → Preview Deployments → Settings**.
+1. Open the application, go to **General → Preview deployments** and click **Configure**.
 2. Toggle **Protect with SSO**.
 
 Every existing and future preview domain gets the forward-auth middleware, including the application's [access restrictions](#restricting-access-by-email-group-or-domain). The preview wildcard domain must be under the same base domain as the auth domain. See [Preview Deployments: SSO Protection](/docs/core/applications/preview-deployments#sso-protection) for full details.
 
 ## Removing Protection
 
-- To stop protecting a single domain, toggle it off from the same **Domains** tab.
-- To tear down the authentication proxy for an entire server, go back to **Settings → SSO → Application authentication** and click the remove (trash) button for that server. This removes the `dokploy-forward-auth` service, applications on that server will no longer be able to enable SSO protection until it's redeployed.
+- To stop protecting a single domain, toggle it off from the same **Domains** card.
+- To tear down the authentication proxy for an entire server, go back to **Settings → Enterprise → SSO → Application authentication** and click the remove (trash) button for that server. This removes the `dokploy-forward-auth` service, applications on that server will no longer be able to enable SSO protection until it's redeployed.

@@ -19,7 +19,7 @@ Before using the backup feature, you need to have an S3 destination configured i
 
 To create a backup:
 
-1. Go to **Settings → Web Server** and find the **Backups** card
+1. Go to **Settings → Instance → Web Server** and find the **Backups** card
 2. Click **Add backup**
 3. Choose your S3 **Destination**
 4. Configure the backup **Schedule** using cron syntax (5 or 6 fields, e.g. `0 0 * * *`, or an alias like `@daily`). Invalid or incomplete expressions are rejected when you save
@@ -44,7 +44,7 @@ The encryption key is stored in the Dokploy database, which is inside this backu
 
 To restore a backup:
 
-1. Go to **Settings → Web Server** and find the **Backups** card
+1. Go to **Settings → Instance → Web Server** and find the **Backups** card
 2. Click **Restore**. The **Restore backup** dialog opens
 3. Choose the **Destination** containing your backup
 4. Browse and select the **Backup file** you want to restore
