@@ -20,7 +20,7 @@ const PROGRAM_OPTIONS = [
 ] as const;
 
 const INPUT_CLASS =
-	"h-9 border border-input bg-background focus-visible:ring-1 focus-visible:ring-offset-0";
+	"h-10 rounded-lg border-input bg-field transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:ring-0 focus-visible:ring-offset-0";
 
 interface PartnerFormData {
 	firstName: string;
@@ -217,7 +217,7 @@ export function PartnerForm() {
 							setErrors((p) => ({ ...p, programInterest: "" }));
 					}}
 				>
-					<SelectTrigger className="h-9 focus:ring-1 focus:ring-offset-0">
+					<SelectTrigger className="h-10 rounded-lg border-input bg-field transition-colors hover:border-ring focus:border-ring focus:ring-0 focus:ring-offset-0">
 						<SelectValue placeholder="Select program" />
 					</SelectTrigger>
 					<SelectContent>
@@ -248,7 +248,7 @@ export function PartnerForm() {
 						setFormData((p) => ({ ...p, message: e.target.value }));
 						if (errors.message) setErrors((p) => ({ ...p, message: "" }));
 					}}
-					className="flex w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+					className="flex w-full resize-none rounded-lg border border-input bg-field px-3 py-2 text-sm transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:outline-none"
 				/>
 				{errors.message && (
 					<p className="text-xs text-destructive">{errors.message}</p>

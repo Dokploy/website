@@ -30,7 +30,7 @@ interface ContactFormProps {
 }
 
 const INPUT_CLASS =
-	"h-10 rounded-none border-[#262626] bg-[#050505] transition-colors placeholder:text-neutral-600 hover:border-[#333] focus-visible:border-neutral-500 focus-visible:ring-0 focus-visible:ring-offset-0";
+	"h-10 rounded-lg border-input bg-field transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:ring-0 focus-visible:ring-offset-0";
 
 export function ContactForm({
 	defaultInquiryType = "",
@@ -236,7 +236,7 @@ export function ContactForm({
 					{err("deploymentType")}
 
 					{formData.deploymentType === "self-hosted" && (
-						<div className="mt-3 border border-amber-500/25 bg-amber-500/[0.04] p-4">
+						<div className="mt-3 rounded-lg border border-amber-500/25 bg-amber-500/[0.04] p-4">
 							<h3 className="text-sm font-medium text-amber-400">
 								Self-Hosted Support
 							</h3>
@@ -251,7 +251,7 @@ export function ContactForm({
 									href="https://discord.gg/2tBnJ3jDJc"
 									target="_blank"
 									rel="noopener noreferrer"
-									className="inline-flex h-8 items-center gap-1.5 border border-white/10 px-3 text-[13px] text-neutral-200 transition-colors hover:border-white/25 hover:bg-neutral-900"
+									className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-input px-3 text-[13px] text-foreground/85 transition-colors hover:border-ring hover:bg-accent"
 								>
 									Discord community →
 								</a>
@@ -259,7 +259,7 @@ export function ContactForm({
 									href="https://github.com/Dokploy/dokploy/discussions"
 									target="_blank"
 									rel="noopener noreferrer"
-									className="inline-flex h-8 items-center gap-1.5 border border-white/10 px-3 text-[13px] text-neutral-200 transition-colors hover:border-white/25 hover:bg-neutral-900"
+									className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-input px-3 text-[13px] text-foreground/85 transition-colors hover:border-ring hover:bg-accent"
 								>
 									GitHub Discussions →
 								</a>
@@ -368,12 +368,12 @@ export function ContactForm({
 					onChange={(e) => handleInputChange("message", e.target.value)}
 					placeholder="Tell us more about your inquiry..."
 					rows={5}
-					className="flex w-full resize-none border border-[#262626] bg-[#050505] px-3 py-2.5 text-sm transition-colors placeholder:text-neutral-600 hover:border-[#333] focus-visible:border-neutral-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+					className="flex w-full resize-none rounded-lg border border-input bg-field px-3 py-2.5 text-sm transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
 				/>
 				{err("message")}
 			</Field>
 
-			<div className="flex flex-col-reverse gap-3 border-t border-[#1a1a1a] pt-5 sm:flex-row sm:items-center sm:justify-between">
+			<div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
 				<p className="text-xs text-muted-foreground">
 					Fields marked * are required.
 				</p>
@@ -384,7 +384,7 @@ export function ContactForm({
 							variant="outline"
 							onClick={onCancel}
 							disabled={isSubmitting}
-							className="rounded-none"
+							className="h-10 rounded-lg"
 						>
 							Cancel
 						</Button>
@@ -396,7 +396,7 @@ export function ContactForm({
 							(formData.inquiryType === "support" &&
 								formData.deploymentType === "self-hosted")
 						}
-						className="h-10 min-w-[140px] rounded-none"
+						className="h-10 min-w-[140px] rounded-lg"
 					>
 						{isSubmitting ? "Sending..." : "Send Message →"}
 					</Button>
@@ -417,18 +417,18 @@ function Field({
 	required?: boolean;
 	children: React.ReactNode;
 }) {
-	const labelClass = "block text-[13px] font-medium text-neutral-200";
+	const labelClass = "block text-[13px] font-medium text-foreground/85";
 	return (
 		<div className="space-y-2">
 			{htmlFor ? (
 				<label htmlFor={htmlFor} className={labelClass}>
 					{label}
-					{required && <span className="ml-0.5 text-neutral-500">*</span>}
+					{required && <span className="ml-0.5 text-muted-foreground">*</span>}
 				</label>
 			) : (
 				<div className={labelClass}>
 					{label}
-					{required && <span className="ml-0.5 text-neutral-500">*</span>}
+					{required && <span className="ml-0.5 text-muted-foreground">*</span>}
 				</div>
 			)}
 			{children}
@@ -470,13 +470,13 @@ function ChoiceGroup({
 						aria-checked={on}
 						onClick={() => onChange(o.value)}
 						className={clsx(
-							"border text-left transition-colors",
+							"rounded-lg border text-left transition-colors",
 							compact
-								? "h-9 px-3.5 font-mono text-[13px]"
+								? "h-9 px-3.5 text-[13px]"
 								: "flex items-start gap-3 px-4 py-3.5",
 							on
-								? "border-neutral-400 bg-[#111] text-foreground"
-								: "border-[#262626] bg-[#050505] text-neutral-400 hover:border-[#3a3a3a] hover:text-neutral-200",
+								? "border-ring bg-accent text-foreground"
+								: "border-input bg-field text-muted-foreground hover:border-ring hover:text-foreground/85",
 						)}
 					>
 						{!compact && (
@@ -484,7 +484,7 @@ function ChoiceGroup({
 								aria-hidden
 								className={clsx(
 									"mt-[3px] grid size-3.5 flex-none place-items-center rounded-full border",
-									on ? "border-foreground" : "border-neutral-600",
+									on ? "border-foreground" : "border-ring",
 								)}
 							>
 								{on && <span className="size-1.5 rounded-full bg-foreground" />}
