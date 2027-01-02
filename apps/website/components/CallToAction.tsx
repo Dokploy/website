@@ -2,6 +2,7 @@
 
 import Link from "@/components/ui/link";
 import { pauseOffscreen } from "@/lib/pause-offscreen";
+import { cn } from "@/lib/utils";
 import { ChevronRight } from "lucide-react";
 import {
 	type KeyboardEvent,
@@ -10,7 +11,8 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { FrameLines, HeroWaves } from "./page/Frame";
+import { Frame, INSET } from "./page/Frame";
+import { H2 } from "./page/Section";
 import { Logo } from "./shared/Logo";
 import { Button } from "./ui/button";
 
@@ -40,6 +42,7 @@ export function CallToAction({
 }: CallToActionProps) {
 	const [count, setCount] = useState(16);
 	const frame = useRef<number | null>(null);
+	const sea = useRef<HTMLDivElement>(null);
 
 	const addBox = () => setCount((c) => (c >= 21 ? 16 : c + 1));
 	const onKey = (e: KeyboardEvent) => {
@@ -48,20 +51,19 @@ export function CallToAction({
 			addBox();
 		}
 	};
-	const steer = (e: MouseEvent<HTMLElement>) => {
-		const el = e.currentTarget;
-		const { clientX, clientY } = e;
+	const steer = ({ clientX, clientY }: MouseEvent) => {
 		if (frame.current) return;
 		frame.current = requestAnimationFrame(() => {
 			frame.current = null;
+			const el = sea.current;
+			if (!el) return;
 			const r = el.getBoundingClientRect();
 			el.style.setProperty("--mx", `${clientX - r.left}px`);
-			el.style.setProperty("--my", `${clientY - r.top - (r.height - 330)}px`);
+			el.style.setProperty("--my", `${clientY - r.top}px`);
 			el.style.setProperty("--lr", "300px");
 		});
 	};
-	const unsteer = (e: MouseEvent<HTMLElement>) =>
-		e.currentTarget.style.setProperty("--lr", "0px");
+	const unsteer = () => sea.current?.style.setProperty("--lr", "0px");
 
 	const boxes = Array.from({ length: count }, (_, i) => {
 		const c = i % 7;
@@ -90,632 +92,706 @@ export function CallToAction({
 		<section
 			ref={pauseOffscreen}
 			id="get-started-today"
-			className="lp-cta relative flex min-h-svh scroll-mt-14 flex-col justify-center border-t border-border px-5 pb-[360px] pt-28 sm:px-12 sm:pt-36"
+			className="scroll-mt-14 border-t border-border"
 			onMouseMove={steer}
 			onMouseLeave={unsteer}
 		>
-			<HeroWaves className="top-0 h-full -scale-x-100 opacity-80 [mask-image:linear-gradient(transparent,#000_30%,transparent_calc(100%-340px))]" />
-			<FrameLines />
-			<div className="relative z-[2] mx-auto flex max-w-3xl flex-col items-center text-center">
-				<span className="surface mb-8 flex size-16 items-center justify-center rounded-2xl shadow-[0_16px_40px_-8px_rgb(0_0_0/0.8)]">
-					<Logo aria-hidden className="size-9" />
-				</span>
-				<h2 className="headline text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] sm:text-[60px]">
-					{title}
-				</h2>
-				{description && (
-					<p className="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-						{description}
-					</p>
-				)}
-				<div className="mt-9 flex flex-col items-center gap-3 sm:flex-row">
-					{actions ?? (
-						<Button size="lg" asChild>
-							<Link
-								href="https://app.dokploy.com/register"
-								aria-label="Create a Dokploy Cloud account"
-								target="_blank"
-								className="group"
-							>
-								Create an account
-								<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-							</Link>
-						</Button>
+			<Frame marks>
+				<div
+					className={cn(
+						"rise flex flex-col items-center pb-4 pt-14 text-center sm:pt-16 lg:pb-8",
+						INSET,
 					)}
-				</div>
-			</div>
-
-			<div
-				className="lp-sea absolute inset-x-0 bottom-0 z-[1] h-[330px] cursor-pointer overflow-hidden outline-none"
-				role="button"
-				tabIndex={0}
-				aria-label="Ship a container. Click to add one to the ship."
-				onClick={addBox}
-				onKeyDown={onKey}
-			>
-				<div
-					className="lp-halftone"
-					aria-hidden="true"
-					style={{ position: "absolute", inset: "0" }}
 				>
-					<div className="lp-scene">
-						<div
-							style={{
-								position: "absolute",
-								left: "0",
-								right: "0",
-								bottom: "150px",
-								textAlign: "center",
-								fontSize: "clamp(120px, 19vw, 280px)",
-								fontWeight: "600",
-								letterSpacing: "-0.06em",
-								lineHeight: "1",
-								color: "#404040",
-								whiteSpace: "nowrap",
-								userSelect: "none",
-							}}
-						>
-							Dokploy
-						</div>
-						<svg
-							className="lp-wv lp-wv-a"
-							viewBox="0 0 2880 110"
-							preserveAspectRatio="none"
-							style={{
-								position: "absolute",
-								left: "0",
-								bottom: "92px",
-								width: "200%",
-								height: "110px",
-							}}
-						>
-							<path
-								d="M0 40 Q 30.0 30 60.0 40 T 120 40 T 180 40 T 240 40 T 300 40 T 360 40 T 420 40 T 480 40 T 540 40 T 600 40 T 660 40 T 720 40 T 780 40 T 840 40 T 900 40 T 960 40 T 1020 40 T 1080 40 T 1140 40 T 1200 40 T 1260 40 T 1320 40 T 1380 40 T 1440 40 T 1500 40 T 1560 40 T 1620 40 T 1680 40 T 1740 40 T 1800 40 T 1860 40 T 1920 40 T 1980 40 T 2040 40 T 2100 40 T 2160 40 T 2220 40 T 2280 40 T 2340 40 T 2400 40 T 2460 40 T 2520 40 T 2580 40 T 2640 40 T 2700 40 T 2760 40 T 2820 40 T 2880 40 L 2880 110 L 0 110 Z"
-								fill="#272727"
-							/>
-						</svg>
-						<svg
-							className="lp-wv lp-wv-b"
-							viewBox="0 0 2880 110"
-							preserveAspectRatio="none"
-							style={{
-								position: "absolute",
-								left: "0",
-								bottom: "64px",
-								width: "200%",
-								height: "110px",
-							}}
-						>
-							<path
-								d="M0 50 Q 30.0 42 60.0 50 T 120 50 T 180 50 T 240 50 T 300 50 T 360 50 T 420 50 T 480 50 T 540 50 T 600 50 T 660 50 T 720 50 T 780 50 T 840 50 T 900 50 T 960 50 T 1020 50 T 1080 50 T 1140 50 T 1200 50 T 1260 50 T 1320 50 T 1380 50 T 1440 50 T 1500 50 T 1560 50 T 1620 50 T 1680 50 T 1740 50 T 1800 50 T 1860 50 T 1920 50 T 1980 50 T 2040 50 T 2100 50 T 2160 50 T 2220 50 T 2280 50 T 2340 50 T 2400 50 T 2460 50 T 2520 50 T 2580 50 T 2640 50 T 2700 50 T 2760 50 T 2820 50 T 2880 50 L 2880 110 L 0 110 Z"
-								fill="#313131"
-							/>
-						</svg>
-						<div
-							style={{
-								position: "absolute",
-								left: "calc(6% - 41px)",
-								bottom: "118px",
-								width: "82px",
-								height: "110px",
-								overflow: "hidden",
-							}}
-						>
-							<div
-								className="lp-wj"
-								style={{
-									position: "absolute",
-									left: "18px",
-									bottom: "0",
-									width: "46px",
-									height: "46px",
-									color: "#797979",
-									animationDuration: "11s",
-									animationDelay: "-0s",
-								}}
-							>
-								<div
-									style={{
-										width: "100%",
-										height: "100%",
-										transform: "scaleX(1)",
-									}}
+					<span className="surface mb-6 flex size-16 items-center justify-center rounded-2xl">
+						<Logo aria-hidden className="size-9" />
+					</span>
+					<h2 className={cn(H2, "max-w-3xl")}>{title}</h2>
+					{description && (
+						<p className="mt-5 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+							{description}
+						</p>
+					)}
+					<div className="mt-7 flex flex-col items-center gap-3 sm:flex-row">
+						{actions ?? (
+							<Button size="lg" asChild>
+								<Link
+									href="https://app.dokploy.com/register"
+									aria-label="Create a Dokploy Cloud account"
+									target="_blank"
+									className="group"
 								>
-									<svg
-										viewBox="0 0 600 600"
-										width="100%"
-										height="100%"
-										fill="currentColor"
-									>
-										<path fillRule="evenodd" d={WHALE} />
-									</svg>
-								</div>
-							</div>
-						</div>
-						<div
-							style={{
-								position: "absolute",
-								left: "calc(17% - 30px)",
-								bottom: "118px",
-								width: "61px",
-								height: "81px",
-								overflow: "hidden",
-							}}
-						>
-							<div
-								className="lp-wj"
-								style={{
-									position: "absolute",
-									left: "13px",
-									bottom: "0",
-									width: "34px",
-									height: "34px",
-									color: "#797979",
-									animationDuration: "9s",
-									animationDelay: "-3.2s",
-								}}
-							>
-								<div
-									style={{
-										width: "100%",
-										height: "100%",
-										transform: "scaleX(-1)",
-									}}
-								>
-									<svg
-										viewBox="0 0 600 600"
-										width="100%"
-										height="100%"
-										fill="currentColor"
-									>
-										<path fillRule="evenodd" d={WHALE} />
-									</svg>
-								</div>
-							</div>
-						</div>
-						<div
-							style={{
-								position: "absolute",
-								left: "calc(29% - 36px)",
-								bottom: "118px",
-								width: "72px",
-								height: "96px",
-								overflow: "hidden",
-							}}
-						>
-							<div
-								className="lp-wj"
-								style={{
-									position: "absolute",
-									left: "16px",
-									bottom: "0",
-									width: "40px",
-									height: "40px",
-									color: "#797979",
-									animationDuration: "13s",
-									animationDelay: "-6.5s",
-								}}
-							>
-								<div
-									style={{
-										width: "100%",
-										height: "100%",
-										transform: "scaleX(1)",
-									}}
-								>
-									<svg
-										viewBox="0 0 600 600"
-										width="100%"
-										height="100%"
-										fill="currentColor"
-									>
-										<path fillRule="evenodd" d={WHALE} />
-									</svg>
-								</div>
-							</div>
-						</div>
-						<div
-							style={{
-								position: "absolute",
-								left: "calc(44% - 27px)",
-								bottom: "118px",
-								width: "54px",
-								height: "72px",
-								overflow: "hidden",
-							}}
-						>
-							<div
-								className="lp-wj"
-								style={{
-									position: "absolute",
-									left: "12px",
-									bottom: "0",
-									width: "30px",
-									height: "30px",
-									color: "#797979",
-									animationDuration: "10s",
-									animationDelay: "-1.4s",
-								}}
-							>
-								<div
-									style={{
-										width: "100%",
-										height: "100%",
-										transform: "scaleX(-1)",
-									}}
-								>
-									<svg
-										viewBox="0 0 600 600"
-										width="100%"
-										height="100%"
-										fill="currentColor"
-									>
-										<path fillRule="evenodd" d={WHALE} />
-									</svg>
-								</div>
-							</div>
-						</div>
-						<div
-							style={{
-								position: "absolute",
-								left: "calc(58% - 46px)",
-								bottom: "118px",
-								width: "93px",
-								height: "124px",
-								overflow: "hidden",
-							}}
-						>
-							<div
-								className="lp-wj"
-								style={{
-									position: "absolute",
-									left: "20px",
-									bottom: "0",
-									width: "52px",
-									height: "52px",
-									color: "#797979",
-									animationDuration: "12s",
-									animationDelay: "-8.1s",
-								}}
-							>
-								<div
-									style={{
-										width: "100%",
-										height: "100%",
-										transform: "scaleX(1)",
-									}}
-								>
-									<svg
-										viewBox="0 0 600 600"
-										width="100%"
-										height="100%"
-										fill="currentColor"
-									>
-										<path fillRule="evenodd" d={WHALE} />
-									</svg>
-								</div>
-							</div>
-						</div>
-						<div
-							style={{
-								position: "absolute",
-								left: "calc(69% - 32px)",
-								bottom: "118px",
-								width: "64px",
-								height: "86px",
-								overflow: "hidden",
-							}}
-						>
-							<div
-								className="lp-wj"
-								style={{
-									position: "absolute",
-									left: "14px",
-									bottom: "0",
-									width: "36px",
-									height: "36px",
-									color: "#797979",
-									animationDuration: "9.5s",
-									animationDelay: "-4.6s",
-								}}
-							>
-								<div
-									style={{
-										width: "100%",
-										height: "100%",
-										transform: "scaleX(-1)",
-									}}
-								>
-									<svg
-										viewBox="0 0 600 600"
-										width="100%"
-										height="100%"
-										fill="currentColor"
-									>
-										<path fillRule="evenodd" d={WHALE} />
-									</svg>
-								</div>
-							</div>
-						</div>
-						<div
-							style={{
-								position: "absolute",
-								left: "calc(81% - 39px)",
-								bottom: "118px",
-								width: "79px",
-								height: "105px",
-								overflow: "hidden",
-							}}
-						>
-							<div
-								className="lp-wj"
-								style={{
-									position: "absolute",
-									left: "17px",
-									bottom: "0",
-									width: "44px",
-									height: "44px",
-									color: "#797979",
-									animationDuration: "11.5s",
-									animationDelay: "-2.3s",
-								}}
-							>
-								<div
-									style={{
-										width: "100%",
-										height: "100%",
-										transform: "scaleX(1)",
-									}}
-								>
-									<svg
-										viewBox="0 0 600 600"
-										width="100%"
-										height="100%"
-										fill="currentColor"
-									>
-										<path fillRule="evenodd" d={WHALE} />
-									</svg>
-								</div>
-							</div>
-						</div>
-						<div
-							style={{
-								position: "absolute",
-								left: "calc(91% - 27px)",
-								bottom: "118px",
-								width: "54px",
-								height: "72px",
-								overflow: "hidden",
-							}}
-						>
-							<div
-								className="lp-wj"
-								style={{
-									position: "absolute",
-									left: "12px",
-									bottom: "0",
-									width: "30px",
-									height: "30px",
-									color: "#797979",
-									animationDuration: "10.5s",
-									animationDelay: "-7.2s",
-								}}
-							>
-								<div
-									style={{
-										width: "100%",
-										height: "100%",
-										transform: "scaleX(-1)",
-									}}
-								>
-									<svg
-										viewBox="0 0 600 600"
-										width="100%"
-										height="100%"
-										fill="currentColor"
-									>
-										<path fillRule="evenodd" d={WHALE} />
-									</svg>
-								</div>
-							</div>
-						</div>
-						<div
-							className="lp-ship"
-							style={{
-								position: "absolute",
-								insetInline: 0,
-								bottom: 52,
-								height: 170,
-							}}
-						>
-							<div
-								className="lp-bob"
-								style={{
-									position: "relative",
-									width: "420px",
-									height: "170px",
-								}}
-							>
-								<div style={{ position: "absolute", inset: 0 }}>
-									{boxes}
-									<svg
-										viewBox="0 0 420 170"
-										width="420"
-										height="170"
-										style={{ position: "absolute", inset: "0" }}
-									>
-										<defs>
-											<linearGradient id="lp-hullg" x1="0" y1="0" x2="0" y2="1">
-												<stop offset="0" stopColor="#e3e3e3" />
-												<stop offset="1" stopColor="#a2a2a2" />
-											</linearGradient>
-											<linearGradient id="lp-bridg" x1="0" y1="0" x2="0" y2="1">
-												<stop offset="0" stopColor="#e7e7e7" />
-												<stop offset="1" stopColor="#bababa" />
-											</linearGradient>
-										</defs>
-										<line
-											x1="392"
-											y1="40"
-											x2="392"
-											y2="90"
-											stroke="#a1a1a1"
-											strokeWidth="2"
-										/>
-										<line
-											x1="384"
-											y1="52"
-											x2="400"
-											y2="52"
-											stroke="#a1a1a1"
-											strokeWidth="2"
-										/>
-										<path
-											d="M372 92 L372 82 L404 82 L410 92 Z"
-											fill="url(#lp-bridg)"
-										/>
-										<rect x="46" y="8" width="16" height="26" fill="#868686" />
-										<rect x="46" y="8" width="16" height="5" fill="#565656" />
-										<rect x="44" y="14" width="20" height="2" fill="#565656" />
-										<path
-											d="M28 46 L84 46 L84 92 L22 92 L22 56 Z"
-											fill="url(#lp-bridg)"
-										/>
-										<rect x="34" y="30" width="44" height="16" fill="#eaeaea" />
-										<rect x="30" y="28" width="52" height="3" fill="#a1a1a1" />
-										<rect x="38" y="35" width="36" height="6" fill="#272727" />
-										<path
-											d="M44 35 V41 M50 35 V41 M56 35 V41 M62 35 V41 M68 35 V41"
-											stroke="#565656"
-											strokeWidth="1"
-										/>
-										<rect x="28" y="54" width="52" height="5" fill="#313131" />
-										<rect x="28" y="66" width="52" height="3" fill="#939393" />
-										<rect x="28" y="76" width="52" height="3" fill="#939393" />
-										<path
-											d="M6 92 L406 92 Q418 92 416 102 L398 150 Q394 160 382 160 L54 160 Q42 160 36 152 L12 114 Q4 102 6 92 Z"
-											fill="url(#lp-hullg)"
-										/>
-										<path
-											d="M6 92 L406 92 Q418 92 417 98 L6 98 Z"
-											fill="#f0f0f0"
-										/>
-										<path
-											d="M22 132 L410 132 L398 150 Q394 160 382 160 L54 160 Q42 160 36 152 Z"
-											fill="#565656"
-										/>
-										<path
-											d="M24 129 L411 129 L410 132 L22 132 Z"
-											fill="#f0f0f0"
-										/>
-										<circle cx="104" cy="117" r="2.4" fill="#565656" />
-										<circle cx="128" cy="117" r="2.4" fill="#565656" />
-										<circle cx="152" cy="117" r="2.4" fill="#565656" />
-										<circle cx="176" cy="117" r="2.4" fill="#565656" />
-										<circle cx="200" cy="117" r="2.4" fill="#565656" />
-										<circle cx="224" cy="117" r="2.4" fill="#565656" />
-										<circle cx="248" cy="117" r="2.4" fill="#565656" />
-										<circle cx="272" cy="117" r="2.4" fill="#565656" />
-										<circle cx="296" cy="117" r="2.4" fill="#565656" />
-										<circle cx="320" cy="117" r="2.4" fill="#565656" />
-										<circle cx="344" cy="117" r="2.4" fill="#565656" />
-										<circle cx="368" cy="117" r="2.4" fill="#565656" />
-										<svg
-											x="298"
-											y="106"
-											width="18"
-											height="18"
-											viewBox="0 0 600 600"
-										>
-											<path fillRule="evenodd" fill="#565656" d={WHALE} />
-										</svg>
-										<text
-											x="320"
-											y="122"
-											fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
-											fontSize="8"
-											letterSpacing="2"
-											fill="#565656"
-										>
-											DOKPLOY
-										</text>
-										<path
-											d="M84 88 H372"
-											stroke="#bababa"
-											strokeWidth="1"
-											strokeDasharray="1 5"
-										/>
-									</svg>
-									<div
-										className="lp-puff"
-										style={{
-											animationDelay: "-0s",
-											width: "14px",
-											height: "14px",
-										}}
-									/>
-									<div
-										className="lp-puff"
-										style={{
-											animationDelay: "-0.9s",
-											width: "16px",
-											height: "16px",
-										}}
-									/>
-									<div
-										className="lp-puff"
-										style={{
-											animationDelay: "-1.8s",
-											width: "13px",
-											height: "13px",
-										}}
-									/>
-									<div
-										className="lp-puff"
-										style={{
-											animationDelay: "-2.7s",
-											width: "15px",
-											height: "15px",
-										}}
-									/>
-								</div>
-							</div>
-						</div>
-						<svg
-							className="lp-wv lp-wv-c"
-							viewBox="0 0 2880 110"
-							preserveAspectRatio="none"
-							style={{
-								position: "absolute",
-								left: "0",
-								bottom: "-6px",
-								width: "200%",
-								height: "110px",
-							}}
-						>
-							<path
-								d="M0 46 Q 30.0 34 60.0 46 T 120 46 T 180 46 T 240 46 T 300 46 T 360 46 T 420 46 T 480 46 T 540 46 T 600 46 T 660 46 T 720 46 T 780 46 T 840 46 T 900 46 T 960 46 T 1020 46 T 1080 46 T 1140 46 T 1200 46 T 1260 46 T 1320 46 T 1380 46 T 1440 46 T 1500 46 T 1560 46 T 1620 46 T 1680 46 T 1740 46 T 1800 46 T 1860 46 T 1920 46 T 1980 46 T 2040 46 T 2100 46 T 2160 46 T 2220 46 T 2280 46 T 2340 46 T 2400 46 T 2460 46 T 2520 46 T 2580 46 T 2640 46 T 2700 46 T 2760 46 T 2820 46 T 2880 46 L 2880 110 L 0 110 Z"
-								fill="#3d3d3d"
-							/>
-						</svg>
-						<div
-							style={{
-								position: "absolute",
-								left: "0",
-								right: "0",
-								bottom: "0",
-								height: "30px",
-								background: "#3d3d3d",
-							}}
-						/>
+									Create an account
+									<ChevronRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+								</Link>
+							</Button>
+						)}
 					</div>
-					<div className="lp-veil pointer-events-none absolute inset-0" />
 				</div>
+
 				<div
-					aria-hidden="true"
-					className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-sidebar to-transparent"
-				/>
-			</div>
+					ref={sea}
+					className="lp-cta lp-sea relative h-[240px] cursor-pointer overflow-hidden outline-none"
+					role="button"
+					tabIndex={0}
+					aria-label="Ship a container. Click to add one to the ship."
+					onClick={addBox}
+					onKeyDown={onKey}
+				>
+					<div
+						className="lp-halftone"
+						aria-hidden="true"
+						style={{ position: "absolute", inset: "0" }}
+					>
+						<div className="lp-scene">
+							<div
+								style={{
+									position: "absolute",
+									left: "0",
+									right: "0",
+									bottom: "150px",
+									textAlign: "center",
+									fontSize: "clamp(120px, 19vw, 200px)",
+									fontWeight: "600",
+									letterSpacing: "-0.06em",
+									lineHeight: "1",
+									color: "#404040",
+									whiteSpace: "nowrap",
+									userSelect: "none",
+								}}
+							>
+								Dokploy
+							</div>
+							<svg
+								className="lp-wv lp-wv-a"
+								viewBox="0 0 2880 110"
+								preserveAspectRatio="none"
+								style={{
+									position: "absolute",
+									left: "0",
+									bottom: "92px",
+									width: "200%",
+									height: "110px",
+								}}
+							>
+								<path
+									d="M0 40 Q 30.0 30 60.0 40 T 120 40 T 180 40 T 240 40 T 300 40 T 360 40 T 420 40 T 480 40 T 540 40 T 600 40 T 660 40 T 720 40 T 780 40 T 840 40 T 900 40 T 960 40 T 1020 40 T 1080 40 T 1140 40 T 1200 40 T 1260 40 T 1320 40 T 1380 40 T 1440 40 T 1500 40 T 1560 40 T 1620 40 T 1680 40 T 1740 40 T 1800 40 T 1860 40 T 1920 40 T 1980 40 T 2040 40 T 2100 40 T 2160 40 T 2220 40 T 2280 40 T 2340 40 T 2400 40 T 2460 40 T 2520 40 T 2580 40 T 2640 40 T 2700 40 T 2760 40 T 2820 40 T 2880 40 L 2880 110 L 0 110 Z"
+									fill="#272727"
+								/>
+							</svg>
+							<svg
+								className="lp-wv lp-wv-b"
+								viewBox="0 0 2880 110"
+								preserveAspectRatio="none"
+								style={{
+									position: "absolute",
+									left: "0",
+									bottom: "64px",
+									width: "200%",
+									height: "110px",
+								}}
+							>
+								<path
+									d="M0 50 Q 30.0 42 60.0 50 T 120 50 T 180 50 T 240 50 T 300 50 T 360 50 T 420 50 T 480 50 T 540 50 T 600 50 T 660 50 T 720 50 T 780 50 T 840 50 T 900 50 T 960 50 T 1020 50 T 1080 50 T 1140 50 T 1200 50 T 1260 50 T 1320 50 T 1380 50 T 1440 50 T 1500 50 T 1560 50 T 1620 50 T 1680 50 T 1740 50 T 1800 50 T 1860 50 T 1920 50 T 1980 50 T 2040 50 T 2100 50 T 2160 50 T 2220 50 T 2280 50 T 2340 50 T 2400 50 T 2460 50 T 2520 50 T 2580 50 T 2640 50 T 2700 50 T 2760 50 T 2820 50 T 2880 50 L 2880 110 L 0 110 Z"
+									fill="#313131"
+								/>
+							</svg>
+							<div
+								style={{
+									position: "absolute",
+									left: "0",
+									right: "0",
+									bottom: "0",
+									height: "65px",
+									background: "#313131",
+								}}
+							/>
+							<div
+								style={{
+									position: "absolute",
+									left: "calc(6% - 41px)",
+									bottom: "118px",
+									width: "82px",
+									height: "110px",
+									overflow: "hidden",
+								}}
+							>
+								<div
+									className="lp-wj"
+									style={{
+										position: "absolute",
+										left: "18px",
+										bottom: "0",
+										width: "46px",
+										height: "46px",
+										color: "#797979",
+										animationDuration: "11s",
+										animationDelay: "-0s",
+									}}
+								>
+									<div
+										style={{
+											width: "100%",
+											height: "100%",
+											transform: "scaleX(1)",
+										}}
+									>
+										<svg
+											viewBox="0 0 600 600"
+											width="100%"
+											height="100%"
+											fill="currentColor"
+										>
+											<path fillRule="evenodd" d={WHALE} />
+										</svg>
+									</div>
+								</div>
+							</div>
+							<div
+								style={{
+									position: "absolute",
+									left: "calc(17% - 30px)",
+									bottom: "118px",
+									width: "61px",
+									height: "81px",
+									overflow: "hidden",
+								}}
+							>
+								<div
+									className="lp-wj"
+									style={{
+										position: "absolute",
+										left: "13px",
+										bottom: "0",
+										width: "34px",
+										height: "34px",
+										color: "#797979",
+										animationDuration: "9s",
+										animationDelay: "-3.2s",
+									}}
+								>
+									<div
+										style={{
+											width: "100%",
+											height: "100%",
+											transform: "scaleX(-1)",
+										}}
+									>
+										<svg
+											viewBox="0 0 600 600"
+											width="100%"
+											height="100%"
+											fill="currentColor"
+										>
+											<path fillRule="evenodd" d={WHALE} />
+										</svg>
+									</div>
+								</div>
+							</div>
+							<div
+								style={{
+									position: "absolute",
+									left: "calc(29% - 36px)",
+									bottom: "118px",
+									width: "72px",
+									height: "96px",
+									overflow: "hidden",
+								}}
+							>
+								<div
+									className="lp-wj"
+									style={{
+										position: "absolute",
+										left: "16px",
+										bottom: "0",
+										width: "40px",
+										height: "40px",
+										color: "#797979",
+										animationDuration: "13s",
+										animationDelay: "-6.5s",
+									}}
+								>
+									<div
+										style={{
+											width: "100%",
+											height: "100%",
+											transform: "scaleX(1)",
+										}}
+									>
+										<svg
+											viewBox="0 0 600 600"
+											width="100%"
+											height="100%"
+											fill="currentColor"
+										>
+											<path fillRule="evenodd" d={WHALE} />
+										</svg>
+									</div>
+								</div>
+							</div>
+							<div
+								style={{
+									position: "absolute",
+									left: "calc(44% - 27px)",
+									bottom: "118px",
+									width: "54px",
+									height: "72px",
+									overflow: "hidden",
+								}}
+							>
+								<div
+									className="lp-wj"
+									style={{
+										position: "absolute",
+										left: "12px",
+										bottom: "0",
+										width: "30px",
+										height: "30px",
+										color: "#797979",
+										animationDuration: "10s",
+										animationDelay: "-1.4s",
+									}}
+								>
+									<div
+										style={{
+											width: "100%",
+											height: "100%",
+											transform: "scaleX(-1)",
+										}}
+									>
+										<svg
+											viewBox="0 0 600 600"
+											width="100%"
+											height="100%"
+											fill="currentColor"
+										>
+											<path fillRule="evenodd" d={WHALE} />
+										</svg>
+									</div>
+								</div>
+							</div>
+							<div
+								style={{
+									position: "absolute",
+									left: "calc(58% - 46px)",
+									bottom: "118px",
+									width: "93px",
+									height: "124px",
+									overflow: "hidden",
+								}}
+							>
+								<div
+									className="lp-wj"
+									style={{
+										position: "absolute",
+										left: "20px",
+										bottom: "0",
+										width: "52px",
+										height: "52px",
+										color: "#797979",
+										animationDuration: "12s",
+										animationDelay: "-8.1s",
+									}}
+								>
+									<div
+										style={{
+											width: "100%",
+											height: "100%",
+											transform: "scaleX(1)",
+										}}
+									>
+										<svg
+											viewBox="0 0 600 600"
+											width="100%"
+											height="100%"
+											fill="currentColor"
+										>
+											<path fillRule="evenodd" d={WHALE} />
+										</svg>
+									</div>
+								</div>
+							</div>
+							<div
+								style={{
+									position: "absolute",
+									left: "calc(69% - 32px)",
+									bottom: "118px",
+									width: "64px",
+									height: "86px",
+									overflow: "hidden",
+								}}
+							>
+								<div
+									className="lp-wj"
+									style={{
+										position: "absolute",
+										left: "14px",
+										bottom: "0",
+										width: "36px",
+										height: "36px",
+										color: "#797979",
+										animationDuration: "9.5s",
+										animationDelay: "-4.6s",
+									}}
+								>
+									<div
+										style={{
+											width: "100%",
+											height: "100%",
+											transform: "scaleX(-1)",
+										}}
+									>
+										<svg
+											viewBox="0 0 600 600"
+											width="100%"
+											height="100%"
+											fill="currentColor"
+										>
+											<path fillRule="evenodd" d={WHALE} />
+										</svg>
+									</div>
+								</div>
+							</div>
+							<div
+								style={{
+									position: "absolute",
+									left: "calc(81% - 39px)",
+									bottom: "118px",
+									width: "79px",
+									height: "105px",
+									overflow: "hidden",
+								}}
+							>
+								<div
+									className="lp-wj"
+									style={{
+										position: "absolute",
+										left: "17px",
+										bottom: "0",
+										width: "44px",
+										height: "44px",
+										color: "#797979",
+										animationDuration: "11.5s",
+										animationDelay: "-2.3s",
+									}}
+								>
+									<div
+										style={{
+											width: "100%",
+											height: "100%",
+											transform: "scaleX(1)",
+										}}
+									>
+										<svg
+											viewBox="0 0 600 600"
+											width="100%"
+											height="100%"
+											fill="currentColor"
+										>
+											<path fillRule="evenodd" d={WHALE} />
+										</svg>
+									</div>
+								</div>
+							</div>
+							<div
+								style={{
+									position: "absolute",
+									left: "calc(91% - 27px)",
+									bottom: "118px",
+									width: "54px",
+									height: "72px",
+									overflow: "hidden",
+								}}
+							>
+								<div
+									className="lp-wj"
+									style={{
+										position: "absolute",
+										left: "12px",
+										bottom: "0",
+										width: "30px",
+										height: "30px",
+										color: "#797979",
+										animationDuration: "10.5s",
+										animationDelay: "-7.2s",
+									}}
+								>
+									<div
+										style={{
+											width: "100%",
+											height: "100%",
+											transform: "scaleX(-1)",
+										}}
+									>
+										<svg
+											viewBox="0 0 600 600"
+											width="100%"
+											height="100%"
+											fill="currentColor"
+										>
+											<path fillRule="evenodd" d={WHALE} />
+										</svg>
+									</div>
+								</div>
+							</div>
+							<div
+								className="lp-ship"
+								style={{
+									position: "absolute",
+									insetInline: 0,
+									bottom: 38,
+									height: 170,
+								}}
+							>
+								<div
+									className="lp-bob"
+									style={{
+										position: "relative",
+										width: "420px",
+										height: "170px",
+									}}
+								>
+									<div style={{ position: "absolute", inset: 0 }}>
+										{boxes}
+										<svg
+											viewBox="0 0 420 170"
+											width="420"
+											height="170"
+											style={{ position: "absolute", inset: "0" }}
+										>
+											<defs>
+												<linearGradient
+													id="lp-hullg"
+													x1="0"
+													y1="0"
+													x2="0"
+													y2="1"
+												>
+													<stop offset="0" stopColor="#e3e3e3" />
+													<stop offset="1" stopColor="#a2a2a2" />
+												</linearGradient>
+												<linearGradient
+													id="lp-bridg"
+													x1="0"
+													y1="0"
+													x2="0"
+													y2="1"
+												>
+													<stop offset="0" stopColor="#e7e7e7" />
+													<stop offset="1" stopColor="#bababa" />
+												</linearGradient>
+											</defs>
+											<line
+												x1="392"
+												y1="40"
+												x2="392"
+												y2="90"
+												stroke="#a1a1a1"
+												strokeWidth="2"
+											/>
+											<line
+												x1="384"
+												y1="52"
+												x2="400"
+												y2="52"
+												stroke="#a1a1a1"
+												strokeWidth="2"
+											/>
+											<path
+												d="M372 92 L372 82 L404 82 L410 92 Z"
+												fill="url(#lp-bridg)"
+											/>
+											<rect
+												x="46"
+												y="8"
+												width="16"
+												height="26"
+												fill="#868686"
+											/>
+											<rect x="46" y="8" width="16" height="5" fill="#565656" />
+											<rect
+												x="44"
+												y="14"
+												width="20"
+												height="2"
+												fill="#565656"
+											/>
+											<path
+												d="M28 46 L84 46 L84 92 L22 92 L22 56 Z"
+												fill="url(#lp-bridg)"
+											/>
+											<rect
+												x="34"
+												y="30"
+												width="44"
+												height="16"
+												fill="#eaeaea"
+											/>
+											<rect
+												x="30"
+												y="28"
+												width="52"
+												height="3"
+												fill="#a1a1a1"
+											/>
+											<rect
+												x="38"
+												y="35"
+												width="36"
+												height="6"
+												fill="#272727"
+											/>
+											<path
+												d="M44 35 V41 M50 35 V41 M56 35 V41 M62 35 V41 M68 35 V41"
+												stroke="#565656"
+												strokeWidth="1"
+											/>
+											<rect
+												x="28"
+												y="54"
+												width="52"
+												height="5"
+												fill="#313131"
+											/>
+											<rect
+												x="28"
+												y="66"
+												width="52"
+												height="3"
+												fill="#939393"
+											/>
+											<rect
+												x="28"
+												y="76"
+												width="52"
+												height="3"
+												fill="#939393"
+											/>
+											<path
+												d="M6 92 L406 92 Q418 92 416 102 L398 150 Q394 160 382 160 L54 160 Q42 160 36 152 L12 114 Q4 102 6 92 Z"
+												fill="url(#lp-hullg)"
+											/>
+											<path
+												d="M6 92 L406 92 Q418 92 417 98 L6 98 Z"
+												fill="#f0f0f0"
+											/>
+											<path
+												d="M22 132 L410 132 L398 150 Q394 160 382 160 L54 160 Q42 160 36 152 Z"
+												fill="#565656"
+											/>
+											<path
+												d="M24 129 L411 129 L410 132 L22 132 Z"
+												fill="#f0f0f0"
+											/>
+											<circle cx="104" cy="117" r="2.4" fill="#565656" />
+											<circle cx="128" cy="117" r="2.4" fill="#565656" />
+											<circle cx="152" cy="117" r="2.4" fill="#565656" />
+											<circle cx="176" cy="117" r="2.4" fill="#565656" />
+											<circle cx="200" cy="117" r="2.4" fill="#565656" />
+											<circle cx="224" cy="117" r="2.4" fill="#565656" />
+											<circle cx="248" cy="117" r="2.4" fill="#565656" />
+											<circle cx="272" cy="117" r="2.4" fill="#565656" />
+											<circle cx="296" cy="117" r="2.4" fill="#565656" />
+											<circle cx="320" cy="117" r="2.4" fill="#565656" />
+											<circle cx="344" cy="117" r="2.4" fill="#565656" />
+											<circle cx="368" cy="117" r="2.4" fill="#565656" />
+											<svg
+												x="298"
+												y="106"
+												width="18"
+												height="18"
+												viewBox="0 0 600 600"
+											>
+												<path fillRule="evenodd" fill="#565656" d={WHALE} />
+											</svg>
+											<text
+												x="320"
+												y="122"
+												fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+												fontSize="8"
+												letterSpacing="2"
+												fill="#565656"
+											>
+												DOKPLOY
+											</text>
+											<path
+												d="M84 88 H372"
+												stroke="#bababa"
+												strokeWidth="1"
+												strokeDasharray="1 5"
+											/>
+										</svg>
+										<div
+											className="lp-puff"
+											style={{
+												animationDelay: "-0s",
+												width: "14px",
+												height: "14px",
+											}}
+										/>
+										<div
+											className="lp-puff"
+											style={{
+												animationDelay: "-0.9s",
+												width: "16px",
+												height: "16px",
+											}}
+										/>
+										<div
+											className="lp-puff"
+											style={{
+												animationDelay: "-1.8s",
+												width: "13px",
+												height: "13px",
+											}}
+										/>
+										<div
+											className="lp-puff"
+											style={{
+												animationDelay: "-2.7s",
+												width: "15px",
+												height: "15px",
+											}}
+										/>
+									</div>
+								</div>
+							</div>
+							<svg
+								className="lp-wv lp-wv-c"
+								viewBox="0 0 2880 110"
+								preserveAspectRatio="none"
+								style={{
+									position: "absolute",
+									left: "0",
+									bottom: "-6px",
+									width: "200%",
+									height: "110px",
+								}}
+							>
+								<path
+									d="M0 46 Q 30.0 34 60.0 46 T 120 46 T 180 46 T 240 46 T 300 46 T 360 46 T 420 46 T 480 46 T 540 46 T 600 46 T 660 46 T 720 46 T 780 46 T 840 46 T 900 46 T 960 46 T 1020 46 T 1080 46 T 1140 46 T 1200 46 T 1260 46 T 1320 46 T 1380 46 T 1440 46 T 1500 46 T 1560 46 T 1620 46 T 1680 46 T 1740 46 T 1800 46 T 1860 46 T 1920 46 T 1980 46 T 2040 46 T 2100 46 T 2160 46 T 2220 46 T 2280 46 T 2340 46 T 2400 46 T 2460 46 T 2520 46 T 2580 46 T 2640 46 T 2700 46 T 2760 46 T 2820 46 T 2880 46 L 2880 110 L 0 110 Z"
+									fill="#5c5c5c"
+								/>
+							</svg>
+							<div
+								style={{
+									position: "absolute",
+									left: "0",
+									right: "0",
+									bottom: "0",
+									height: "30px",
+									background: "#5c5c5c",
+								}}
+							/>
+						</div>
+						<div className="lp-veil pointer-events-none absolute inset-0" />
+					</div>
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent"
+					/>
+				</div>
+			</Frame>
 		</section>
 	);
 }
