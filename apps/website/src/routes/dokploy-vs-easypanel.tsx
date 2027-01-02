@@ -951,7 +951,6 @@ function DokployVsEasypanelPage() {
 			<CallToAction
 				title="Deploy on your terms with Dokploy"
 				description="Run Dokploy free on your own VPS, or choose Dokploy Cloud when you want the management layer handled for you. Maintain control over applications, databases, domains, and the servers they run on."
-				showContactSales
 			/>
 		</div>
 	);

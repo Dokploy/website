@@ -58,7 +58,9 @@ function RootDocument({ children }: { children: ReactNode }) {
 			<body className="bg-background">
 				<div className="flex h-full flex-col">
 					<Header />
-					{children}
+					<div className="relative z-10 flex flex-col border-b border-border bg-background">
+						{children}
+					</div>
 					<Footer />
 				</div>
 				<ThirdPartyScripts />

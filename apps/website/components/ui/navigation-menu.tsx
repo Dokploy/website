@@ -78,7 +78,7 @@ const NavigationMenuContent = React.forwardRef<
 	<NavigationMenuPrimitive.Content
 		ref={ref}
 		className={cn(
-			"absolute left-0 top-full mt-2 w-auto overflow-hidden rounded-xl border border-border bg-popover/95 text-popover-foreground shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] backdrop-blur-md data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95",
+			"absolute left-0 top-full mt-2 w-auto overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in-0 data-[state=closed]:fade-out-0 data-[state=open]:zoom-in-95 data-[state=closed]:zoom-out-95",
 			className,
 		)}
 		{...props}

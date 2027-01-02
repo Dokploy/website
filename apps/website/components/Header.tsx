@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
 import { type JSX, type SVGProps, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { Container } from "./Container";
 import GithubStars from "./GithubStars";
 import { trackGAEvent } from "./analitycs";
+import { Frame, INSET } from "./page/Frame";
 import { Logo } from "./shared/Logo";
 import { Button } from "./ui/button";
 import {
@@ -150,9 +150,9 @@ function MobileNavigation() {
 				createPortal(
 					<div
 						id="mobile-nav"
-						className="fixed inset-x-0 bottom-0 top-[57px] z-40 flex flex-col bg-background animate-in fade-in-0 slide-in-from-top-2 duration-150 lg:hidden"
+						className="fixed inset-0 z-40 flex flex-col bg-background pt-[57px] animate-in fade-in-0 slide-in-from-top-2 duration-150 lg:hidden"
 					>
-						<nav className="flex-1 overflow-y-auto overscroll-contain px-4 pb-6 pt-2 sm:px-6">
+						<nav className="flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-2 sm:px-12">
 							<ul className="divide-y divide-border">
 								{MOBILE_PRIMARY.map((l) => (
 									<li key={l.href}>
@@ -204,7 +204,7 @@ function MobileNavigation() {
 								})}
 							</ul>
 						</nav>
-						<div className="grid grid-cols-2 gap-2 border-t border-border bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-6">
+						<div className="grid grid-cols-2 gap-2 border-t border-border bg-background px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-12">
 							<Button variant="outline" className="h-10 rounded-lg" asChild>
 								<Link
 									href="https://app.dokploy.com/"
@@ -285,9 +285,14 @@ function ListItem({
 
 export function Header() {
 	return (
-		<header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-			<Container>
-				<nav className="relative z-50 flex h-14 items-center justify-between">
+		<header className="sticky top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl">
+			<Frame>
+				<nav
+					className={cn(
+						"relative z-50 flex h-14 items-center justify-between",
+						INSET,
+					)}
+				>
 					<div className="flex items-center lg:gap-x-6">
 						<Link
 							href="/"
@@ -522,7 +527,7 @@ export function Header() {
 						</div>
 					</div>
 				</nav>
-			</Container>
+			</Frame>
 		</header>
 	);
 }
