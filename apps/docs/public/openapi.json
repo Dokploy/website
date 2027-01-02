@@ -1457,6 +1457,20 @@
                         "type": "null"
                       }
                     ]
+                  },
+                  "triggerTags": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -2795,6 +2809,20 @@
                       }
                     ]
                   },
+                  "triggerTags": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "autoDeploy": {
                     "type": [
                       "boolean",
@@ -3024,6 +3052,9 @@
                               "StartPeriod": {
                                 "type": "number"
                               },
+                              "StartInterval": {
+                                "type": "number"
+                              },
                               "Retries": {
                                 "type": "number"
                               }
@@ -3151,6 +3182,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -3170,7 +3202,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -3193,6 +3224,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -3212,7 +3244,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -9533,6 +9564,20 @@
                       }
                     ]
                   },
+                  "triggerTags": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "composeStatus": {
                     "type": "string",
                     "enum": [
@@ -12593,6 +12638,105 @@
             "Authorization": []
           }
         ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/deployment.lastByEnvironment": {
+      "get": {
+        "operationId": "deployment-lastByEnvironment",
+        "tags": [
+          "deployment"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "environmentId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful response",
@@ -14088,6 +14232,74 @@
                           "applicationSecret",
                           "consumerKey"
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "hetzner"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "digitalocean"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "hostinger"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "parspack"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
                       }
                     ],
                     "type": "object"
@@ -14308,6 +14520,74 @@
                           "applicationKey",
                           "applicationSecret",
                           "consumerKey"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "hetzner"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "digitalocean"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "hostinger"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "parspack"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
                         ]
                       }
                     ],
@@ -14776,6 +15056,74 @@
                           "applicationKey",
                           "applicationSecret",
                           "consumerKey"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "hetzner"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "digitalocean"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "hostinger"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "parspack"
+                          },
+                          "apiToken": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "apiToken"
                         ]
                       }
                     ],
@@ -22863,7 +23211,7 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "sqldNode": {
                     "type": "string",
@@ -23827,7 +24175,7 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "sqldNode": {
                     "type": "string",
@@ -23933,6 +24281,9 @@
                                 "type": "number"
                               },
                               "StartPeriod": {
+                                "type": "number"
+                              },
+                              "StartInterval": {
                                 "type": "number"
                               },
                               "Retries": {
@@ -24062,6 +24413,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -24081,7 +24433,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -24104,6 +24455,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -24123,7 +24475,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -26018,7 +26369,7 @@
                   },
                   "databaseRootPassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "environmentId": {
                     "type": "string"
@@ -26039,7 +26390,7 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "serverId": {
                     "type": [
@@ -26974,11 +27325,11 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "databaseRootPassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "dockerImage": {
                     "type": "string"
@@ -27078,6 +27429,9 @@
                                 "type": "number"
                               },
                               "StartPeriod": {
+                                "type": "number"
+                              },
+                              "StartInterval": {
                                 "type": "number"
                               },
                               "Retries": {
@@ -27207,6 +27561,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -27226,7 +27581,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -27249,6 +27603,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -27268,7 +27623,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -27632,7 +27986,7 @@
                   "password": {
                     "type": "string",
                     "minLength": 1,
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "type": {
                     "default": "user",
@@ -28601,7 +28955,7 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "serverId": {
                     "type": [
@@ -29542,7 +29896,7 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "dockerImage": {
                     "type": "string"
@@ -29642,6 +29996,9 @@
                                 "type": "number"
                               },
                               "StartPeriod": {
+                                "type": "number"
+                              },
+                              "StartInterval": {
                                 "type": "number"
                               },
                               "Retries": {
@@ -29771,6 +30128,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -29790,7 +30148,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -29813,6 +30170,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -29832,7 +30190,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -30199,7 +30556,7 @@
                   "password": {
                     "type": "string",
                     "minLength": 1,
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   }
                 },
                 "required": [
@@ -31463,11 +31820,11 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "databaseRootPassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "serverId": {
                     "type": [
@@ -32402,11 +32759,11 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "databaseRootPassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "dockerImage": {
                     "type": "string"
@@ -32506,6 +32863,9 @@
                                 "type": "number"
                               },
                               "StartPeriod": {
+                                "type": "number"
+                              },
+                              "StartInterval": {
                                 "type": "number"
                               },
                               "Retries": {
@@ -32635,6 +32995,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -32654,7 +33015,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -32677,6 +33037,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -32696,7 +33057,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -33060,7 +33420,7 @@
                   "password": {
                     "type": "string",
                     "minLength": 1,
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "type": {
                     "default": "user",
@@ -39094,7 +39454,7 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "dockerImage": {
                     "default": "postgres:18",
@@ -40036,7 +40396,7 @@
                   },
                   "databasePassword": {
                     "type": "string",
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   },
                   "description": {
                     "type": [
@@ -40142,6 +40502,9 @@
                                 "type": "number"
                               },
                               "StartPeriod": {
+                                "type": "number"
+                              },
+                              "StartInterval": {
                                 "type": "number"
                               },
                               "Retries": {
@@ -40271,6 +40634,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -40290,7 +40654,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -40313,6 +40676,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -40332,7 +40696,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -40696,7 +41059,7 @@
                   "password": {
                     "type": "string",
                     "minLength": 1,
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   }
                 },
                 "required": [
@@ -41759,6 +42122,17 @@
                       "null"
                     ]
                   },
+                  "icon": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "env": {
                     "type": "string"
                   }
@@ -42747,6 +43121,17 @@
                     "type": [
                       "string",
                       "null"
+                    ]
+                  },
+                  "icon": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 2048
+                      },
+                      {
+                        "type": "null"
+                      }
                     ]
                   },
                   "env": {
@@ -44393,6 +44778,9 @@
                               "StartPeriod": {
                                 "type": "number"
                               },
+                              "StartInterval": {
+                                "type": "number"
+                              },
                               "Retries": {
                                 "type": "number"
                               }
@@ -44520,6 +44908,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -44539,7 +44928,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -44562,6 +44950,7 @@
                             "type": "object",
                             "properties": {
                               "Parallelism": {
+                                "default": 1,
                                 "type": "number"
                               },
                               "Delay": {
@@ -44581,7 +44970,6 @@
                               }
                             },
                             "required": [
-                              "Parallelism",
                               "Order"
                             ],
                             "additionalProperties": false
@@ -44942,7 +45330,7 @@
                   "password": {
                     "type": "string",
                     "minLength": 1,
-                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=[\\]{}|;:,.<>?~`]*$"
+                    "pattern": "^[a-zA-Z0-9@#%^&*()_+\\-=\\[\\]{}|;:,.<>?~`]*$"
                   }
                 },
                 "required": [
@@ -48956,8 +49344,7 @@
             "schema": {
               "type": "string",
               "minLength": 1
-            },
-            "required": true
+            }
           },
           {
             "in": "query",
@@ -53954,6 +54341,83 @@
     "/settings.isCloud": {
       "get": {
         "operationId": "settings-isCloud",
+        "tags": [
+          "settings"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/settings.demo": {
+      "get": {
+        "operationId": "settings-demo",
         "tags": [
           "settings"
         ],
@@ -60249,6 +60713,28 @@
                           "appId",
                           "env"
                         ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
+                        ]
                       }
                     ],
                     "type": "object"
@@ -60630,6 +61116,28 @@
                           "token",
                           "appId",
                           "env"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
                         ]
                       }
                     ],
@@ -61259,6 +61767,28 @@
                           "token",
                           "appId",
                           "env"
+                        ]
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "providerType": {
+                            "type": "string",
+                            "const": "onepassword"
+                          },
+                          "serviceAccountToken": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "environmentId": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "providerType",
+                          "serviceAccountToken",
+                          "environmentId"
                         ]
                       }
                     ],
@@ -68148,6 +68678,31 @@
                       },
                       "dualModeBranding": {
                         "type": "boolean"
+                      },
+                      "loginHeading": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "loginDescription": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "loginTagline": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "loginLogos": {
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
                       }
                     },
                     "required": [
@@ -70788,6 +71343,13 @@
           },
           {
             "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "action",
             "schema": {
               "type": "string",
@@ -70800,7 +71362,20 @@
                 "redeploy",
                 "login",
                 "logout",
-                "download"
+                "restore",
+                "download",
+                "run",
+                "start",
+                "stop",
+                "reload",
+                "rebuild",
+                "move",
+                "export",
+                "import",
+                "open",
+                "enable",
+                "disable",
+                "reset"
               ]
             }
           },
@@ -70815,7 +71390,6 @@
                 "environment",
                 "deployment",
                 "user",
-                "invitation",
                 "customRole",
                 "domain",
                 "certificate",
@@ -70823,9 +71397,57 @@
                 "server",
                 "sshKey",
                 "gitProvider",
+                "destination",
                 "notification",
                 "settings",
-                "session"
+                "session",
+                "port",
+                "redirect",
+                "security",
+                "schedule",
+                "backup",
+                "volumeBackup",
+                "docker",
+                "swarm",
+                "previewDeployment",
+                "organization",
+                "invitation",
+                "cluster",
+                "mount",
+                "application",
+                "compose",
+                "network",
+                "vaultProvider",
+                "dnsProvider",
+                "sandbox",
+                "telemetryProvider",
+                "ai",
+                "resourceLimitProfile",
+                "apiKey",
+                "sso",
+                "scim",
+                "licenseKey",
+                "whitelabeling",
+                "cloudServer",
+                "billing",
+                "tag",
+                "terminal",
+                "auditLog",
+                "password",
+                "twoFactor",
+                "passkey"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failed",
+                "denied"
               ]
             }
           },
@@ -70929,6 +71551,94 @@
         }
       }
     },
+    "/auditLog.one": {
+      "get": {
+        "operationId": "auditLog-one",
+        "tags": [
+          "auditLog"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auditLog.export": {
       "get": {
         "operationId": "auditLog-export",
@@ -70964,6 +71674,13 @@
           },
           {
             "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
             "name": "action",
             "schema": {
               "type": "string",
@@ -70976,7 +71693,20 @@
                 "redeploy",
                 "login",
                 "logout",
-                "download"
+                "restore",
+                "download",
+                "run",
+                "start",
+                "stop",
+                "reload",
+                "rebuild",
+                "move",
+                "export",
+                "import",
+                "open",
+                "enable",
+                "disable",
+                "reset"
               ]
             }
           },
@@ -70991,7 +71721,6 @@
                 "environment",
                 "deployment",
                 "user",
-                "invitation",
                 "customRole",
                 "domain",
                 "certificate",
@@ -70999,9 +71728,57 @@
                 "server",
                 "sshKey",
                 "gitProvider",
+                "destination",
                 "notification",
                 "settings",
-                "session"
+                "session",
+                "port",
+                "redirect",
+                "security",
+                "schedule",
+                "backup",
+                "volumeBackup",
+                "docker",
+                "swarm",
+                "previewDeployment",
+                "organization",
+                "invitation",
+                "cluster",
+                "mount",
+                "application",
+                "compose",
+                "network",
+                "vaultProvider",
+                "dnsProvider",
+                "sandbox",
+                "telemetryProvider",
+                "ai",
+                "resourceLimitProfile",
+                "apiKey",
+                "sso",
+                "scim",
+                "licenseKey",
+                "whitelabeling",
+                "cloudServer",
+                "billing",
+                "tag",
+                "terminal",
+                "auditLog",
+                "password",
+                "twoFactor",
+                "passkey"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failed",
+                "denied"
               ]
             }
           },
@@ -71017,6 +71794,27 @@
             "name": "to",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "default": 0,
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "csv",
+                "tsv",
+                "json"
+              ]
             }
           }
         ],
@@ -71133,7 +71931,13 @@
                       "application",
                       "compose",
                       "server",
-                      "dokploy-server"
+                      "dokploy-server",
+                      "postgres",
+                      "mysql",
+                      "mariadb",
+                      "mongo",
+                      "redis",
+                      "libsql"
                     ]
                   },
                   "command": {
@@ -71152,6 +71956,42 @@
                     ]
                   },
                   "composeId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "postgresId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mysqlId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mariadbId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mongoId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "redisId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "libsqlId": {
                     "type": [
                       "string",
                       "null"
@@ -71289,7 +72129,13 @@
                       "application",
                       "compose",
                       "server",
-                      "dokploy-server"
+                      "dokploy-server",
+                      "postgres",
+                      "mysql",
+                      "mariadb",
+                      "mongo",
+                      "redis",
+                      "libsql"
                     ]
                   },
                   "command": {
@@ -71308,6 +72154,42 @@
                     ]
                   },
                   "composeId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "postgresId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mysqlId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mariadbId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "mongoId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "redisId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "libsqlId": {
                     "type": [
                       "string",
                       "null"
@@ -71513,7 +72395,13 @@
                 "application",
                 "compose",
                 "server",
-                "dokploy-server"
+                "dokploy-server",
+                "postgres",
+                "mysql",
+                "mariadb",
+                "mongo",
+                "redis",
+                "libsql"
               ]
             },
             "required": true
@@ -72804,6 +73692,270 @@
     "/environment.one": {
       "get": {
         "operationId": "environment-one",
+        "tags": [
+          "environment"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "environmentId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/environment.connections": {
+      "get": {
+        "operationId": "environment-connections",
+        "tags": [
+          "environment"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "environmentId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/environment.usage": {
+      "get": {
+        "operationId": "environment-usage",
+        "tags": [
+          "environment"
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "environmentId",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.BAD_REQUEST"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authorization not provided",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.UNAUTHORIZED"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Insufficient access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.FORBIDDEN"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.NOT_FOUND"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/error.INTERNAL_SERVER_ERROR"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/environment.volumeSizes": {
+      "get": {
+        "operationId": "environment-volumeSizes",
         "tags": [
           "environment"
         ],
