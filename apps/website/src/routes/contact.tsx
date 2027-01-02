@@ -52,7 +52,7 @@ function ContactPage() {
 							Get in touch with our team. We're here to help with any questions
 							about Dokploy.
 						</p>
-						<ul className="mt-4 w-full divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+						<ul className="mt-4 w-full divide-y divide-border overflow-hidden rounded-xl border border-border bg-card text-left">
 							{CHANNELS.map((channel) => (
 								<li key={channel.label}>
 									<a
@@ -109,7 +109,7 @@ function ContactPage() {
 						)}
 					</div>
 				</div>
-				<CustomerLogoGrid className="mt-10 lg:hidden" />
+				<CustomerLogoGrid className="mt-10 text-center lg:hidden" />
 			</Columns>
 		</PageShell>
 	);

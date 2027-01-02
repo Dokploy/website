@@ -88,7 +88,6 @@ export function Faqs() {
 	return (
 		<FaqSection
 			id="faqs"
-			centerOnMobile
 			title="Frequently asked questions"
 			description="Common questions about Dokploy, its plans and how it works."
 			items={faqs}

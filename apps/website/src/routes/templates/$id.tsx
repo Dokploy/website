@@ -115,6 +115,7 @@ function TemplatePage() {
 				/>
 				<Columns
 					wide
+					asideClassName="items-start text-left"
 					aside={
 						<>
 							<Link

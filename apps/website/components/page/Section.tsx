@@ -24,12 +24,10 @@ export function SectionHeader({
 	action,
 	className,
 	center,
-	centerOnMobile,
 	heading: Heading = "h2",
 }: {
 	heading?: "h1" | "h2";
 	center?: boolean;
-	centerOnMobile?: boolean;
 	label?: string;
 	title: ReactNode;
 	description?: ReactNode;
@@ -44,8 +42,7 @@ export function SectionHeader({
 				"rise pb-12 pt-20 sm:pb-16 sm:pt-28",
 				centered
 					? "flex flex-col items-center gap-5 text-center"
-					: "grid gap-5 lg:grid-cols-2 lg:gap-16",
-				centerOnMobile && "max-lg:justify-items-center max-lg:text-center",
+					: "grid gap-5 max-lg:justify-items-center max-lg:text-center lg:grid-cols-2 lg:gap-16",
 				INSET,
 				className,
 			)}
@@ -53,8 +50,7 @@ export function SectionHeader({
 			<div
 				className={cn(
 					"flex flex-col gap-5",
-					centered && "items-center",
-					centerOnMobile && "max-lg:items-center",
+					centered ? "items-center" : "max-lg:items-center",
 				)}
 			>
 				{label && <Eyebrow>{label}</Eyebrow>}
@@ -71,8 +67,9 @@ export function SectionHeader({
 				<div
 					className={cn(
 						"flex max-w-xl flex-col gap-7",
-						centered ? "items-center" : "items-start lg:justify-end lg:pb-1",
-						centerOnMobile && "max-lg:items-center",
+						centered
+							? "items-center"
+							: "items-center lg:items-start lg:justify-end lg:pb-1",
 					)}
 				>
 					{description && (
@@ -84,7 +81,9 @@ export function SectionHeader({
 							)}
 						</div>
 					)}
-					{action && <div className="flex flex-wrap gap-3">{action}</div>}
+					{action && (
+						<div className="flex flex-wrap justify-center gap-3">{action}</div>
+					)}
 				</div>
 			)}
 		</div>
@@ -99,12 +98,10 @@ export function Section({
 	action,
 	children,
 	center,
-	centerOnMobile,
 	ariaLabel,
 }: {
 	id?: string;
 	center?: boolean;
-	centerOnMobile?: boolean;
 	label?: string;
 	title?: ReactNode;
 	description?: ReactNode;
@@ -127,7 +124,6 @@ export function Section({
 						description={description}
 						action={action}
 						center={center}
-						centerOnMobile={centerOnMobile}
 						className={children ? undefined : "pb-20 sm:pb-28"}
 					/>
 				)}

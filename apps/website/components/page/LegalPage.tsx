@@ -15,6 +15,7 @@ export function LegalPage({
 	return (
 		<PageShell>
 			<Columns
+				asideClassName="items-start text-left"
 				aside={
 					<>
 						<h1 className={H1}>{title}</h1>

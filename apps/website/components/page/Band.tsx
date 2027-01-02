@@ -17,7 +17,7 @@ export function BandRow({
 	return (
 		<div
 			className={cn(
-				"flex flex-col gap-6 border-t border-border bg-card/50 py-8 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16",
+				"flex flex-col gap-6 border-t max-lg:items-center max-lg:text-center border-border bg-card/50 py-8 sm:py-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16",
 				INSET,
 			)}
 		>
@@ -32,7 +32,9 @@ export function BandRow({
 				)}
 			</div>
 			{actions && (
-				<div className="flex flex-none flex-wrap gap-3">{actions}</div>
+				<div className="flex flex-none flex-wrap justify-center gap-3">
+					{actions}
+				</div>
 			)}
 		</div>
 	);

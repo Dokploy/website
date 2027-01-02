@@ -4,14 +4,14 @@ import { INSET } from "./Frame";
 
 export function Columns({
 	aside,
+	asideClassName,
 	children,
 	wide,
-	centerOnMobile,
 }: {
 	aside: ReactNode;
+	asideClassName?: string;
 	children: ReactNode;
 	wide?: boolean;
-	centerOnMobile?: boolean;
 }) {
 	return (
 		<div
@@ -23,8 +23,8 @@ export function Columns({
 		>
 			<div
 				className={cn(
-					"flex min-w-0 flex-col items-start gap-5 lg:sticky lg:top-24 lg:self-start",
-					centerOnMobile && "max-lg:items-center max-lg:text-center",
+					"flex min-w-0 flex-col items-center gap-5 text-center lg:items-start lg:text-left lg:sticky lg:top-24 lg:self-start",
+					asideClassName,
 				)}
 			>
 				{aside}

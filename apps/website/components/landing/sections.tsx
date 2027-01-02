@@ -217,7 +217,6 @@ function DeployCard() {
 export function BuildDeploySection() {
 	return (
 		<Split
-			centerOnMobile
 			label="Build and deploy"
 			title={
 				<>
@@ -968,7 +967,6 @@ export function MonitorSection() {
 
 	return (
 		<Section
-			centerOnMobile
 			label="Monitor and observe"
 			title="See what every container is doing."
 			description="Real-time CPU, memory and network for each service, live logs, and alerts when something needs you."
@@ -1238,7 +1236,6 @@ export function SecuritySection() {
 	return (
 		<Section
 			id="security"
-			centerOnMobile
 			label="Security"
 			title={
 				<>

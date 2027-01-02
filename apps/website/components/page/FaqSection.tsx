@@ -23,7 +23,6 @@ export function FaqSection({
 	description,
 	items,
 	defaultOpen,
-	centerOnMobile,
 }: {
 	id?: string;
 	label?: string;
@@ -31,13 +30,11 @@ export function FaqSection({
 	description?: ReactNode;
 	items: readonly Faq[];
 	defaultOpen?: string;
-	centerOnMobile?: boolean;
 }) {
 	return (
 		<section id={id} className="scroll-mt-14 border-t border-border">
 			<Frame marks>
 				<Columns
-					centerOnMobile={centerOnMobile}
 					aside={
 						<>
 							{label && <Eyebrow>{label}</Eyebrow>}
@@ -75,7 +72,7 @@ export function FaqSection({
 							</AccordionItem>
 						))}
 					</Accordion>
-					<p className="mt-6 text-sm leading-relaxed text-muted-foreground">
+					<p className="mt-6 text-sm leading-relaxed text-muted-foreground max-lg:text-balance max-lg:text-center">
 						Can't find what you're looking for? Ask on{" "}
 						<Link
 							href="https://discord.gg/2tBnJ3jDJc"

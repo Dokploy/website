@@ -309,7 +309,7 @@ function SandboxSoftwarePage() {
 			<Split
 				title="Connect AI agents to sandboxes with MCP"
 				description="The standalone Dokploy MCP server (@dokploy/mcp) lets AI coding agents create and manage sandboxes. Connect a supported MCP client using a Dokploy API key. The agent inherits the key owner's permissions, so restrict access to the operations it needs."
-				points={<CheckList items={mcpPoints} />}
+				points={<CheckList items={mcpPoints} className="text-left" />}
 				action={
 					<Action
 						href="https://docs.dokploy.com/docs/core/mcp"

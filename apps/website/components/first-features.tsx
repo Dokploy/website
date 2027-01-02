@@ -157,7 +157,6 @@ export function FirstFeaturesSection() {
 
 	return (
 		<Section
-			centerOnMobile
 			label="Platform"
 			title="Powerful Deployment Tailored to You"
 			description="Unlock seamless multi-server deployments, advanced user control, and flexible database management—all with Dokploy’s developer-focused features."
