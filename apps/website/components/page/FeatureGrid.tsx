@@ -107,10 +107,10 @@ export function FeatureGrid({
 				<Cell
 					key={item.title}
 					className={cn(
-						"group relative flex flex-col p-5 sm:p-6",
+						"relative flex flex-col p-5 sm:p-6",
 						cards
-							? "surface rise rounded-2xl hover:[--lift:3%]"
-							: "bg-background transition-colors hover:bg-card lg:p-8",
+							? "surface rise rounded-2xl"
+							: "group bg-background transition-colors hover:bg-card lg:p-8",
 					)}
 				>
 					{(numbered || item.icon) && (
