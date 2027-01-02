@@ -16,18 +16,26 @@ export type Feature = {
 };
 
 const COLUMNS = {
-	2: "md:grid-cols-2",
+	2: "sm:grid-cols-2",
 	3: "sm:grid-cols-2 lg:grid-cols-3",
 	4: "sm:grid-cols-2 lg:grid-cols-4",
 };
 
+const FILL = {
+	2: "sm:[&>*:last-child:nth-child(odd)]:col-span-2",
+	3: "sm:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(3n+1)]:col-span-3 lg:[&>*:last-child:nth-child(3n+2)]:col-span-2",
+	4: "sm:max-lg:[&>*:last-child:nth-child(odd)]:col-span-2",
+};
+
 export function CellGrid({
 	columns = 3,
+	fill,
 	className,
 	children,
 	as: Tag = "div",
 }: {
 	columns?: keyof typeof COLUMNS;
+	fill?: boolean;
 	className?: string;
 	children: ReactNode;
 	as?: "div" | "ol" | "ul";
@@ -38,6 +46,7 @@ export function CellGrid({
 				className={cn(
 					"-mb-px -mr-px grid grid-cols-1 [&>*]:border-b [&>*]:border-r [&>*]:border-border",
 					COLUMNS[columns],
+					fill && FILL[columns],
 					className,
 				)}
 			>
@@ -49,6 +58,7 @@ export function CellGrid({
 
 export function CardGrid({
 	columns = 3,
+	fill,
 	className,
 	children,
 	as: Tag = "div",
@@ -59,6 +69,7 @@ export function CardGrid({
 				"grid grid-cols-1 gap-3 pb-16 sm:pb-24",
 				INSET,
 				COLUMNS[columns],
+				fill && FILL[columns],
 				className,
 			)}
 		>
@@ -102,7 +113,7 @@ export function FeatureGrid({
 	const Cell = numbered ? "li" : "div";
 	const Grid = cards ? CardGrid : CellGrid;
 	return (
-		<Grid columns={columns} as={numbered ? "ol" : "div"}>
+		<Grid fill columns={columns} as={numbered ? "ol" : "div"}>
 			{items.map((item, i) => (
 				<Cell
 					key={item.title}

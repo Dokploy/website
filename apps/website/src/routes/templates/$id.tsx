@@ -115,6 +115,7 @@ function TemplatePage() {
 				/>
 				<Columns
 					wide
+					asideClassName="items-start text-left"
 					aside={
 						<>
 							<Link
@@ -255,7 +256,7 @@ function TemplatePage() {
 					<h2 className={cn(BLOCK_TITLE, "pb-6 pt-10 sm:pt-12", INSET)}>
 						Related Templates
 					</h2>
-					<CellGrid>
+					<CellGrid fill>
 						{relatedTemplates.map((related) => (
 							<TemplateCard key={related.id} template={related} />
 						))}

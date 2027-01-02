@@ -30,7 +30,7 @@ interface ContactFormProps {
 }
 
 const INPUT_CLASS =
-	"h-10 rounded-lg border-input bg-field transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:ring-0 focus-visible:ring-offset-0";
+	"h-10 rounded-lg border-input bg-field max-sm:text-base transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:ring-0 focus-visible:ring-offset-0";
 
 export function ContactForm({
 	defaultInquiryType = "",
@@ -213,7 +213,7 @@ export function ContactForm({
 							{
 								value: "support",
 								label: "Support",
-								hint: "Questions about your Dokploy setup",
+								hint: "Help with your Dokploy setup",
 							},
 						]}
 					/>
@@ -278,11 +278,11 @@ export function ContactForm({
 							onChange={(v) => handleInputChange("teamSize", v)}
 							compact
 							options={[
-								{ value: "1-10", label: "1–10" },
-								{ value: "11-50", label: "11–50" },
-								{ value: "51-200", label: "51–200" },
-								{ value: "201-500", label: "201–500" },
-								{ value: "501-1000", label: "501–1,000" },
+								{ value: "1-10", label: "1 - 10" },
+								{ value: "11-50", label: "11 - 50" },
+								{ value: "51-200", label: "51 - 200" },
+								{ value: "201-500", label: "201 - 500" },
+								{ value: "501-1000", label: "501 - 1,000" },
 								{ value: "1000+", label: "1,000+" },
 							]}
 						/>
@@ -295,10 +295,10 @@ export function ContactForm({
 							onChange={(v) => handleInputChange("serverCount", v)}
 							compact
 							options={[
-								{ value: "1-5", label: "1–5" },
-								{ value: "6-20", label: "6–20" },
-								{ value: "21-50", label: "21–50" },
-								{ value: "51-100", label: "51–100" },
+								{ value: "1-5", label: "1 - 5" },
+								{ value: "6-20", label: "6 - 20" },
+								{ value: "21-50", label: "21 - 50" },
+								{ value: "51-100", label: "51 - 100" },
 								{ value: "100+", label: "100+" },
 							]}
 						/>
@@ -343,7 +343,7 @@ export function ContactForm({
 						autoComplete="email"
 						value={formData.email}
 						onChange={(e) => handleInputChange("email", e.target.value)}
-						placeholder="your.email@company.com"
+						placeholder="you@company.com"
 					/>
 					{err("email")}
 				</Field>
@@ -368,13 +368,13 @@ export function ContactForm({
 					onChange={(e) => handleInputChange("message", e.target.value)}
 					placeholder="Tell us more about your inquiry..."
 					rows={5}
-					className="flex w-full resize-none rounded-lg border border-input bg-field px-3 py-2.5 text-sm transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+					className="flex w-full resize-none rounded-lg border border-input bg-field px-3 py-2.5 text-sm max-sm:text-base transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
 				/>
 				{err("message")}
 			</Field>
 
 			<div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-				<p className="text-xs text-muted-foreground">
+				<p className="text-xs text-muted-foreground max-sm:text-center">
 					Fields marked * are required.
 				</p>
 				<div className="flex gap-2">
@@ -396,7 +396,7 @@ export function ContactForm({
 							(formData.inquiryType === "support" &&
 								formData.deploymentType === "self-hosted")
 						}
-						className="h-10 min-w-[140px] rounded-lg"
+						className="h-10 min-w-[140px] rounded-lg max-sm:flex-1"
 					>
 						{isSubmitting ? "Sending..." : "Send Message →"}
 					</Button>
@@ -456,8 +456,12 @@ function ChoiceGroup({
 			role="radiogroup"
 			aria-label={name}
 			className={clsx(
-				compact ? "flex flex-wrap gap-2" : "grid gap-2",
-				columns === 2 && "sm:grid-cols-2",
+				compact ? "grid gap-1.5 sm:gap-2" : "grid gap-2",
+				compact &&
+					(options.length === 5
+						? "grid-cols-[repeat(5,auto)] sm:grid-cols-5"
+						: "grid-cols-3"),
+				columns === 2 && "sm:grid-cols-2 lg:max-xl:grid-cols-1",
 			)}
 		>
 			{options.map((o) => {
@@ -470,10 +474,10 @@ function ChoiceGroup({
 						aria-checked={on}
 						onClick={() => onChange(o.value)}
 						className={clsx(
-							"rounded-lg border text-left transition-colors",
+							"rounded-lg border transition-colors",
 							compact
-								? "h-9 px-3.5 text-[13px]"
-								: "flex items-start gap-3 px-4 py-3.5",
+								? "h-9 whitespace-nowrap text-center text-[13px] max-[360px]:text-[11px]"
+								: "flex items-start gap-3 px-4 py-3.5 text-left max-[350px]:gap-2.5 max-[350px]:px-3",
 							on
 								? "border-ring bg-accent text-foreground"
 								: "border-input bg-field text-muted-foreground hover:border-ring hover:text-foreground/85",
@@ -495,7 +499,7 @@ function ChoiceGroup({
 								{o.label}
 							</span>
 							{o.hint && (
-								<span className="text-[13px] text-muted-foreground">
+								<span className="text-[13px] text-muted-foreground max-[350px]:text-xs">
 									{o.hint}
 								</span>
 							)}

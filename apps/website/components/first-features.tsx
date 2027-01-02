@@ -164,7 +164,7 @@ export function FirstFeaturesSection() {
 				<div
 					role="group"
 					aria-label="Feature category"
-					className="flex flex-wrap gap-1 rounded-lg border border-border bg-card p-[3px]"
+					className="flex gap-1 rounded-lg border border-border bg-card p-[3px] max-sm:w-[calc(100vw-2.5rem)] max-sm:gap-0"
 				>
 					{FILTERS.map((c) => (
 						<button
@@ -173,7 +173,7 @@ export function FirstFeaturesSection() {
 							aria-pressed={filter === c}
 							onClick={() => setFilter(c)}
 							className={cn(
-								"h-8 rounded-md border px-3 text-[13px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+								"h-8 rounded-md border px-3 text-[13px] max-sm:flex-auto max-sm:px-0 font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
 								filter === c
 									? "border-border bg-background text-foreground"
 									: "border-transparent text-muted-foreground hover:text-foreground",

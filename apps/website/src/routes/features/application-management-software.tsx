@@ -258,7 +258,9 @@ function ApplicationManagementSoftwarePage() {
 						</p>
 					</>
 				}
-				points={<CheckList items={standardizationChecks} />}
+				points={
+					<CheckList items={standardizationChecks} className="text-left" />
+				}
 			>
 				<div className="overflow-hidden rounded-xl border border-border bg-card">
 					{applicationStatuses.map((app) => (

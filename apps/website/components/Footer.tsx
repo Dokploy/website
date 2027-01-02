@@ -137,24 +137,28 @@ export function Footer() {
 			<div className="mx-auto max-w-7xl sm:px-6 lg:px-8">
 				<div className="grid grid-cols-1 border-border sm:border-x xl:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
 					<div className="flex flex-col items-start gap-5 border-b border-border bg-[radial-gradient(60%_80%_at_15%_0%,hsl(var(--foreground)/0.07),transparent)] px-5 py-6 sm:px-6 lg:px-8 lg:py-8 xl:border-b-0 xl:border-r">
-						<Link
-							href="/"
-							aria-label="Dokploy - Home"
-							className="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-						>
-							<Logo className="size-7" />
-							<span className="text-[15px] font-semibold tracking-[-0.02em] text-foreground">
-								Dokploy
-							</span>
-						</Link>
-						<p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
-							Deploy your applications with ease
-						</p>
-						<div className="w-full max-w-sm xl:mt-auto">
-							<p className="mb-2.5 text-[13px] font-medium text-foreground">
+						<div className="flex w-full items-center justify-center gap-3 xl:flex-col xl:items-start xl:gap-5">
+							<Link
+								href="/"
+								aria-label="Dokploy - Home"
+								className="flex flex-none items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+							>
+								<Logo className="size-7" />
+								<span className="text-[15px] font-semibold tracking-[-0.02em] text-foreground">
+									Dokploy
+								</span>
+							</Link>
+							<p className="max-w-xs text-sm leading-relaxed text-muted-foreground max-sm:text-balance max-xl:border-l max-xl:border-border max-xl:pl-3 max-sm:text-[clamp(12px,3.3vw,14px)] max-xl:leading-5">
+								Deploy your applications with ease
+							</p>
+						</div>
+						<div className="w-full sm:max-xl:flex sm:max-xl:items-center sm:max-xl:justify-center sm:max-xl:gap-4 xl:mt-auto xl:max-w-sm">
+							<p className="mb-2.5 text-[13px] font-medium text-foreground max-sm:text-center sm:max-xl:mb-0">
 								Install on your server
 							</p>
-							<InstallCommand compact />
+							<div className="max-xl:mx-auto max-xl:max-w-[350px] sm:max-xl:mx-0 sm:max-xl:w-[350px]">
+								<InstallCommand compact />
+							</div>
 						</div>
 					</div>
 
@@ -192,11 +196,11 @@ export function Footer() {
 				</div>
 			</div>
 			<div className="border-t border-border">
-				<div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-4 px-5 sm:px-12 lg:px-16">
-					<p className="text-[13px] text-muted-foreground">
+				<div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-5 sm:gap-4 sm:px-12 lg:px-16">
+					<p className="whitespace-nowrap text-[clamp(10px,3.35vw,13px)] text-muted-foreground">
 						© {new Date().getFullYear()} Dokploy. All rights reserved.
 					</p>
-					<div className="-mr-2 flex flex-none items-center gap-1">
+					<div className="-mr-2 flex flex-none items-center sm:gap-1">
 						{socials.map((social) => (
 							<Link
 								key={social.href}

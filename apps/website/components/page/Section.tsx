@@ -42,12 +42,17 @@ export function SectionHeader({
 				"rise pb-12 pt-20 sm:pb-16 sm:pt-28",
 				centered
 					? "flex flex-col items-center gap-5 text-center"
-					: "grid gap-5 lg:grid-cols-2 lg:gap-16",
+					: "grid gap-5 max-lg:justify-items-center max-lg:text-center lg:grid-cols-2 lg:gap-16",
 				INSET,
 				className,
 			)}
 		>
-			<div className={cn("flex flex-col gap-5", centered && "items-center")}>
+			<div
+				className={cn(
+					"flex flex-col gap-5",
+					centered ? "items-center" : "max-lg:items-center",
+				)}
+			>
 				{label && <Eyebrow>{label}</Eyebrow>}
 				<Heading
 					className={cn(
@@ -62,7 +67,9 @@ export function SectionHeader({
 				<div
 					className={cn(
 						"flex max-w-xl flex-col gap-7",
-						centered ? "items-center" : "items-start lg:justify-end lg:pb-1",
+						centered
+							? "items-center"
+							: "items-center lg:items-start lg:justify-end lg:pb-1",
 					)}
 				>
 					{description && (
@@ -74,7 +81,9 @@ export function SectionHeader({
 							)}
 						</div>
 					)}
-					{action && <div className="flex flex-wrap gap-3">{action}</div>}
+					{action && (
+						<div className="flex flex-wrap justify-center gap-3">{action}</div>
+					)}
 				</div>
 			)}
 		</div>

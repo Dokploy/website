@@ -238,20 +238,20 @@ function ContainerServerMonitoringPage() {
 				title="Set up server monitoring in a few clicks"
 				description="Use Dokploy's container monitoring dashboard once you've set up your server and enabled monitoring on it."
 			>
-				<CellGrid columns={4} as="ol">
+				<CellGrid columns={4} as="ol" className="grid-cols-2">
 					{setupPath.map((step, i) => (
 						<li
 							key={step}
-							className="flex items-center gap-3 bg-background p-6 text-sm font-medium text-foreground lg:px-8"
+							className="flex items-center gap-2.5 bg-background px-3 py-5 text-sm font-medium text-foreground sm:gap-3 sm:p-6 lg:px-8"
 						>
-							<IconTile>{i + 1}</IconTile>
+							<IconTile className="max-sm:size-8">{i + 1}</IconTile>
 							{step}
 						</li>
 					))}
 				</CellGrid>
 				<p
 					className={cn(
-						"border-t border-border py-5 text-sm text-muted-foreground",
+						"border-t border-border py-5 text-balance text-sm text-muted-foreground max-lg:text-center",
 						INSET,
 					)}
 				>

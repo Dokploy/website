@@ -13,21 +13,6 @@ function Marks() {
 	);
 }
 
-export function FrameLines() {
-	return (
-		<div
-			aria-hidden
-			className="pointer-events-none absolute inset-0 mx-auto w-full max-w-7xl max-sm:hidden sm:px-6 lg:px-8"
-		>
-			<div className="relative h-full">
-				<Marks />
-				<span className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-foreground/[0.09] from-50% to-transparent to-80%" />
-				<span className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-foreground/[0.09] from-50% to-transparent to-80%" />
-			</div>
-		</div>
-	);
-}
-
 export function Frame({
 	children,
 	className,

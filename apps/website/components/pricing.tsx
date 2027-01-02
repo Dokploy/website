@@ -257,7 +257,7 @@ export function Pricing() {
 									aria-selected={tab === item.id}
 									onClick={() => setTab(item.id)}
 									className={cn(
-										"h-9 flex-auto whitespace-nowrap rounded-md border px-2 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring sm:px-3 sm:text-[13px]",
+										"h-9 flex-auto whitespace-nowrap rounded-md border px-1 text-xs font-medium outline-none min-[360px]:px-2 transition-colors focus-visible:ring-2 focus-visible:ring-ring sm:px-3 sm:text-[13px]",
 										tab === item.id
 											? "border-border bg-background text-foreground"
 											: "border-transparent text-muted-foreground hover:text-foreground",
@@ -365,7 +365,7 @@ export function Pricing() {
 											priority support.
 										</p>
 									</div>
-									<div className="flex flex-wrap items-center gap-4">
+									<div className="flex flex-wrap items-center gap-4 max-sm:w-full max-sm:flex-col">
 										<button
 											type="button"
 											onClick={() => setTab("self")}
@@ -376,7 +376,7 @@ export function Pricing() {
 										<button
 											type="button"
 											onClick={() => setOpenContactModal(true)}
-											className={cn(btn(), "w-auto px-4")}
+											className={cn(btn(), "px-4 sm:w-auto")}
 										>
 											Contact sales
 										</button>

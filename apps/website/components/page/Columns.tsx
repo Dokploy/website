@@ -4,10 +4,12 @@ import { INSET } from "./Frame";
 
 export function Columns({
 	aside,
+	asideClassName,
 	children,
 	wide,
 }: {
 	aside: ReactNode;
+	asideClassName?: string;
 	children: ReactNode;
 	wide?: boolean;
 }) {
@@ -19,7 +21,12 @@ export function Columns({
 				INSET,
 			)}
 		>
-			<div className="flex min-w-0 flex-col items-start gap-5 lg:sticky lg:top-24 lg:self-start">
+			<div
+				className={cn(
+					"flex min-w-0 flex-col items-center gap-5 text-center lg:items-start lg:text-left lg:sticky lg:top-24 lg:self-start",
+					asideClassName,
+				)}
+			>
 				{aside}
 			</div>
 			<div className={cn("min-w-0", wide && "lg:col-span-2")}>{children}</div>

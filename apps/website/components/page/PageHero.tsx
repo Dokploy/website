@@ -51,7 +51,7 @@ export function PageHero({
 							</div>
 						)}
 						{actions && (
-							<div className="mt-9 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center">
+							<div className="mt-9 grid max-w-full auto-cols-fr grid-flow-col gap-2 max-[359px]:[&>*]:text-xs sm:gap-3">
 								{actions}
 							</div>
 						)}
