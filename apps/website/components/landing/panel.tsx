@@ -1,17 +1,25 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { type ReactNode, type Ref, useEffect, useRef, useState } from "react";
+import {
+	type FocusEvent,
+	type ReactNode,
+	type Ref,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
 
 export function useCycle(count: number, ms: number) {
 	const [active, setActive] = useState(0);
 	const [hovered, setHovered] = useState(false);
+	const [focused, setFocused] = useState(false);
 	const [picked, setPicked] = useState(false);
 	const [cycle, setCycle] = useState(0);
 
 	return {
 		active,
-		paused: hovered || picked,
+		paused: hovered || focused || picked,
 		cycle,
 		ms,
 		next: () => {
@@ -26,6 +34,9 @@ export function useCycle(count: number, ms: number) {
 		hover: {
 			onMouseEnter: () => setHovered(true),
 			onMouseLeave: () => setHovered(false),
+			onFocus: (e: FocusEvent<HTMLElement>) =>
+				setFocused(e.target.matches(":focus-visible")),
+			onBlur: () => setFocused(false),
 		},
 	};
 }
