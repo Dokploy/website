@@ -3,7 +3,13 @@ import { source } from "@/lib/source";
 import { Outlet, createFileRoute } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { useFumadocsLoader } from "fumadocs-core/source/client";
+import { useSidebar } from "fumadocs-ui/components/sidebar/base";
 import { DocsLayout } from "fumadocs-ui/layouts/notebook";
+import {
+	FullSearchTrigger,
+	type FullSearchTriggerProps,
+	SearchTrigger,
+} from "fumadocs-ui/layouts/shared/slots/search-trigger";
 
 export const Route = createFileRoute("/docs")({
 	component: Layout,
@@ -18,18 +24,21 @@ const serverLoader = createServerFn({
 	pageTree: await source.serializePageTree(source.getPageTree()),
 }));
 
+function HeaderSearch(props: FullSearchTriggerProps) {
+	return useSidebar().collapsed ? <FullSearchTrigger {...props} /> : null;
+}
+
 function Layout() {
 	const { pageTree } = useFumadocsLoader(Route.useLoaderData());
-
-	const base = baseOptions();
 
 	return (
 		<DocsLayout
 			tree={pageTree}
-			{...base}
-			// website-style top bar, Core / CLI / API as dashboard-style tabs under it
-			nav={{ ...base.nav, mode: "top" }}
-			tabMode="navbar"
+			{...baseOptions()}
+			slots={{ searchTrigger: { sm: SearchTrigger, full: HeaderSearch } }}
+			sidebar={{
+				banner: <FullSearchTrigger hideIfDisabled className="max-md:hidden" />,
+			}}
 		>
 			<Outlet />
 		</DocsLayout>

@@ -1,6 +1,6 @@
 {
 	"title": "API",
-	"description": "RESTful API reference for programmatic access to Dokploy",
+	"description": "REST API reference",
 	"icon": "Code",
 	"root": true,
 	"pages": [
