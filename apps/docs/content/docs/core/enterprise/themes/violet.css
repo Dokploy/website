@@ -1,0 +1,100 @@
+html:root {
+	--background: #13111d;
+	--foreground: #f0f0f7;
+	--card: #1b1828;
+	--card-foreground: #f0f0f7;
+	--card-head: #171523;
+	--card-hover: #221f31;
+	--card-head-hover: #1e1c2c;
+	--popover: #1e1b2b;
+	--popover-foreground: #f0f0f7;
+	--primary: #f5f4fb;
+	--primary-foreground: #1a1628;
+	--secondary: #282439;
+	--secondary-foreground: #f0f0f7;
+	--muted: #221f31;
+	--muted-foreground: #a6a3b8;
+	--accent: #282439;
+	--accent-foreground: #f0f0f7;
+	--destructive: #ff5a66;
+	--border: #2e2b40;
+	--input: #514b6e;
+	--ring: #9d67e9;
+	--sidebar: #0e0c16;
+	--sidebar-foreground: #f0f0f7;
+	--sidebar-border: #262435;
+	--sidebar-accent: #221f33;
+	--sidebar-accent-foreground: #f0f0f7;
+	--chart-1: #9b5cf0;
+	--chart-2: #d1862a;
+	--chart-3: #d9508f;
+	--chart-4: #3c8fe6;
+	--chart-5: #23a274;
+}
+
+html:root.light {
+	--background: #f2f1f9;
+	--foreground: #241f34;
+	--card: #f9f8fc;
+	--card-foreground: #241f34;
+	--card-head: #f4f3fa;
+	--card-hover: #eeecf6;
+	--card-head-hover: #eae8f4;
+	--popover: #fbfafe;
+	--popover-foreground: #241f34;
+	--primary: #7935c6;
+	--primary-foreground: #ffffff;
+	--secondary: #e7e4f2;
+	--secondary-foreground: #241f34;
+	--muted: #e9e7f2;
+	--muted-foreground: #5e5871;
+	--accent: #e3dff1;
+	--accent-foreground: #241f34;
+	--destructive: #c4122a;
+	--border: #dad6e6;
+	--input: #cfcadf;
+	--ring: #9a6cdf;
+	--sidebar: #e8e5f2;
+	--sidebar-foreground: #241f34;
+	--sidebar-border: #d8d5e5;
+	--sidebar-accent: #ddd8ed;
+	--sidebar-accent-foreground: #241f34;
+	--chart-1: #8746dd;
+	--chart-2: #c47618;
+	--chart-3: #c93f80;
+	--chart-4: #2f7fd8;
+	--chart-5: #178a60;
+}
+
+html:root.light [class*="transparent)_1px,transparent_1px)"] {
+	background-image: radial-gradient(color-mix(in srgb, var(--foreground) 36%, transparent) 1px, transparent 1px);
+}
+
+html:root:not(.light) .text-primary {
+	color: #c099f9;
+}
+
+html:root:not(.light) .fill-primary {
+	fill: #c099f9;
+	stroke: #c099f9;
+}
+
+html:root ::selection {
+	background: color-mix(in srgb, var(--ring) 40%, transparent);
+}
+
+html:root:not(.light) [data-slot="command-item"][data-selected="true"] {
+	background-color: #332e49;
+}
+
+html:root:not(.light) :is(button, a)[data-variant="default"].bg-primary:not([data-slot="badge"]) {
+	background-image: linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--primary) 93%, #000000) 52%, color-mix(in srgb, var(--primary) 78%, #000000));
+	box-shadow:
+		var(--tw-ring-shadow, 0 0 #0000),
+		inset 0 1px 0 #ffffff,
+		0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+html:root:not(.light) :is(button, a)[data-variant="default"].bg-primary:not([data-slot="badge"]):hover {
+	background-image: linear-gradient(180deg, #ffffff, var(--primary) 52%, color-mix(in srgb, var(--primary) 88%, #000000));
+}

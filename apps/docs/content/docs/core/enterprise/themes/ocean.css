@@ -1,0 +1,106 @@
+html:root {
+	--background: #00292e;
+	--foreground: #e8f4f2;
+	--card: #013136;
+	--card-foreground: #e8f4f2;
+	--card-head: #002d32;
+	--card-hover: #09383e;
+	--card-head-hover: #06343a;
+	--popover: #053439;
+	--popover-foreground: #e8f4f2;
+	--primary: #f0f8f7;
+	--primary-foreground: #00292e;
+	--secondary: #103e43;
+	--secondary-foreground: #e8f4f2;
+	--muted: #09383e;
+	--muted-foreground: #99b2b5;
+	--accent: #103e43;
+	--accent-foreground: #e8f4f2;
+	--destructive: #fc6a64;
+	--border: #1d454b;
+	--input: #3a6a70;
+	--ring: #26928a;
+	--sidebar: #002226;
+	--sidebar-foreground: #e8f4f2;
+	--sidebar-border: #153d42;
+	--sidebar-accent: #06383e;
+	--sidebar-accent-foreground: #e8f4f2;
+	--chart-1: #24a297;
+	--chart-2: #cb4b16;
+	--chart-3: #268bd2;
+	--chart-4: #859900;
+	--chart-5: #6c71c4;
+}
+
+html:root.light {
+	--background: #eef6f5;
+	--foreground: #0b3238;
+	--card: #f8fcfb;
+	--card-foreground: #0b3238;
+	--card-head: #f1f8f7;
+	--card-hover: #e6f1ef;
+	--card-head-hover: #e0edeb;
+	--popover: #fbfefd;
+	--popover-foreground: #0b3238;
+	--primary: #06736b;
+	--primary-foreground: #ffffff;
+	--secondary: #dcebe9;
+	--secondary-foreground: #0b3238;
+	--muted: #e0edeb;
+	--muted-foreground: #46636a;
+	--accent: #d5e7e4;
+	--accent-foreground: #0b3238;
+	--destructive: #c0261f;
+	--border: #c9dddb;
+	--input: #b5cecb;
+	--ring: #2e9890;
+	--sidebar: #e0eeec;
+	--sidebar-foreground: #0b3238;
+	--sidebar-border: #c9dddb;
+	--sidebar-accent: #cde3e0;
+	--sidebar-accent-foreground: #0b3238;
+	--chart-1: #0f9485;
+	--chart-2: #cb4b16;
+	--chart-3: #268bd2;
+	--chart-4: #7a8a0a;
+	--chart-5: #6c71c4;
+}
+
+html:root.light [class*="transparent)_1px,transparent_1px)"] {
+	background-image: radial-gradient(color-mix(in srgb, var(--foreground) 36%, transparent) 1px, transparent 1px);
+}
+
+html:root:not(.light) .app-node.app-state-failed {
+	--card: #2e171b;
+	--card-hover: #381d22;
+	--border: #4a2429;
+}
+
+html:root:not(.light) .text-primary {
+	color: #4cc9be;
+}
+
+html:root:not(.light) .fill-primary {
+	fill: #4cc9be;
+	stroke: #4cc9be;
+}
+
+html:root ::selection {
+	background: color-mix(in srgb, var(--ring) 40%, transparent);
+}
+
+html:root:not(.light) [data-slot="command-item"][data-selected="true"] {
+	background-color: #174a50;
+}
+
+html:root:not(.light) :is(button, a)[data-variant="default"].bg-primary:not([data-slot="badge"]) {
+	background-image: linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--primary) 93%, #000000) 52%, color-mix(in srgb, var(--primary) 78%, #000000));
+	box-shadow:
+		var(--tw-ring-shadow, 0 0 #0000),
+		inset 0 1px 0 #ffffff,
+		0 1px 3px rgb(0 0 0 / 0.5);
+}
+
+html:root:not(.light) :is(button, a)[data-variant="default"].bg-primary:not([data-slot="badge"]):hover {
+	background-image: linear-gradient(180deg, #ffffff, var(--primary) 52%, color-mix(in srgb, var(--primary) 88%, #000000));
+}
