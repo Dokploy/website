@@ -344,7 +344,7 @@ function BlogPostPage() {
 							All posts →
 						</Link>
 					</div>
-					<CellGrid>
+					<CellGrid fill>
 						{relatedPosts.map((relatedPost) => (
 							<BlogPostCard key={relatedPost.id} post={relatedPost} />
 						))}

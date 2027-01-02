@@ -75,7 +75,7 @@ function PartnersPage() {
 				description="Join our partner program to unlock premium features, earn revenue through referrals, and scale your agency operations."
 				actions={<Action href="#get-started">Become a Partner</Action>}
 				footer={
-					<CellGrid>
+					<CellGrid fill>
 						{PROGRAMS.map((program) => (
 							<div
 								key={program.title}

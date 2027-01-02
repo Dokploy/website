@@ -51,7 +51,7 @@ export function CheckColumns({
 	children?: ReactNode;
 }) {
 	return (
-		<CardGrid columns={2}>
+		<CardGrid columns={2} fill>
 			{items.map((item) => (
 				<div
 					key={item.title}
