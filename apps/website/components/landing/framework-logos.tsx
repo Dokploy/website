@@ -29,7 +29,7 @@ export function FrameworkLogos() {
 				Any language or framework
 			</span>
 			<ul
-				className="flex flex-wrap gap-1.5"
+				className="grid grid-cols-[repeat(9,minmax(0,2.25rem))] gap-1.5"
 				aria-label="Examples of frameworks you can deploy"
 			>
 				{items.map((fw) => (
@@ -37,7 +37,7 @@ export function FrameworkLogos() {
 						key={fw.name}
 						title={fw.name}
 						style={{ "--brand": fw.color } as React.CSSProperties}
-						className="flex size-9 items-center justify-center border border-white/10 text-neutral-400 transition-colors hover:border-[color-mix(in_srgb,var(--brand)_45%,transparent)] hover:text-[var(--brand)]"
+						className="flex aspect-square items-center justify-center rounded-lg border border-input text-muted-foreground transition-colors hover:border-[color-mix(in_srgb,var(--brand)_45%,transparent)] hover:text-[var(--brand)]"
 					>
 						<svg
 							role="img"

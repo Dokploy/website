@@ -118,7 +118,7 @@ function IndustriesPage() {
 				</Container>
 			</section>
 
-			<CustomerLogos className="border-b border-border" />
+			<CustomerLogos />
 
 			{/* Industries grid */}
 			<section className="border-b border-border py-24 sm:py-32">

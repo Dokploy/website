@@ -1,7 +1,14 @@
 "use client";
 
+import { Action } from "@/components/page/Action";
+import { CellGrid, PointGrid } from "@/components/page/FeatureGrid";
+import { Frame, INSET } from "@/components/page/Frame";
+import { Eyebrow, H2, Section } from "@/components/page/Section";
+import { Split } from "@/components/page/Split";
 import Link from "@/components/ui/link";
-import clsx from "clsx";
+import { pauseOffscreen } from "@/lib/pause-offscreen";
+import { cn } from "@/lib/utils";
+import { useInView } from "framer-motion";
 import {
 	Code2,
 	MousePointer2,
@@ -9,118 +16,65 @@ import {
 	RotateCw,
 	SquareTerminal,
 } from "lucide-react";
-import { type CSSProperties, type ReactNode, useEffect, useState } from "react";
+import {
+	type ComponentType,
+	type ReactNode,
+	useEffect,
+	useRef,
+	useState,
+} from "react";
+import { AgentPanel } from "./AgentPanel";
+import { SandboxPanel } from "./SandboxPanel";
+import { TemplateWall } from "./TemplateWall";
 import { FrameworkLogos } from "./framework-logos";
-import { Eyebrow, SectionBg } from "./primitives";
+import {
+	CycleTabs,
+	type Line,
+	LinesPanel,
+	Panel,
+	PanelHeader,
+	PanelTabs,
+	useCycle,
+} from "./panel";
 
-/* ------------------------------------------------------------------ */
-/* Shared bits                                                         */
-/* ------------------------------------------------------------------ */
-
-function Split({
-	id,
-	accent,
-	bg,
-	reverse,
-	text,
-	visual,
-}: {
-	id?: string;
-	accent: string;
-	bg: ReactNode;
-	reverse?: boolean;
-	text: ReactNode;
-	visual: ReactNode;
-}) {
-	return (
-		<section
-			id={id}
-			className="relative overflow-hidden border-t border-border px-4 py-24 sm:px-8 sm:py-28"
-			style={{ "--a": accent } as CSSProperties}
-		>
-			{bg}
-			<div
-				className={clsx(
-					"relative z-[1] mx-auto grid max-w-[1200px] items-center gap-16 lg:grid-cols-2",
-				)}
-			>
-				<div className={clsx("min-w-0", reverse && "lg:order-2")}>{text}</div>
-				<div className={clsx("min-w-0", reverse && "lg:order-1")}>{visual}</div>
-			</div>
-		</section>
-	);
-}
-
-function SplitText({
+function Chips({
 	label,
-	accent,
-	title,
-	description,
-	points,
-	footer,
-}: {
-	label: string;
-	accent: string;
-	title: ReactNode;
-	description: string;
-	points: [string, string][];
-	footer?: ReactNode;
-}) {
-	return (
-		<div className="flex flex-col gap-5">
-			<Eyebrow label={label} accent={accent} />
-			<h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]">
-				{title}
-			</h2>
-			<p className="max-w-[480px] text-lg leading-relaxed text-muted-foreground">
-				{description}
-			</p>
-			<div className="mt-3 grid grid-cols-2 gap-6">
-				{points.map(([t, d]) => (
-					<div key={t}>
-						<div className="text-[15px] font-semibold text-foreground">{t}</div>
-						<div className="mt-1 text-sm leading-normal text-muted-foreground">
-							{d}
-						</div>
-					</div>
-				))}
-			</div>
-			{footer}
-		</div>
-	);
-}
-
-function AlternativeTo({
 	items,
 }: {
-	items: { label: string; href?: string }[];
+	label: string;
+	items: {
+		label: string;
+		href?: string;
+		icon?: ComponentType<{ className?: string }>;
+	}[];
 }) {
+	const chip =
+		"inline-flex items-center gap-1.5 rounded-md border border-input px-2.5 py-1 text-foreground/85";
 	return (
-		<div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
-			Alternative to
-			{items.map((item) =>
-				item.href ? (
+		<div className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
+			{label}
+			{items.map(({ label, href, icon: Icon }) =>
+				href ? (
 					<Link
-						key={item.label}
-						href={item.href}
-						className="border border-white/10 px-2.5 py-1 text-neutral-300 transition-colors hover:border-white/25 hover:text-foreground"
+						key={label}
+						href={href}
+						className={cn(
+							chip,
+							"transition-colors hover:border-ring hover:text-foreground",
+						)}
 					>
-						{item.label}
+						{label}
 					</Link>
 				) : (
-					<span
-						key={item.label}
-						className="border border-white/10 px-2.5 py-1 text-neutral-300"
-					>
-						{item.label}
+					<span key={label} className={chip}>
+						{Icon && <Icon className="size-3.5" />}
+						{label}
 					</span>
 				),
 			)}
 		</div>
 	);
 }
-
-const MONO = "font-mono";
 
 /* ------------------------------------------------------------------ */
 /* 01 Build and deploy                                                 */
@@ -167,15 +121,18 @@ function DeployCard() {
 	const [step, setStep] = useState(0);
 	const all = depLines(method);
 	const done = step >= all.length;
+	const ref = useRef<HTMLDivElement>(null);
+	const visible = useInView(ref);
 
 	useEffect(() => {
+		if (!visible) return;
 		if (done) {
 			const t = setTimeout(() => setStep(0), 5000);
 			return () => clearTimeout(t);
 		}
 		const t = setTimeout(() => setStep((s) => s + 1), 650);
 		return () => clearTimeout(t);
-	}, [step, done]);
+	}, [step, done, visible]);
 
 	const restart = (m?: Method) => {
 		if (m) setMethod(m);
@@ -183,74 +140,68 @@ function DeployCard() {
 	};
 
 	return (
-		<div className="overflow-hidden border border-border bg-[#0a0a0a]">
-			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1a1a1a] py-3 pl-[18px] pr-3.5">
-				<div className="flex items-center gap-3">
-					<div className="text-sm font-semibold">Deployment · web</div>
-					<span className="inline-flex items-center gap-1.5 px-2.5 py-[3px] text-xs font-medium text-foreground shadow-[inset_0_0_0_1px_#262626]">
-						<span
-							className={clsx(
-								"size-1.5 rounded-full",
-								done ? "bg-[#00c950]" : "lp-pulse bg-[#efb100]",
-							)}
-						/>
-						{done ? "Done" : step === 0 ? "Queued" : "Building"}
-					</span>
-				</div>
-				<div className="flex items-center gap-1.5">
-					<div
-						role="group"
-						aria-label="Build method"
-						className="inline-flex border border-border p-[3px]"
-					>
-						{(["Nixpacks", "Dockerfile", "Buildpacks"] as Method[]).map((m) => (
-							<button
-								key={m}
-								type="button"
-								aria-pressed={m === method}
-								onClick={() => restart(m)}
-								className={clsx(
-									MONO,
-									"h-7 px-2.5 text-[11px] tracking-[0.04em] transition-colors",
-									m === method
-										? "bg-foreground text-background"
-										: "text-muted-foreground hover:text-foreground",
-								)}
-							>
-								{m}
-							</button>
-						))}
-					</div>
-					<button
-						type="button"
-						onClick={() => restart()}
-						className="inline-flex h-9 items-center gap-1.5 rounded-md border border-[#333] px-3 text-[13px] font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
-					>
-						<RotateCw className="size-3.5" />
-						Redeploy
-					</button>
-				</div>
+		<Panel ref={ref}>
+			<div className="flex items-center justify-between gap-3 border-b border-border px-[18px] py-3.5">
+				<span className="text-sm font-medium">Deployment · web</span>
+				<span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+					<span
+						className={cn(
+							"size-1.5 rounded-full",
+							done ? "bg-[#00c950]" : "lp-pulse bg-[#efb100]",
+						)}
+					/>
+					{done ? "Done" : step === 0 ? "Queued" : "Building"}
+				</span>
 			</div>
-			<div className="h-0.5 bg-[#111]">
+			<div className="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-[18px]">
 				<div
-					className={clsx(
-						"h-0.5 transition-[width] duration-500",
+					role="group"
+					aria-label="Build method"
+					className="inline-flex rounded-lg border border-border p-[3px]"
+				>
+					{(["Nixpacks", "Dockerfile", "Buildpacks"] as Method[]).map((m) => (
+						<button
+							key={m}
+							type="button"
+							aria-pressed={m === method}
+							onClick={() => restart(m)}
+							className={cn(
+								"h-7 rounded-md px-2.5 text-xs font-medium transition-colors",
+								m === method
+									? "bg-accent text-foreground"
+									: "text-muted-foreground hover:text-foreground",
+							)}
+						>
+							{m}
+						</button>
+					))}
+				</div>
+				<button
+					type="button"
+					onClick={() => restart()}
+					className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-input bg-input/30 px-3 text-[13px] font-medium transition-colors hover:border-ring hover:bg-accent"
+				>
+					<RotateCw className="size-3.5" />
+					<span className="max-sm:sr-only">Redeploy</span>
+				</button>
+			</div>
+			<div className="h-0.5 bg-accent">
+				<div
+					className={cn(
+						"h-0.5 origin-left transition-transform duration-500",
 						done ? "bg-green-400" : "bg-foreground",
 					)}
-					style={{ width: `${Math.round((step / all.length) * 100)}%` }}
+					style={{ transform: `scaleX(${step / all.length})` }}
 				/>
 			</div>
 			<div
 				role="log"
 				aria-live="polite"
-				className={clsx(
-					MONO,
-					"flex h-[262px] flex-col justify-end overflow-hidden px-[18px] py-4 text-xs leading-[1.9] text-muted-foreground",
-				)}
+				className="font-mono flex h-[262px] flex-col justify-end overflow-hidden px-[18px] py-4 text-xs leading-[1.9] text-muted-foreground"
 			>
 				{all.slice(0, step).map(([t, cls], k) => (
-					<div key={`${method}-${t}`} className={clsx("lp-logl truncate", cls)}>
-						<span className="text-neutral-600">{ts(k)}</span> {t}
+					<div key={`${method}-${t}`} className={cn("lp-logl truncate", cls)}>
+						<span className="text-muted-foreground/70">{ts(k)}</span> {t}
 					</div>
 				))}
 				{!done && (
@@ -259,131 +210,48 @@ function DeployCard() {
 					</div>
 				)}
 			</div>
-		</div>
+		</Panel>
 	);
 }
 
 export function BuildDeploySection() {
-	const accent = "#60a5fa";
 	return (
 		<Split
-			accent={accent}
-			bg={<SectionBg pattern="dots" accent={accent} />}
-			text={
-				<SplitText
-					label="Build and deploy"
-					accent={accent}
-					title={
-						<>
-							Push code.
-							<br />
-							Get a running app.
-						</>
-					}
-					description="Connect a repository and Dokploy builds it with Nixpacks, Heroku Buildpacks or your own Dockerfile — then routes traffic to it through Traefik."
-					points={[
+			label="Build and deploy"
+			title={
+				<>
+					Push code.
+					<br />
+					Get a running app.
+				</>
+			}
+			description="Connect a repository and Dokploy builds it with Nixpacks, Heroku Buildpacks or your own Dockerfile — then routes traffic to it through Traefik."
+			points={
+				<>
+					<FrameworkLogos />
+					<Chips
+						label="Alternative to"
+						items={[
+							{ label: "Heroku" },
+							{ label: "Vercel", href: "/dokploy-vs-vercel" },
+							{ label: "Render", href: "/dokploy-vs-render" },
+						]}
+					/>
+				</>
+			}
+			footer={
+				<PointGrid
+					items={[
 						["Any build method", "Nixpacks, Buildpacks or Dockerfile."],
 						["Native Docker Compose", "Run multi-service stacks as one unit."],
 						["Preview deployments", "A live URL for every pull request."],
 						["Domains and SSL", "Certificates issued through Traefik."],
 					]}
-					footer={
-						<>
-							<FrameworkLogos />
-							<AlternativeTo
-								items={[
-									{ label: "Heroku" },
-									{ label: "Vercel", href: "/dokploy-vs-vercel" },
-									{ label: "Render", href: "/dokploy-vs-render" },
-								]}
-							/>
-						</>
-					}
 				/>
 			}
-			visual={<DeployCard />}
-		/>
-	);
-}
-
-/* ------------------------------------------------------------------ */
-/* Cycling tabs (shared by Databases, Sandboxes and Integrations)      */
-/* ------------------------------------------------------------------ */
-
-function useCycle(count: number, ms: number) {
-	const [active, setActive] = useState(0);
-	const [paused, setPaused] = useState(false);
-	const [cycle, setCycle] = useState(0);
-	useEffect(() => {
-		if (paused) return;
-		const t = setTimeout(() => {
-			setActive((a) => (a + 1) % count);
-			setCycle((c) => c + 1);
-		}, ms);
-		return () => clearTimeout(t);
-	}, [paused, cycle, count, ms]);
-	const pick = (i: number) => {
-		setActive(i);
-		setCycle((c) => c + 1);
-	};
-	return { active, paused, setPaused, cycle, pick };
-}
-
-function CycleBar({
-	cycle,
-	ms,
-	paused,
-	accent,
-	className,
-}: {
-	cycle: number;
-	ms: number;
-	paused: boolean;
-	accent: string;
-	className?: string;
-}) {
-	return (
-		<span
-			aria-hidden
-			key={cycle}
-			className={clsx(
-				"lp-progress absolute inset-x-0 h-px origin-left",
-				className ?? "bottom-0",
-			)}
-			style={{
-				background: accent,
-				animationDuration: `${ms}ms`,
-				animationPlayState: paused ? "paused" : "running",
-			}}
-		/>
-	);
-}
-
-function PanelHeader({
-	title,
-	badge,
-	live,
-}: {
-	title: ReactNode;
-	badge: string;
-	live?: boolean;
-}) {
-	return (
-		<div className="flex items-center justify-between gap-3 border-b border-[#1a1a1a] px-[18px] py-3.5">
-			<span className="truncate text-sm font-medium">{title}</span>
-			<span
-				className={clsx(
-					MONO,
-					"inline-flex flex-none items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-muted-foreground",
-				)}
-			>
-				<span
-					className={clsx("size-1.5 rounded-full", live && "lp-pulse")}
-					style={{ background: live ? "#00c950" : "var(--a)" }}
-				/>
-				{badge}
-			</span>
-		</div>
+		>
+			<DeployCard />
+		</Split>
 	);
 }
 
@@ -475,424 +343,167 @@ const TPL_SCENES: { query: string; host: string; items: Tpl[] }[] = [
 	},
 ];
 
-function useElapsed(resetKey: number, paused: boolean) {
+function useElapsed(resetKey: number, max: number) {
 	const [ms, setMs] = useState(0);
 	useEffect(() => {
+		let elapsed = 0;
 		setMs(0);
-	}, [resetKey]);
-	useEffect(() => {
-		if (paused) return;
-		const iv = setInterval(() => setMs((m) => m + 100), 100);
+		const iv = setInterval(() => {
+			elapsed += 100;
+			setMs(elapsed);
+			if (elapsed >= max) clearInterval(iv);
+		}, 100);
 		return () => clearInterval(iv);
-	}, [paused]);
+	}, [resetKey, max]);
 	return ms;
 }
 
-export function TemplatesSection() {
-	const accent = "#38bdf8";
-	const { active, paused, setPaused, cycle, pick } = useCycle(
-		TPL_SCENES.length,
-		TPL_SCENE_MS,
-	);
-	const scene = TPL_SCENES[active];
-	const t = useElapsed(cycle, paused);
+function TemplatesPanel() {
+	const cycle = useCycle(TPL_SCENES.length, TPL_SCENE_MS);
+	const scene = TPL_SCENES[cycle.active];
+	const t = useElapsed(cycle.cycle, 5000);
 	const typed = scene.query.slice(0, Math.floor(t / 110));
 	const shown = typed.length === scene.query.length;
 	const phase = t < 2600 ? "idle" : t < 4600 ? "deploying" : "live";
 	const first = scene.items[0];
 
 	return (
-		<Split
-			id="templates"
-			accent={accent}
-			bg={<SectionBg pattern="grid" accent={accent} reverse />}
-			text={
-				<SplitText
-					label="Templates"
-					accent={accent}
-					title={
-						<>
-							700+ open source apps.
-							<br />
-							One click away.
-						</>
-					}
-					description="Deploy tools like n8n, Supabase, Plausible or Open WebUI from the built-in template catalog. Each template is plain Docker Compose — read it, change it, own it."
-					points={[
-						["Ready to run", "Domains, volumes and env vars set up."],
-						["Yours to edit", "Every template is a Docker Compose file."],
-						[
-							"Databases included",
-							"PostgreSQL, MySQL, MongoDB, Redis and more.",
-						],
-						["Open source catalog", "Contribute your own on GitHub."],
-					]}
-					footer={
-						<Link
-							href="/templates"
-							className="group mt-2 inline-flex w-fit items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-foreground"
-						>
-							Browse all templates
-							<span className="transition-transform group-hover:translate-x-0.5">
-								→
-							</span>
-						</Link>
-					}
-				/>
-			}
-			visual={
-				<div
-					className="flex flex-col border border-border bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,.06),0_40px_120px_-40px_rgba(56,189,248,.22)]"
-					onMouseEnter={() => setPaused(true)}
-					onMouseLeave={() => setPaused(false)}
-				>
-					<div className="flex items-center gap-3 border-b border-[#1a1a1a] px-[18px] py-3">
-						<span className="text-sm font-medium">Templates</span>
-						<div
-							className={clsx(
-								MONO,
-								"flex h-8 flex-1 items-center gap-2 bg-[#050505] px-3 text-[12.5px] shadow-[inset_0_0_0_1px_#262626]",
-							)}
-						>
-							<span className="text-neutral-600">⌕</span>
-							<span className="text-foreground">{typed}</span>
-							{!shown && (
-								<span className="lp-blink inline-block h-[13px] w-[6px] bg-muted-foreground" />
-							)}
-							<span className="ml-auto text-neutral-600">701</span>
-						</div>
-					</div>
-					<div
-						role="tablist"
-						aria-label="Template categories"
-						className={clsx(
-							MONO,
-							"flex gap-1.5 border-b border-[#1a1a1a] px-[18px] py-2.5 text-xs",
-						)}
-					>
-						{TPL_SCENES.map((s, i) => {
-							const on = i === active;
-							return (
-								<button
-									key={s.query}
-									type="button"
-									role="tab"
-									aria-selected={on}
-									onClick={() => pick(i)}
-									className={clsx(
-										"relative overflow-hidden px-2.5 py-1 transition-colors",
-										on
-											? "bg-[#111] text-foreground shadow-[inset_0_0_0_1px_#333]"
-											: "text-muted-foreground hover:text-neutral-300",
-									)}
-								>
-									{s.query}
-									{on && (
-										<CycleBar
-											cycle={cycle}
-											ms={TPL_SCENE_MS}
-											paused={paused}
-											accent={accent}
-										/>
-									)}
-								</button>
-							);
-						})}
-					</div>
-					<div className="grid min-h-[236px] grid-cols-2 gap-px bg-[#1a1a1a] sm:grid-cols-3">
-						{scene.items.map((tpl, i) => {
-							const isFirst = i === 0;
-							return (
-								<div
-									key={`${scene.query}-${tpl.id}`}
-									className={clsx(
-										"flex items-center gap-3 bg-[#0a0a0a] p-3.5 transition-opacity duration-300",
-										shown ? "lp-fu opacity-100" : "opacity-0",
-										isFirst && phase !== "idle" && "bg-[#0f0f0f]",
-									)}
-									style={{ animationDelay: `${i * 50}ms` }}
-								>
-									<img
-										src={`${TPL_BASE}/${tpl.id}/${tpl.logo}`}
-										alt=""
-										width={32}
-										height={32}
-										loading="lazy"
-										decoding="async"
-										className="size-8 flex-none bg-white/[0.03] object-contain p-1 shadow-[inset_0_0_0_1px_#262626]"
-									/>
-									<div className="min-w-0 flex-1">
-										<div className="truncate text-[13px] font-medium">
-											{tpl.name}
-										</div>
-										<div
-											className={clsx(
-												MONO,
-												"truncate text-[11px] text-neutral-500",
-											)}
-										>
-											{tpl.tag}
-										</div>
-									</div>
-									{isFirst && (
-										<span
-											className={clsx(
-												MONO,
-												"flex-none px-2 py-1 text-[10px] uppercase tracking-[0.08em] transition-colors",
-												phase === "idle"
-													? "text-neutral-400 shadow-[inset_0_0_0_1px_#333]"
-													: "bg-foreground text-background",
-											)}
-										>
-											Deploy
-										</span>
-									)}
-								</div>
-							);
-						})}
-					</div>
-					<div
-						className={clsx(
-							MONO,
-							"flex min-h-[46px] items-center gap-2.5 border-t border-[#1a1a1a] px-[18px] text-[12.5px]",
-						)}
-					>
-						{phase === "idle" && (
-							<span className="text-neutral-500">
-								Pick a template to deploy it to your server.
-							</span>
-						)}
-						{phase === "deploying" && (
-							<span
-								key="d"
-								className="lp-logl flex w-full items-center gap-2.5"
-							>
-								<span style={{ color: accent }}>→</span>
-								<span className="text-neutral-300">Deploying {first.name}</span>
-								<span className="ml-auto text-neutral-500">
-									pulling images · creating volumes
-								</span>
-							</span>
-						)}
-						{phase === "live" && (
-							<span
-								key="l"
-								className="lp-logl flex w-full items-center gap-2.5"
-							>
-								<span className="text-green-400">✓</span>
-								<span className="text-foreground">{first.name} is live</span>
-								<span className="ml-auto text-foreground underline underline-offset-[3px]">
-									https://{scene.host}
-								</span>
-							</span>
-						)}
-					</div>
+		<Panel {...cycle.hover}>
+			<div className="flex items-center gap-3 border-b border-border px-[18px] py-3">
+				<span className="text-sm font-medium">Templates</span>
+				<div className="flex h-8 flex-1 items-center gap-2 rounded-lg bg-field px-3 font-mono text-[12.5px] shadow-[inset_0_0_0_1px_hsl(var(--input))]">
+					<span className="text-muted-foreground/70">⌕</span>
+					<span className="text-foreground">{typed}</span>
+					{!shown && (
+						<span className="lp-blink inline-block h-[13px] w-[6px] bg-muted-foreground" />
+					)}
+					<span className="ml-auto text-muted-foreground/70">701</span>
 				</div>
-			}
-		/>
-	);
-}
-
-/* ------------------------------------------------------------------ */
-/* Sandboxes                                                           */
-/* ------------------------------------------------------------------ */
-
-const SB_CYCLE_MS = 6500;
-const SB_IDLE = 300;
-
-const SANDBOX_RUNS: {
-	template: string;
-	file: string;
-	cmd: string;
-	out: string;
-	ms: string;
-}[] = [
-	{
-		template: "python",
-		file: "/home/user/main.py",
-		cmd: "python3 main.py",
-		out: "[1, 1, 2, 3, 5, 8, 13, 21]",
-		ms: "38 ms",
-	},
-	{
-		template: "node",
-		file: "/home/user/index.js",
-		cmd: "node index.js",
-		out: "{ ok: true, rows: 128 }",
-		ms: "61 ms",
-	},
-	{
-		template: "go",
-		file: "/home/user/main.go",
-		cmd: "go run main.go",
-		out: "hello from go1.24",
-		ms: "1.4 s",
-	},
-	{
-		template: "bun",
-		file: "/home/user/index.ts",
-		cmd: "bun run index.ts",
-		out: "✓ 24 tests passed",
-		ms: "212 ms",
-	},
-];
-
-function sandboxLines(r: (typeof SANDBOX_RUNS)[number]): Line[] {
-	return [
-		{ mark: "$", text: "sandbox.create", meta: `template: "${r.template}"` },
-		{ mark: "✓", text: "sb_k2f9x running", meta: "isolated network" },
-		{ mark: "$", text: "sandbox.writeFile", meta: r.file },
-		{ mark: "$", text: "sandbox.exec", meta: r.cmd },
-		{ mark: "→", text: "stdout", meta: r.out },
-		{ mark: "✓", text: "exitCode 0", meta: r.ms },
-	];
-}
-
-function IdleCountdown({ resetKey }: { resetKey: number }) {
-	const [left, setLeft] = useState(SB_IDLE);
-	useEffect(() => {
-		setLeft(SB_IDLE);
-		const iv = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);
-		return () => clearInterval(iv);
-	}, [resetKey]);
-	return (
-		<>
-			{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}
-		</>
-	);
-}
-
-export function SandboxesSection() {
-	const accent = "#fb923c";
-	const { active, paused, setPaused, cycle, pick } = useCycle(
-		SANDBOX_RUNS.length,
-		SB_CYCLE_MS,
-	);
-	const run = SANDBOX_RUNS[active];
-	return (
-		<Split
-			id="sandboxes"
-			reverse
-			accent={accent}
-			bg={<SectionBg pattern="dots" accent={accent} />}
-			text={
-				<SplitText
-					label="Sandboxes"
-					accent={accent}
-					title={
-						<>
-							Run untrusted code.
-							<br />
-							Throw it away.
-						</>
-					}
-					description="Short-lived, isolated containers for AI agents, code interpreters and automations. Create one through the API, run commands, read and write files — it removes itself when you're done."
-					points={[
-						[
-							"Isolated by default",
-							"No network access, CPU and memory limits.",
-						],
-						["Expire on their own", "Inactivity timeout and a 24h hard limit."],
-						["11 templates", "Python, Node.js, Go, Rust, Bun and more."],
-						["Any server", "Run on Dokploy or a remote server."],
-					]}
-					footer={
-						<Link
-							href="https://docs.dokploy.com/docs/core/sandboxes"
-							target="_blank"
-							className="group mt-2 inline-flex w-fit items-center gap-2 text-sm text-neutral-300 transition-colors hover:text-foreground"
+			</div>
+			<PanelTabs
+				label="Template categories"
+				items={TPL_SCENES.map((s) => s.query)}
+				cycle={cycle}
+			/>
+			<div className="grid min-h-[236px] grid-cols-2 gap-px bg-border sm:grid-cols-3">
+				{scene.items.map((tpl, i) => {
+					const isFirst = i === 0;
+					return (
+						<div
+							key={`${scene.query}-${tpl.id}`}
+							className={cn(
+								"flex items-center gap-3 bg-card p-3.5 transition-opacity duration-300",
+								shown ? "lp-fu opacity-100" : "opacity-0",
+								isFirst && phase !== "idle" && "bg-accent",
+							)}
+							style={{ animationDelay: `${i * 50}ms` }}
 						>
-							Read the sandbox docs
-							<span className="transition-transform group-hover:translate-x-0.5">
-								→
-							</span>
-						</Link>
-					}
-				/>
-			}
-			visual={
-				<div
-					className="flex flex-col border border-border bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,.06),0_40px_120px_-40px_rgba(251,146,60,.25)]"
-					onMouseEnter={() => setPaused(true)}
-					onMouseLeave={() => setPaused(false)}
-				>
-					<PanelHeader
-						title={
-							<>
-								Sandbox · <span className={MONO}>agent-run-42</span>
-							</>
-						}
-						badge="Running"
-						live
-					/>
-					<div
-						role="tablist"
-						aria-label="Sandbox templates"
-						className={clsx(
-							MONO,
-							"flex gap-1.5 border-b border-[#1a1a1a] px-[18px] py-3 text-xs",
-						)}
-					>
-						{SANDBOX_RUNS.map((r, i) => {
-							const on = i === active;
-							return (
-								<button
-									key={r.template}
-									type="button"
-									role="tab"
-									aria-selected={on}
-									onClick={() => pick(i)}
-									className={clsx(
-										"relative overflow-hidden px-2.5 py-1 transition-colors",
-										on
-											? "bg-[#111] text-foreground shadow-[inset_0_0_0_1px_#333]"
-											: "text-muted-foreground hover:text-neutral-300",
+							<img
+								src={`${TPL_BASE}/${tpl.id}/${tpl.logo}`}
+								alt=""
+								width={32}
+								height={32}
+								loading="lazy"
+								decoding="async"
+								className="size-8 flex-none rounded-md bg-white/[0.03] object-contain p-1 shadow-[inset_0_0_0_1px_hsl(var(--input))]"
+							/>
+							<div className="min-w-0 flex-1">
+								<div className="truncate text-[13px] font-medium">
+									{tpl.name}
+								</div>
+								<div
+									className={cn(
+										"truncate text-xs text-muted-foreground",
+										isFirst && "sm:hidden",
 									)}
 								>
-									{r.template}
-									{on && (
-										<CycleBar
-											cycle={cycle}
-											ms={SB_CYCLE_MS}
-											paused={paused}
-											accent={accent}
-										/>
-									)}
-								</button>
-							);
-						})}
-						<span className="ml-auto self-center text-muted-foreground">
-							+7 more
-						</span>
-					</div>
-					<div key={run.template} className="lp-fu min-h-[244px]">
-						<LinesPanel lines={sandboxLines(run)} />
-					</div>
-					<div
-						className={clsx(
-							MONO,
-							"grid grid-cols-2 gap-px border-t border-[#1a1a1a] bg-[#1a1a1a] text-xs sm:grid-cols-4",
-						)}
-					>
-						{[
-							["CPU", "1 vCPU"],
-							["Memory", "512 MB"],
-							["Network", "Isolated"],
-							["Idle timeout", null],
-						].map(([k, v]) => (
-							<div key={k} className="bg-[#0a0a0a] px-[18px] py-3">
-								<div className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-									{k}
-								</div>
-								<div className="mt-1 text-foreground">
-									{v ?? <IdleCountdown resetKey={cycle} />}
+									{tpl.tag}
 								</div>
 							</div>
-						))}
-					</div>
-				</div>
+							{isFirst && (
+								<span
+									className={cn(
+										"flex-none rounded-md px-2 py-1 text-[11px] font-medium transition-colors max-sm:hidden",
+										phase === "idle"
+											? "text-muted-foreground shadow-[inset_0_0_0_1px_hsl(var(--input))]"
+											: "bg-foreground text-background",
+									)}
+								>
+									Deploy
+								</span>
+							)}
+						</div>
+					);
+				})}
+			</div>
+			<div className="flex min-h-[46px] items-center gap-2.5 border-t border-border px-[18px] font-mono text-[12.5px]">
+				{phase === "idle" && (
+					<span className="text-muted-foreground">
+						Pick a template to deploy it to your server.
+					</span>
+				)}
+				{phase === "deploying" && (
+					<span key="d" className="lp-logl flex w-full items-center gap-2.5">
+						<span className="text-[var(--a)]">→</span>
+						<span className="flex-none text-foreground/85">
+							Deploying {first.name}
+						</span>
+						<span className="ml-auto truncate text-muted-foreground">
+							pulling images · creating volumes
+						</span>
+					</span>
+				)}
+				{phase === "live" && (
+					<span key="l" className="lp-logl flex w-full items-center gap-2.5">
+						<span className="text-green-400">✓</span>
+						<span className="flex-none text-foreground">
+							{first.name} is live
+						</span>
+						<span className="ml-auto truncate text-foreground underline underline-offset-[3px]">
+							https://{scene.host}
+						</span>
+					</span>
+				)}
+			</div>
+		</Panel>
+	);
+}
+
+export function TemplatesSection() {
+	return (
+		<Section
+			id="templates"
+			center
+			label="Templates"
+			title={
+				<>
+					700+ open source apps.
+					<br />
+					One click away.
+				</>
 			}
-		/>
+			description="Deploy tools like n8n, Supabase, Plausible or Open WebUI from the built-in template catalog. Each template is plain Docker Compose — read it, change it, own it."
+			action={
+				<Action href="/templates" variant="outline">
+					Browse all templates
+				</Action>
+			}
+		>
+			<div className="relative px-5 pb-10 sm:px-6 sm:py-14">
+				<TemplateWall />
+				<div className="relative mx-auto max-w-2xl">
+					<TemplatesPanel />
+				</div>
+			</div>
+			<PointGrid
+				items={[
+					["Ready to run", "Domains, volumes and env vars set up."],
+					["Yours to edit", "Every template is a Docker Compose file."],
+					["Databases included", "PostgreSQL, MySQL, MongoDB, Redis and more."],
+					["Open source catalog", "Contribute your own on GitHub."],
+				]}
+			/>
+		</Section>
 	);
 }
 
@@ -900,11 +511,9 @@ export function SandboxesSection() {
 /* Integrations                                                        */
 /* ------------------------------------------------------------------ */
 
-const INT_CYCLE_MS = 7000;
-
 type Integration = {
 	key: string;
-	name: string;
+	title: string;
 	text: string;
 	install: string;
 	repo: string;
@@ -915,7 +524,7 @@ type Integration = {
 const INTEGRATIONS: Integration[] = [
 	{
 		key: "terraform",
-		name: "Terraform",
+		title: "Terraform",
 		text: "Projects, apps, databases and domains as code. OpenTofu works too.",
 		install: "terraform init",
 		repo: "Dokploy/terraform-provider-dokploy",
@@ -938,7 +547,7 @@ resource "dokploy_domain" "web" {
 	},
 	{
 		key: "pulumi",
-		name: "Pulumi",
+		title: "Pulumi",
 		text: "The same resources in TypeScript, Python, Go or .NET.",
 		install: "npm install @dokploy/pulumi",
 		repo: "Dokploy/pulumi-dokploy",
@@ -961,7 +570,7 @@ const web = new dokploy.Application("web", {
 	},
 	{
 		key: "sdk",
-		name: "TypeScript SDK",
+		title: "TypeScript SDK",
 		text: "Typed client for the full API, generated from the OpenAPI spec.",
 		install: "npm install @dokploy/sdk",
 		repo: "Dokploy/sdk",
@@ -983,7 +592,7 @@ await applicationCreate({
 	},
 	{
 		key: "cli",
-		name: "CLI",
+		title: "CLI",
 		text: "Every API action from your terminal or CI, with JSON output.",
 		install: "npm install -g @dokploy/cli",
 		repo: "Dokploy/cli",
@@ -1002,7 +611,7 @@ $ dokploy postgres create --name shop-db --environmentId env_41c`,
 	},
 	{
 		key: "mcp",
-		name: "MCP server",
+		title: "MCP server",
 		text: "Built into Dokploy. Paste the URL, sign in, pick an organization.",
 		install:
 			"claude mcp add --transport http dokploy https://dokploy.example.com/api/mcp",
@@ -1032,7 +641,7 @@ const KEYWORDS = /^(resource|import|from|const|await|new|true|false|\$)$/;
 
 function CodeLine({ line }: { line: string }) {
 	if (/^\s*\/\//.test(line))
-		return <span className="text-neutral-600">{line}</span>;
+		return <span className="text-muted-foreground/70">{line}</span>;
 	if (line.startsWith("✓"))
 		return <span className="text-green-400">{line}</span>;
 	const parts = line.split(/("[^"]*"|\b[\w$]+\b|\$)/);
@@ -1049,7 +658,7 @@ function CodeLine({ line }: { line: string }) {
 					);
 				if (KEYWORDS.test(p))
 					return (
-						<span key={k} style={{ color: "var(--a)" }}>
+						<span key={k} className="text-[var(--a)]">
 							{p}
 						</span>
 					);
@@ -1060,105 +669,39 @@ function CodeLine({ line }: { line: string }) {
 }
 
 export function IntegrationsSection() {
-	const accent = "#f472b6";
-	const { active, paused, setPaused, cycle, pick } = useCycle(
-		INTEGRATIONS.length,
-		INT_CYCLE_MS,
-	);
-	const it = INTEGRATIONS[active];
-	const lines = it.code.split("\n");
+	const cycle = useCycle(INTEGRATIONS.length, 7000);
+	const it = INTEGRATIONS[cycle.active];
 	return (
-		<section
+		<Section
 			id="integrations"
-			className="relative overflow-hidden border-t border-border px-4 py-24 sm:px-8 sm:py-28"
-			style={{ "--a": accent } as CSSProperties}
+			center
+			label="Integrations"
+			title={
+				<>
+					Dokploy as code.
+					<br />
+					In the tools you use.
+				</>
+			}
+			description="Everything in the dashboard is an API. Drive it from Terraform, Pulumi, TypeScript, your terminal or an AI agent — official and open source."
+			action={
+				<Action href="https://github.com/Dokploy" variant="outline">
+					View on GitHub
+				</Action>
+			}
 		>
-			<SectionBg pattern="grid" accent={accent} />
-			<div className="relative z-[1] mx-auto flex max-w-[1200px] flex-col gap-12">
-				<div className="flex flex-wrap items-end justify-between gap-6">
-					<div className="flex max-w-[640px] flex-col gap-5">
-						<Eyebrow label="Integrations" accent={accent} />
-						<h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]">
-							Dokploy as code.
-							<br />
-							In the tools you use.
-						</h2>
-						<p className="text-lg leading-relaxed text-muted-foreground">
-							Everything in the dashboard is an API. Drive it from Terraform,
-							Pulumi, TypeScript, your terminal or an AI agent — official and
-							open source.
-						</p>
-					</div>
-					<Link
-						href="https://github.com/Dokploy"
-						target="_blank"
-						className="group inline-flex h-10 items-center gap-2 rounded-lg border border-[#333] px-4 text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
-					>
-						View on GitHub
-						<span className="transition-transform group-hover:translate-x-0.5">
-							→
-						</span>
-					</Link>
+			<div className="grid border-t border-border" {...cycle.hover}>
+				<div className="min-w-0 border-border lg:order-last lg:border-t">
+					<CycleTabs
+						label="Integrations"
+						items={INTEGRATIONS}
+						cycle={cycle}
+						className="lg:grid-cols-5"
+					/>
 				</div>
-				<div
-					className="grid gap-4 lg:grid-cols-[1fr_1.5fr]"
-					onMouseEnter={() => setPaused(true)}
-					onMouseLeave={() => setPaused(false)}
-				>
-					<div
-						role="tablist"
-						aria-label="Integrations"
-						className="flex min-w-0 flex-col gap-px border border-border bg-border"
-					>
-						{INTEGRATIONS.map((s, i) => {
-							const on = i === active;
-							return (
-								<button
-									key={s.key}
-									type="button"
-									role="tab"
-									aria-selected={on}
-									onClick={() => pick(i)}
-									className={clsx(
-										"relative flex flex-1 flex-col gap-1.5 overflow-hidden px-6 py-5 text-left transition-colors",
-										on ? "bg-[#0a0a0a]" : "bg-background hover:bg-[#070707]",
-									)}
-								>
-									<span
-										className={clsx(
-											"text-[15px] font-medium transition-colors",
-											on ? "text-foreground" : "text-neutral-400",
-										)}
-									>
-										{s.name}
-									</span>
-									<span
-										className={clsx(
-											"text-sm leading-normal transition-colors",
-											on ? "text-muted-foreground" : "text-neutral-600",
-										)}
-									>
-										{s.text}
-									</span>
-									{on && (
-										<CycleBar
-											cycle={cycle}
-											ms={INT_CYCLE_MS}
-											paused={paused}
-											accent={accent}
-										/>
-									)}
-								</button>
-							);
-						})}
-					</div>
-					<div className="flex min-w-0 flex-col border border-border bg-[#0a0a0a]">
-						<div
-							className={clsx(
-								MONO,
-								"flex items-center justify-between gap-3 border-b border-[#1a1a1a] px-[18px] py-3 text-xs",
-							)}
-						>
+				<div className="stage min-w-0 border-t border-border px-5 py-8 sm:px-6 sm:py-12 lg:border-t-0 lg:py-20">
+					<Panel className="mx-auto max-w-3xl">
+						<div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3.5 font-mono text-xs sm:px-6">
 							<span className="text-foreground">{it.file}</span>
 							<Link
 								href={`https://github.com/${it.repo}`}
@@ -1170,14 +713,11 @@ export function IntegrationsSection() {
 						</div>
 						<pre
 							key={it.key}
-							className={clsx(
-								MONO,
-								"lp-fu min-h-[360px] flex-1 overflow-x-auto p-[18px] text-[12.5px] leading-[1.7] text-neutral-300",
-							)}
+							className="lp-fu min-h-[420px] flex-1 overflow-x-auto px-5 py-5 font-mono text-[12.5px] leading-[1.7] text-foreground/85 sm:px-6"
 						>
-							{lines.map((l, i) => (
+							{it.code.split("\n").map((l, i) => (
 								<div key={i} className="flex">
-									<span className="w-8 flex-none select-none text-neutral-700">
+									<span className="w-8 flex-none select-none text-ring">
 										{i + 1}
 									</span>
 									<span className="whitespace-pre">
@@ -1186,24 +726,19 @@ export function IntegrationsSection() {
 								</div>
 							))}
 						</pre>
-						<div
-							className={clsx(
-								MONO,
-								"flex items-center gap-2.5 border-t border-[#1a1a1a] px-[18px] py-3 text-xs",
-							)}
-						>
-							<span style={{ color: accent }}>$</span>
-							<span className="truncate text-neutral-300">{it.install}</span>
+						<div className="flex items-center gap-2.5 border-t border-border px-5 py-3.5 font-mono text-xs sm:px-6">
+							<span className="text-[var(--a)]">$</span>
+							<span className="truncate text-foreground/85">{it.install}</span>
 						</div>
-					</div>
+					</Panel>
 				</div>
 			</div>
-		</section>
+		</Section>
 	);
 }
 
 /* ------------------------------------------------------------------ */
-/* 06 Monitor and observe                                              */
+/* Monitor and observe                                                 */
 /* ------------------------------------------------------------------ */
 
 const POINTS = 60;
@@ -1277,7 +812,6 @@ const H = 110;
 function MetricChart({
 	label,
 	service,
-	color,
 	values,
 	max,
 	ticks,
@@ -1288,7 +822,6 @@ function MetricChart({
 }: {
 	label: string;
 	service: string;
-	color: string;
 	values: number[];
 	max: number;
 	ticks: number[];
@@ -1304,33 +837,25 @@ function MetricChart({
 	const d = smoothPath(pts);
 	const last = pts[pts.length - 1];
 	return (
-		<div className="lp-lift flex flex-col border border-border bg-[#0a0a0a] p-6">
+		<div className="flex flex-col bg-background p-5 sm:p-6 lg:p-8">
 			<div className="flex items-start justify-between gap-3">
 				<div>
-					<div className="flex items-center gap-2 text-[13px] text-muted-foreground">
+					<div className="flex items-center gap-2.5 text-[13px] text-foreground">
 						{label}
-						<span
-							className={clsx(
-								MONO,
-								"inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.08em] text-neutral-500",
-							)}
-						>
-							<span
-								className="lp-pulse size-1.5 rounded-full"
-								style={{ background: color }}
-							/>
+						<span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+							<span className="lp-pulse size-1.5 rounded-full bg-[#00c950]" />
 							Live
 						</span>
 					</div>
-					<div className={clsx(MONO, "mt-1 text-[11px] text-neutral-500")}>
+					<div className="mt-1 font-mono text-xs text-muted-foreground">
 						{service}
 					</div>
 				</div>
 				<div className="text-right">
-					<div className="text-lg font-semibold tabular-nums leading-none text-foreground">
+					<div className="text-lg font-medium tabular-nums leading-none text-foreground">
 						{value}
 					</div>
-					<div className={clsx(MONO, "mt-1.5 text-[11px] text-neutral-500")}>
+					<div className="mt-1.5 font-mono text-xs text-muted-foreground">
 						{sub}
 					</div>
 				</div>
@@ -1345,8 +870,8 @@ function MetricChart({
 				>
 					<defs>
 						<linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-							<stop offset="0" stopColor={color} stopOpacity=".28" />
-							<stop offset="1" stopColor={color} stopOpacity="0" />
+							<stop offset="0" stopColor="var(--a)" stopOpacity=".28" />
+							<stop offset="1" stopColor="var(--a)" stopOpacity="0" />
 						</linearGradient>
 					</defs>
 					{ticks.map((t) => (
@@ -1356,7 +881,7 @@ function MetricChart({
 							x2={W}
 							y1={y(t)}
 							y2={y(t)}
-							stroke="#1f1f1f"
+							stroke="hsl(var(--border))"
 							strokeDasharray="2 4"
 							vectorEffect="non-scaling-stroke"
 						/>
@@ -1365,7 +890,7 @@ function MetricChart({
 					<path
 						d={d}
 						fill="none"
-						stroke={color}
+						stroke="var(--a)"
 						strokeWidth="1.5"
 						strokeLinejoin="round"
 						vectorEffect="non-scaling-stroke"
@@ -1376,29 +901,22 @@ function MetricChart({
 					style={{
 						left: `calc((100% - 2.25rem) * ${last[0] / W})`,
 						top: `${(last[1] / H) * 120}px`,
-						background: color,
-						boxShadow: `0 0 0 4px color-mix(in srgb, ${color} 25%, transparent)`,
+						background: "var(--a)",
+						boxShadow:
+							"0 0 0 4px color-mix(in srgb, var(--a) 25%, transparent)",
 					}}
 				/>
 				{ticks.map((t) => (
 					<span
 						key={t}
-						className={clsx(
-							MONO,
-							"absolute right-0 -translate-y-1/2 text-[10px] text-neutral-600",
-						)}
+						className="font-mono absolute right-0 -translate-y-1/2 text-[10px] text-muted-foreground/70"
 						style={{ top: `${(y(t) / H) * 120}px` }}
 					>
 						{tickLabel(t)}
 					</span>
 				))}
 			</div>
-			<div
-				className={clsx(
-					MONO,
-					"mt-2 flex justify-between pr-9 text-[10px] text-neutral-600",
-				)}
-			>
+			<div className="font-mono mt-2 flex justify-between pr-9 text-[10px] text-muted-foreground/70">
 				<span>60s</span>
 				<span>30s</span>
 				<span>now</span>
@@ -1419,11 +937,13 @@ const ALERTS: [string, string][] = [
 ];
 
 export function MonitorSection() {
-	const accent = "#f472b6";
 	const [metrics, setMetrics] = useState(seedMetrics);
 	const [alertIdx, setAlertIdx] = useState(0);
+	const ref = useRef<HTMLDivElement>(null);
+	const visible = useInView(ref);
 
 	useEffect(() => {
+		if (!visible) return;
 		const tick = setInterval(
 			() => setMetrics((m) => step(m, Math.random)),
 			1000,
@@ -1433,7 +953,7 @@ export function MonitorSection() {
 			clearInterval(tick);
 			clearInterval(al);
 		};
-	}, []);
+	}, [visible]);
 
 	const cpuNow = metrics.cpu[metrics.cpu.length - 1];
 	const cpuAvg = metrics.cpu.reduce((a, b) => a + b, 0) / metrics.cpu.length;
@@ -1447,27 +967,16 @@ export function MonitorSection() {
 	}));
 
 	return (
-		<section
-			className="relative overflow-hidden border-t border-border px-4 py-24 sm:px-8 sm:py-28"
-			style={{ "--a": accent } as CSSProperties}
+		<Section
+			label="Monitor and observe"
+			title="See what every container is doing."
+			description="Real-time CPU, memory and network for each service, live logs, and alerts when something needs you."
 		>
-			<SectionBg pattern="diag" accent={accent} reverse />
-			<div className="relative z-[1] mx-auto flex max-w-[1200px] flex-col gap-12">
-				<div className="flex flex-col items-center gap-5 text-center">
-					<Eyebrow label="Monitor and observe" accent={accent} />
-					<h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]">
-						See what every container is doing.
-					</h2>
-					<p className="max-w-[560px] text-lg leading-relaxed text-muted-foreground">
-						Real-time CPU, memory and network for each service, live logs, and
-						alerts when something needs you.
-					</p>
-				</div>
-				<div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+			<div ref={ref}>
+				<CellGrid>
 					<MetricChart
 						label="CPU"
 						service="api-7f9c4"
-						color="#f472b6"
 						gid="lp-cpu"
 						values={metrics.cpu}
 						max={100}
@@ -1479,7 +988,6 @@ export function MonitorSection() {
 					<MetricChart
 						label="Memory"
 						service="api-7f9c4"
-						color="#a78bfa"
 						gid="lp-mem"
 						values={metrics.mem}
 						max={768}
@@ -1488,24 +996,17 @@ export function MonitorSection() {
 						value={`${Math.round(memNow)} MB`}
 						sub={`of 1 GB · ${Math.round((memNow / MEM_LIMIT) * 100)}%`}
 					/>
-					<div className="lp-lift flex flex-col gap-2.5 border border-border bg-[#0a0a0a] p-6 md:col-span-2 lg:col-span-1">
-						<div className="flex justify-between text-[13px] text-muted-foreground">
-							<span>Alerts</span>
-							<span
-								className={clsx(
-									MONO,
-									"text-[10px] uppercase tracking-[0.08em] text-neutral-500",
-								)}
-							>
-								Slack · Discord · Email
-							</span>
+					<div className="flex flex-col gap-2.5 bg-background p-5 sm:col-span-2 sm:p-6 lg:col-span-1 lg:p-8">
+						<div className="mb-1 flex justify-between text-[13px] text-muted-foreground">
+							<span className="text-foreground">Alerts</span>
+							<span>Slack · Discord · Email</span>
 						</div>
 						{alerts.map(({ a, when, k }) => (
 							<div
 								key={`${alertIdx}-${k}`}
-								className={clsx(
-									"flex items-center gap-2.5 bg-[#111] px-3 py-2.5 text-[13px]",
-									k === 0 && "lp-logl shadow-[inset_2px_0_0_#fafafa]",
+								className={cn(
+									"flex items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-[13px]",
+									k === 0 && "lp-logl",
 								)}
 							>
 								<span
@@ -1513,30 +1014,27 @@ export function MonitorSection() {
 									style={{ background: a[1] }}
 								/>
 								<span className="min-w-0 flex-1 truncate">{a[0]}</span>
-								<span className={clsx(MONO, "text-[11px] text-neutral-500")}>
+								<span className="font-mono text-[11px] text-muted-foreground">
 									{when}
 								</span>
 							</div>
 						))}
 					</div>
-				</div>
+				</CellGrid>
 			</div>
-		</section>
+		</Section>
 	);
 }
 
 /* ------------------------------------------------------------------ */
-/* 05 Security                                                         */
+/* Security                                                            */
 /* ------------------------------------------------------------------ */
-
-type Mark = "$" | "·" | "→" | "✓" | "✗";
-type Line = { mark: Mark; text: string; meta?: string };
 
 type SecurityItem = {
 	key: string;
 	title: string;
 	text: string;
-	enterprise?: boolean;
+	badge?: string;
 	panel: { title: string; badge: string; lines?: Line[] };
 };
 
@@ -1600,7 +1098,7 @@ const SECURITY: SecurityItem[] = [
 		key: "sso",
 		title: "SSO/SAML and SCIM",
 		text: "Sign in with Azure, Okta and more. Users synced automatically.",
-		enterprise: true,
+		badge: "Enterprise",
 		panel: {
 			title: "Identity · acme.okta.com",
 			badge: "SAML 2.0",
@@ -1637,7 +1135,7 @@ const SECURITY: SecurityItem[] = [
 		key: "audit",
 		title: "Audit logs",
 		text: "A record of who changed what, and when.",
-		enterprise: true,
+		badge: "Enterprise",
 		panel: { title: "Audit Logs", badge: "Live" },
 	},
 	{
@@ -1673,66 +1171,10 @@ const AUDIT_POOL: [string, string, string][] = [
 	["ana", "backup.create", "postgres"],
 ];
 
-const CYCLE_MS = 5500;
 const fmtTime = (s: number) =>
 	[Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60]
 		.map((n) => String(n).padStart(2, "0"))
 		.join(":");
-
-function markClass(mark: Mark) {
-	switch (mark) {
-		case "$":
-			return "text-neutral-500";
-		case "✓":
-			return "text-green-400";
-		case "✗":
-			return "text-neutral-600";
-		case "→":
-			return "text-[var(--a)]";
-		default:
-			return "text-neutral-600";
-	}
-}
-
-function LinesPanel({ lines }: { lines: Line[] }) {
-	const [step, setStep] = useState(0);
-	useEffect(() => {
-		if (step >= lines.length) return;
-		const t = setTimeout(() => setStep((s) => s + 1), step === 0 ? 250 : 520);
-		return () => clearTimeout(t);
-	}, [step, lines.length]);
-	return (
-		<div className={clsx(MONO, "flex flex-col gap-2.5 p-[18px] text-[12.5px]")}>
-			{lines.slice(0, step).map((l) => (
-				<div key={l.text + (l.meta ?? "")} className="lp-logl flex gap-2.5">
-					<span className={clsx("w-3 flex-none", markClass(l.mark))}>
-						{l.mark}
-					</span>
-					<span
-						className={clsx(
-							"min-w-0",
-							l.mark === "$" || l.mark === "✓"
-								? "text-foreground"
-								: l.mark === "✗"
-									? "text-neutral-600 line-through"
-									: "text-neutral-300",
-						)}
-					>
-						{l.text}
-					</span>
-					{l.meta && (
-						<span className="ml-auto truncate pl-3 text-right text-neutral-500">
-							{l.meta}
-						</span>
-					)}
-				</div>
-			))}
-			{step < lines.length && (
-				<span className="lp-blink inline-block h-[13px] w-[7px] bg-muted-foreground" />
-			)}
-		</div>
-	);
-}
 
 const AUDIT_ROWS = 8;
 
@@ -1744,7 +1186,11 @@ function AuditPanel() {
 			r,
 		})),
 	);
+	const ref = useRef<HTMLDivElement>(null);
+	const visible = useInView(ref);
+
 	useEffect(() => {
+		if (!visible) return;
 		const iv = setInterval(() => {
 			setRows((prev) => {
 				const id = prev[0].id + 1;
@@ -1757,22 +1203,24 @@ function AuditPanel() {
 			});
 		}, 1400);
 		return () => clearInterval(iv);
-	}, []);
+	}, [visible]);
+
 	return (
 		<div
-			className={clsx(MONO, "overflow-hidden text-xs text-muted-foreground")}
+			ref={ref}
+			className="overflow-hidden font-mono text-xs text-muted-foreground"
 		>
 			{rows.map(({ id, t, r }, i) => (
 				<div
 					key={id}
-					className={clsx(
-						"grid grid-cols-[64px_52px_minmax(0,1fr)_auto] gap-3 border-t border-[#1a1a1a] px-[18px] py-2.5 first:border-t-0",
-						i === 0 && "lp-logl bg-[#111]",
+					className={cn(
+						"grid grid-cols-[64px_52px_minmax(0,1fr)_auto] gap-3 border-t border-border px-[18px] py-2.5 first:border-t-0",
+						i === 0 && "lp-logl bg-accent",
 					)}
 				>
-					<span className="text-neutral-600">{fmtTime(t)}</span>
+					<span className="text-muted-foreground/70">{fmtTime(t)}</span>
 					<span className="text-foreground">{r[0]}</span>
-					<span className={clsx("truncate", i === 0 && "text-foreground")}>
+					<span className={cn("truncate", i === 0 && "text-foreground")}>
 						{r[1]}
 					</span>
 					<span className="truncate text-right">{r[2]}</span>
@@ -1783,85 +1231,44 @@ function AuditPanel() {
 }
 
 export function SecuritySection() {
-	const accent = "#818cf8";
-	const [active, setActive] = useState(0);
-	const [paused, setPaused] = useState(false);
-	const [cycle, setCycle] = useState(0);
-
-	useEffect(() => {
-		if (paused) return;
-		const t = setTimeout(() => {
-			setActive((a) => (a + 1) % SECURITY.length);
-			setCycle((c) => c + 1);
-		}, CYCLE_MS);
-		return () => clearTimeout(t);
-	}, [paused, cycle]);
-
-	const pick = (i: number) => {
-		setActive(i);
-		setCycle((c) => c + 1);
-	};
-	const item = SECURITY[active];
+	const cycle = useCycle(SECURITY.length, 5500);
+	const item = SECURITY[cycle.active];
 
 	return (
-		<section
+		<Section
 			id="security"
-			className="relative overflow-hidden border-t border-border px-4 py-24 sm:px-8 sm:py-28"
-			style={{ "--a": accent } as CSSProperties}
+			label="Security"
+			title={
+				<>
+					Your infrastructure.
+					<br />
+					Your data. Your rules.
+				</>
+			}
+			description="Dokploy runs where you decide — your servers, your cloud or your data center — with the access controls your security team expects."
+			action={
+				<Action href="/contact" variant="outline">
+					Talk to Sales
+				</Action>
+			}
 		>
-			<SectionBg pattern="hl" accent={accent} />
-			<div className="relative z-[1] mx-auto flex max-w-[1200px] flex-col gap-12">
-				<div className="flex flex-wrap items-end justify-between gap-6">
-					<div className="flex max-w-[640px] flex-col gap-5">
-						<Eyebrow label="Security" accent={accent} />
-						<h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[52px]">
-							Your infrastructure.
-							<br />
-							Your data. Your rules.
-						</h2>
-						<p className="text-lg leading-relaxed text-muted-foreground">
-							Dokploy runs where you decide — your servers, your cloud or your
-							data center — with the access controls your security team expects.
-						</p>
-					</div>
-					<Link
-						href="/contact"
-						className="group inline-flex h-10 items-center gap-2 rounded-lg border border-[#333] px-4 text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
-					>
-						Talk to Sales
-						<span className="transition-transform group-hover:translate-x-0.5">
-							→
-						</span>
-					</Link>
-				</div>
-				<div
-					className="grid gap-4 lg:grid-cols-[1fr_1.4fr]"
-					onMouseEnter={() => setPaused(true)}
-					onMouseLeave={() => setPaused(false)}
-				>
-					<div className="flex min-h-[380px] min-w-0 flex-col border border-border bg-[#0a0a0a]">
-						<div className="flex items-center justify-between gap-3 border-b border-[#1a1a1a] px-[18px] py-3.5">
-							<span className="truncate text-sm font-medium">
-								{item.panel.title}
-							</span>
-							<span
-								className={clsx(
-									MONO,
-									"inline-flex flex-none items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-muted-foreground",
-								)}
-							>
-								<span
-									className={clsx(
-										"size-1.5 rounded-full",
-										item.key === "audit" ? "lp-pulse bg-[#00c950]" : "",
-									)}
-									style={
-										item.key === "audit" ? undefined : { background: accent }
-									}
-								/>
-								{item.panel.badge}
-							</span>
-						</div>
+			<div
+				className="grid border-t border-border lg:grid-cols-2"
+				{...cycle.hover}
+			>
+				<CycleTabs
+					label="Security features"
+					items={SECURITY}
+					cycle={cycle}
+					className="lg:grid-cols-2"
+				/>
+				<div className="stage flex min-w-0 items-center border-t border-border p-5 sm:p-6 lg:order-first lg:border-r lg:border-t-0 lg:p-8">
+					<Panel className="min-h-[370px] w-full">
+						<PanelHeader
+							title={item.panel.title}
+							badge={item.panel.badge}
+							live={item.key === "audit"}
+						/>
 						<div
 							key={item.key}
 							className="lp-fu min-h-0 flex-1 overflow-hidden"
@@ -1872,108 +1279,70 @@ export function SecuritySection() {
 								<LinesPanel lines={item.panel.lines ?? []} />
 							)}
 						</div>
-					</div>
-					<div
-						role="tablist"
-						aria-label="Security features"
-						className="grid min-w-0 gap-px border border-border bg-border sm:grid-cols-2"
-					>
-						{SECURITY.map((s, i) => {
-							const on = i === active;
-							return (
-								<button
-									key={s.key}
-									type="button"
-									role="tab"
-									aria-selected={on}
-									onClick={() => pick(i)}
-									className={clsx(
-										"relative flex flex-col gap-2 overflow-hidden p-7 text-left transition-colors",
-										on ? "bg-[#0a0a0a]" : "bg-background hover:bg-[#070707]",
-									)}
-								>
-									<span
-										className={clsx(
-											"text-[15px] font-medium transition-colors",
-											on ? "text-foreground" : "text-neutral-400",
-										)}
-									>
-										{s.title}
-										{s.enterprise && (
-											<span
-												className={clsx(
-													MONO,
-													"ml-2 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.08em] text-muted-foreground shadow-[inset_0_0_0_1px_#333]",
-												)}
-											>
-												Enterprise
-											</span>
-										)}
-									</span>
-									<span
-										className={clsx(
-											"text-sm leading-normal transition-colors",
-											on ? "text-muted-foreground" : "text-neutral-600",
-										)}
-									>
-										{s.text}
-									</span>
-									{on && (
-										<span
-											aria-hidden
-											key={cycle}
-											className="lp-progress absolute inset-x-0 bottom-0 h-px origin-left"
-											style={{
-												background: accent,
-												animationDuration: `${CYCLE_MS}ms`,
-												animationPlayState: paused ? "paused" : "running",
-											}}
-										/>
-									)}
-								</button>
-							);
-						})}
-					</div>
+					</Panel>
 				</div>
 			</div>
-		</section>
+		</Section>
 	);
 }
 
 /* ------------------------------------------------------------------ */
-/* 08 Agents                                                           */
+/* Agents and sandboxes                                                */
 /* ------------------------------------------------------------------ */
 
-const AGENT_STEPS: {
-	mark: string;
-	text: string;
-	meta?: string;
-	ok?: boolean;
-}[] = [
-	{
-		mark: "→",
-		text: "Creating preview environment",
-		meta: "staging-feat-payments",
-	},
-	{ mark: "→", text: "Deploying api", meta: "feat/payments" },
-	{ mark: "·", text: "Build completed in 41s" },
-	{ mark: "→", text: "Running health check", meta: "200 OK" },
-	{ mark: "→", text: "Reading logs", meta: "api · last 5 min" },
-	{ mark: "✓", text: "Live at", meta: "pr-214.staging.example.com", ok: true },
-];
+function Story({
+	id,
+	label,
+	title,
+	description,
+	extra,
+	points,
+	className,
+	children,
+}: {
+	id: string;
+	label: string;
+	title: ReactNode;
+	description: string;
+	extra: ReactNode;
+	points: [title: string, text: string][];
+	className?: string;
+	children: ReactNode;
+}) {
+	return (
+		<article
+			id={id}
+			className={cn(
+				"grid min-w-0 scroll-mt-14 border-border lg:row-span-3 lg:grid-rows-subgrid",
+				className,
+			)}
+		>
+			<div
+				className={cn(
+					"rise flex flex-col items-start gap-5 pb-10 pt-20 sm:pt-28",
+					INSET,
+				)}
+			>
+				<Eyebrow>{label}</Eyebrow>
+				<h2 className={H2}>{title}</h2>
+				<p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+					{description}
+				</p>
+				<div className="mt-auto pt-2">{extra}</div>
+			</div>
+			<div className={cn("flex min-w-0 pb-12 sm:pb-16", INSET)}>{children}</div>
+			<PointGrid columns={2} items={points} />
+		</article>
+	);
+}
 
 export function AgentsSection() {
-	const accent = "#a78bfa";
 	return (
-		<Split
-			id="agents"
-			reverse
-			accent={accent}
-			bg={<SectionBg pattern="diag" accent={accent} />}
-			text={
-				<SplitText
+		<section ref={pauseOffscreen} className="border-t border-border">
+			<Frame marks className="grid lg:grid-cols-2">
+				<Story
+					id="agents"
 					label="Agents"
-					accent={accent}
 					title={
 						<>
 							Let your agents
@@ -1982,6 +1351,17 @@ export function AgentsSection() {
 						</>
 					}
 					description="Dokploy has a built-in MCP server. Connect any MCP client with OAuth and agents can create environments, deploy, read logs and manage domains, with your permissions and the same audit trail as your team."
+					extra={
+						<Chips
+							label="Works with"
+							items={[
+								{ icon: SquareTerminal, label: "Claude Code" },
+								{ icon: MousePointer2, label: "Cursor" },
+								{ icon: Code2, label: "VS Code" },
+								{ icon: Plug, label: "Any MCP client" },
+							]}
+						/>
+					}
 					points={[
 						["Built-in MCP server", "One URL. Sign in, no API key to paste."],
 						[
@@ -1991,107 +1371,42 @@ export function AgentsSection() {
 						["Every action logged", "Audit logs show what an agent changed."],
 						["AI-built apps", "Deploy what your tools generate."],
 					]}
-					footer={
-						<div className="mt-2 flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
-							Works with
-							{[
-								{ icon: <SquareTerminal />, label: "Claude Code" },
-								{ icon: <MousePointer2 />, label: "Cursor" },
-								{ icon: <Code2 />, label: "VS Code" },
-								{ icon: <Plug />, label: "Any MCP client" },
-							].map((c) => (
-								<span
-									key={c.label}
-									className="inline-flex items-center gap-1.5 px-2.5 py-[5px] text-neutral-300 shadow-[inset_0_0_0_1px_#262626] [&_svg]:size-3.5"
-								>
-									{c.icon}
-									{c.label}
-								</span>
-							))}
-						</div>
+				>
+					<AgentPanel />
+				</Story>
+				<Story
+					id="sandboxes"
+					className="border-t lg:border-l lg:border-t-0"
+					label="Sandboxes"
+					title={
+						<>
+							Run untrusted code.
+							<br />
+							Throw it away.
+						</>
 					}
-				/>
-			}
-			visual={
-				<div className="border border-border bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,.06),0_40px_120px_-40px_rgba(255,255,255,.18)]">
-					<div
-						className={clsx(
-							MONO,
-							"flex items-center justify-between border-b border-[#1a1a1a] px-4 py-3 text-[11px] uppercase tracking-[0.08em] text-muted-foreground",
-						)}
-					>
-						<span>Agent session</span>
-						<span className="inline-flex items-center gap-1.5">
-							<span
-								className="lp-pulse size-1.5 rounded-full"
-								style={{ background: "var(--a)" }}
-							/>
-							Connected · mcp
-						</span>
-					</div>
-					<div className="flex flex-col gap-4 p-5">
-						<div className="max-w-[85%] self-end bg-[#111] px-3.5 py-3 text-sm leading-normal text-foreground shadow-[inset_0_0_0_1px_#262626]">
-							Deploy the feat/payments branch of api to staging and show me the
-							logs.
-						</div>
-						<div
-							className={clsx(
-								MONO,
-								"flex flex-col gap-[9px] text-[12.5px] leading-normal",
-							)}
+					description="Short-lived, isolated containers for AI agents, code interpreters and automations. Create one through the API, run commands, read and write files — it removes itself when you're done."
+					extra={
+						<Action
+							href="https://docs.dokploy.com/docs/core/sandboxes"
+							variant="outline"
 						>
-							{AGENT_STEPS.map((s, i) => (
-								<div
-									key={s.text}
-									className="lp-ag flex flex-wrap items-baseline gap-x-2.5"
-									style={{ animationName: `lp-ag${i}` }}
-								>
-									<span
-										style={{
-											color: s.ok
-												? "#4ade80"
-												: s.mark === "·"
-													? "#737373"
-													: "var(--a)",
-										}}
-									>
-										{s.mark}
-									</span>
-									<span
-										className={
-											s.mark === "·"
-												? "text-neutral-500"
-												: s.ok
-													? "text-foreground"
-													: "text-neutral-300"
-										}
-									>
-										{s.text}
-									</span>
-									{s.meta && (
-										<span
-											className={
-												s.ok
-													? "text-foreground underline underline-offset-[3px]"
-													: "text-neutral-500"
-											}
-										>
-											{s.meta}
-										</span>
-									)}
-								</div>
-							))}
-						</div>
-						<div
-							className="lp-ag border-t border-dashed border-[#262626] pt-1 text-sm leading-relaxed text-neutral-300"
-							style={{ animationName: "lp-ag6" }}
-						>
-							Deployed. The build passed and the health check returns 200. No
-							errors in the last 5 minutes of logs.
-						</div>
-					</div>
-				</div>
-			}
-		/>
+							Read the sandbox docs
+						</Action>
+					}
+					points={[
+						[
+							"Isolated by default",
+							"No network access, CPU and memory limits.",
+						],
+						["Expire on their own", "Inactivity timeout and a 24h hard limit."],
+						["11 templates", "Python, Node.js, Go, Rust, Bun and more."],
+						["Any server", "Run on Dokploy or a remote server."],
+					]}
+				>
+					<SandboxPanel />
+				</Story>
+			</Frame>
+		</section>
 	);
 }

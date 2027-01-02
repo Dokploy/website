@@ -1,15 +1,9 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import {
-	ArrowLeft,
-	ArrowRight,
-	Check,
-	Copy,
-	Play,
-	RotateCcw,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Play, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
+import { InstallCommand } from "./page/InstallCommand";
 import {
 	Dialog,
 	DialogContent,
@@ -69,14 +63,12 @@ const STEPS: Step[] = [
 	},
 ];
 
-const INSTALL_COMMAND = "curl -sSL https://dokploy.com/install.sh | sh";
 const VIDEO_URL = "https://www.youtube.com/watch?v=x2s_Y5ON-ms";
 const image = (i: number) => `/demo/step-${i + 1}.webp`;
 
 function DemoTour() {
 	// STEPS.length is the closing screen
 	const [index, setIndex] = useState(0);
-	const [copied, setCopied] = useState(false);
 	const done = index === STEPS.length;
 	const step = STEPS[Math.min(index, STEPS.length - 1)];
 
@@ -135,8 +127,8 @@ function DemoTour() {
 
 				{done && (
 					<div className="absolute inset-0 flex items-center justify-center p-4">
-						<div className="flex w-full max-w-md flex-col items-center gap-4 border border-border bg-background/95 p-6 text-center shadow-2xl sm:p-8">
-							<span className="text-xs font-mono uppercase tracking-[0.14em] text-muted-foreground">
+						<div className="flex w-full max-w-md flex-col items-center gap-4 rounded-xl border border-border bg-background/95 p-6 text-center shadow-2xl sm:p-8">
+							<span className="text-sm text-muted-foreground">
 								That's the whole flow
 							</span>
 							<p className="text-2xl font-medium tracking-[-0.03em] text-foreground">
@@ -146,31 +138,12 @@ function DemoTour() {
 								href="https://app.dokploy.com/register"
 								target="_blank"
 								rel="noopener noreferrer"
-								className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-neutral-300"
+								className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-foreground px-5 text-sm font-semibold text-background transition-colors hover:bg-primary/80"
 							>
 								Get started with Dokploy Cloud
 								<ArrowRight className="size-4" />
 							</a>
-							<div className="flex w-full items-center gap-2 rounded-lg border border-border bg-card py-1.5 pl-3 pr-1.5 text-left font-mono text-xs text-neutral-300">
-								<code className="flex-1 truncate">{INSTALL_COMMAND}</code>
-								<button
-									type="button"
-									aria-label="Copy install command"
-									onClick={() =>
-										navigator.clipboard
-											.writeText(INSTALL_COMMAND)
-											.then(() => setCopied(true))
-											.catch(() => setCopied(false))
-									}
-									className="grid size-7 place-items-center rounded-md border border-border text-muted-foreground hover:text-foreground"
-								>
-									{copied ? (
-										<Check className="size-3.5" />
-									) : (
-										<Copy className="size-3.5" />
-									)}
-								</button>
-							</div>
+							<InstallCommand className="w-full" />
 							<span className="text-xs text-muted-foreground">
 								or self-host it for free on your own server
 							</span>
@@ -209,7 +182,7 @@ function DemoTour() {
 							</DialogTitle>
 							<DialogDescription className="mt-0.5 text-sm text-muted-foreground">
 								{step.text}{" "}
-								<span className="text-neutral-500 max-sm:hidden">
+								<span className="text-muted-foreground max-sm:hidden">
 									Click the highlighted area to continue.
 								</span>
 							</DialogDescription>
@@ -223,7 +196,7 @@ function DemoTour() {
 								key={s.title}
 								className={cn(
 									"h-1 w-4 rounded-full transition-colors",
-									i <= index ? "bg-foreground" : "bg-neutral-800",
+									i <= index ? "bg-foreground" : "bg-input",
 								)}
 							/>
 						))}
@@ -241,7 +214,7 @@ function DemoTour() {
 						<button
 							type="button"
 							onClick={() => setIndex(0)}
-							className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm text-foreground hover:bg-neutral-900"
+							className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-3 text-sm text-foreground hover:bg-accent"
 						>
 							<RotateCcw className="size-3.5" />
 							Restart
@@ -250,7 +223,7 @@ function DemoTour() {
 						<button
 							type="button"
 							onClick={next}
-							className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-foreground px-3.5 text-sm font-medium text-background transition-colors hover:bg-neutral-300"
+							className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-foreground px-3.5 text-sm font-medium text-background transition-colors hover:bg-primary/80"
 						>
 							{index === STEPS.length - 1 ? "Finish" : "Next"}
 							<ArrowRight className="size-3.5" />
@@ -268,7 +241,7 @@ export function InteractiveDemo() {
 			<DialogTrigger asChild>
 				<button
 					type="button"
-					className="group ml-auto flex h-6 items-center gap-1.5 whitespace-nowrap border border-border bg-background pl-1 pr-2 text-[11px] font-medium text-muted-foreground transition-colors hover:border-input hover:text-foreground sm:ml-0"
+					className="group ml-auto flex h-6 items-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-background pl-1 pr-2 text-[11px] font-medium text-muted-foreground transition-colors hover:border-input hover:text-foreground sm:ml-0"
 				>
 					<span className="flex size-4 items-center justify-center rounded-full bg-foreground">
 						<Play className="ml-px size-2 fill-background text-background" />

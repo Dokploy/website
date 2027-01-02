@@ -9,7 +9,6 @@ import {
 	BuildDeploySection,
 	IntegrationsSection,
 	MonitorSection,
-	SandboxesSection,
 	SecuritySection,
 	TemplatesSection,
 } from "@/components/landing/sections";
@@ -75,17 +74,12 @@ export const Route = createFileRoute("/")({
 
 function Home() {
 	return (
-		<div className="relative overflow-hidden">
-			<div
-				aria-hidden
-				className="pointer-events-none absolute inset-y-0 left-1/2 z-[3] hidden w-[1264px] -translate-x-1/2 border-x border-dashed border-[#1a1a1a] xl:block"
-			/>
+		<div className="relative overflow-x-clip">
 			<main>
 				<Hero />
 				<CustomerLogos />
 				<BuildDeploySection />
 				<AgentsSection />
-				<SandboxesSection />
 				<IntegrationsSection />
 				<TemplatesSection />
 				<SecuritySection />

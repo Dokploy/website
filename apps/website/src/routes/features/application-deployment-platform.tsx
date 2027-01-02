@@ -401,7 +401,7 @@ function ApplicationDeploymentPlatformPage() {
 				</Container>
 			</section>
 
-			<CustomerLogos className="border-b border-border" />
+			<CustomerLogos />
 
 			{/* Professional features for every developer */}
 			<section className="border-b border-border py-24 sm:py-32">
