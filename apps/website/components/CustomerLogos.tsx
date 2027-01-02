@@ -1,6 +1,7 @@
 import Image from "@/components/ui/image";
 import { pauseOffscreen } from "@/lib/pause-offscreen";
 import clsx from "clsx";
+import type { CSSProperties } from "react";
 import { Frame, INSET } from "./page/Frame";
 
 const logos = [
@@ -9,73 +10,80 @@ const logos = [
 		src: "/customers/vng.webp",
 		width: 893,
 		height: 360,
-		size: "sm:max-h-[53px] sm:max-w-[97px]",
+		maxDesktop: [97, 53],
 	},
 	{
 		name: "Kameda Medical Center",
 		src: "/customers/kameda.webp",
 		width: 706,
 		height: 360,
-		size: "sm:max-h-[67px] sm:max-w-[175px]",
+		maxDesktop: [175, 67],
 	},
 	{
 		name: "iFood",
 		src: "/customers/ifood.webp",
 		width: 681,
 		height: 360,
-		size: "sm:max-h-[55px] sm:max-w-[115px]",
+		maxDesktop: [115, 55],
 	},
 	{
 		name: "American Credit Acceptance",
 		src: "/customers/american.webp",
 		width: 250,
 		height: 103,
-		size: "sm:max-h-[64px] sm:max-w-[184px]",
+		maxDesktop: [184, 64],
 	},
 	{
 		name: "Opella Health",
 		src: "/customers/opella.webp",
 		width: 601,
 		height: 166,
-		size: "sm:max-h-[52px] sm:max-w-[145px]",
+		maxDesktop: [145, 52],
 	},
 	{
 		name: "Goodwill Industries",
 		src: "/customers/goodwill.webp",
 		width: 506,
 		height: 221,
-		size: "max-h-[55px] max-w-[140px] sm:max-h-[64px] sm:max-w-[170px]",
-		item: "min-w-[142px] sm:min-w-[170px]",
+		maxMobile: [140, 55],
+		maxDesktop: [170, 64],
 	},
 	{
 		name: "Bandwidth",
 		src: "/customers/bandwidth.webp",
 		width: 757,
 		height: 160,
-		size: "sm:max-h-[48px] sm:max-w-[197px]",
+		maxDesktop: [197, 48],
 	},
 	{
 		name: "Group-IB",
 		src: "/customers/groupib.webp",
 		width: 1200,
 		height: 235,
-		size: "sm:max-h-[48px] sm:max-w-[193px]",
+		maxDesktop: [193, 48],
 	},
 	{
 		name: "CreatorIQ",
 		src: "/customers/creatoriq.webp",
 		width: 675,
 		height: 146,
-		size: "sm:max-h-[51px] sm:max-w-[181px]",
+		maxDesktop: [181, 51],
 	},
 	{
 		name: "Nihon Kohden",
 		src: "/customers/nihon.webp",
 		width: 678,
 		height: 88,
-		size: "sm:max-h-[55px] sm:max-w-[190px]",
+		maxDesktop: [190, 55],
 	},
 ];
+
+const MAX_MOBILE = [154, 41];
+
+const fitWidth = (
+	{ width, height }: { width: number; height: number },
+	[maxWidth, maxHeight]: number[],
+) => `${Math.round(Math.min(maxWidth, (maxHeight * width) / height))}px`;
 
 function LogoGroup({ duplicate = false }: { duplicate?: boolean }) {
 	return (
@@ -90,21 +98,21 @@ function LogoGroup({ duplicate = false }: { duplicate?: boolean }) {
 			{logos.map((logo) => (
 				<li
 					key={logo.name}
-					className={clsx(
-						"flex h-[67px] min-w-[105px] max-w-[230px] shrink-0 items-center justify-center opacity-60 grayscale transition-all duration-200 hover:opacity-100 hover:grayscale-0 sm:h-[76px] sm:min-w-[130px]",
-						logo.item,
-					)}
+					style={
+						{
+							"--logo": fitWidth(logo, logo.maxMobile ?? MAX_MOBILE),
+							"--logo-sm": fitWidth(logo, logo.maxDesktop),
+						} as CSSProperties
+					}
+					className="flex h-[67px] w-[var(--logo)] shrink-0 items-center opacity-60 grayscale transition-[opacity,filter] duration-200 hover:opacity-100 hover:grayscale-0 sm:h-[76px] sm:w-[var(--logo-sm)]"
 				>
 					<Image
 						src={logo.src}
 						alt={duplicate ? "" : logo.name}
 						width={logo.width}
 						height={logo.height}
-						sizes="200px"
-						className={clsx(
-							"block h-auto max-h-[41px] w-auto max-w-[154px] object-contain",
-							logo.size,
-						)}
+						loading="eager"
+						className="block h-auto w-full"
 					/>
 				</li>
 			))}
@@ -122,11 +130,11 @@ export function CustomerLogos() {
 			<Frame marks className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
 				<p
 					className={clsx(
-						"flex items-center border-border pt-6 text-sm leading-relaxed text-muted-foreground lg:border-r lg:py-6",
+						"flex items-center justify-center border-border pt-6 text-center text-sm leading-relaxed text-muted-foreground lg:justify-start lg:border-r lg:py-6 lg:text-left",
 						INSET,
 					)}
 				>
-					<span className="text-pretty">
+					<span className="text-balance lg:text-pretty">
 						Trusted by{" "}
 						<strong className="font-medium text-foreground">
 							1,500+ teams
@@ -134,7 +142,7 @@ export function CustomerLogos() {
 						, from solo devs to global enterprises.
 					</span>
 				</p>
-				<div className="group relative flex min-w-0 overflow-hidden py-4 [--duration:47s] [--gap:43px] [gap:var(--gap)] motion-reduce:overflow-x-auto sm:py-5 sm:[--duration:54s] sm:[--gap:64px]">
+				<div className="group relative flex min-w-0 overflow-hidden py-4 [--duration:47s] [--gap:56px] [gap:var(--gap)] motion-reduce:overflow-x-auto sm:py-5 sm:[--duration:54s] sm:[--gap:72px]">
 					<LogoGroup />
 					<LogoGroup duplicate />
 					<div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-background to-transparent motion-reduce:hidden sm:w-20" />
