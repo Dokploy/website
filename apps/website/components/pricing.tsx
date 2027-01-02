@@ -12,16 +12,27 @@ import {
 	yearlyPrice,
 } from "@/lib/pricing-plans";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
-import { ContactFormModal } from "./ContactFormModal";
-import { Eyebrow } from "./landing/primitives";
-import { PricingFeatureTable } from "./pricing/PricingFeatureTable";
 import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "./ui/accordion";
+	ArrowUpDown,
+	Blocks,
+	Building2,
+	CircleCheck,
+	Cpu,
+	HardDrive,
+	type LucideIcon,
+	MemoryStick,
+	Rocket,
+	Server,
+	Sprout,
+	Users,
+} from "lucide-react";
+import { type ReactNode, useState } from "react";
+import { ContactFormModal } from "./ContactFormModal";
+import { FaqSection } from "./page/FaqSection";
+import { INSET, PageShell } from "./page/Frame";
+import { Eyebrow } from "./page/Section";
+import { H1, Section } from "./page/Section";
+import { PricingFeatureTable } from "./pricing/PricingFeatureTable";
 
 const CLOUD_APP_URL = "https://app.dokploy.com";
 const REGISTER_URL = `${CLOUD_APP_URL}/register`;
@@ -35,20 +46,23 @@ const registerUrl = (plan: string, isAnnual = false) => {
 
 type Tab = "cloud" | "connect" | "self";
 
-const TABS: { id: Tab; label: string; sub: string; recommended?: boolean }[] = [
-	{
-		id: "cloud",
-		label: "Dokploy Cloud",
-		sub: "Fully managed, server included",
-		recommended: true,
-	},
-	{
-		id: "connect",
-		label: "Dokploy Connect",
-		sub: "Your server, our dashboard",
-	},
-	{ id: "self", label: "Self-hosted", sub: "Your infrastructure" },
+const TABS: { id: Tab; label: string }[] = [
+	{ id: "cloud", label: "Dokploy Cloud" },
+	{ id: "connect", label: "Dokploy Connect" },
+	{ id: "self", label: "Self-hosted" },
 ];
+
+const CLOUD_ICONS: Record<string, LucideIcon> = {
+	hobby: Sprout,
+	starter: Rocket,
+	pro: Server,
+	business: Building2,
+};
+
+const CONNECT_ICONS: Record<string, LucideIcon> = {
+	hobby: Sprout,
+	startup: Users,
+};
 
 const TAB_INTRO: Record<Tab, string> = {
 	cloud: "We set up everything you need to deploy. Just pick a server size.",
@@ -100,89 +114,110 @@ const formatPrice = (value: number) =>
 	Number.isInteger(value) ? `$${value}` : `$${value.toFixed(2)}`;
 
 const BTN =
-	"inline-flex h-10 w-full items-center justify-center rounded-lg text-sm font-medium transition-colors";
+	"inline-flex h-9 w-full items-center justify-center rounded-lg text-sm font-semibold transition-colors";
 const btn = (primary?: boolean) =>
 	cn(
 		BTN,
 		primary
-			? "bg-foreground text-background hover:bg-neutral-200"
-			: "border border-[#333] text-foreground hover:border-white/25 hover:bg-neutral-900",
+			? "bg-foreground text-background hover:bg-primary/80"
+			: "border border-input bg-input/30 text-foreground hover:bg-input/50",
 	);
 
-const Tag = ({ children }: { children: React.ReactNode }) => (
-	<span className="px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground shadow-[inset_0_0_0_1px_#333]">
-		{children}
-	</span>
-);
+type Feature = { icon?: LucideIcon; text: string };
 
-const CheckList = ({
-	items,
-	lead,
-}: {
-	items: string[];
-	lead?: string;
-}) => (
-	<ul className="flex flex-1 flex-col gap-2 border-t border-[#1a1a1a] pt-4 text-sm">
-		{lead && <li className="text-neutral-300">{lead}</li>}
-		{items.map((item) => (
-			<li key={item} className="flex gap-2.5 text-muted-foreground">
-				<span className="text-green-400">✓</span>
-				{item}
-			</li>
-		))}
-	</ul>
-);
+function FeatureList({ items, lead }: { items: Feature[]; lead?: string }) {
+	return (
+		<ul className="flex flex-col gap-3 text-[13px] text-muted-foreground">
+			{lead && <li className="text-foreground">{lead}</li>}
+			{items.map(({ icon: Icon = CircleCheck, text }) => (
+				<li key={text} className="flex items-start gap-3">
+					<Icon
+						aria-hidden
+						className="mt-px size-4 flex-none text-foreground"
+					/>
+					{text}
+				</li>
+			))}
+		</ul>
+	);
+}
 
-const Cell = ({
-	highlighted,
-	children,
-}: {
-	highlighted?: boolean;
-	children: React.ReactNode;
-}) => (
-	<div
-		className={cn(
-			"relative flex flex-col gap-4 p-6",
-			highlighted ? "bg-[#0a0a0a]" : "bg-background",
-		)}
-	>
-		{highlighted && (
-			<span
-				aria-hidden
-				className="absolute inset-x-0 top-0 h-px bg-foreground"
-			/>
-		)}
-		{children}
-	</div>
-);
+const toFeatures = (items: string[]): Feature[] =>
+	items.map((text) => ({ text }));
 
-const Head = ({
+function PlanCard({
 	name,
+	icon: Icon,
 	recommended,
 	price,
 	unit,
+	oldPrice,
+	action,
+	description,
 	note,
+	children,
 }: {
 	name: string;
+	icon: LucideIcon;
 	recommended?: boolean;
 	price: string;
 	unit?: string;
-	note?: React.ReactNode;
-}) => (
-	<div className="flex flex-col gap-3">
-		<div className="flex items-center justify-between gap-2">
-			<span className="text-[15px] font-medium text-foreground">{name}</span>
-			{recommended && <Tag>Recommended</Tag>}
+	oldPrice?: string;
+	action: ReactNode;
+	description: string;
+	note?: ReactNode;
+	children: ReactNode;
+}) {
+	return (
+		<div
+			className={cn(
+				"flex flex-col rounded-2xl border bg-background p-1",
+				recommended ? "border-input lg:-my-3" : "border-border",
+			)}
+		>
+			<div
+				className={cn(
+					"rounded-xl border p-4",
+					recommended ? "border-input bg-card lg:py-7" : "border-border",
+				)}
+			>
+				<div className="mb-8 flex h-6 items-center justify-between gap-2">
+					<h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+						<Icon aria-hidden className="size-4" />
+						{name}
+					</h2>
+					{recommended && (
+						<span className="rounded-full border border-input bg-background px-2.5 py-0.5 text-xs text-foreground">
+							Recommended
+						</span>
+					)}
+				</div>
+				<div className="mb-4 flex items-end gap-1">
+					<span className="text-3xl font-extrabold tracking-tight text-foreground">
+						{price}
+					</span>
+					{unit && (
+						<span className="pb-0.5 text-sm text-muted-foreground">{unit}</span>
+					)}
+					{oldPrice && (
+						<span className="ml-auto text-lg text-muted-foreground line-through">
+							<span className="sr-only">Monthly billing price </span>
+							{oldPrice}
+						</span>
+					)}
+				</div>
+				{action}
+			</div>
+			<div className="flex flex-col gap-5 px-4 py-5">
+				<div className="text-[13px] leading-relaxed">
+					<p className="text-muted-foreground">{description}</p>
+					{note && <p className="mt-1 text-muted-foreground">{note}</p>}
+				</div>
+				{children}
+			</div>
 		</div>
-		<div>
-			<span className="text-3xl font-medium tracking-[-0.04em] text-foreground">
-				{price}
-			</span>
-			{unit && <span className="text-sm text-muted-foreground"> {unit}</span>}
-			{note && <div className="mt-1 text-xs text-muted-foreground">{note}</div>}
-		</div>
-	</div>
-);
+	);
+}
 
 export function Pricing() {
 	const [tab, setTab] = useState<Tab>("cloud");
@@ -191,335 +226,304 @@ export function Pricing() {
 	const [openPartnerModal, setOpenPartnerModal] = useState(false);
 
 	return (
-		<section
-			id="pricing"
-			aria-label="Pricing"
-			className="relative overflow-hidden bg-background px-4 sm:px-8"
-		>
-			<div
-				aria-hidden
-				className="lp-scan pointer-events-none absolute inset-x-0 top-0 h-[560px]"
-			/>
-			<div className="relative mx-auto flex max-w-[1200px] flex-col gap-8 py-16 sm:py-20">
-				<div className="lp-fu flex flex-col gap-5">
-					<Eyebrow label="Pricing" accent="#fafafa" />
-					<h1 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-[44px]">
-						Simple pricing, wherever your apps run
-					</h1>
-					<p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-						Let us run the servers, connect your own, or run Dokploy on your
-						infrastructure.
-					</p>
-				</div>
-
+		<div id="pricing">
+			<PageShell>
 				<div
-					role="tablist"
-					aria-label="How you run Dokploy"
-					className="grid gap-px border border-border bg-border sm:grid-cols-3"
+					className={cn(
+						"flex flex-col items-center gap-8 py-16 sm:py-20",
+						INSET,
+					)}
 				>
-					{TABS.map((item) => {
-						const on = tab === item.id;
-						return (
-							<button
-								key={item.id}
-								type="button"
-								role="tab"
-								aria-selected={on}
-								onClick={() => setTab(item.id)}
-								className={cn(
-									"relative flex flex-col gap-0.5 px-5 py-4 text-left outline-none transition-colors focus-visible:bg-[#0a0a0a]",
-									on ? "bg-[#0a0a0a]" : "bg-background hover:bg-[#070707]",
-								)}
-							>
-								{on && (
-									<span
-										aria-hidden
-										className="absolute inset-x-0 bottom-0 h-px bg-foreground"
-									/>
-								)}
-								<span
+					<div className="flex flex-col items-center gap-5 text-center">
+						<Eyebrow>Pricing</Eyebrow>
+						<h1 className={H1}>Simple pricing, wherever your apps run</h1>
+						<p className="max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+							Let us run the servers, connect your own, or run Dokploy on your
+							infrastructure.
+						</p>
+					</div>
+
+					<div className="flex w-full flex-col items-center gap-4">
+						<div
+							role="tablist"
+							aria-label="How you run Dokploy"
+							className="flex w-full max-w-md gap-1 rounded-lg border border-border bg-card p-[3px]"
+						>
+							{TABS.map((item) => (
+								<button
+									key={item.id}
+									type="button"
+									role="tab"
+									aria-selected={tab === item.id}
+									onClick={() => setTab(item.id)}
 									className={cn(
-										"flex items-center gap-2 text-sm font-medium",
-										on ? "text-foreground" : "text-neutral-400",
+										"h-9 flex-auto whitespace-nowrap rounded-md border px-2 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring sm:px-3 sm:text-[13px]",
+										tab === item.id
+											? "border-border bg-background text-foreground"
+											: "border-transparent text-muted-foreground hover:text-foreground",
 									)}
 								>
 									{item.label}
-									{item.recommended && <Tag>Recommended</Tag>}
-								</span>
-								<span className="text-[13px] text-muted-foreground">
-									{item.sub}
-								</span>
-							</button>
-						);
-					})}
-				</div>
-
-				<div className="-mt-3 flex flex-wrap items-center justify-between gap-3">
-					<p className="text-sm text-muted-foreground">{TAB_INTRO[tab]}</p>
-					{tab === "connect" && (
-						<div
-							role="radiogroup"
-							aria-label="Billing period"
-							className="flex font-mono text-xs"
-						>
-							{[
-								{ annual: false, label: "Monthly" },
-								{ annual: true, label: "Yearly (20% off)" },
-							].map((option) => (
-								<button
-									key={option.label}
-									type="button"
-									role="radio"
-									aria-checked={isAnnual === option.annual}
-									onClick={() => setIsAnnual(option.annual)}
-									className={cn(
-										"h-8 border px-3 transition-colors first:border-r-0",
-										isAnnual === option.annual
-											? "border-[#444] bg-[#111] text-foreground"
-											: "border-[#262626] text-muted-foreground hover:text-foreground",
-									)}
-								>
-									{option.label}
 								</button>
 							))}
 						</div>
-					)}
-				</div>
+						<p className="max-w-xl text-balance text-center text-sm leading-relaxed text-muted-foreground">
+							{TAB_INTRO[tab]}
+						</p>
+						{tab === "connect" && (
+							<div
+								role="radiogroup"
+								aria-label="Billing period"
+								className="flex gap-1 rounded-lg border border-border bg-card p-[3px] text-[13px] font-medium"
+							>
+								{[
+									{ annual: false, label: "Monthly" },
+									{ annual: true, label: "Yearly (20% off)" },
+								].map((option) => (
+									<button
+										key={option.label}
+										type="button"
+										role="radio"
+										aria-checked={isAnnual === option.annual}
+										onClick={() => setIsAnnual(option.annual)}
+										className={cn(
+											"h-8 rounded-md border px-3 transition-colors",
+											isAnnual === option.annual
+												? "border-border bg-background text-foreground"
+												: "border-transparent text-muted-foreground hover:text-foreground",
+										)}
+									>
+										{option.label}
+									</button>
+								))}
+							</div>
+						)}
+					</div>
 
-				{tab === "cloud" && (
-					<div className="flex flex-col">
-						<div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-							{CLOUD_SIZES.map((size) => (
-								<Cell key={size.name} highlighted={size.recommended}>
-									<Head
+					{tab === "cloud" && (
+						<div className="flex w-full max-w-6xl flex-col gap-8 lg:pt-3">
+							<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+								{CLOUD_SIZES.map((size) => (
+									<PlanCard
+										key={size.id}
 										name={`Cloud ${size.name}`}
+										icon={CLOUD_ICONS[size.id]}
 										recommended={size.recommended}
 										price={formatPrice(size.price)}
-										unit="a month"
-									/>
-									<div className="grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#1a1a1a] pt-4 font-mono text-[12.5px] text-neutral-300">
-										<span>{size.cpus} vCPU</span>
-										<span>{size.memoryGb} GB RAM</span>
-										<span>{size.storageGb} GB disk</span>
-										<span>{size.transferTb} TB transfer</span>
-									</div>
-									<span className="text-sm text-muted-foreground">
-										{size.tagline}
-									</span>
-									<Link
-										href={registerUrl(`cloud-${size.id}`)}
-										target="_blank"
-										className={cn(btn(size.recommended), "mt-auto")}
+										unit="/ mo"
+										description={size.tagline}
+										action={
+											<Link
+												href={registerUrl(`cloud-${size.id}`)}
+												target="_blank"
+												className={btn(size.recommended)}
+											>
+												Get started
+											</Link>
+										}
 									>
-										Get started
-									</Link>
-								</Cell>
-							))}
-						</div>
-						<div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-x border-b border-border px-6 py-4 text-sm text-muted-foreground xl:flex-nowrap xl:justify-between xl:gap-x-4">
-							<span className="whitespace-nowrap font-medium text-foreground">
-								Every Cloud plan includes
-							</span>
-							{CLOUD_INCLUDES.map((item) => (
-								<span
-									key={item}
-									className="inline-flex items-center gap-1.5 whitespace-nowrap"
-								>
-									<span className="text-green-400">✓</span>
-									{item}
-								</span>
-							))}
-						</div>
-						<div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4 border border-border px-6 py-5">
-							<div className="flex flex-1 basis-96 flex-col gap-1">
-								<span className="text-[15px] font-medium text-foreground">
-									Enterprise on Dokploy Cloud
-								</span>
-								<span className="text-sm text-muted-foreground">
-									SSO (OIDC and SAML), SCIM, audit logs, custom roles, unlimited
-									servers and organizations, an MSA and SLA, and priority
-									support.
-								</span>
+										<FeatureList
+											items={[
+												{ icon: Cpu, text: `${size.cpus} vCPU` },
+												{ icon: MemoryStick, text: `${size.memoryGb} GB RAM` },
+												{ icon: HardDrive, text: `${size.storageGb} GB disk` },
+												{
+													icon: ArrowUpDown,
+													text: `${size.transferTb} TB transfer`,
+												},
+											]}
+										/>
+									</PlanCard>
+								))}
 							</div>
-							<div className="flex items-center gap-4">
-								<button
-									type="button"
-									onClick={() => setTab("self")}
-									className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
-								>
-									Need it on your own infrastructure?
-								</button>
-								<button
-									type="button"
-									onClick={() => setOpenContactModal(true)}
-									className={cn(btn(), "w-auto px-4")}
-								>
-									Contact sales
-								</button>
+							<div className="flex flex-col items-center gap-3 text-[13px] text-muted-foreground lg:pt-3">
+								<span className="font-medium text-foreground">
+									Every Cloud plan includes
+								</span>
+								<ul className="flex flex-wrap justify-center gap-x-6 gap-y-2.5">
+									{CLOUD_INCLUDES.map((item) => (
+										<li key={item} className="flex items-center gap-2">
+											<CircleCheck
+												aria-hidden
+												className="size-4 flex-none text-foreground"
+											/>
+											{item}
+										</li>
+									))}
+								</ul>
+							</div>
+							<div className="rounded-2xl border border-border bg-background p-1">
+								<div className="flex flex-wrap items-center gap-x-8 gap-y-5 rounded-xl border border-border bg-card p-5">
+									<div className="flex flex-1 basis-80 flex-col gap-1.5">
+										<h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+											<Building2 aria-hidden className="size-4" />
+											Enterprise on Dokploy Cloud
+										</h2>
+										<p className="text-[13px] leading-relaxed text-muted-foreground">
+											SSO (OIDC and SAML), SCIM, audit logs, custom roles,
+											unlimited servers and organizations, an MSA and SLA, and
+											priority support.
+										</p>
+									</div>
+									<div className="flex flex-wrap items-center gap-4">
+										<button
+											type="button"
+											onClick={() => setTab("self")}
+											className="text-xs text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+										>
+											Need it on your own infrastructure?
+										</button>
+										<button
+											type="button"
+											onClick={() => setOpenContactModal(true)}
+											className={cn(btn(), "w-auto px-4")}
+										>
+											Contact sales
+										</button>
+									</div>
+								</div>
 							</div>
 						</div>
-					</div>
-				)}
+					)}
 
-				{tab === "connect" && (
-					<div className="flex flex-col gap-4">
-						<div className="grid gap-px border border-border bg-border md:grid-cols-3">
-							{CONNECT_PLANS.map((plan) => (
-								<Cell key={plan.name} highlighted={plan.recommended}>
-									<Head
+					{tab === "connect" && (
+						<div className="flex w-full max-w-4xl flex-col gap-8 lg:pt-3">
+							<div className="grid gap-4 lg:grid-cols-3">
+								{CONNECT_PLANS.map((plan) => (
+									<PlanCard
+										key={plan.id}
 										name={plan.name}
+										icon={CONNECT_ICONS[plan.id]}
 										recommended={plan.recommended}
 										price={formatPrice(
 											isAnnual ? yearlyPrice(plan.monthly) : plan.monthly,
 										)}
+										oldPrice={isAnnual ? formatPrice(plan.monthly) : undefined}
 										unit={plan.unit}
-										note={
-											<>
-												{isAnnual ? "Billed yearly. " : ""}
-												{plan.detail.replace(
-													"{extra}",
-													formatPrice(
-														isAnnual
-															? yearlyPrice(CONNECT_EXTRA_SERVER_MONTHLY)
-															: CONNECT_EXTRA_SERVER_MONTHLY,
-													),
-												)}
-											</>
+										description={plan.who}
+										note={`${isAnnual ? "Billed yearly. " : ""}${plan.detail.replace(
+											"{extra}",
+											formatPrice(
+												isAnnual
+													? yearlyPrice(CONNECT_EXTRA_SERVER_MONTHLY)
+													: CONNECT_EXTRA_SERVER_MONTHLY,
+											),
+										)}`}
+										action={
+											<Link
+												href={registerUrl(`connect-${plan.id}`, isAnnual)}
+												target="_blank"
+												className={btn(plan.recommended)}
+											>
+												Get started
+											</Link>
 										}
-									/>
-									<span className="text-sm text-muted-foreground">
-										{plan.who}
-									</span>
-									<CheckList items={plan.features} />
-									<Link
-										href={registerUrl(`connect-${plan.id}`, isAnnual)}
-										target="_blank"
-										className={btn(plan.recommended)}
 									>
-										Get started
-									</Link>
-								</Cell>
-							))}
-							<Cell>
-								<Head name="Enterprise" price="Custom" note="Contact sales." />
-								<span className="text-sm text-muted-foreground">
-									For teams that need security reviews, compliance and a
-									contract.
-								</span>
-								<CheckList
-									lead="Everything in Startup, plus…"
-									items={ENTERPRISE_CONNECT}
-								/>
-								<button
-									type="button"
-									className={btn()}
-									onClick={() => setOpenContactModal(true)}
+										<FeatureList items={toFeatures(plan.features)} />
+									</PlanCard>
+								))}
+								<PlanCard
+									name="Enterprise"
+									icon={Building2}
+									price="Custom"
+									description="For teams that need security reviews, compliance and a contract."
+									action={
+										<button
+											type="button"
+											className={btn()}
+											onClick={() => setOpenContactModal(true)}
+										>
+											Contact sales
+										</button>
+									}
 								>
-									Contact sales
-								</button>
-							</Cell>
-						</div>
-						<p className="text-xs text-muted-foreground">
-							We host and update the Dokploy dashboard. Your apps run on your
-							own server, from any provider. Your server bill is separate.
-						</p>
-					</div>
-				)}
-
-				{tab === "self" && (
-					<div className="grid gap-px border border-border bg-border md:grid-cols-2">
-						<Cell>
-							<Head
-								name="Open source"
-								price="Free"
-								note="Forever. Apache 2.0 license."
-							/>
-							<span className="text-sm text-muted-foreground">
-								Install Dokploy on your own server with one command.
-							</span>
-							<CheckList items={OPEN_SOURCE_FEATURES} />
-							<Link
-								href="https://docs.dokploy.com/docs/core/installation#docker"
-								target="_blank"
-								className={btn()}
-							>
-								Install Dokploy
-							</Link>
-						</Cell>
-						<Cell highlighted>
-							<Head
-								name="Enterprise"
-								price="Contact sales"
-								note="Priced on users and instances."
-							/>
-							<span className="text-sm text-muted-foreground">
-								Run Dokploy on your own infrastructure, with enterprise controls
-								and support.
-							</span>
-							<CheckList
-								lead="Everything in open source, plus…"
-								items={ENTERPRISE_SELF}
-							/>
-							<div className="border border-[#1a1a1a] bg-background px-3 py-2.5 text-xs text-muted-foreground">
-								<span className="font-medium text-foreground">
-									Already running open source?
-								</span>{" "}
-								Add a license key. Nothing to migrate.
+									<FeatureList
+										lead="Everything in Startup, plus…"
+										items={toFeatures(ENTERPRISE_CONNECT)}
+									/>
+								</PlanCard>
 							</div>
-							<button
-								type="button"
-								className={btn(true)}
-								onClick={() => setOpenContactModal(true)}
+							<p className="text-balance text-center text-xs leading-relaxed text-muted-foreground lg:pt-3">
+								We host and update the Dokploy dashboard. Your apps run on your
+								own server, from any provider. Your server bill is separate.
+							</p>
+						</div>
+					)}
+
+					{tab === "self" && (
+						<div className="grid w-full max-w-3xl gap-4 md:grid-cols-2 lg:py-3">
+							<PlanCard
+								name="Open source"
+								icon={Blocks}
+								price="Free"
+								description="Install Dokploy on your own server with one command."
+								note="Free forever. Apache 2.0 license."
+								action={
+									<Link
+										href="https://docs.dokploy.com/docs/core/installation#docker"
+										target="_blank"
+										className={btn()}
+									>
+										Install Dokploy
+									</Link>
+								}
 							>
-								Contact sales
-							</button>
-						</Cell>
-					</div>
-				)}
+								<FeatureList items={toFeatures(OPEN_SOURCE_FEATURES)} />
+							</PlanCard>
+							<PlanCard
+								name="Enterprise"
+								icon={Building2}
+								price="Custom"
+								description="Run Dokploy on your own infrastructure, with enterprise controls and support."
+								note="Priced on users and instances."
+								action={
+									<button
+										type="button"
+										className={btn(true)}
+										onClick={() => setOpenContactModal(true)}
+									>
+										Contact sales
+									</button>
+								}
+							>
+								<FeatureList
+									lead="Everything in open source, plus…"
+									items={toFeatures(ENTERPRISE_SELF)}
+								/>
+								<p className="rounded-lg border border-border bg-field px-3 py-2.5 text-xs leading-relaxed text-muted-foreground">
+									<span className="font-medium text-foreground">
+										Already running open source?
+									</span>{" "}
+									Add a license key. Nothing to migrate.
+								</p>
+							</PlanCard>
+						</div>
+					)}
 
-				<p className="text-sm text-muted-foreground">
-					Agency or certified partner?{" "}
-					<button
-						type="button"
-						onClick={() => setOpenPartnerModal(true)}
-						className="text-foreground underline underline-offset-4 transition-colors hover:text-foreground/80"
-					>
-						Contact the partner team
-					</button>
-				</p>
-
-				{tab === "connect" && (
-					<div className="mt-12 flex flex-col gap-8">
-						<h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground">
-							Feature breakdown by plan
-						</h2>
-						<PricingFeatureTable />
-					</div>
-				)}
-
-				<div className="mt-12 grid gap-10 border-t border-border pt-16 lg:grid-cols-[1fr_1.6fr]">
-					<div className="flex flex-col gap-4">
-						<Eyebrow label="FAQ" accent="#fafafa" />
-						<h2 className="text-3xl font-medium tracking-[-0.04em] text-foreground sm:text-4xl">
-							Questions
-						</h2>
-					</div>
-					<Accordion
-						type="single"
-						collapsible
-						className="w-full border-t border-border"
-					>
-						{FAQS.map((faq) => (
-							<AccordionItem value={faq.question} key={faq.question}>
-								<AccordionTrigger className="text-left">
-									{faq.question}
-								</AccordionTrigger>
-								<AccordionContent>{faq.answer}</AccordionContent>
-							</AccordionItem>
-						))}
-					</Accordion>
+					<p className="text-center text-sm text-muted-foreground">
+						Agency or certified partner?{" "}
+						<button
+							type="button"
+							onClick={() => setOpenPartnerModal(true)}
+							className="text-foreground underline underline-offset-4 transition-colors hover:text-foreground/80"
+						>
+							Contact the partner team
+						</button>
+					</p>
 				</div>
-			</div>
+			</PageShell>
+
+			{tab === "connect" && (
+				<Section title="Feature breakdown by plan">
+					<PricingFeatureTable />
+				</Section>
+			)}
+
+			<FaqSection
+				title="Frequently asked questions"
+				description="Common questions about plans, billing and refunds."
+				items={FAQS}
+			/>
 
 			<ContactFormModal
 				open={openContactModal}
@@ -531,6 +535,6 @@ export function Pricing() {
 				onOpenChange={setOpenPartnerModal}
 				defaultInquiryType="sales"
 			/>
-		</section>
+		</div>
 	);
 }
