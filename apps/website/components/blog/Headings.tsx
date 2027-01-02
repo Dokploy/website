@@ -62,7 +62,7 @@ export function H2({ children, ...props }: HeadingProps) {
 		<h2
 			id={id}
 			onClick={handleClick}
-			className="group mb-5 mt-16 cursor-pointer scroll-mt-24 border-t border-[#1a1a1a] pt-10 text-[28px] font-medium leading-tight tracking-[-0.035em] text-foreground first:mt-0 first:border-t-0 first:pt-0"
+			className="group mb-5 mt-16 cursor-pointer scroll-mt-24 border-t border-border pt-10 text-[28px] font-medium leading-tight tracking-[-0.035em] text-foreground first:mt-0 first:border-t-0 first:pt-0"
 			{...props}
 		>
 			{children}

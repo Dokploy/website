@@ -1,6 +1,5 @@
 import Link from "@/components/ui/link";
 import type { PostSummary as Post } from "@/lib/server-fns";
-import clsx from "clsx";
 
 interface BlogPostCardProps {
 	post: Post;
@@ -14,15 +13,15 @@ function Meta({ post }: { post: Post }) {
 				<img
 					src={post.primary_author.profile_image}
 					alt=""
-					className="size-5 rounded-full object-cover shadow-[0_0_0_1px_#262626]"
+					className="size-5 rounded-full object-cover shadow-[0_0_0_1px_hsl(var(--input))]"
 				/>
 			)}
-			<span className="text-neutral-300">
+			<span className="text-foreground/85">
 				{post.primary_author?.name || "Unknown Author"}
 			</span>
-			<span className="text-neutral-700">·</span>
+			<span className="text-ring">·</span>
 			<span>{post.dateShort}</span>
-			<span className="text-neutral-700">·</span>
+			<span className="text-ring">·</span>
 			<span>{post.reading_time} min read</span>
 		</div>
 	);
@@ -38,7 +37,7 @@ export function BlogPostCard({ post, featured }: BlogPostCardProps) {
 		/>
 	);
 	const tag = (
-		<span className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+		<span className="text-[13px] text-muted-foreground">
 			{post.primary_tag?.name || "General"}
 		</span>
 	);
@@ -47,14 +46,14 @@ export function BlogPostCard({ post, featured }: BlogPostCardProps) {
 		return (
 			<Link
 				href={`/blog/${post.slug}`}
-				className="group grid overflow-hidden border border-border bg-[#0a0a0a] transition-colors hover:border-white/20 lg:grid-cols-[1.25fr_1fr]"
+				className="group grid border-t border-border bg-background outline-none transition-colors hover:bg-card focus-visible:bg-card lg:grid-cols-2"
 			>
 				<div className="aspect-[16/9] overflow-hidden border-b border-border lg:aspect-auto lg:border-b-0 lg:border-r">
 					{image}
 				</div>
-				<article className="flex flex-col justify-center gap-4 p-6 sm:p-10">
+				<article className="flex flex-col justify-center gap-4 p-5 sm:p-6 lg:p-8">
 					<div className="flex items-center gap-3">
-						<span className="bg-foreground px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-background">
+						<span className="rounded-full bg-foreground px-2 py-0.5 text-xs font-medium text-background">
 							Latest
 						</span>
 						{tag}
@@ -66,7 +65,7 @@ export function BlogPostCard({ post, featured }: BlogPostCardProps) {
 						{post.custom_excerpt || post.excerpt}
 					</p>
 					<Meta post={post} />
-					<span className="mt-2 inline-flex items-center gap-2 text-sm text-neutral-300 transition-colors group-hover:text-foreground">
+					<span className="mt-2 inline-flex items-center gap-2 text-sm text-foreground/85 transition-colors group-hover:text-foreground">
 						Read article
 						<span className="transition-transform group-hover:translate-x-0.5">
 							→
@@ -80,14 +79,12 @@ export function BlogPostCard({ post, featured }: BlogPostCardProps) {
 	return (
 		<Link
 			href={`/blog/${post.slug}`}
-			className={clsx(
-				"group flex flex-col bg-background transition-colors hover:bg-[#0a0a0a]",
-			)}
+			className="group flex flex-col bg-background outline-none transition-colors hover:bg-card focus-visible:bg-card"
 		>
-			<div className="aspect-[16/9] overflow-hidden border-b border-[#1a1a1a]">
+			<div className="aspect-[16/9] overflow-hidden border-b border-border">
 				{image}
 			</div>
-			<article className="flex flex-1 flex-col gap-3 p-6">
+			<article className="flex flex-1 flex-col gap-3 p-5 sm:p-6 lg:p-8">
 				{tag}
 				<h2 className="text-[17px] font-medium leading-snug tracking-[-0.015em] text-foreground">
 					{post.title}
