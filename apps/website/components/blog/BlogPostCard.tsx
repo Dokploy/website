@@ -30,7 +30,7 @@ function Meta({ post }: { post: Post }) {
 export function BlogPostCard({ post, featured }: BlogPostCardProps) {
 	const image = (
 		<img
-			src={post.feature_image || "/og.png"}
+			src={post.feature_image || "/og.webp"}
 			alt={post.feature_image ? post.title : ""}
 			loading={featured ? "eager" : "lazy"}
 			className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"

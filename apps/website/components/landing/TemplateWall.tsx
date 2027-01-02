@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 const ROWS: [id: string, logo: string, name: string][][] = [
 	[
 		["chatwoot", "chatwoot.svg", "Chatwoot"],
-		["tooljet", "logo.png", "Tooljet"],
+		["tooljet", "tooljet.webp", "Tooljet"],
 		["zulip", "zulip.svg", "Zulip"],
 		["activepieces", "activepieces.svg", "Activepieces"],
 		["paperless-ngx", "paperless-ngx.svg", "Paperless-ngx"],
@@ -22,36 +22,41 @@ const ROWS: [id: string, logo: string, name: string][][] = [
 		["immich", "immich.svg", "Immich"],
 	],
 	[
-		["peertube", "peertube.png", "PeerTube"],
-		["navidrome", "navidrome.png", "Navidrome"],
+		["peertube", "peertube.webp", "PeerTube"],
+		["navidrome", "navidrome.webp", "Navidrome"],
 		["vaultwarden", "vaultwarden.svg", "Vaultwarden"],
 		["hedgedoc", "hedgedoc.svg", "HedgeDoc"],
 		["pocketbase", "logo.svg", "PocketBase"],
-		["unleash", "unleash.png", "Unleash"],
-		["infisical", "infisical.jpg", "Infisical"],
-		["appsmith", "appsmith.png", "Appsmith"],
+		["unleash", "unleash.webp", "Unleash"],
+		["infisical", "infisical.webp", "Infisical"],
+		["appsmith", "appsmith.webp", "Appsmith"],
 	],
 	[
-		["clickhouse", "clickhouse_logo.png", "ClickHouse"],
-		["umami", "umami.png", "Umami"],
-		["actualbudget", "actualbudget.png", "Actual Budget"],
-		["n8n", "n8n.png", "n8n"],
+		["clickhouse", "clickhouse.webp", "ClickHouse"],
+		["umami", "umami.webp", "Umami"],
+		["actualbudget", "actualbudget.webp", "Actual Budget"],
+		["n8n", "n8n.webp", "n8n"],
 		["grafana", "grafana.svg", "Grafana"],
 		["it-tools", "it-tools.svg", "IT Tools"],
-		["code-server", "code-server.png", "code-server"],
-		["meilisearch", "meilisearch.png", "Meilisearch"],
+		["code-server", "code-server.webp", "code-server"],
+		["meilisearch", "meilisearch.webp", "Meilisearch"],
 	],
 	[
-		["uptime-kuma", "uptime-kuma.png", "Uptime Kuma"],
+		["uptime-kuma", "uptime-kuma.webp", "Uptime Kuma"],
 		["langflow", "langflow.svg", "Langflow"],
 		["convex", "convex.svg", "Convex"],
 		["adminer", "logo.svg", "Adminer"],
 		["posthog", "posthog.svg", "PostHog"],
-		["glitchtip", "glitchtip.png", "Glitchtip"],
-		["rocketchat", "rocketchat.png", "Rocketchat"],
-		["flowise", "image.png", "Flowise"],
+		["glitchtip", "glitchtip.webp", "Glitchtip"],
+		["rocketchat", "rocketchat.webp", "Rocketchat"],
+		["flowise", "flowise.webp", "Flowise"],
 	],
 ];
+
+export const templateLogo = (id: string, logo: string) =>
+	logo.endsWith(".webp")
+		? `/images/templates/${logo}`
+		: `https://templates.dokploy.com/blueprints/${id}/${logo}`;
 
 export function TemplateWall() {
 	return (
@@ -76,7 +81,7 @@ export function TemplateWall() {
 									className="surface flex h-24 w-52 flex-none items-center gap-3.5 rounded-xl px-5"
 								>
 									<img
-										src={`https://templates.dokploy.com/blueprints/${id}/${logo}`}
+										src={templateLogo(id, logo)}
 										alt=""
 										width={28}
 										height={28}

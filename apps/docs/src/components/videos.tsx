@@ -39,7 +39,7 @@ export function Video({ id, title, channel, duration, lang }: VideoProps) {
 						aria-label={`Play: ${title}`}
 					>
 						<img
-							src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+							src={`https://i.ytimg.com/vi_webp/${id}/hqdefault.webp`}
 							alt=""
 							loading="lazy"
 							decoding="async"

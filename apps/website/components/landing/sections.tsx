@@ -25,7 +25,7 @@ import {
 } from "react";
 import { AgentPanel } from "./AgentPanel";
 import { SandboxPanel } from "./SandboxPanel";
-import { TemplateWall } from "./TemplateWall";
+import { TemplateWall, templateLogo } from "./TemplateWall";
 import { FrameworkLogos } from "./framework-logos";
 import {
 	CycleTabs,
@@ -260,7 +260,6 @@ export function BuildDeploySection() {
 /* ------------------------------------------------------------------ */
 
 const TPL_SCENE_MS = 7500;
-const TPL_BASE = "https://templates.dokploy.com/blueprints";
 
 type Tpl = { id: string; name: string; logo: string; tag: string };
 
@@ -269,15 +268,15 @@ const TPL_SCENES: { query: string; host: string; items: Tpl[] }[] = [
 		query: "ai",
 		host: "n8n.example.com",
 		items: [
-			{ id: "n8n", name: "n8n", logo: "n8n.png", tag: "automation" },
+			{ id: "n8n", name: "n8n", logo: "n8n.webp", tag: "automation" },
 			{
 				id: "open-webui",
 				name: "Open WebUI",
-				logo: "open-webui.png",
+				logo: "open-webui.webp",
 				tag: "chat",
 			},
 			{ id: "dify", name: "Dify", logo: "logo.svg", tag: "llm" },
-			{ id: "flowise", name: "Flowise", logo: "image.png", tag: "workflow" },
+			{ id: "flowise", name: "Flowise", logo: "flowise.webp", tag: "workflow" },
 			{ id: "langflow", name: "Langflow", logo: "langflow.svg", tag: "ai" },
 			{
 				id: "windmill",
@@ -297,18 +296,18 @@ const TPL_SCENES: { query: string; host: string; items: Tpl[] }[] = [
 				logo: "logo.svg",
 				tag: "analytics",
 			},
-			{ id: "umami", name: "Umami", logo: "umami.png", tag: "analytics" },
+			{ id: "umami", name: "Umami", logo: "umami.webp", tag: "analytics" },
 			{ id: "posthog", name: "PostHog", logo: "posthog.svg", tag: "product" },
 			{
 				id: "metabase",
 				name: "Metabase",
-				logo: "metabase.png",
+				logo: "metabase.webp",
 				tag: "dashboard",
 			},
 			{
 				id: "formbricks",
 				name: "Formbricks",
-				logo: "formbricks.png",
+				logo: "formbricks.webp",
 				tag: "forms",
 			},
 			{
@@ -323,10 +322,10 @@ const TPL_SCENES: { query: string; host: string; items: Tpl[] }[] = [
 		query: "cms",
 		host: "blog.example.com",
 		items: [
-			{ id: "ghost", name: "Ghost", logo: "ghost.jpeg", tag: "cms" },
+			{ id: "ghost", name: "Ghost", logo: "ghost.webp", tag: "cms" },
 			{ id: "strapi", name: "Strapi", logo: "strapi.svg", tag: "headless" },
-			{ id: "directus", name: "Directus", logo: "directus.jpg", tag: "cms" },
-			{ id: "outline", name: "Outline", logo: "outline.png", tag: "docs" },
+			{ id: "directus", name: "Directus", logo: "directus.webp", tag: "cms" },
+			{ id: "outline", name: "Outline", logo: "outline.webp", tag: "docs" },
 			{
 				id: "supabase",
 				name: "Supabase",
@@ -399,7 +398,7 @@ function TemplatesPanel() {
 							style={{ animationDelay: `${i * 50}ms` }}
 						>
 							<img
-								src={`${TPL_BASE}/${tpl.id}/${tpl.logo}`}
+								src={templateLogo(tpl.id, tpl.logo)}
 								alt=""
 								width={32}
 								height={32}
