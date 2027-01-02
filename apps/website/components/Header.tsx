@@ -285,7 +285,7 @@ function ListItem({
 
 export function Header() {
 	return (
-		<header className="sticky top-0 z-50 border-b border-border bg-background/70 backdrop-blur-xl">
+		<header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-xl">
 			<Frame>
 				<nav
 					className={cn(
