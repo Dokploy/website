@@ -16,6 +16,7 @@ export function Split({
 	children,
 	reverse,
 	footer,
+	centerOnMobile,
 }: {
 	id?: string;
 	label?: string;
@@ -27,6 +28,7 @@ export function Split({
 	children?: ReactNode;
 	reverse?: boolean;
 	footer?: ReactNode;
+	centerOnMobile?: boolean;
 }) {
 	return (
 		<section
@@ -40,6 +42,7 @@ export function Split({
 						className={cn(
 							"rise flex flex-col items-start justify-center gap-5 pb-12 pt-20 sm:pb-16 sm:pt-28 lg:py-28",
 							INSET,
+							centerOnMobile && "max-lg:items-center max-lg:text-center",
 							reverse && "lg:order-2",
 						)}
 					>

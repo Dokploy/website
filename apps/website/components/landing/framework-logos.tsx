@@ -24,12 +24,12 @@ const SHOWN = [
 export function FrameworkLogos() {
 	const items = FRAMEWORKS.filter((fw) => SHOWN.includes(fw.name));
 	return (
-		<div className="mt-3 flex flex-col gap-2.5">
+		<div className="mt-3 flex flex-col gap-2.5 max-lg:items-center">
 			<span className="text-[13px] text-muted-foreground">
 				Any language or framework
 			</span>
 			<ul
-				className="grid grid-cols-[repeat(9,minmax(0,2.25rem))] gap-1.5"
+				className="grid w-full max-w-[372px] grid-cols-[repeat(9,minmax(0,2.25rem))] justify-center gap-1.5 lg:w-auto lg:max-w-none lg:justify-start"
 				aria-label="Examples of frameworks you can deploy"
 			>
 				{items.map((fw) => (

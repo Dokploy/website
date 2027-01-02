@@ -6,10 +6,12 @@ export function Columns({
 	aside,
 	children,
 	wide,
+	centerOnMobile,
 }: {
 	aside: ReactNode;
 	children: ReactNode;
 	wide?: boolean;
+	centerOnMobile?: boolean;
 }) {
 	return (
 		<div
@@ -19,7 +21,12 @@ export function Columns({
 				INSET,
 			)}
 		>
-			<div className="flex min-w-0 flex-col items-start gap-5 lg:sticky lg:top-24 lg:self-start">
+			<div
+				className={cn(
+					"flex min-w-0 flex-col items-start gap-5 lg:sticky lg:top-24 lg:self-start",
+					centerOnMobile && "max-lg:items-center max-lg:text-center",
+				)}
+			>
 				{aside}
 			</div>
 			<div className={cn("min-w-0", wide && "lg:col-span-2")}>{children}</div>

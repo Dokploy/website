@@ -24,10 +24,12 @@ export function SectionHeader({
 	action,
 	className,
 	center,
+	centerOnMobile,
 	heading: Heading = "h2",
 }: {
 	heading?: "h1" | "h2";
 	center?: boolean;
+	centerOnMobile?: boolean;
 	label?: string;
 	title: ReactNode;
 	description?: ReactNode;
@@ -43,11 +45,18 @@ export function SectionHeader({
 				centered
 					? "flex flex-col items-center gap-5 text-center"
 					: "grid gap-5 lg:grid-cols-2 lg:gap-16",
+				centerOnMobile && "max-lg:justify-items-center max-lg:text-center",
 				INSET,
 				className,
 			)}
 		>
-			<div className={cn("flex flex-col gap-5", centered && "items-center")}>
+			<div
+				className={cn(
+					"flex flex-col gap-5",
+					centered && "items-center",
+					centerOnMobile && "max-lg:items-center",
+				)}
+			>
 				{label && <Eyebrow>{label}</Eyebrow>}
 				<Heading
 					className={cn(
@@ -63,6 +72,7 @@ export function SectionHeader({
 					className={cn(
 						"flex max-w-xl flex-col gap-7",
 						centered ? "items-center" : "items-start lg:justify-end lg:pb-1",
+						centerOnMobile && "max-lg:items-center",
 					)}
 				>
 					{description && (
@@ -89,10 +99,12 @@ export function Section({
 	action,
 	children,
 	center,
+	centerOnMobile,
 	ariaLabel,
 }: {
 	id?: string;
 	center?: boolean;
+	centerOnMobile?: boolean;
 	label?: string;
 	title?: ReactNode;
 	description?: ReactNode;
@@ -115,6 +127,7 @@ export function Section({
 						description={description}
 						action={action}
 						center={center}
+						centerOnMobile={centerOnMobile}
 						className={children ? undefined : "pb-20 sm:pb-28"}
 					/>
 				)}

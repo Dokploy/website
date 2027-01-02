@@ -23,6 +23,7 @@ export function FaqSection({
 	description,
 	items,
 	defaultOpen,
+	centerOnMobile,
 }: {
 	id?: string;
 	label?: string;
@@ -30,11 +31,13 @@ export function FaqSection({
 	description?: ReactNode;
 	items: readonly Faq[];
 	defaultOpen?: string;
+	centerOnMobile?: boolean;
 }) {
 	return (
 		<section id={id} className="scroll-mt-14 border-t border-border">
 			<Frame marks>
 				<Columns
+					centerOnMobile={centerOnMobile}
 					aside={
 						<>
 							{label && <Eyebrow>{label}</Eyebrow>}

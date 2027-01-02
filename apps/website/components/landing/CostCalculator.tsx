@@ -95,6 +95,7 @@ export function CostCalculator() {
 	return (
 		<Section
 			id="calculator"
+			centerOnMobile
 			label="Cost calculator"
 			title="Unlimited apps, one server"
 			description="Dokploy is free to self-host. Run as many apps and databases as your server fits, instead of paying for each one."

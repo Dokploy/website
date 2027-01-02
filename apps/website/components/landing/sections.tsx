@@ -51,7 +51,7 @@ function Chips({
 	const chip =
 		"inline-flex items-center gap-1.5 rounded-md border border-input px-2.5 py-1 text-foreground/85";
 	return (
-		<div className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
+		<div className="flex flex-wrap items-center justify-center gap-2 text-[13px] text-muted-foreground lg:justify-start">
 			{label}
 			{items.map(({ label, href, icon: Icon }) =>
 				href ? (
@@ -217,6 +217,7 @@ function DeployCard() {
 export function BuildDeploySection() {
 	return (
 		<Split
+			centerOnMobile
 			label="Build and deploy"
 			title={
 				<>
@@ -967,6 +968,7 @@ export function MonitorSection() {
 
 	return (
 		<Section
+			centerOnMobile
 			label="Monitor and observe"
 			title="See what every container is doing."
 			description="Real-time CPU, memory and network for each service, live logs, and alerts when something needs you."
@@ -1236,6 +1238,7 @@ export function SecuritySection() {
 	return (
 		<Section
 			id="security"
+			centerOnMobile
 			label="Security"
 			title={
 				<>
@@ -1318,7 +1321,7 @@ function Story({
 		>
 			<div
 				className={cn(
-					"rise flex flex-col items-start gap-5 pb-10 pt-20 sm:pt-28",
+					"rise flex flex-col items-center gap-5 pb-10 pt-20 text-center sm:pt-28 lg:items-start lg:text-left",
 					INSET,
 				)}
 			>
