@@ -1,16 +1,15 @@
 import { CallToAction } from "@/components/CallToAction";
-import { Container } from "@/components/Container";
 import { CustomerLogos } from "@/components/CustomerLogos";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
-import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import Image from "@/components/ui/image";
-import Link from "@/components/ui/link";
+import { Action } from "@/components/page/Action";
+import { BandRow } from "@/components/page/Band";
+import { CheckColumns } from "@/components/page/CheckColumns";
+import { FaqSection } from "@/components/page/FaqSection";
+import { FeatureGrid } from "@/components/page/FeatureGrid";
+import { InstallCommand } from "@/components/page/InstallCommand";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { WideShot } from "@/components/page/Shot";
+import { Split } from "@/components/page/Split";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -20,13 +19,10 @@ import {
 	CloudCog,
 	Code2,
 	CopyPlus,
-	Download,
 	Eye,
 	FileCode,
 	FileDiff,
 	FolderInput,
-	FolderPlus,
-	GitBranch,
 	GitPullRequest,
 	Hammer,
 	HeartPulse,
@@ -34,12 +30,9 @@ import {
 	KeyRound,
 	Layers,
 	LayoutDashboard,
-	LayoutTemplate,
 	Network,
-	Rocket,
 	RotateCcw,
 	Server,
-	Settings2,
 	Shield,
 	SlidersHorizontal,
 	Sparkles,
@@ -145,7 +138,7 @@ const deploymentOptions = [
 	{
 		icon: Server,
 		title: "On-Premise Deployment",
-		items: [
+		points: [
 			"Complete data sovereignty",
 			"Maximum security control",
 			"Compliance with strict regulations",
@@ -155,7 +148,7 @@ const deploymentOptions = [
 	{
 		icon: Cloud,
 		title: "Cloud Deployment",
-		items: [
+		points: [
 			"Rapid scaling capabilities",
 			"Reduced infrastructure overhead",
 			"Global availability",
@@ -203,35 +196,35 @@ const platformFeatures = [
 	},
 ];
 
-const INSTALL_COMMAND = "curl -sSL https://dokploy.com/install.sh | sh";
-
 const deploymentSteps = [
 	{
-		icon: Download,
 		title: "Set up Dokploy",
-		description:
-			"Run one command to install Dokploy on your VPS, or create a Dokploy Cloud account and skip server maintenance entirely.",
+		description: (
+			<>
+				<p>
+					Run one command to install Dokploy on your VPS, or create a Dokploy
+					Cloud account and skip server maintenance entirely.
+				</p>
+				<InstallCommand compact className="mt-4" />
+			</>
+		),
 	},
 	{
-		icon: Server,
 		title: "Connect a server",
 		description:
 			"A self-hosted install is ready to deploy to straight away, and you can add remote servers over SSH. On the Dokploy Cloud platform, connect the server you want to deploy to in a few clicks.",
 	},
 	{
-		icon: FolderPlus,
 		title: "Create a project and add your application",
 		description:
 			"Point it at a Git repository, a Docker image, or a Docker Compose file, then choose the branch you want to ship from.",
 	},
 	{
-		icon: Settings2,
 		title: "Configure the build",
 		description:
 			"Pick Nixpacks, Railpack, Buildpacks, a Dockerfile, or a static build, add your environment variables, and generate a domain with automatic HTTPS.",
 	},
 	{
-		icon: Rocket,
 		title: "Deploy and monitor",
 		description:
 			"Click deploy and watch the logs in real time. Turn on auto-deploy to ship on every push, and roll back if a release misbehaves.",
@@ -360,433 +353,106 @@ const faqs = [
 
 function ApplicationDeploymentPlatformPage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden bg-background py-24 sm:py-32">
-				<div className="absolute inset-0">
-					<HeroBackdrop />
-				</div>
-				<Container className="relative">
-					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-							The Ultimate Application Deployment Platform
-						</h1>
-						<p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-							Deploy any type of application with our straightforward deployment
-							tool. Benefit from multiple build types, Docker Compose support,
-							and our native Git integration.
-						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-							<Button size="lg" asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									aria-label="Get Started with Dokploy"
-									target="_blank"
-								>
-									Get Started
-								</Link>
-							</Button>
-							<Button
-								size="lg"
-								variant="outline"
-								className="bg-background/60 backdrop-blur-md"
-								asChild
-							>
-								<Link href="/contact" aria-label="Contact Us">
-									Contact Us
-								</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
+		<>
+			<PageHero
+				title="The Ultimate Application Deployment Platform"
+				description="Deploy any type of application with our straightforward deployment tool. Benefit from multiple build types, Docker Compose support, and our native Git integration."
+				actions={
+					<>
+						<Action
+							href="https://app.dokploy.com/register"
+							label="Get Started with Dokploy"
+						>
+							Get Started
+						</Action>
+						<Action href="/contact" label="Contact Us" variant="outline">
+							Contact Us
+						</Action>
+					</>
+				}
+				footer={
+					<WideShot
+						priority
+						src="/dashboard.webp"
+						alt="Dokploy dashboard showing projects and deployed services"
+					/>
+				}
+			/>
 			<CustomerLogos />
-
-			{/* Professional features for every developer */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Professional features for every developer
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Take advantage of flexible features that empower everyone, no
-							matter your build strategy or the size of your team.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{professionalFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* AI deployment */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Deploy the apps your teams are already building with AI
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							AI coding tools are changing how applications get written. Dokploy
-							handles the deployment side, from AI-generated code to a live URL,
-							powered by your existing workflows.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-						{aiDeploymentFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-					<div className="mx-auto mt-14 max-w-2xl rounded-xl border border-border bg-card p-8 text-center">
-						<h3 className="text-lg font-medium tracking-[-0.02em] text-foreground">
-							Need a governed environment for AI tools?
-						</h3>
-						<p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
-							See how Dokploy handles sandboxed deploys, non-technical users,
-							and enterprise security for AI-built apps.
-						</p>
-						<div className="mt-6">
-							<Button asChild>
-								<Link href="/enterprise">Deploy AI tools with Dokploy</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Ship from GitHub, Bitbucket, and more */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-3xl text-center">
-						<div className="mb-6 flex justify-center">
-							<div className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground">
-								<GitBranch className="size-5" />
-							</div>
-						</div>
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Ship from GitHub, Bitbucket, and more
-						</h2>
-						<p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-							Connect a repo from any popular version control system and deploy
-							on push with webhooks. We support GitHub, GitLab, Gitea,
-							Bitbucket, Docker registries, and generic Git providers. Control
-							exactly what changes trigger a release, including monorepos.
-						</p>
-					</div>
-				</Container>
-			</section>
-
-			{/* Automate deployments and test changes */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Automate deployments and test changes
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Keep application deployments hands-off, while still staying in
-							control of what ships and when.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-3">
-						{automationFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-xl border border-border bg-card p-6 text-center transition-colors hover:border-input"
-							>
-								<div className="mx-auto mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Host Dokploy where your business needs it */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Host Dokploy where your business needs it
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Choose a deployment option that suits your business–on your
-							infrastructure or ours. Dokploy runs on major Linux operating
-							systems.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-2">
-						{deploymentOptions.map((option) => (
-							<div
-								key={option.title}
-								className="group rounded-xl border border-border bg-card p-8 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<option.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{option.title}
-								</h3>
-								<ul className="mt-4 space-y-2">
-									{option.items.map((item) => (
-										<li
-											key={item}
-											className="flex items-center gap-2 text-sm text-muted-foreground"
-										>
-											<span className="size-1 shrink-0 rounded-full bg-muted-foreground/60" />
-											{item}
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Deploy your app in a few simple steps */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Deploy your app in a few simple steps with Dokploy
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Getting web applications from code to a live URL takes minutes,
-							not days. Here are the 5 steps in the deployment process:
-						</p>
-					</div>
-					<ol className="mx-auto mt-14 max-w-3xl space-y-4">
-						{deploymentSteps.map((step, index) => (
-							<li
-								key={step.title}
-								className="group flex gap-5 rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="flex size-8 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<step.icon className="size-4" />
-								</div>
-								<div className="min-w-0 flex-1">
-									<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-										{index + 1}. {step.title}
-									</h3>
-									<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-										{step.description}
-									</p>
-									{index === 0 && (
-										<div className="mt-4 flex items-center gap-3 rounded-lg border border-border bg-background px-3.5 py-2.5 font-mono text-[13px] text-foreground">
-											<span className="select-none text-muted-foreground/50">
-												$
-											</span>
-											<code className="flex-1 overflow-x-auto whitespace-nowrap">
-												{INSTALL_COMMAND}
-											</code>
-										</div>
-									)}
-								</div>
-							</li>
-						))}
-					</ol>
-				</Container>
-			</section>
-
-			{/* Hundreds of templates */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-3xl text-center">
-						<div className="mb-6 flex justify-center">
-							<div className="flex size-10 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground">
-								<LayoutTemplate className="size-5" />
-							</div>
-						</div>
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Hundreds of templates to get started
-						</h2>
-						<p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-							Deploy popular open-source apps in one click with Dokploy
-							Templates, a ready-to-run library of pre-configured apps you can
-							deploy fast, without rebuilding the same stack from scratch.
-						</p>
-						<div className="mt-8">
-							<Button asChild>
-								<Link href="/templates">Check out our templates</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Dashboard screenshot */}
-			<section className="border-b border-border py-16 sm:py-20">
-				<Container>
-					<div className="mx-auto max-w-6xl overflow-hidden rounded-xl border border-border bg-card shadow-[0_40px_120px_-40px_rgba(0,0,0,1)]">
-						<div className="flex h-10 items-center gap-1.5 border-b border-border px-3">
-							<span className="size-2.5 rounded-full bg-border" />
-							<span className="size-2.5 rounded-full bg-border" />
-							<span className="size-2.5 rounded-full bg-border" />
-						</div>
-						<Image
-							src="/dashboard.webp"
-							alt="Dokploy dashboard showing projects and deployed services"
-							width={1440}
-							height={698}
-							className="w-full object-cover"
-							sizes="(max-width: 768px) 100vw, 1200px"
-							priority={false}
-						/>
-					</div>
-				</Container>
-			</section>
-
-			{/* Everything you need in a deployment platform */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Everything you need in a deployment platform
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Dokploy is the software deployment platform for shipping anything
-							from a single service to a full multi-container stack.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{platformFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* What is an application deployment tool? */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-3xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							What is an application deployment tool?
-						</h2>
-						<p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-							An application deployment tool automates the process of getting
-							software from a code repository to a running service. Instead of
-							copying files to servers and configuring everything by hand, teams
-							push code and let the tool handle builds, releases, and the
-							underlying infrastructure. Dokploy covers that whole workflow,
-							from your version control system to monitoring and rollbacks, in
-							one dashboard.
-						</p>
-					</div>
-				</Container>
-			</section>
-
-			{/* Deployment environments and strategies */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Deployment environments and strategies
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Use deployment strategies that keep you shipping safely across the
-							whole development lifecycle, from first commit to production
-							environments.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{environmentFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Application deployment FAQs */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Application deployment FAQs
-						</h2>
-					</div>
-					<Accordion
-						type="single"
-						collapsible
-						className="mx-auto mt-10 w-full max-w-3xl border-t border-border"
-					>
-						{faqs.map((faq, index) => (
-							<AccordionItem value={`faq-${index}`} key={index}>
-								<AccordionTrigger className="text-left">
-									{faq.question}
-								</AccordionTrigger>
-								<AccordionContent>{faq.answer}</AccordionContent>
-							</AccordionItem>
-						))}
-					</Accordion>
-				</Container>
-			</section>
-
+			<Section
+				title="Professional features for every developer"
+				description="Take advantage of flexible features that empower everyone, no matter your build strategy or the size of your team."
+			>
+				<FeatureGrid cards items={professionalFeatures} />
+			</Section>
+			<Section
+				title="Deploy the apps your teams are already building with AI"
+				description="AI coding tools are changing how applications get written. Dokploy handles the deployment side, from AI-generated code to a live URL, powered by your existing workflows."
+			>
+				<FeatureGrid items={aiDeploymentFeatures} columns={4} />
+				<BandRow
+					title="Need a governed environment for AI tools?"
+					description="See how Dokploy handles sandboxed deploys, non-technical users, and enterprise security for AI-built apps."
+					actions={
+						<Action href="/enterprise">Deploy AI tools with Dokploy</Action>
+					}
+				/>
+			</Section>
+			<Split
+				title="Ship from GitHub, Bitbucket, and more"
+				description="Connect a repo from any popular version control system and deploy on push with webhooks. We support GitHub, GitLab, Gitea, Bitbucket, Docker registries, and generic Git providers. Control exactly what changes trigger a release, including monorepos."
+				image={{
+					src: "/images/dokploy-provider-settings.webp",
+					alt: "Dokploy application settings with the connected Git repository and autodeploy",
+				}}
+			/>
+			<Section
+				title="Automate deployments and test changes"
+				description="Keep application deployments hands-off, while still staying in control of what ships and when."
+			>
+				<FeatureGrid items={automationFeatures} />
+			</Section>
+			<Section
+				center
+				title="Host Dokploy where your business needs it"
+				description="Choose a deployment option that suits your business–on your infrastructure or ours. Dokploy runs on major Linux operating systems."
+			>
+				<CheckColumns items={deploymentOptions} />
+			</Section>
+			<Section
+				title="Deploy your app in a few simple steps with Dokploy"
+				description="Getting web applications from code to a live URL takes minutes, not days. Here are the 5 steps in the deployment process:"
+			>
+				<FeatureGrid items={deploymentSteps} numbered />
+			</Section>
+			<Split
+				reverse
+				title="Hundreds of templates to get started"
+				description="Deploy popular open-source apps in one click with Dokploy Templates, a ready-to-run library of pre-configured apps you can deploy fast, without rebuilding the same stack from scratch."
+				action={<Action href="/templates">Check out our templates</Action>}
+				image={{
+					src: "/templates.webp",
+					alt: "Dokploy template library with ready to deploy open source apps",
+				}}
+			/>
+			<Section
+				title="Everything you need in a deployment platform"
+				description="Dokploy is the software deployment platform for shipping anything from a single service to a full multi-container stack."
+			>
+				<FeatureGrid cards items={platformFeatures} />
+			</Section>
+			<Section
+				title="What is an application deployment tool?"
+				description="An application deployment tool automates the process of getting software from a code repository to a running service. Instead of copying files to servers and configuring everything by hand, teams push code and let the tool handle builds, releases, and the underlying infrastructure. Dokploy covers that whole workflow, from your version control system to monitoring and rollbacks, in one dashboard."
+			/>
+			<Section
+				title="Deployment environments and strategies"
+				description="Use deployment strategies that keep you shipping safely across the whole development lifecycle, from first commit to production environments."
+			>
+				<FeatureGrid items={environmentFeatures} />
+			</Section>
+			<FaqSection title="Application deployment FAQs" items={faqs} />
 			<CallToAction />
-		</div>
+		</>
 	);
 }

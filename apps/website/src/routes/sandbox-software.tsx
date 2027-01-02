@@ -1,19 +1,20 @@
-import { Container } from "@/components/Container";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
-import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
+import { CallToAction } from "@/components/CallToAction";
+import { AgentPanel, type AgentStep } from "@/components/landing/AgentPanel";
+import { SandboxPanel } from "@/components/landing/SandboxPanel";
+import { Action } from "@/components/page/Action";
+import { CheckList } from "@/components/page/CheckColumns";
+import { FaqSection } from "@/components/page/FaqSection";
+import { FeatureGrid } from "@/components/page/FeatureGrid";
+import { PageHero } from "@/components/page/PageHero";
+import { HeroPanel } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { Split } from "@/components/page/Split";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
 	Bot,
 	Box,
-	Check,
 	Code,
 	Cpu,
 	FileCode,
@@ -22,7 +23,6 @@ import {
 	Network,
 	Server,
 	ShieldCheck,
-	Sparkles,
 	Terminal,
 	Timer,
 	Workflow,
@@ -222,300 +222,133 @@ const faqs: { question: string; answer: ReactNode[] }[] = [
 	},
 ];
 
+const SANDBOX_STEPS: AgentStep[] = [
+	{ mark: "→", text: "Creating sandbox", meta: "python" },
+	{ mark: "·", text: "Running on an isolated network" },
+	{ mark: "→", text: "Writing file", meta: "/home/user/main.py" },
+	{ mark: "→", text: "Running command", meta: "python3 main.py" },
+	{ mark: "→", text: "Reading output", meta: "stdout" },
+	{ mark: "✓", text: "Finished in 38 ms", meta: "exit code 0", ok: true },
+];
+
 function SandboxSoftwarePage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
-				<div className="absolute inset-0">
-					<HeroBackdrop />
-				</div>
-				<Container className="relative">
-					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-							Run AI code in isolated sandboxes
-						</h1>
-						<p className="mt-6 text-balance text-lg text-muted-foreground">
-							Give AI agents and team members a controlled sandbox environment
-							to execute code, run commands, and work with files. Dokploy
-							creates temporary Docker containers with CPU and memory limits and
-							configurable network access.
-						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									aria-label="Get Started with Dokploy"
-									target="_blank"
-								>
-									Get Started
-								</Link>
-							</Button>
-							<Button variant="outline" asChild>
-								<Link href={SANDBOX_DOCS_URL}>Read the Docs</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Run and test code in a sandbox */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Run and test code in a sandbox
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							From AI-generated scripts to automated tasks, Dokploy&apos;s
-							sandbox software gives software developers an isolated environment
-							for testing and debugging code. Run new code without installing
-							dependencies on your server or connecting to your application
-							networks.
-						</p>
-					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2">
-						{useCases.map((feature) => (
-							<div
-								key={feature.title}
-								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-4 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Create and manage sandboxes in minutes */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Create and manage sandboxes in minutes
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Set up a temporary execution environment directly from the Dokploy
-							dashboard, or create and control sandboxes programmatically
-							through the API.
-						</p>
-					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-3">
-						{workflowSteps.map((step) => (
-							<div
-								key={step.title}
-								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-4 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
-									<step.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{step.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{step.description}
-								</p>
-							</div>
-						))}
-					</div>
-					<div className="mt-12 text-center">
-						<Button variant="outline" asChild>
-							<Link href={SANDBOX_DOCS_URL}>Explore Dokploy Sandboxes</Link>
-						</Button>
-					</div>
-				</Container>
-			</section>
-
-			{/* Control every sandbox environment */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Control every sandbox environment
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Configure where your code runs, limit the hardware resources it
-							can use, and manage sandbox operations and network settings
-							through Dokploy&apos;s dashboard and API.
-						</p>
-					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
-						{controlFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-4 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									<Link href={feature.href} className={inlineLinkClassName}>
-										{feature.title}
-									</Link>
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* From sandbox to deployment */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							From sandbox to deployment
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
+		<>
+			<PageHero
+				title="Run AI code in isolated sandboxes"
+				description="Give AI agents and team members a controlled sandbox environment to execute code, run commands, and work with files. Dokploy creates temporary Docker containers with CPU and memory limits and configurable network access."
+				actions={
+					<>
+						<Action
+							href="https://app.dokploy.com/register"
+							label="Get Started with Dokploy"
+						>
+							Get Started
+						</Action>
+						<Action href={SANDBOX_DOCS_URL} variant="outline">
+							Read the Docs
+						</Action>
+					</>
+				}
+				footer={
+					<HeroPanel>
+						<SandboxPanel />
+					</HeroPanel>
+				}
+			/>
+			<Section
+				title="Run and test code in a sandbox"
+				description="From AI-generated scripts to automated tasks, Dokploy's sandbox software gives software developers an isolated environment for testing and debugging code. Run new code without installing dependencies on your server or connecting to your application networks."
+			>
+				<FeatureGrid items={useCases} columns={2} />
+			</Section>
+			<Section
+				title="Create and manage sandboxes in minutes"
+				description="Set up a temporary execution environment directly from the Dokploy dashboard, or create and control sandboxes programmatically through the API."
+				action={
+					<Action href={SANDBOX_DOCS_URL} variant="outline">
+						Explore Dokploy Sandboxes
+					</Action>
+				}
+			>
+				<FeatureGrid cards items={workflowSteps} numbered />
+			</Section>
+			<Section
+				title="Control every sandbox environment"
+				description="Configure where your code runs, limit the hardware resources it can use, and manage sandbox operations and network settings through Dokploy's dashboard and API."
+			>
+				<FeatureGrid items={controlFeatures} />
+			</Section>
+			<Section
+				title="From sandbox to deployment"
+				description={
+					<>
+						<p>
 							Sandboxes are designed for temporary code execution, not
-							application hosting. They don&apos;t expose public ports, support
+							application hosting. They don't expose public ports, support
 							domains, or retain files after they stop.
 						</p>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Once you&apos;ve tested your code, deploy your application
-							separately using Dokploy&apos;s{" "}
+						<p>
+							Once you've tested your code, deploy your application separately
+							using Dokploy's{" "}
 							<Link
 								href="/features/application-deployment-platform"
-								className={inlineLinkClassName}
+								className="text-foreground underline underline-offset-4"
 							>
 								application deployment
 							</Link>{" "}
 							features, including Docker images, buildpacks, and Git-based
 							deployments.
 						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button asChild>
-								<Link href="/deploy-ai">
-									Deploy AI applications with Dokploy
-								</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Connect AI agents to sandboxes with MCP */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2">
-						<div>
-							<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-								Connect AI agents to sandboxes with MCP
-							</h2>
-							<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-								The standalone Dokploy MCP server (@dokploy/mcp) lets AI coding
-								agents create and manage sandboxes. Connect a supported MCP
-								client using a Dokploy API key. The agent inherits the key
-								owner&apos;s permissions, so restrict access to the operations
-								it needs.
-							</p>
-							<ul className="mt-8 space-y-4">
-								{mcpPoints.map((point) => (
-									<li key={point} className="flex items-start gap-3">
-										<span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-border text-emerald-500">
-											<Check className="size-3" />
-										</span>
-										<span className="text-sm text-muted-foreground">
-											{point}
-										</span>
-									</li>
-								))}
-							</ul>
-							<div className="mt-8">
-								<Button variant="outline" asChild>
-									<Link href="https://docs.dokploy.com/docs/core/mcp">
-										Explore the Dokploy MCP server
-									</Link>
-								</Button>
-							</div>
-						</div>
-						<div className="flex aspect-square items-center justify-center rounded-xl border border-border bg-card sm:aspect-video lg:aspect-square">
-							<div className="flex flex-col items-center gap-4 text-center">
-								<div className="flex size-10 items-center justify-center rounded-lg border border-border text-muted-foreground">
-									<Sparkles className="size-5" />
-								</div>
-								<p className="max-w-[220px] text-sm text-muted-foreground">
-									Cursor, Copilot, Claude, and any MCP-compatible agent
-								</p>
-							</div>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* CTA */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Start running code in sandboxes
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Give AI agents and automation tools a temporary environment to
-							execute code, with configurable resource limits, network controls,
-							and API access.
-						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button asChild>
-								<Link href={SANDBOX_DOCS_URL} target="_blank">
-									Read the docs
-								</Link>
-							</Button>
-							<Button variant="outline" asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									aria-label="Get Started with Dokploy"
-								>
-									Get started
-								</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* FAQs */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Sandbox software FAQs
-						</h2>
-					</div>
-					<Accordion
-						type="single"
-						collapsible
-						defaultValue={faqs[0].question}
-						className="mx-auto mt-16 w-full max-w-3xl [&_[role=region][data-state=closed]]:hidden"
+					</>
+				}
+				action={
+					<Action href="/deploy-ai">Deploy AI applications with Dokploy</Action>
+				}
+			/>
+			<Split
+				title="Connect AI agents to sandboxes with MCP"
+				description="The standalone Dokploy MCP server (@dokploy/mcp) lets AI coding agents create and manage sandboxes. Connect a supported MCP client using a Dokploy API key. The agent inherits the key owner's permissions, so restrict access to the operations it needs."
+				points={<CheckList items={mcpPoints} />}
+				action={
+					<Action
+						href="https://docs.dokploy.com/docs/core/mcp"
+						variant="outline"
 					>
-						{faqs.map((faq) => (
-							<AccordionItem value={faq.question} key={faq.question}>
-								<AccordionTrigger className="text-left text-foreground">
-									{faq.question}
-								</AccordionTrigger>
-								<AccordionContent forceMount>
-									<div className="space-y-3">
-										{faq.answer.map((paragraph, index) => (
-											<p key={`${faq.question}-${index}`}>{paragraph}</p>
-										))}
-									</div>
-								</AccordionContent>
-							</AccordionItem>
-						))}
-					</Accordion>
-				</Container>
-			</section>
-		</div>
+						Explore the Dokploy MCP server
+					</Action>
+				}
+			>
+				<AgentPanel
+					prompt="Run this Python script in a sandbox and show me the output."
+					steps={SANDBOX_STEPS}
+					reply="The script ran in an isolated container with no network access and printed [1, 1, 2, 3, 5, 8, 13, 21]."
+				/>
+				<p className="mt-5 text-center text-sm text-muted-foreground">
+					Cursor, Copilot, Claude, and any MCP-compatible agent
+				</p>
+			</Split>
+			<FaqSection
+				title="Sandbox software FAQs"
+				items={faqs}
+				defaultOpen={faqs[0].question}
+			/>
+			<CallToAction
+				title="Start running code in sandboxes"
+				description="Give AI agents and automation tools a temporary environment to execute code, with configurable resource limits, network controls, and API access."
+				actions={
+					<>
+						<Action href={SANDBOX_DOCS_URL}>Read the docs</Action>
+						<Action
+							href="https://app.dokploy.com/register"
+							label="Get Started with Dokploy"
+							variant="outline"
+						>
+							Get started
+						</Action>
+					</>
+				}
+			/>
+		</>
 	);
 }
