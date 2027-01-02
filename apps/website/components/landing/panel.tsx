@@ -32,7 +32,7 @@ export function useCycle(count: number, ms: number) {
 
 export type Cycle = ReturnType<typeof useCycle>;
 
-function CycleBar({ cycle, ms, paused, next }: Cycle) {
+export function CycleBar({ cycle, ms, paused, next }: Cycle) {
 	return (
 		<span
 			aria-hidden
@@ -133,6 +133,20 @@ export function PanelTabs({
 	);
 }
 
+export function useActiveTabInView(active: number) {
+	const list = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		const tab = list.current?.children[active] as HTMLElement | undefined;
+		list.current?.scrollTo({
+			left: (tab?.offsetLeft ?? 0) - 20,
+			behavior: "smooth",
+		});
+	}, [active]);
+
+	return list;
+}
+
 export function CycleTabs({
 	label,
 	items,
@@ -144,15 +158,7 @@ export function CycleTabs({
 	cycle: Cycle;
 	className?: string;
 }) {
-	const list = useRef<HTMLDivElement>(null);
-
-	useEffect(() => {
-		const tab = list.current?.children[cycle.active] as HTMLElement | undefined;
-		list.current?.scrollTo({
-			left: (tab?.offsetLeft ?? 0) - 20,
-			behavior: "smooth",
-		});
-	}, [cycle.active]);
+	const list = useActiveTabInView(cycle.active);
 
 	return (
 		<div className="min-w-0 overflow-hidden">
