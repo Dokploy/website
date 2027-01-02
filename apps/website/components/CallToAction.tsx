@@ -112,7 +112,7 @@ export function CallToAction({
 							{description}
 						</p>
 					)}
-					<div className="mt-7 flex flex-col items-center gap-3 sm:flex-row">
+					<div className="mt-7 grid max-w-full auto-cols-fr grid-flow-col gap-2 max-[359px]:[&>*]:text-xs sm:gap-3">
 						{actions ?? (
 							<Button size="lg" asChild>
 								<Link
