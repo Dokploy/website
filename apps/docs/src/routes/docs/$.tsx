@@ -160,7 +160,7 @@ function Content({
 			breadcrumb={{ className: "docs-breadcrumb" }}
 			footer={{ className: "docs-footer" }}
 		>
-			<header className="flex flex-col gap-3 border-b border-dashed border-fd-border pb-6">
+			<header className="flex flex-col gap-3 border-b border-fd-border pb-6">
 				<div className="flex flex-wrap items-start justify-between gap-3">
 					<DocsTitle className="text-3xl sm:text-4xl">{title}</DocsTitle>
 					<CopyMarkdownButton markdown={markdown} />
