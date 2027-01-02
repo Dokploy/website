@@ -1,27 +1,24 @@
 import { CallToAction } from "@/components/CallToAction";
-import { Container } from "@/components/Container";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { ComparisonStats } from "@/components/comparison-stats";
-import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "@/components/ui/accordion";
+import { CheckColumns } from "@/components/page/CheckColumns";
+import { FaqSection } from "@/components/page/FaqSection";
+import { FeatureGrid } from "@/components/page/FeatureGrid";
+import { MediaGrid, type MediaItem } from "@/components/page/MediaGrid";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { CompareTable, SpecTable } from "@/components/page/Tables";
+import { Versus } from "@/components/page/Versus";
 import { Button } from "@/components/ui/button";
-import Image from "@/components/ui/image";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
 	Archive,
 	Building2,
-	Check,
 	Clock,
 	Container as ContainerIcon,
 	Gauge,
 	ShieldCheck,
-	X,
 } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -74,54 +71,66 @@ const featureComparisonRows: {
 	},
 ];
 
-const whyChooseItems = [
+const whyChooseItems: MediaItem[] = [
 	{
 		icon: Building2,
 		title: "Own your infrastructure",
 		description:
 			"Deploy to any Linux server reachable by SSH—Hetzner, DigitalOcean, AWS, or your own hardware. Railway runs every workload on its own infrastructure, so you can't move your apps elsewhere.",
-		image: "/images/dokploy-remote-servers.webp",
-		alt: "Dokploy remote servers showing connected VPS infrastructure",
+		image: {
+			src: "/images/dokploy-remote-servers.webp",
+			alt: "Dokploy remote servers showing connected VPS infrastructure",
+		},
 	},
 	{
 		icon: ContainerIcon,
 		title: "Deploy your existing Docker Compose stacks",
 		description:
 			"Dokploy runs your Compose file as written, no rework needed. Railway can import a Compose file to scaffold services, but it doesn't run Compose natively, and not every configuration is supported.",
-		image: "/images/dokploy-compose-editor.webp",
-		alt: "Dokploy Docker Compose editor with multi-service configuration",
+		image: {
+			src: "/images/dokploy-compose-editor.webp",
+			alt: "Dokploy Docker Compose editor with multi-service configuration",
+		},
 	},
 	{
 		icon: Archive,
 		title: "Back up to storage you actually control",
 		description:
 			"Dokploy backs up any named Docker volume, not just databases, straight to S3-compatible storage you own. Railway's native backups are internal snapshots that stay on its infrastructure. To move them to your storage, you need to deploy a separate script.",
-		image: "/images/dokploy-create-backup.webp",
-		alt: "Dokploy Create Backup modal for database and volume backups",
+		image: {
+			src: "/images/dokploy-create-backup.webp",
+			alt: "Dokploy Create Backup modal for database and volume backups",
+		},
 	},
 	{
 		icon: Clock,
 		title: "Run background workers and cron jobs without usage billing",
 		description:
 			"Scheduled jobs and background workers run on your server at no extra per-resource cost, alongside your applications and databases.",
-		image: "/images/dokploy-projects-dashboard.webp",
-		alt: "Dokploy projects dashboard with applications, databases and workers",
+		image: {
+			src: "/images/dokploy-projects-dashboard.webp",
+			alt: "Dokploy projects dashboard with applications, databases and workers",
+		},
 	},
 	{
 		icon: ShieldCheck,
 		title: "Get Enterprise security on infrastructure you control",
 		description:
 			"Dokploy's Enterprise license adds SSO and custom roles to a self-hosted instance you run yourself, air-gapped setups included. Railway's equivalent Enterprise tier for these features only runs on its own managed cloud.",
-		image: "/images/dokploy-users.webp",
-		alt: "Dokploy user management with custom roles and permissions",
+		image: {
+			src: "/images/dokploy-users.webp",
+			alt: "Dokploy user management with custom roles and permissions",
+		},
 	},
 	{
 		icon: Gauge,
 		title: "See your metrics with zero setup",
 		description:
 			"Dokploy includes CPU, RAM, and disk metrics for your applications, no extra tool required. Railway offers the same base metrics on all plans, but automated threshold alerts require upgrading to Pro.",
-		image: "/images/dokploy-monitoring-dashboard.webp",
-		alt: "Dokploy monitoring dashboard showing CPU, memory and disk metrics",
+		image: {
+			src: "/images/dokploy-monitoring-dashboard.webp",
+			alt: "Dokploy monitoring dashboard showing CPU, memory and disk metrics",
+		},
 	},
 ];
 
@@ -299,223 +308,81 @@ const faqs = [
 	},
 ];
 
-function ComparisonCell({ value }: { value: boolean | string }) {
-	if (typeof value === "string") {
-		return <span className="text-sm text-muted-foreground">{value}</span>;
-	}
-	return value ? (
-		<Check className="mx-auto size-4 text-emerald-500" />
-	) : (
-		<X className="mx-auto size-4 text-muted-foreground/60" />
-	);
-}
-
 function DokployVsRailwayPage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
-				<div className="absolute inset-0">
-					<HeroBackdrop />
-				</div>
-				<Container className="relative z-10">
-					<div className="mx-auto max-w-4xl text-center">
-						<p className="app-label">Railway alternative</p>
-						<h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-							Dokploy vs. Railway
-						</h1>
-						<p className="mt-6 text-pretty text-lg text-muted-foreground">
-							Choose Dokploy as your Railway alternative and take control of
-							your servers, setup, and infrastructure bill.
-						</p>
-
-						<div className="mt-12 grid gap-4 sm:grid-cols-2">
-							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
-								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-									Dokploy
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									Dokploy gives you PaaS-level simplicity on infrastructure you
-									own. Deploy apps, Docker Compose stacks, databases, and
-									background workers on your preferred VPS or cloud server, with
-									predictable pricing and no vendor lock-in.
-								</p>
-							</div>
-							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
-								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-									Railway
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									Railway is a fully managed platform that deploys straight from
-									GitHub or the CLI, handling servers, scaling, and networking
-									for you. It's a strong pick for teams that would rather not
-									think about infrastructure at all, billed by the second for
-									the compute you use.
-								</p>
-							</div>
-						</div>
-
-						<div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-							<Button size="lg" asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									Register now
-								</Link>
-							</Button>
-							<Button size="lg" variant="outline" asChild>
-								<Link href="/contact">Talk to sales</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Dokploy vs Railway at a glance */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Dokploy vs. Railway at a glance
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Both platforms simplify deploying apps and databases from Git, but
-							they give you different levels of control. Read our comprehensive
-							Railway vs. Dokploy features comparison before you decide.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto rounded-xl border border-border">
-						<table className="w-full border-collapse">
-							<thead>
-								<tr className="bg-card text-[13px] text-muted-foreground">
-									<th className="px-4 py-3 text-left font-medium">Feature</th>
-									<th className="px-4 py-3 text-center font-medium">Dokploy</th>
-									<th className="px-4 py-3 text-center font-medium">Railway</th>
-								</tr>
-							</thead>
-							<tbody>
-								{featureComparisonRows.map((row) => (
-									<tr
-										key={row.feature}
-										className="border-t border-border transition-colors hover:bg-card/60"
-									>
-										<td className="px-4 py-3 text-sm text-foreground">
-											{row.feature}
-										</td>
-										<td className="px-4 py-3 text-center">
-											<ComparisonCell value={row.dokploy} />
-										</td>
-										<td className="px-4 py-3 text-center">
-											<ComparisonCell value={row.railway} />
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</Container>
-			</section>
-
-			{/* Why Dokploy is the best Railway alternative */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Why Dokploy is the best Railway alternative
-						</h2>
-					</div>
-
-					<div className="mx-auto mt-16 max-w-6xl space-y-20">
-						{whyChooseItems.map((item, index) => (
-							<div
-								key={item.title}
-								className={`flex flex-col gap-8 md:flex-row md:items-center ${
-									index % 2 === 1 ? "md:flex-row-reverse" : ""
-								}`}
+		<>
+			<PageHero
+				label="Railway alternative"
+				title="Dokploy vs. Railway"
+				description="Choose Dokploy as your Railway alternative and take control of your servers, setup, and infrastructure bill."
+				actions={
+					<>
+						<Button size="lg" asChild>
+							<Link
+								href="https://app.dokploy.com/register"
+								target="_blank"
+								rel="noopener noreferrer"
 							>
-								<div className="flex-1">
-									<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
-										<item.icon className="size-4" />
-									</div>
-									<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-										{item.title}
-									</h3>
-									<p className="mt-3 leading-relaxed text-muted-foreground">
-										{item.description}
-									</p>
-								</div>
-								<div className="flex-1">
-									<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
-										<Image
-											src={item.image}
-											alt={item.alt}
-											fill
-											className="object-cover object-top"
-											sizes="(max-width: 768px) 100vw, 50vw"
-										/>
-									</div>
-								</div>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* When to use Dokploy vs Railway */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							When to use Dokploy vs. Railway
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							The right choice depends on how much infrastructure you want to
-							own, not which platform is objectively better.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-2">
-						{(
-							[
-								["Dokploy", whenToUse.dokploy],
-								["Railway", whenToUse.railway],
-							] as const
-						).map(([name, reasons]) => (
-							<div
-								key={name}
-								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-									Choose {name} if:
-								</h3>
-								<ul className="mt-4 space-y-3">
-									{reasons.map((reason) => (
-										<li
-											key={reason}
-											className="flex gap-3 text-sm text-muted-foreground"
-										>
-											<Check className="mt-0.5 size-4 shrink-0 text-emerald-500" />
-											<span>{reason}</span>
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Pricing comparison */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Pricing comparison: platform fees vs. usage-based billing
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
+								Register now
+							</Link>
+						</Button>
+						<Button size="lg" variant="outline" asChild>
+							<Link href="/contact">Talk to sales</Link>
+						</Button>
+					</>
+				}
+				footer={
+					<Versus
+						items={[
+							{
+								name: "Dokploy",
+								text: "Dokploy gives you PaaS-level simplicity on infrastructure you own. Deploy apps, Docker Compose stacks, databases, and background workers on your preferred VPS or cloud server, with predictable pricing and no vendor lock-in.",
+							},
+							{
+								name: "Railway",
+								text: "Railway is a fully managed platform that deploys straight from GitHub or the CLI, handling servers, scaling, and networking for you. It's a strong pick for teams that would rather not think about infrastructure at all, billed by the second for the compute you use.",
+							},
+						]}
+					/>
+				}
+			/>
+			<Section
+				center
+				title="Dokploy vs. Railway at a glance"
+				description="Both platforms simplify deploying apps and databases from Git, but they give you different levels of control. Read our comprehensive Railway vs. Dokploy features comparison before you decide."
+			>
+				<CompareTable
+					names={["Dokploy", "Railway"]}
+					rows={featureComparisonRows.map((row) => ({
+						feature: row.feature,
+						values: [row.dokploy, row.railway],
+					}))}
+				/>
+			</Section>
+			<Section center title="Why Dokploy is the best Railway alternative">
+				<MediaGrid items={whyChooseItems} />
+			</Section>
+			<Section
+				center
+				title="When to use Dokploy vs. Railway"
+				description="The right choice depends on how much infrastructure you want to own, not which platform is objectively better."
+			>
+				<CheckColumns
+					items={[
+						{
+							title: "Choose Dokploy if:",
+							points: whenToUse.dokploy,
+							highlight: true,
+						},
+						{ title: "Choose Railway if:", points: whenToUse.railway },
+					]}
+				/>
+			</Section>
+			<Section
+				title="Pricing comparison: platform fees vs. usage-based billing"
+				description={
+					<>
+						<p>
 							Dokploy charges for the platform, not your workload. You cover
 							your server costs, often through a VPS provider. One Dokploy
 							server covers unlimited apps, databases, and deployments for a
@@ -523,193 +390,58 @@ function DokployVsRailwayPage() {
 							into one usage-based bill, metering CPU, RAM, storage, and egress
 							by the second, so usage increases the bill.
 						</p>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
+						<p>
 							Team size is also a factor. Dokploy Cloud is priced per connected
 							server, not per person, while Railway's Pro plan charges $20 per
 							team member per month on top of usage.
 						</p>
-					</div>
-
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
-						<table className="w-full border-collapse">
-							<thead>
-								<tr className="bg-card text-[13px] text-muted-foreground">
-									<th className="px-4 py-3 text-left font-medium" />
-									<th className="px-4 py-3 text-left font-medium">
-										Dokploy Cloud
-									</th>
-									<th className="px-4 py-3 text-left font-medium">Railway</th>
-								</tr>
-							</thead>
-							<tbody>
-								{pricingRows.map((row) => (
-									<tr key={row.label} className="border-t border-border">
-										<td className="px-4 py-3 text-sm font-medium text-foreground">
-											{row.label}
-										</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.dokploy}
-										</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.railway}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</Container>
-			</section>
-
-			{/* Static sites and multi-region deployment */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Static sites and multi-region deployment
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Dokploy and Railway take different approaches here, and this is
-							one area where it makes sense to consider Railway's managed model.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-2">
-						<div className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input">
-							<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-								Dokploy
-							</h3>
-							<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-								Deploy static builds on any server, in any region you choose—US
-								East, US West, EU, or wherever your provider has capacity.
-								There's no built-in CDN, so for edge caching you'd add a service
-								like Cloudflare in front yourself.
-							</p>
-						</div>
-						<div className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input">
-							<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-								Railway
-							</h3>
-							<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-								Railway includes a global CDN with edge caching for static
-								assets and HTML on every plan, at no extra cost, plus
-								multi-region placement within plan limits. Dokploy has no
-								built-in equivalent, as traffic routes through Traefik on your
-								own server, in whichever region you chose.
-							</p>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Dokploy integrates with the leading solutions */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Dokploy integrates with the leading solutions
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Both platforms connect to the tools you already use, but Dokploy
-							supports a wider range of Git providers and notification channels
-							out of the box.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
-						<table className="w-full border-collapse">
-							<thead>
-								<tr className="bg-card text-[13px] text-muted-foreground">
-									<th className="px-4 py-3 text-left font-medium">Category</th>
-									<th className="px-4 py-3 text-left font-medium">Dokploy</th>
-									<th className="px-4 py-3 text-left font-medium">Railway</th>
-								</tr>
-							</thead>
-							<tbody>
-								{integrationRows.map((row) => (
-									<tr key={row.category} className="border-t border-border">
-										<td className="px-4 py-3 text-sm font-medium text-foreground">
-											{row.category}
-										</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.dokploy}
-										</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.railway}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</Container>
-			</section>
-
-			{/* Migrating from Railway to Dokploy */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Migrating from Railway to Dokploy
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Moving a production app across platforms sounds daunting, but you
-							can complete the whole process in six steps, with no downtime if
-							you deploy to Dokploy first and verify before cutting over.
-						</p>
-					</div>
-
-					<ol className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2">
-						{migrationSteps.map((step, index) => (
-							<li
-								key={step.title}
-								className="relative rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="absolute right-6 top-6 font-mono text-sm tabular-nums text-muted-foreground/60">
-									{index + 1}
-								</div>
-								<h3 className="pr-12 text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{step.title}
-								</h3>
-								<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-									{step.description}
-								</p>
-							</li>
-						))}
-					</ol>
-				</Container>
-			</section>
-
-			{/* FAQs */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							FAQs
-						</h2>
-					</div>
-					<Accordion
-						type="single"
-						collapsible
-						className="mx-auto mt-12 w-full max-w-3xl"
-					>
-						{faqs.map((faq, index) => (
-							<AccordionItem value={`faq-${index}`} key={faq.question}>
-								<AccordionTrigger className="text-left">
-									{faq.question}
-								</AccordionTrigger>
-								<AccordionContent>{faq.answer}</AccordionContent>
-							</AccordionItem>
-						))}
-					</Accordion>
-				</Container>
-			</section>
-
-			{/* Thousands have chosen Dokploy - Stats */}
+					</>
+				}
+			>
+				<SpecTable
+					columns={["", "Dokploy Cloud", "Railway"]}
+					rows={pricingRows.map((row) => [row.label, row.dokploy, row.railway])}
+				/>
+			</Section>
+			<Section
+				title="Static sites and multi-region deployment"
+				description="Dokploy and Railway take different approaches here, and this is one area where it makes sense to consider Railway's managed model."
+			>
+				<Versus
+					items={[
+						{
+							name: "Dokploy",
+							text: "Deploy static builds on any server, in any region you choose—US East, US West, EU, or wherever your provider has capacity. There's no built-in CDN, so for edge caching you'd add a service like Cloudflare in front yourself.",
+						},
+						{
+							name: "Railway",
+							text: "Railway includes a global CDN with edge caching for static assets and HTML on every plan, at no extra cost, plus multi-region placement within plan limits. Dokploy has no built-in equivalent, as traffic routes through Traefik on your own server, in whichever region you chose.",
+						},
+					]}
+				/>
+			</Section>
+			<Section
+				title="Dokploy integrates with the leading solutions"
+				description="Both platforms connect to the tools you already use, but Dokploy supports a wider range of Git providers and notification channels out of the box."
+			>
+				<SpecTable
+					columns={["Category", "Dokploy", "Railway"]}
+					rows={integrationRows.map((row) => [
+						row.category,
+						row.dokploy,
+						row.railway,
+					])}
+				/>
+			</Section>
+			<Section
+				title="Migrating from Railway to Dokploy"
+				description="Moving a production app across platforms sounds daunting, but you can complete the whole process in six steps, with no downtime if you deploy to Dokploy first and verify before cutting over."
+			>
+				<FeatureGrid cards items={migrationSteps} numbered />
+			</Section>
 			<ComparisonStats />
-
-			{/* Final CTA */}
+			<FaqSection title="Frequently asked questions" items={faqs} />
 			<CallToAction />
-		</div>
+		</>
 	);
 }
