@@ -469,7 +469,7 @@ export function Header() {
 								</svg>
 							</Link>
 						</Button>
-						<GithubStars className="mr-1 max-xl:hidden" />
+						<GithubStars className="mr-1 max-xl:gap-1.5 max-xl:px-2" />
 						<span
 							aria-hidden
 							className="mx-1 h-5 w-px bg-border max-xl:hidden"
