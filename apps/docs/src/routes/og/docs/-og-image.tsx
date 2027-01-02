@@ -12,8 +12,8 @@ function dataUrlToBytes(dataUrl: string) {
 
 const inter = dataUrlToBytes(interFont);
 
-const BORDER = "#1f1f1f";
-const MUTED = "#a1a1a1";
+const BORDER = "#262626";
+const MUTED = "#9e9e9e";
 
 /** Section label from the page path (`core/...` → "Core"). */
 function sectionLabel(slugs: string[]) {
@@ -41,13 +41,13 @@ export function renderOGImage({
 				flexDirection: "column",
 				width: "100%",
 				height: "100%",
-				backgroundColor: "#000000",
-				color: "#fafafa",
+				backgroundColor: "#080808",
+				color: "#f5f5f5",
 				fontFamily: "Inter",
 				position: "relative",
 			}}
 		>
-			{/* scan lines, like the website hero */}
+			{/* dotted canvas, like the app */}
 			<div
 				style={{
 					position: "absolute",
@@ -56,7 +56,8 @@ export function renderOGImage({
 					right: 0,
 					height: "360px",
 					backgroundImage:
-						"repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 7px)",
+						"radial-gradient(circle, rgba(237,237,237,0.16) 1.5px, transparent 1.5px)",
+					backgroundSize: "28px 28px",
 					maskImage:
 						"radial-gradient(70% 100% at 25% 0%, #000 0%, transparent 85%)",
 				}}
@@ -76,7 +77,7 @@ export function renderOGImage({
 				<div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
 					<img src={logoSrc} width={44} height={40} alt="" />
 					<span style={{ fontSize: "30px", fontWeight: 600 }}>Dokploy</span>
-					<span style={{ fontSize: "30px", color: "#3a3a3a" }}>/</span>
+					<span style={{ fontSize: "30px", color: "#666666" }}>/</span>
 					<span
 						style={{
 							fontSize: "18px",
@@ -114,7 +115,7 @@ export function renderOGImage({
 						style={{
 							width: "10px",
 							height: "10px",
-							backgroundColor: "#fafafa",
+							backgroundColor: "#f5f5f5",
 						}}
 					/>
 					<span
@@ -162,7 +163,7 @@ export function renderOGImage({
 				) : null}
 			</div>
 
-			{/* footer: dashed rule + path */}
+			{/* footer: rule + path */}
 			<div
 				style={{
 					display: "flex",
@@ -170,7 +171,7 @@ export function renderOGImage({
 					justifyContent: "space-between",
 					height: "84px",
 					margin: "0 64px",
-					borderTop: `1px dashed ${BORDER}`,
+					borderTop: `1px solid ${BORDER}`,
 				}}
 			>
 				<span
@@ -178,7 +179,7 @@ export function renderOGImage({
 						fontSize: "18px",
 						letterSpacing: "0.12em",
 						textTransform: "uppercase",
-						color: "#6b6b6b",
+						color: "#8a8a8a",
 					}}
 				>
 					{path}

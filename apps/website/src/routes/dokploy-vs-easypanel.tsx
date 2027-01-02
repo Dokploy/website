@@ -1,15 +1,14 @@
 import { CallToAction } from "@/components/CallToAction";
-import { Container } from "@/components/Container";
 import { ComparisonStats } from "@/components/comparison-stats";
-import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "@/components/ui/accordion";
-import AnimatedGridPattern from "@/components/ui/animated-grid-pattern";
+import { CheckColumns } from "@/components/page/CheckColumns";
+import { FaqSection } from "@/components/page/FaqSection";
+import { type Feature, FeatureGrid } from "@/components/page/FeatureGrid";
+import { MediaGrid, type MediaItem } from "@/components/page/MediaGrid";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { CompareTable, SpecTable } from "@/components/page/Tables";
+import { Versus } from "@/components/page/Versus";
 import { Button } from "@/components/ui/button";
-import Image from "@/components/ui/image";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
@@ -18,18 +17,15 @@ import {
 	ArrowRight,
 	Bot,
 	Box,
-	Check,
 	Cloud,
 	Code2,
 	GitPullRequest,
 	Github,
 	Hammer,
 	LayoutTemplate,
-	type LucideIcon,
 	Network,
 	Server,
 	ShieldCheck,
-	X,
 } from "lucide-react";
 
 const metadata: Metadata = {
@@ -42,6 +38,66 @@ export const Route = createFileRoute("/dokploy-vs-easypanel")({
 	head: () => buildHead(metadata),
 	component: DokployVsEasypanelPage,
 });
+
+const diagram = [
+	{
+		name: "Dokploy Cloud",
+		note: "Managed by Dokploy",
+		parts: ["Dashboard (UI)", "PostgreSQL", "Redis", "Monitoring"],
+	},
+	{
+		name: "Your servers",
+		note: "Any cloud provider",
+		parts: [
+			"Your apps",
+			"Your databases",
+			"Your Compose stacks",
+			"Traefik (proxy)",
+			"Monitoring agent",
+		],
+	},
+];
+
+function DiagramColumn({ name, note, parts }: (typeof diagram)[number]) {
+	return (
+		<div className="flex flex-col rounded-lg border border-border bg-card p-4">
+			<p className="text-sm font-medium text-foreground">{name}</p>
+			<p className="text-[13px] text-muted-foreground">{note}</p>
+			<ul className="mt-4 space-y-1.5">
+				{parts.map((part) => (
+					<li
+						key={part}
+						className="rounded-md border border-border bg-background px-3 py-1.5 text-[13px] text-foreground"
+					>
+						{part}
+					</li>
+				))}
+			</ul>
+		</div>
+	);
+}
+
+function CloudArchitectureDiagram() {
+	return (
+		<figure
+			aria-label="Dokploy Cloud deploys to your servers, and a monitoring agent on your servers sends metrics back"
+			className="grid gap-3 sm:grid-cols-[1fr_auto_1fr]"
+		>
+			<DiagramColumn {...diagram[0]} />
+			<div className="flex items-center justify-center gap-8 text-[13px] text-muted-foreground sm:flex-col">
+				<span className="flex flex-col items-center gap-1">
+					Deploy
+					<ArrowRight aria-hidden className="size-4 rotate-90 sm:rotate-0" />
+				</span>
+				<span className="flex flex-col items-center gap-1">
+					Metrics
+					<ArrowLeft aria-hidden className="size-4 rotate-90 sm:rotate-0" />
+				</span>
+			</div>
+			<DiagramColumn {...diagram[1]} />
+		</figure>
+	);
+}
 
 const featureComparisonRows: {
 	feature: string;
@@ -175,12 +231,7 @@ const featureComparisonRows: {
 	},
 ];
 
-const keyFeatures: {
-	icon: LucideIcon;
-	title: string;
-	description: string;
-	link?: { href: string; label: string };
-}[] = [
+const keyFeatures: Feature[] = [
 	{
 		icon: Server,
 		title: "Choose where to deploy",
@@ -222,13 +273,7 @@ const keyFeatures: {
 	},
 ];
 
-const whyChooseItems: {
-	icon: LucideIcon;
-	title: string;
-	description: string;
-	image?: { src: string; alt: string };
-	link?: { href: string; label: string; external?: boolean };
-}[] = [
+const whyChooseItems: MediaItem[] = [
 	{
 		icon: Github,
 		title: "Keep an open-source core",
@@ -241,7 +286,6 @@ const whyChooseItems: {
 		link: {
 			href: "https://github.com/dokploy/dokploy",
 			label: "Visit the Dokploy GitHub",
-			external: true,
 		},
 	},
 	{
@@ -249,6 +293,7 @@ const whyChooseItems: {
 		title: "Let Dokploy manage the panel",
 		description:
 			"With Dokploy Cloud, the Dokploy team manages the web dashboard, management database, updates, and orchestration layer. Your Docker containers and databases still run on servers you choose. It reduces panel maintenance without moving your application data to a proprietary hosting platform.",
+		visual: <CloudArchitectureDiagram />,
 	},
 	{
 		icon: Network,
@@ -458,501 +503,160 @@ const faqs = [
 	},
 ];
 
-function ComparisonCell({ value }: { value: boolean | string }) {
-	if (typeof value === "string") {
-		return <span className="text-sm text-muted-foreground">{value}</span>;
-	}
-	return value ? (
-		<Check className="mx-auto h-5 w-5 text-green-500" />
-	) : (
-		<X className="mx-auto h-5 w-5 text-muted-foreground/50" />
-	);
-}
-
-function DiagramBox({ children }: { children: string }) {
-	return (
-		<li className="rounded-md border border-border/60 bg-black px-3 py-2 text-center text-xs text-white sm:text-sm">
-			{children}
-		</li>
-	);
-}
-
-function CloudArchitectureDiagram() {
-	return (
-		<figure
-			aria-label="Dokploy Cloud deploys to your servers, and a monitoring agent on your servers sends metrics back"
-			className="grid gap-4 rounded-xl border border-border/50 bg-card p-4 sm:grid-cols-[1fr_auto_1fr] sm:p-6"
-		>
-			<div className="rounded-lg border border-primary/40 bg-primary/5 p-4">
-				<p className="text-center font-semibold text-white">Dokploy Cloud</p>
-				<p className="text-center text-xs text-muted-foreground">
-					Managed by Dokploy
-				</p>
-				<ul className="mt-4 space-y-2">
-					<DiagramBox>Dashboard (UI)</DiagramBox>
-					<DiagramBox>PostgreSQL</DiagramBox>
-					<DiagramBox>Redis</DiagramBox>
-					<DiagramBox>Monitoring</DiagramBox>
-				</ul>
-			</div>
-			<div className="flex items-center justify-center gap-10 text-xs text-muted-foreground sm:flex-col">
-				<div className="flex flex-col items-center gap-1">
-					<span>Deploy</span>
-					<ArrowRight className="h-5 w-5 rotate-90 text-primary sm:rotate-0" />
-				</div>
-				<div className="flex flex-col items-center gap-1">
-					<span>Metrics</span>
-					<ArrowLeft className="h-5 w-5 rotate-90 text-primary sm:rotate-0" />
-				</div>
-			</div>
-			<div className="rounded-lg border border-border bg-muted/20 p-4">
-				<p className="text-center font-semibold text-white">Your servers</p>
-				<p className="text-center text-xs text-muted-foreground">
-					Any cloud provider
-				</p>
-				<ul className="mt-4 space-y-2">
-					<DiagramBox>Your apps</DiagramBox>
-					<DiagramBox>Your databases</DiagramBox>
-					<DiagramBox>Your Compose stacks</DiagramBox>
-					<DiagramBox>Traefik (proxy)</DiagramBox>
-					<DiagramBox>Monitoring agent</DiagramBox>
-				</ul>
-			</div>
-		</figure>
-	);
-}
-
 function DokployVsEasypanelPage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border/30 bg-black py-20 sm:py-32">
-				<AnimatedGridPattern
-					numSquares={30}
-					maxOpacity={0.1}
-					height={40}
-					width={40}
-					duration={3}
-					repeatDelay={1}
-					className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)] absolute inset-x-0 inset-y-[-30%] h-[200%] skew-y-12"
+		<>
+			<PageHero
+				label="Easypanel alternative"
+				title="Dokploy vs. Easypanel"
+				description="Choose Dokploy as your open-source deployment platform. Dokploy makes it easy to deploy apps on your own servers, connect AI tools, and grow beyond a single VPS."
+				actions={
+					<>
+						<Button size="lg" asChild>
+							<Link
+								href="https://app.dokploy.com/register"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Register now
+							</Link>
+						</Button>
+						<Button size="lg" variant="outline" asChild>
+							<Link href="/contact">Talk to sales</Link>
+						</Button>
+					</>
+				}
+				footer={
+					<Versus
+						items={[
+							{
+								name: "Dokploy",
+								text: "Free and open-source core, with the option to self-host or use Dokploy Cloud to manage the control plane. Deploy apps, databases, and Docker Compose stacks on infrastructure you choose, with room to grow into multi-server and enterprise operations.",
+							},
+							{
+								name: "Easypanel",
+								text: "A straightforward self-hosted server panel for deploying and managing apps on your own VPS. It offers a free plan for up to three projects, plus paid per-server licenses for unlimited projects, team access, advanced monitoring, cluster support, and white-labeling.",
+							},
+						]}
+					/>
+				}
+			/>
+			<Section
+				center
+				title="Dokploy vs. Easypanel at a glance"
+				description="Both platforms offer a web dashboard, Docker Compose deployments, automatic SSL certificates, and an MCP connection for AI agents. The biggest differences are licensing, the managed control plane, the limits on each plan, and how teams manage infrastructure at scale."
+			>
+				<CompareTable
+					names={["Dokploy", "Easypanel"]}
+					rows={featureComparisonRows.map((row) => ({
+						feature: row.feature,
+						values: [row.dokploy, row.easypanel],
+					}))}
+					note="Enterprise SSO, custom roles, SCIM, audit logs, application SSO, and white-labeling require a Dokploy Enterprise plan. White-labeling is available on self-hosted Enterprise only."
 				/>
-				<Container className="relative z-10">
-					<div className="mx-auto max-w-4xl text-center">
-						<p className="text-sm font-semibold uppercase tracking-wider text-primary">
-							Easypanel alternative
-						</p>
-						<h1 className="mt-4 font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl">
-							Dokploy vs. Easypanel
-						</h1>
-						<p className="mt-6 text-lg text-muted-foreground">
-							Choose Dokploy as your open-source deployment platform. Dokploy
-							makes it easy to deploy apps on your own servers, connect AI
-							tools, and grow beyond a single VPS.
-						</p>
-
-						<div className="mt-16 grid gap-8 sm:grid-cols-2">
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Dokploy</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
-									Free and open-source core, with the option to self-host or use
-									Dokploy Cloud to manage the control plane. Deploy apps,
-									databases, and Docker Compose stacks on infrastructure you
-									choose, with room to grow into multi-server and enterprise
-									operations.
-								</p>
-							</div>
-							<div className="rounded-xl border border-border/50 bg-card p-6 text-left">
-								<h3 className="text-xl font-semibold text-white">Easypanel</h3>
-								<p className="mt-3 text-sm text-muted-foreground">
-									A straightforward self-hosted server panel for deploying and
-									managing apps on your own VPS. It offers a free plan for up to
-									three projects, plus paid per-server licenses for unlimited
-									projects, team access, advanced monitoring, cluster support,
-									and white-labeling.
-								</p>
-							</div>
-						</div>
-
-						<div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-							<Button className="rounded-full" asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									Register now
-								</Link>
-							</Button>
-							<Button variant="outline" className="rounded-full" asChild>
-								<Link href="/contact">Talk to sales</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Dokploy vs Easypanel at a glance */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-							Dokploy vs. Easypanel at a glance
-						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
-							Both platforms offer a web dashboard, Docker Compose deployments,
-							automatic SSL certificates, and an MCP connection for AI agents.
-							The biggest differences are licensing, the managed control plane,
-							the limits on each plan, and how teams manage infrastructure at
-							scale.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto">
-						<table className="w-full border-collapse">
-							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">Feature</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Dokploy
-									</th>
-									<th className="px-4 py-4 text-center font-semibold">
-										Easypanel
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{featureComparisonRows.map((row) => (
-									<tr
-										key={row.feature}
-										className="border-b border-border/50 hover:bg-muted/30"
-									>
-										<td className="px-4 py-3 text-sm">{row.feature}</td>
-										<td className="px-4 py-3 text-center">
-											<ComparisonCell value={row.dokploy} />
-										</td>
-										<td className="px-4 py-3 text-center">
-											<ComparisonCell value={row.easypanel} />
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-					<p className="mx-auto mt-6 max-w-5xl text-center text-sm text-muted-foreground">
-						Enterprise SSO, custom roles, SCIM, audit logs, application SSO, and
-						white-labeling require a Dokploy Enterprise plan. White-labeling is
-						available on self-hosted Enterprise only.
-					</p>
-				</Container>
-			</section>
-
-			{/* Dokploy's key features */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
-							Dokploy's key features
-						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
-							From your first app to a multi-server stack, Dokploy gives
-							developers familiar tools without locking infrastructure decisions
-							into one panel.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-16 grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
-						{keyFeatures.map((item) => (
-							<div
-								key={item.title}
-								className="flex flex-col rounded-xl border border-border/50 bg-card p-6"
+			</Section>
+			<Section
+				title="Dokploy's key features"
+				description="From your first app to a multi-server stack, Dokploy gives developers familiar tools without locking infrastructure decisions into one panel."
+			>
+				<FeatureGrid cards items={keyFeatures} />
+			</Section>
+			<Section
+				center
+				title="Why choose Dokploy"
+				description="Easypanel is a good fit for simple self-hosting. Dokploy adds flexibility for teams that want an open core, managed administration, AI sandboxing, and a clear path to more demanding deployments."
+			>
+				<MediaGrid items={whyChooseItems} />
+			</Section>
+			<Section
+				center
+				title="When to use Dokploy vs. Easypanel"
+				description="Neither server panel is the right choice for every project. Choose one based on the scale of your infrastructure, the licensing model, and how much work you want to do to manage the platform itself."
+			>
+				<CheckColumns
+					items={[
+						{
+							title: "Choose Dokploy when…",
+							points: whenToUse.dokploy,
+							highlight: true,
+						},
+						{ title: "Choose Easypanel when…", points: whenToUse.easypanel },
+					]}
+				/>
+			</Section>
+			<Section
+				title="Dokploy vs. Easypanel pricing"
+				description="Both platforms run applications on servers that you pay for separately. The difference is the software license: Dokploy offers unlimited free self-hosted projects plus optional managed Cloud plans, while Easypanel limits its free plan to three projects and charges per server for higher tiers. Neither fee includes your VPS, bandwidth, or storage bill."
+			>
+				<SpecTable
+					columns={["Pricing factor", "Dokploy", "Easypanel"]}
+					rows={pricingRows.map((row) => [
+						row.label,
+						row.dokploy,
+						row.easypanel,
+					])}
+					note={
+						<>
+							Prices are in USD per month and may change. Dokploy prices are for
+							monthly billing, with a discount for yearly billing. Easypanel
+							prices are billed annually, and monthly billing costs more.
+							Dokploy Cloud manages the control plane, not the underlying
+							compute. Check current plans on the{" "}
+							<Link
+								href="/pricing"
+								className="text-foreground underline underline-offset-4"
 							>
-								<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-									<item.icon className="h-6 w-6" />
-								</div>
-								<h3 className="text-xl font-semibold text-white">
-									{item.title}
-								</h3>
-								<p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-									{item.description}
-								</p>
-								{item.link && (
-									<Link
-										href={item.link.href}
-										className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary hover:underline"
-									>
-										{item.link.label}
-										<ArrowRight className="h-4 w-4" />
-									</Link>
-								)}
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Why choose Dokploy */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-							Why choose Dokploy
-						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
-							Easypanel is a good fit for simple self-hosting. Dokploy adds
-							flexibility for teams that want an open core, managed
-							administration, AI sandboxing, and a clear path to more demanding
-							deployments.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-16 max-w-6xl space-y-20">
-						{whyChooseItems.map((item, index) => (
-							<div
-								key={item.title}
-								className={`flex flex-col gap-8 md:flex-row md:items-center ${
-									index % 2 === 1 ? "md:flex-row-reverse" : ""
-								}`}
+								Dokploy pricing
+							</Link>{" "}
+							and{" "}
+							<Link
+								href="https://easypanel.io/pricing"
+								target="_blank"
+								rel="nofollow noopener noreferrer"
+								className="text-foreground underline underline-offset-4"
 							>
-								<div className="flex-1">
-									<div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/20 text-primary">
-										<item.icon className="h-6 w-6" />
-									</div>
-									<h3 className="text-xl font-semibold text-white">
-										{item.title}
-									</h3>
-									<p className="mt-3 text-muted-foreground">
-										{item.description}
-									</p>
-									{item.link && (
-										<Link
-											href={item.link.href}
-											className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-											{...(item.link.external && {
-												target: "_blank",
-												rel: "noopener noreferrer",
-											})}
-										>
-											{item.link.label}
-											<ArrowRight className="h-4 w-4" />
-										</Link>
-									)}
-								</div>
-								<div className="flex-1">
-									{item.image ? (
-										<div className="relative aspect-video overflow-hidden rounded-xl border border-border/50">
-											<Image
-												src={item.image.src}
-												alt={item.image.alt}
-												fill
-												className="object-cover object-top"
-												sizes="(max-width: 768px) 100vw, 50vw"
-											/>
-										</div>
-									) : (
-										<CloudArchitectureDiagram />
-									)}
-								</div>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* When to use Dokploy vs Easypanel */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
-							When to use Dokploy vs. Easypanel
-						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
-							Neither server panel is the right choice for every project. Choose
-							one based on the scale of your infrastructure, the licensing
-							model, and how much work you want to do to manage the platform
-							itself.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-2">
-						{(
-							[
-								["Dokploy", whenToUse.dokploy],
-								["Easypanel", whenToUse.easypanel],
-							] as const
-						).map(([name, reasons]) => (
-							<div
-								key={name}
-								className="rounded-xl border border-border/50 bg-card p-6"
-							>
-								<h3 className="text-xl font-semibold">Choose {name} when…</h3>
-								<ul className="mt-4 space-y-3">
-									{reasons.map((reason) => (
-										<li
-											key={reason}
-											className="flex gap-3 text-sm text-muted-foreground"
-										>
-											<Check className="mt-0.5 h-4 w-4 shrink-0 text-green-500" />
-											<span>{reason}</span>
-										</li>
-									))}
-								</ul>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Pricing comparison */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-							Dokploy vs. Easypanel pricing
-						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
-							Both platforms run applications on servers that you pay for
-							separately. The difference is the software license: Dokploy offers
-							unlimited free self-hosted projects plus optional managed Cloud
-							plans, while Easypanel limits its free plan to three projects and
-							charges per server for higher tiers. Neither fee includes your
-							VPS, bandwidth, or storage bill.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto">
-						<table className="w-full border-collapse">
-							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">
-										Pricing factor
-									</th>
-									<th className="px-4 py-4 text-left font-semibold">Dokploy</th>
-									<th className="px-4 py-4 text-left font-semibold">
-										Easypanel
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{pricingRows.map((row) => (
-									<tr key={row.label} className="border-b border-border/50">
-										<td className="px-4 py-3 font-medium">{row.label}</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.dokploy}
-										</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.easypanel}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-					<p className="mx-auto mt-6 max-w-4xl text-center text-sm text-muted-foreground">
-						Prices are in USD per month and may change. Dokploy prices are for
-						monthly billing, with a discount for yearly billing. Easypanel
-						prices are billed annually, and monthly billing costs more. Dokploy
-						Cloud manages the control plane, not the underlying compute. Check
-						current plans on the{" "}
-						<Link href="/pricing" className="text-primary hover:underline">
-							Dokploy pricing
-						</Link>{" "}
-						and{" "}
-						<Link
-							href="https://easypanel.io/pricing"
-							target="_blank"
-							rel="nofollow noopener noreferrer"
-							className="text-primary hover:underline"
-						>
-							Easypanel pricing
-						</Link>{" "}
-						pages.
-					</p>
-				</Container>
-			</section>
-
-			{/* Dokploy integrates with the leading solutions */}
-			<section className="border-b border-border/30 bg-black py-20 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight text-white sm:text-4xl">
-							Dokploy integrates with the leading solutions
-						</h2>
-						<p className="mt-4 text-lg text-muted-foreground">
-							Connect your existing code, build, notification, and
-							infrastructure tools without rebuilding your workflow around the
-							deployment platform.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto">
-						<table className="w-full border-collapse">
-							<thead>
-								<tr className="border-b border-border">
-									<th className="px-4 py-4 text-left font-semibold">
-										Category
-									</th>
-									<th className="px-4 py-4 text-left font-semibold">Dokploy</th>
-									<th className="px-4 py-4 text-left font-semibold">
-										Easypanel
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{integrationRows.map((row) => (
-									<tr key={row.category} className="border-b border-border/50">
-										<td className="px-4 py-3 font-medium">{row.category}</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.dokploy}
-										</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.easypanel}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</Container>
-			</section>
-
-			{/* FAQs */}
-			<section className="border-b border-border/30 py-20 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="font-display text-3xl tracking-tight sm:text-4xl">
-							FAQs
-						</h2>
-					</div>
-					<Accordion
-						type="single"
-						collapsible
-						className="mx-auto mt-12 w-full max-w-3xl"
-					>
-						{faqs.map((faq, index) => (
-							<AccordionItem value={`faq-${index}`} key={faq.question}>
-								<AccordionTrigger className="text-left">
-									{faq.question}
-								</AccordionTrigger>
-								<AccordionContent className="space-y-3">
-									{faq.answer.map((paragraph) => (
-										<p key={paragraph}>{paragraph}</p>
-									))}
-								</AccordionContent>
-							</AccordionItem>
-						))}
-					</Accordion>
-				</Container>
-			</section>
-
-			{/* Thousands have chosen Dokploy - Stats */}
+								Easypanel pricing
+							</Link>{" "}
+							pages.
+						</>
+					}
+				/>
+			</Section>
+			<Section
+				title="Dokploy integrates with the leading solutions"
+				description="Connect your existing code, build, notification, and infrastructure tools without rebuilding your workflow around the deployment platform."
+			>
+				<SpecTable
+					columns={["Category", "Dokploy", "Easypanel"]}
+					rows={integrationRows.map((row) => [
+						row.category,
+						row.dokploy,
+						row.easypanel,
+					])}
+				/>
+			</Section>
 			<ComparisonStats />
-
-			{/* Final CTA */}
+			<FaqSection title="Frequently asked questions" items={faqs} />
 			<CallToAction
 				title="Deploy on your terms with Dokploy"
 				description="Run Dokploy free on your own VPS, or choose Dokploy Cloud when you want the management layer handled for you. Maintain control over applications, databases, domains, and the servers they run on."
-				showContactSales
+				actions={
+					<>
+						<Button size="lg" asChild>
+							<Link
+								href="https://app.dokploy.com/register"
+								aria-label="Create a Dokploy Cloud account"
+								target="_blank"
+							>
+								Create an account
+							</Link>
+						</Button>
+						<Button size="lg" variant="outline" asChild>
+							<Link href="/contact">Talk to sales</Link>
+						</Button>
+					</>
+				}
 			/>
-		</div>
+		</>
 	);
 }

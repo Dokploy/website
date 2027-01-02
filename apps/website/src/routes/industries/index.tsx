@@ -1,9 +1,9 @@
 import { CallToAction } from "@/components/CallToAction";
-import { Container } from "@/components/Container";
 import { CustomerLogos } from "@/components/CustomerLogos";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
-import { Button } from "@/components/ui/button";
-import Link from "@/components/ui/link";
+import { Action } from "@/components/page/Action";
+import { FeatureGrid } from "@/components/page/FeatureGrid";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -84,78 +84,27 @@ const industries = [
 
 function IndustriesPage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
-				<div className="absolute inset-0">
-					<HeroBackdrop />
-				</div>
-				<Container className="relative z-10">
-					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-							Deployment solutions for your industry
-						</h1>
-						<p className="mt-6 text-pretty text-lg text-muted-foreground">
-							Dokploy gives teams in regulated and fast-moving industries a
-							governed platform to deploy, review, and operate applications on
-							infrastructure they control.
-						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button size="lg" asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									Get Started
-								</Link>
-							</Button>
-							<Button size="lg" variant="outline" asChild>
-								<Link href="/contact">Contact Sales</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			<CustomerLogos className="border-b border-border" />
-
-			{/* Industries grid */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Explore Dokploy by industry
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							The same deployment platform, adapted to the workflows,
-							governance, and infrastructure requirements of your sector.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{industries.map((industry) => (
-							<Link
-								key={industry.title}
-								href={industry.href}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<industry.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{industry.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{industry.description}
-								</p>
-							</Link>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Final CTA */}
+		<>
+			<PageHero
+				title="Deployment solutions for your industry"
+				description="Dokploy gives teams in regulated and fast-moving industries a governed platform to deploy, review, and operate applications on infrastructure they control."
+				actions={
+					<>
+						<Action href="https://app.dokploy.com/register">Get Started</Action>
+						<Action href="/contact" variant="outline">
+							Contact Sales
+						</Action>
+					</>
+				}
+			/>
+			<CustomerLogos />
+			<Section
+				title="Explore Dokploy by industry"
+				description="The same deployment platform, adapted to the workflows, governance, and infrastructure requirements of your sector."
+			>
+				<FeatureGrid items={industries} />
+			</Section>
 			<CallToAction />
-		</div>
+		</>
 	);
 }

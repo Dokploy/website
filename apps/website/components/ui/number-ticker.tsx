@@ -1,58 +1,46 @@
 "use client";
 
-import { useInView, useMotionValue, useSpring } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { animate, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
-import { cn } from "@/lib/utils";
+const format = (value: number) =>
+	new Intl.NumberFormat("en-US").format(Math.round(value));
 
 export default function NumberTicker({
 	value,
-	direction = "up",
-	delay = 0,
 	className,
-	decimalPlaces = 0,
 }: {
 	value: number;
-	direction?: "up" | "down";
 	className?: string;
-	delay?: number; // delay in s
-	decimalPlaces?: number;
 }) {
 	const ref = useRef<HTMLSpanElement>(null);
-	const motionValue = useMotionValue(direction === "down" ? value : 0);
-	const springValue = useSpring(motionValue, {
-		damping: 60,
-		stiffness: 100,
-	});
-	const isInView = useInView(ref, { once: true, margin: "0px" });
+	const shown = useRef(0);
+	const [initial] = useState(value);
+	const inView = useInView(ref, { once: true });
+	const reducedMotion = useReducedMotion();
 
 	useEffect(() => {
-		isInView &&
-			setTimeout(() => {
-				motionValue.set(direction === "down" ? 0 : value);
-			}, delay * 1000);
-	}, [motionValue, isInView, delay, value, direction]);
-
-	useEffect(
-		() =>
-			springValue.on("change", (latest) => {
-				if (ref.current) {
-					ref.current.textContent = Intl.NumberFormat("en-US", {
-						minimumFractionDigits: decimalPlaces,
-						maximumFractionDigits: decimalPlaces,
-					}).format(Number(latest.toFixed(decimalPlaces)));
-				}
-			}),
-		[springValue, decimalPlaces],
-	);
+		const el = ref.current;
+		if (!el) return;
+		if (reducedMotion) {
+			el.textContent = format(value);
+			return;
+		}
+		if (!inView) return;
+		const controls = animate(shown.current, value, {
+			duration: 1.4,
+			ease: [0.22, 1, 0.36, 1],
+			onUpdate: (latest) => {
+				shown.current = latest;
+				el.textContent = format(latest);
+			},
+		});
+		return () => controls.stop();
+	}, [value, inView, reducedMotion]);
 
 	return (
-		<span
-			className={cn(
-				"inline-block tabular-nums tracking-wider text-white",
-				className,
-			)}
-			ref={ref}
-		/>
+		<span ref={ref} className={className}>
+			{format(initial)}
+		</span>
 	);
 }

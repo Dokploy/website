@@ -1,8 +1,9 @@
 "use client";
 
+import { INSET } from "@/components/page/Frame";
 import { useDebounce } from "@/lib/hooks/use-debounce";
+import { cn } from "@/lib/utils";
 import { useRouter } from "@tanstack/react-router";
-import clsx from "clsx";
 import { Search } from "lucide-react";
 import { useCallback, useState, useTransition } from "react";
 
@@ -74,11 +75,11 @@ export function SearchAndFilter({
 				type="button"
 				aria-pressed={on}
 				onClick={() => handleTagChange(value)}
-				className={clsx(
-					"h-8 flex-none border px-3 font-mono text-xs transition-colors",
+				className={cn(
+					"h-9 flex-none rounded-lg border px-3 text-[13px] font-medium outline-none transition-colors focus-visible:border-ring",
 					on
-						? "border-[#444] bg-[#111] text-foreground"
-						: "border-[#262626] text-muted-foreground hover:border-[#3a3a3a] hover:text-neutral-200",
+						? "border-input bg-accent text-foreground"
+						: "border-border text-muted-foreground hover:border-input hover:text-foreground",
 				)}
 			>
 				{label}
@@ -88,12 +89,13 @@ export function SearchAndFilter({
 
 	return (
 		<div
-			className={clsx(
-				"mb-8 flex flex-col gap-3 transition-opacity",
+			className={cn(
+				"flex flex-col gap-3 border-t border-border py-4 transition-opacity lg:flex-row",
+				INSET,
 				isPending && "opacity-70",
 			)}
 		>
-			<div className="relative">
+			<div className="relative flex-none lg:w-80">
 				<div className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center">
 					<Search className="size-4 text-muted-foreground" />
 				</div>
@@ -103,11 +105,11 @@ export function SearchAndFilter({
 					onChange={handleSearch}
 					placeholder={searchPlaceholder}
 					aria-label={searchPlaceholder}
-					className="h-11 w-full border border-[#262626] bg-[#050505] pl-10 pr-4 text-sm transition-colors placeholder:text-neutral-600 hover:border-[#333] focus-visible:border-neutral-500 focus-visible:outline-none"
+					className="h-9 w-full rounded-lg border border-input bg-field pl-10 pr-4 text-sm transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:border-ring focus-visible:outline-none"
 				/>
 			</div>
 			{tags.length > 0 && (
-				<div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+				<div className="flex min-w-0 gap-2 overflow-x-auto [scrollbar-width:none] max-lg:-mx-5 max-lg:px-5">
 					{chip(ALL_TAGS_VALUE, allTagsText)}
 					{tags.map((tag) => chip(tag.slug, tag.name))}
 				</div>

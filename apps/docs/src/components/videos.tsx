@@ -20,7 +20,7 @@ export function Video({ id, title, channel, duration, lang }: VideoProps) {
 	const [playing, setPlaying] = useState(false);
 
 	return (
-		<div className="not-prose group flex flex-col overflow-hidden rounded-lg border border-fd-border bg-fd-card transition-colors hover:border-fd-foreground/20">
+		<div className="not-prose group flex flex-col overflow-hidden rounded-xl border border-fd-border bg-fd-card transition-colors hover:border-fd-foreground/20">
 			<div className="relative aspect-video w-full overflow-hidden bg-black">
 				{playing ? (
 					<iframe
@@ -39,7 +39,7 @@ export function Video({ id, title, channel, duration, lang }: VideoProps) {
 						aria-label={`Play: ${title}`}
 					>
 						<img
-							src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+							src={`https://i.ytimg.com/vi_webp/${id}/hqdefault.webp`}
 							alt=""
 							loading="lazy"
 							decoding="async"
@@ -61,7 +61,7 @@ export function Video({ id, title, channel, duration, lang }: VideoProps) {
 							</span>
 						) : null}
 						{lang ? (
-							<span className="absolute left-2 top-2 rounded border border-white/15 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white">
+							<span className="absolute left-2 top-2 rounded border border-white/15 bg-black/70 px-1.5 py-0.5 text-[10px] uppercase tracking-[0.08em] text-white">
 								{lang}
 							</span>
 						) : null}
@@ -77,7 +77,7 @@ export function Video({ id, title, channel, duration, lang }: VideoProps) {
 				>
 					{title}
 				</a>
-				<span className="font-mono text-[11px] uppercase tracking-wider text-fd-muted-foreground">
+				<span className="text-[11px] uppercase tracking-[0.08em] text-fd-muted-foreground">
 					{channel}
 				</span>
 			</div>

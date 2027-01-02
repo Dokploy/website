@@ -1,8 +1,12 @@
 import { ContactForm } from "@/components/ContactForm";
 import { CustomerLogoGrid } from "@/components/CustomerLogos";
-import { Eyebrow } from "@/components/landing/primitives";
+import { Columns } from "@/components/page/Columns";
+import { PageShell } from "@/components/page/Frame";
+import { Eyebrow, H1 } from "@/components/page/Section";
+import { Button } from "@/components/ui/button";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight, Check } from "lucide-react";
 import { useState } from "react";
 
 const metadata: Metadata = {
@@ -38,60 +42,52 @@ function ContactPage() {
 	const [isSubmitted, setIsSubmitted] = useState(false);
 
 	return (
-		<section className="relative overflow-hidden bg-background px-4 sm:px-8">
-			<div
-				aria-hidden
-				className="lp-scan pointer-events-none absolute inset-x-0 top-0 h-[640px]"
-			/>
-			<div className="relative mx-auto grid max-w-[1200px] gap-12 py-20 sm:py-24 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
-				<div className="lp-fu flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
-					<Eyebrow label="Contact" accent="#fafafa" />
-					<h1 className="text-4xl font-medium leading-[1.05] tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-						Contact Us
-					</h1>
-					<p className="max-w-[420px] text-lg leading-relaxed text-muted-foreground">
-						Get in touch with our team. We're here to help with any questions
-						about Dokploy.
-					</p>
-					<div className="mt-4 flex flex-col border-t border-[#1a1a1a]">
-						{CHANNELS.map((c) => (
-							<a
-								key={c.label}
-								href={c.href}
-								target="_blank"
-								rel="noopener noreferrer"
-								className="group flex items-center justify-between gap-4 border-b border-[#1a1a1a] py-4 transition-colors"
-							>
-								<span className="flex flex-col gap-0.5">
-									<span className="text-[15px] font-medium text-neutral-200 transition-colors group-hover:text-foreground">
-										{c.label}
-									</span>
-									<span className="text-sm text-muted-foreground">
-										{c.text}
-									</span>
-								</span>
-								<span className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground">
-									→
-								</span>
-							</a>
-						))}
+		<PageShell>
+			<Columns
+				aside={
+					<>
+						<Eyebrow>Contact</Eyebrow>
+						<h1 className={H1}>Contact Us</h1>
+						<p className="max-w-md text-pretty text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+							Get in touch with our team. We're here to help with any questions
+							about Dokploy.
+						</p>
+						<ul className="mt-4 w-full divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+							{CHANNELS.map((channel) => (
+								<li key={channel.label}>
+									<a
+										href={channel.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="group flex items-center justify-between gap-4 px-5 py-4 outline-none transition-colors hover:bg-muted focus-visible:bg-muted"
+									>
+										<span>
+											<span className="block text-[15px] font-medium text-foreground">
+												{channel.label}
+											</span>
+											<span className="mt-0.5 block text-sm text-muted-foreground">
+												{channel.text}
+											</span>
+										</span>
+										<ArrowUpRight className="size-4 flex-none text-muted-foreground/50 transition-colors group-hover:text-foreground" />
+									</a>
+								</li>
+							))}
+						</ul>
+						<CustomerLogoGrid className="mt-4 w-full max-lg:hidden" />
+					</>
+				}
+			>
+				<div className="overflow-hidden rounded-xl border border-border bg-card">
+					<div className="flex items-center justify-between border-b border-border px-5 py-3.5 text-sm sm:px-8">
+						<span className="font-medium text-foreground">Send a message</span>
+						<span className="text-muted-foreground">Sales · Support</span>
 					</div>
-					<CustomerLogoGrid className="mt-6 max-lg:hidden" />
-				</div>
-
-				<div
-					className="lp-fu min-w-0 border border-border bg-[#0a0a0a] shadow-[0_0_0_1px_rgba(255,255,255,.04),0_40px_120px_-40px_rgba(255,255,255,.12)]"
-					style={{ animationDelay: "80ms" }}
-				>
-					<div className="flex items-center justify-between border-b border-[#1a1a1a] px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground sm:px-8">
-						<span>Send a message</span>
-						<span>Sales · Support</span>
-					</div>
-					<div className="p-6 sm:p-8">
+					<div className="p-5 sm:p-8">
 						{isSubmitted ? (
 							<div className="flex min-h-[360px] flex-col items-center justify-center text-center">
-								<span className="grid size-10 place-items-center border border-[#262626] text-green-400">
-									✓
+								<span className="grid size-10 place-items-center rounded-lg border border-input text-emerald-500">
+									<Check className="size-5" />
 								</span>
 								<h2 className="mt-5 text-2xl font-medium tracking-[-0.035em] text-foreground sm:text-3xl">
 									Thank you for contacting us!
@@ -100,22 +96,21 @@ function ContactPage() {
 									We've received your message and will get back to you as soon
 									as possible.
 								</p>
-								<button
-									type="button"
+								<Button
+									variant="outline"
+									className="mt-8"
 									onClick={() => setIsSubmitted(false)}
-									className="mt-8 inline-flex h-10 items-center rounded-lg border border-[#333] px-4 text-sm font-medium transition-colors hover:border-white/25 hover:bg-neutral-900"
 								>
 									Send Another Message
-								</button>
+								</Button>
 							</div>
 						) : (
 							<ContactForm onSuccess={() => setIsSubmitted(true)} />
 						)}
 					</div>
 				</div>
-				{/* On small screens the form comes first and the logos follow it. */}
-				<CustomerLogoGrid className="lg:hidden" />
-			</div>
-		</section>
+				<CustomerLogoGrid className="mt-10 lg:hidden" />
+			</Columns>
+		</PageShell>
 	);
 }

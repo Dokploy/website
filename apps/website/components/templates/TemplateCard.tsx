@@ -1,5 +1,6 @@
 import Link from "@/components/ui/link";
-import { type Template, getTemplateLogoUrl } from "@/lib/templates";
+import type { Template } from "@/lib/templates";
+import { TemplateLogo } from "./TemplateLogo";
 
 interface TemplateCardProps {
 	template: Template;
@@ -9,28 +10,20 @@ export function TemplateCard({ template }: TemplateCardProps) {
 	return (
 		<Link
 			href={`/templates/${template.id}`}
-			className="group flex flex-col gap-3 rounded-xl border border-border bg-card p-5 transition-colors hover:border-input"
+			className="group flex flex-col gap-4 bg-background p-5 outline-none transition-colors hover:bg-card focus-visible:bg-card sm:p-6 lg:px-8"
 		>
 			<div className="flex items-center gap-3">
-				<img
-					src={getTemplateLogoUrl(template)}
-					alt={`${template.name} logo`}
-					width={40}
-					height={40}
-					loading="lazy"
-					decoding="async"
-					className="size-10 shrink-0 rounded-md border border-border bg-background object-contain p-1"
-				/>
+				<TemplateLogo template={template} />
 				<div className="min-w-0">
 					<h3 className="truncate text-[15px] font-medium tracking-[-0.01em] text-foreground">
 						{template.name}
 					</h3>
-					<p className="font-mono text-[11px] text-muted-foreground">
+					<p className="truncate text-xs text-muted-foreground">
 						Version: {template.version}
 					</p>
 				</div>
 			</div>
-			<p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+			<p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
 				{template.description}
 			</p>
 			{template.tags.length > 0 && (
@@ -38,7 +31,7 @@ export function TemplateCard({ template }: TemplateCardProps) {
 					{template.tags.slice(0, 3).map((tag) => (
 						<span
 							key={tag}
-							className="rounded-full border border-border bg-background px-2 py-0.5 text-[11px] text-muted-foreground"
+							className="rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground"
 						>
 							{tag}
 						</span>

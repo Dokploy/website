@@ -67,7 +67,7 @@ function Cell({ value, highlight }: { value: Support; highlight: boolean }) {
  */
 export function ComparisonTable({ products, groups }: ComparisonTableProps) {
 	return (
-		<div className="not-prose my-6 overflow-x-auto rounded-lg border border-fd-border">
+		<div className="not-prose my-6 overflow-x-auto rounded-xl border border-fd-border">
 			<table className="w-full min-w-[640px] border-collapse text-sm">
 				<thead>
 					<tr className="border-b border-fd-border bg-fd-card">
@@ -94,7 +94,7 @@ export function ComparisonTable({ products, groups }: ComparisonTableProps) {
 							<tr className="border-b border-fd-border">
 								<td
 									colSpan={products.length + 1}
-									className="bg-fd-card/60 px-4 pt-5 pb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-fd-muted-foreground"
+									className="bg-fd-card/60 px-4 pt-5 pb-2 text-[11px] uppercase tracking-[0.08em] text-fd-muted-foreground"
 								>
 									{group.title}
 								</td>
@@ -117,7 +117,7 @@ export function ComparisonTable({ products, groups }: ComparisonTableProps) {
 												row.feature
 											)}
 											{row.unique && (
-												<span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-px font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+												<span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-px text-[10px] uppercase tracking-[0.08em] text-emerald-400">
 													Only in Dokploy
 												</span>
 											)}

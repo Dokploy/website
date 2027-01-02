@@ -1,6 +1,7 @@
 import { CopyMarkdownButton } from "@/components/copy-markdown-button";
 import { useMDXComponents } from "@/components/mdx";
 import { docsClient } from "@/lib/collections";
+import { loadAPIPage, preloadPage } from "@/lib/preload-page";
 import { baseUrl, getPageImage, pageTitle } from "@/lib/shared";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
@@ -11,13 +12,15 @@ import {
 	DocsTitle,
 } from "fumadocs-ui/layouts/notebook/page";
 import type { MDXComponents } from "mdx/types";
-import { Suspense, lazy, use } from "react";
+import { type ComponentProps, Suspense, use } from "react";
 
 // only API reference pages need the OpenAPI UI: keep it out of the bundle of other pages
-const loadAPIPage = () => import("@/components/api-page");
-const OpenAPIPage = lazy(() =>
-	loadAPIPage().then((m) => ({ default: m.OpenAPIPage })),
-);
+function OpenAPIPage(
+	props: ComponentProps<Awaited<ReturnType<typeof loadAPIPage>>["OpenAPIPage"]>,
+) {
+	const { OpenAPIPage: Component } = use(loadAPIPage());
+	return <Component {...props} />;
+}
 
 export const Route = createFileRoute("/docs/$")({
 	component: Page,
@@ -26,10 +29,7 @@ export const Route = createFileRoute("/docs/$")({
 			.split("/")
 			.filter((segment) => segment.length > 0);
 		const data = await serverLoader({ data: slugs });
-		await Promise.all([
-			docsClient.getPage(data.path)?.preload(),
-			data.isOpenAPI ? loadAPIPage() : undefined,
-		]);
+		await preloadPage(data);
 		return data;
 	},
 	head: ({ loaderData }) => {
@@ -160,7 +160,7 @@ function Content({
 			breadcrumb={{ className: "docs-breadcrumb" }}
 			footer={{ className: "docs-footer" }}
 		>
-			<header className="flex flex-col gap-3 border-b border-dashed border-fd-border pb-6">
+			<header className="flex flex-col gap-3 border-b border-fd-border pb-6">
 				<div className="flex flex-wrap items-start justify-between gap-3">
 					<DocsTitle className="text-3xl sm:text-4xl">{title}</DocsTitle>
 					<CopyMarkdownButton markdown={markdown} />

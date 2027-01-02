@@ -1,10 +1,4 @@
-import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "@/components/ui/accordion";
-import { LandingHeading, LandingSection } from "./landing/primitives";
+import { FaqSection } from "./page/FaqSection";
 
 const faqs = [
 	{
@@ -92,31 +86,11 @@ const faqs = [
 
 export function Faqs() {
 	return (
-		<LandingSection id="faqs">
-			<div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-				<div className="lg:sticky lg:top-24 lg:self-start" id="faq-title">
-					<LandingHeading
-						label="FAQ"
-						accent="#818cf8"
-						title="Frequently asked questions"
-						description="If you can't find what you're looking for, please submit an issue through our GitHub repository or ask questions on our Discord."
-					/>
-				</div>
-				<Accordion
-					type="single"
-					collapsible
-					className="w-full border-t border-border"
-				>
-					{faqs.map((faq, columnIndex) => (
-						<AccordionItem value={`${columnIndex}`} key={columnIndex}>
-							<AccordionTrigger className="text-left">
-								{faq.question}
-							</AccordionTrigger>
-							<AccordionContent>{faq.answer}</AccordionContent>
-						</AccordionItem>
-					))}
-				</Accordion>
-			</div>
-		</LandingSection>
+		<FaqSection
+			id="faqs"
+			title="Frequently asked questions"
+			description="Common questions about Dokploy, its plans and how it works."
+			items={faqs}
+		/>
 	);
 }

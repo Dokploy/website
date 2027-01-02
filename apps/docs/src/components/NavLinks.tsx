@@ -11,7 +11,7 @@ function formatStars(count: number) {
 }
 
 /** GitHub "Star" pill from the website header, count fetched client side and cached. */
-export function GithubStars({ className }: { className?: string }) {
+export function GithubStars() {
 	const [stars, setStars] = useState<string | null>(null);
 
 	useEffect(() => {
@@ -50,12 +50,12 @@ export function GithubStars({ className }: { className?: string }) {
 					? `Star Dokploy on GitHub, ${stars} stars`
 					: "Star Dokploy on GitHub"
 			}
-			className={`inline-flex h-8 items-center gap-2 rounded-md border border-fd-border px-2.5 text-[13px] text-fd-foreground transition-colors hover:bg-fd-accent ${className ?? ""}`}
+			className="inline-flex h-8 items-center gap-2 rounded-lg border border-fd-border px-2.5 text-[13px] text-fd-foreground transition-colors hover:bg-fd-accent"
 		>
 			<GithubMark className="size-4" />
 			<span>Star</span>
 			{stars && (
-				<span className="border-s border-fd-border ps-2 font-mono text-xs text-fd-muted-foreground tabular-nums">
+				<span className="border-s border-fd-border ps-2 text-xs text-fd-muted-foreground tabular-nums">
 					{stars}
 				</span>
 			)}
@@ -110,7 +110,7 @@ export const navLinks: LinkItemType[] = [
 	{
 		type: "custom",
 		on: "nav",
-		children: <GithubStars className="max-xl:hidden" />,
+		children: <GithubStars />,
 	},
 	{
 		type: "custom",
@@ -120,7 +120,7 @@ export const navLinks: LinkItemType[] = [
 				href="https://app.dokploy.com/register"
 				target="_blank"
 				rel="noopener noreferrer"
-				className="inline-flex h-8 items-center whitespace-nowrap rounded-md bg-fd-primary px-3 text-[13px] font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
+				className="inline-flex h-8 items-center whitespace-nowrap rounded-lg bg-fd-primary px-3 text-[13px] font-medium text-fd-primary-foreground transition-opacity hover:opacity-90"
 			>
 				Sign Up
 			</a>

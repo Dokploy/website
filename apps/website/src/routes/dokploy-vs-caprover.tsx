@@ -1,14 +1,15 @@
 import { CallToAction } from "@/components/CallToAction";
-import { Container } from "@/components/Container";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { ComparisonStats } from "@/components/comparison-stats";
+import { MediaGrid, type MediaItem } from "@/components/page/MediaGrid";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { CompareTable, SpecTable } from "@/components/page/Tables";
+import { Versus } from "@/components/page/Versus";
 import { Button } from "@/components/ui/button";
-import Image from "@/components/ui/image";
 import Link from "@/components/ui/link";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { Bell, Check, LayoutDashboard, Users, X, Zap } from "lucide-react";
-import { Fragment } from "react";
+import { Bell, LayoutDashboard, Users, Zap } from "lucide-react";
 
 const metadata: Metadata = {
 	title: "Dokploy vs. CapRover Comparison",
@@ -136,7 +137,7 @@ const featureComparisonRows: FeatureRow[] = [
 	{ feature: "AI-assisted deployments", dokploy: true, caprover: false },
 ];
 
-const whyChooseItems = [
+const whyChooseItems: MediaItem[] = [
 	{
 		icon: Zap,
 		title: "Go beyond simple app hosting",
@@ -199,245 +200,74 @@ const integrationRows = [
 	},
 ];
 
-function FeatureCell({ value }: { value: FeatureValue }) {
-	if (value === true)
-		return <Check className="mx-auto size-4 text-emerald-500" />;
-	if (value === "limited")
-		return (
-			<span className="rounded-full border border-border bg-card px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-amber-500/90">
-				Limited
-			</span>
-		);
-	return <X className="mx-auto size-4 text-muted-foreground/60" />;
-}
-
 function DokployVsCapRoverPage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
-				<div className="absolute inset-0">
-					<HeroBackdrop />
-				</div>
-				<Container className="relative z-10">
-					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-							Dokploy vs. CapRover
-						</h1>
-						<p className="mt-6 text-pretty text-lg text-muted-foreground">
-							Both platforms let you self-host applications on your own server.
-							But they take very different approaches to deployment, monitoring,
-							and team workflows—here's how they compare.
-						</p>
-
-						<div className="mt-12 grid gap-4 sm:grid-cols-2">
-							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
-								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-									Dokploy
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									For teams that want a modern, polished deployment platform
-									with built-in monitoring, automated backups, multi-server
-									support, and a clean UI designed for productivity—choose
-									Dokploy.
-								</p>
-							</div>
-							<div className="rounded-xl border border-border bg-card p-6 text-left transition-colors hover:border-input">
-								<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-									CapRover
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									For solo developers who want a simple, Heroku-like PaaS with
-									one-click apps and a straightforward captain dashboard that's
-									easy to get started with—choose CapRover.
-								</p>
-							</div>
-						</div>
-
-						<Button size="lg" className="mt-10" asChild>
-							<Link
-								href="https://app.dokploy.com/register"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								Get started with Dokploy
-							</Link>
-						</Button>
-					</div>
-				</Container>
-			</section>
-
-			{/* Dokploy vs CapRover at a glance */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Dokploy vs. CapRover at a glance
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Read our comprehensive Dokploy vs. CapRover comparison before you
-							make your decision.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 max-w-5xl overflow-x-auto rounded-xl border border-border">
-						<table className="w-full border-collapse">
-							<thead>
-								<tr className="bg-card text-[13px] text-muted-foreground">
-									<th className="px-4 py-3 text-left font-medium">Feature</th>
-									<th className="px-4 py-3 text-center font-medium">Dokploy</th>
-									<th className="px-4 py-3 text-center font-medium">
-										CapRover
-									</th>
-								</tr>
-							</thead>
-							<tbody>
-								{featureComparisonRows.map((row) => (
-									<Fragment key={row.feature}>
-										{row.section && (
-											<tr
-												key={`section-${row.section}`}
-												className="border-t border-border bg-card"
-											>
-												<td
-													colSpan={3}
-													className="app-label px-4 py-2 font-medium"
-												>
-													{row.section}
-												</td>
-											</tr>
-										)}
-										<tr
-											key={row.feature}
-											className="border-t border-border transition-colors hover:bg-card/60"
-										>
-											<td className="px-4 py-3 text-sm text-foreground">
-												{row.feature}
-											</td>
-											<td className="px-4 py-3 text-center">
-												<FeatureCell value={row.dokploy} />
-											</td>
-											<td className="px-4 py-3 text-center">
-												<FeatureCell value={row.caprover} />
-											</td>
-										</tr>
-									</Fragment>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</Container>
-			</section>
-
-			{/* Why you should go with Dokploy */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Why you should go with Dokploy
-						</h2>
-					</div>
-
-					<div className="mx-auto mt-16 max-w-6xl space-y-20">
-						{whyChooseItems.map((item, index) => (
-							<div
-								key={item.title}
-								className={`flex flex-col gap-8 md:flex-row md:items-center ${
-									index % 2 === 1 ? "md:flex-row-reverse" : ""
-								}`}
-							>
-								<div className="flex-1">
-									<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
-										<item.icon className="size-4" />
-									</div>
-									<h3 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-										{item.title}
-									</h3>
-									<p className="mt-3 leading-relaxed text-muted-foreground">
-										{item.description}
-									</p>
-								</div>
-								<div className="flex-1">
-									<div className="relative aspect-video overflow-hidden rounded-xl border border-border bg-card">
-										<Image
-											src={item.image.src}
-											alt={item.image.alt}
-											fill
-											className="object-cover object-top"
-											sizes="(max-width: 768px) 100vw, 50vw"
-										/>
-									</div>
-								</div>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Dokploy integrates with the leading solutions */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Dokploy integrates with the leading solutions
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							When it comes to a Dokploy vs. CapRover comparison, you want the
-							deployment platform that syncs with the tools in your workflow.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-12 max-w-4xl overflow-x-auto rounded-xl border border-border">
-						<table className="w-full border-collapse">
-							<thead>
-								<tr className="bg-card text-[13px] text-muted-foreground">
-									<th className="px-4 py-3 text-left font-medium">Category</th>
-									<th className="px-4 py-3 text-left font-medium">Dokploy</th>
-									<th className="px-4 py-3 text-left font-medium">CapRover</th>
-								</tr>
-							</thead>
-							<tbody>
-								{integrationRows.map((row) => (
-									<tr key={row.category} className="border-t border-border">
-										<td className="px-4 py-3 text-sm font-medium text-foreground">
-											{row.category}
-										</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.dokploy}
-										</td>
-										<td className="px-4 py-3 text-sm text-muted-foreground">
-											{row.caprover}
-										</td>
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</Container>
-			</section>
-
-			{/* Why Dokploy is perfect for teams */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-3xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Why Dokploy is perfect for teams of any size
-						</h2>
-						<p className="mt-6 text-pretty text-lg text-muted-foreground">
-							Whether you're outgrowing CapRover's single-user setup or planning
-							a production deployment from the start, Dokploy gives you the team
-							features, monitoring, and automation that CapRover leaves
-							out—without sacrificing the simplicity of self-hosted deployments.
-						</p>
-					</div>
-				</Container>
-			</section>
-
-			{/* Stats */}
+		<>
+			<PageHero
+				title="Dokploy vs. CapRover"
+				description="Both platforms let you self-host applications on your own server. But they take very different approaches to deployment, monitoring, and team workflows—here's how they compare."
+				actions={
+					<Button size="lg" asChild>
+						<Link
+							href="https://app.dokploy.com/register"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Get started with Dokploy
+						</Link>
+					</Button>
+				}
+				footer={
+					<Versus
+						items={[
+							{
+								name: "Dokploy",
+								text: "For teams that want a modern, polished deployment platform with built-in monitoring, automated backups, multi-server support, and a clean UI designed for productivity—choose Dokploy.",
+							},
+							{
+								name: "CapRover",
+								text: "For solo developers who want a simple, Heroku-like PaaS with one-click apps and a straightforward captain dashboard that's easy to get started with—choose CapRover.",
+							},
+						]}
+					/>
+				}
+			/>
+			<Section
+				center
+				title="Dokploy vs. CapRover at a glance"
+				description="Read our comprehensive Dokploy vs. CapRover comparison before you make your decision."
+			>
+				<CompareTable
+					names={["Dokploy", "CapRover"]}
+					rows={featureComparisonRows.map((row) => ({
+						feature: row.feature,
+						values: [row.dokploy, row.caprover],
+						section: row.section,
+					}))}
+				/>
+			</Section>
+			<Section center title="Why you should go with Dokploy">
+				<MediaGrid items={whyChooseItems} />
+			</Section>
+			<Section
+				title="Dokploy integrates with the leading solutions"
+				description="When it comes to a Dokploy vs. CapRover comparison, you want the deployment platform that syncs with the tools in your workflow."
+			>
+				<SpecTable
+					columns={["Category", "Dokploy", "CapRover"]}
+					rows={integrationRows.map((row) => [
+						row.category,
+						row.dokploy,
+						row.caprover,
+					])}
+				/>
+			</Section>
+			<Section
+				title="Why Dokploy is perfect for teams of any size"
+				description="Whether you're outgrowing CapRover's single-user setup or planning a production deployment from the start, Dokploy gives you the team features, monitoring, and automation that CapRover leaves out—without sacrificing the simplicity of self-hosted deployments."
+			/>
 			<ComparisonStats />
-
-			{/* Final CTA */}
 			<CallToAction />
-		</div>
+		</>
 	);
 }

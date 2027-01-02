@@ -1,5 +1,6 @@
 "use client";
 
+import { Section } from "@/components/page/Section";
 import { cn } from "@/lib/utils";
 import { Minus, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -14,7 +15,6 @@ import {
 	serverFor,
 	toUsd,
 } from "./cost-calculator-data";
-import { LandingHeading, LandingSection, SectionBg } from "./primitives";
 
 const money = (value: number) =>
 	value >= 1000
@@ -33,9 +33,9 @@ function Stepper({
 	onChange: (value: number) => void;
 }) {
 	const btn =
-		"grid size-8 place-items-center border border-[#333] text-muted-foreground transition-colors hover:border-white/25 hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
+		"grid size-8 place-items-center rounded-md border border-input text-muted-foreground transition-colors hover:border-ring hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
 	return (
-		<div className="flex items-center justify-between gap-4 border-b border-[#1a1a1a] py-3.5">
+		<div className="flex items-center justify-between gap-4 border-b border-border py-3.5">
 			<span className="text-[15px] text-foreground">{label}</span>
 			<div className="flex items-center gap-2">
 				<button
@@ -93,20 +93,15 @@ export function CostCalculator() {
 		input.apps + input.workers + input.databases + input.redis === 0;
 
 	return (
-		<LandingSection
+		<Section
 			id="calculator"
-			bg={<SectionBg pattern="dots" accent="#4ade80" />}
+			label="Cost calculator"
+			title="Unlimited apps, one server"
+			description="Dokploy is free to self-host. Run as many apps and databases as your server fits, instead of paying for each one."
 		>
-			<LandingHeading
-				label="Cost calculator"
-				accent="#4ade80"
-				title="Unlimited apps, one server"
-				description="Dokploy is free to self-host. Run as many apps and databases as your server fits, instead of paying for each one."
-			/>
-
-			<div className="mt-14 grid border border-border bg-[#0a0a0a] lg:grid-cols-[1fr_1.15fr]">
+			<div className="grid border-t border-border lg:grid-cols-2">
 				{/* Inputs */}
-				<div className="flex flex-col gap-6 border-border p-6 max-lg:border-b sm:p-8 lg:border-r">
+				<div className="flex flex-col gap-6 border-border p-5 max-lg:border-b sm:p-6 lg:border-r lg:p-8">
 					<div className="flex flex-col">
 						<Stepper
 							label="Apps"
@@ -143,10 +138,10 @@ export function CostCalculator() {
 								<label
 									key={size}
 									className={cn(
-										"flex cursor-pointer flex-col gap-0.5 border px-3 py-2.5 text-left transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/40",
+										"flex cursor-pointer flex-col gap-0.5 rounded-lg border px-3 py-2.5 text-left transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white/40",
 										input.size === size
 											? "border-foreground bg-white/[0.04]"
-											: "border-[#333] hover:border-white/25",
+											: "border-input hover:border-ring",
 									)}
 								>
 									<input
@@ -170,72 +165,78 @@ export function CostCalculator() {
 				</div>
 
 				{/* Results */}
-				<div className="flex flex-col gap-6 p-6 sm:p-8">
-					<div className="flex flex-col gap-3 border border-foreground/80 bg-white/[0.03] p-5">
-						<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-							<span className="whitespace-nowrap text-[15px] font-medium text-foreground">
-								Dokploy, self-hosted
-							</span>
-							<span className="whitespace-nowrap text-3xl font-medium tracking-[-0.03em] text-foreground">
-								$0
-								<span className="text-sm font-normal text-muted-foreground">
-									{" "}
-									+ your server
-								</span>
-							</span>
-						</div>
-						<p className="text-sm text-muted-foreground">
-							{empty
-								? "Add something to deploy."
-								: server
-									? `~${memoryGb} GB RAM. A Hetzner ${server.name} (${server.memoryGb} GB) is about $${toUsd(server.eur).toFixed(2)}/mo.`
-									: `~${memoryGb} GB RAM. Split it across servers, managed from one dashboard.`}
-						</p>
-					</div>
+				<div className="stage flex flex-col p-5 sm:p-6 lg:p-8">
+					<div className="bezel flex flex-1 flex-col">
+						<div className="surface flex flex-1 flex-col gap-6 rounded-xl p-5 sm:p-6">
+							<div className="flex flex-col gap-3 rounded-lg border border-foreground/80 bg-white/[0.03] p-5">
+								<div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+									<span className="whitespace-nowrap text-[15px] font-medium text-foreground">
+										Dokploy, self-hosted
+									</span>
+									<span className="whitespace-nowrap text-3xl font-medium tracking-[-0.03em] text-foreground">
+										$0
+										<span className="text-sm font-normal text-muted-foreground">
+											{" "}
+											+ your server
+										</span>
+									</span>
+								</div>
+								<p className="text-sm text-muted-foreground">
+									{empty
+										? "Add something to deploy."
+										: server
+											? `~${memoryGb} GB RAM. A Hetzner ${server.name} (${server.memoryGb} GB) is about $${toUsd(server.eur).toFixed(2)}/mo.`
+											: `~${memoryGb} GB RAM. Split it across servers, managed from one dashboard.`}
+								</p>
+							</div>
 
-					<ul className="flex flex-col">
-						{others.map((p) => (
-							<li
-								key={p.name}
-								title={p.basis}
-								className="flex items-baseline justify-between gap-4 border-b border-[#1a1a1a] py-3"
-							>
-								<span className="text-[15px] text-foreground">{p.name}</span>
-								<span className="font-mono text-base tabular-nums text-neutral-300">
-									{empty ? "—" : money(p.monthly)}
-								</span>
-							</li>
-						))}
-					</ul>
+							<ul className="flex flex-col">
+								{others.map((p) => (
+									<li
+										key={p.name}
+										title={p.basis}
+										className="flex items-baseline justify-between gap-4 border-b border-border py-3"
+									>
+										<span className="text-[15px] text-foreground">
+											{p.name}
+										</span>
+										<span className="font-mono text-base tabular-nums text-foreground/85">
+											{empty ? "—" : money(p.monthly)}
+										</span>
+									</li>
+								))}
+							</ul>
 
-					<p className="text-xs leading-relaxed text-muted-foreground">
-						List prices, {PRICES_CHECKED}:{" "}
-						{PROVIDERS.map((p) => (
-							<span key={p.name}>
+							<p className="text-xs leading-relaxed text-muted-foreground">
+								List prices, {PRICES_CHECKED}:{" "}
+								{PROVIDERS.map((p) => (
+									<span key={p.name}>
+										<a
+											href={p.source}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="underline underline-offset-2 hover:text-foreground"
+										>
+											{p.name}
+										</a>
+										{", "}
+									</span>
+								))}
 								<a
-									href={p.source}
+									href={HETZNER_SOURCE}
 									target="_blank"
 									rel="noopener noreferrer"
 									className="underline underline-offset-2 hover:text-foreground"
 								>
-									{p.name}
-								</a>
-								{", "}
-							</span>
-						))}
-						<a
-							href={HETZNER_SOURCE}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="underline underline-offset-2 hover:text-foreground"
-						>
-							Hetzner
-						</a>{" "}
-						(EUR, converted at the ECB rate). Bandwidth and storage not
-						included.
-					</p>
+									Hetzner
+								</a>{" "}
+								(EUR, converted at the ECB rate). Bandwidth and storage not
+								included.
+							</p>
+						</div>
+					</div>
 				</div>
 			</div>
-		</LandingSection>
+		</Section>
 	);
 }

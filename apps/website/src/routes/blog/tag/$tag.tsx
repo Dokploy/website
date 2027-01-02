@@ -1,8 +1,12 @@
-import Image from "@/components/ui/image";
+import { BlogPostCard } from "@/components/blog/BlogPostCard";
+import { BoundedGrid } from "@/components/page/BoundedGrid";
+import { PageShell } from "@/components/page/Frame";
+import { SectionHeader } from "@/components/page/Section";
 import Link from "@/components/ui/link";
 import { SITE_URL, buildHead, notFoundHead } from "@/lib/seo";
 import { type PostSummary as Post, fetchPostsByTag } from "@/lib/server-fns";
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { ArrowLeft } from "lucide-react";
 
 export const Route = createFileRoute("/blog/tag/$tag")({
 	loader: async ({ params }) => {
@@ -35,89 +39,25 @@ function TagPage() {
 		posts[0].tags?.find((t: { slug: string }) => t.slug === tag)?.name || tag;
 
 	return (
-		<div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
+		<PageShell>
 			<Link
 				href="/blog"
-				className="mb-8 inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
+				className="mx-5 mt-10 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:mx-6 lg:mx-8"
 			>
-				<svg
-					xmlns="http://www.w3.org/2000/svg"
-					className="mr-2 size-4"
-					viewBox="0 0 20 20"
-					fill="currentColor"
-				>
-					<path
-						fillRule="evenodd"
-						d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z"
-						clipRule="evenodd"
-					/>
-				</svg>
+				<ArrowLeft className="size-4" />
 				Back to Blog
 			</Link>
-
-			<div className="mb-10">
-				<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-muted-foreground sm:text-5xl">
-					Posts tagged with <span className="text-foreground">"{tagName}"</span>
-				</h1>
-				<p className="mt-4 text-base text-muted-foreground">
-					{posts.length} {posts.length === 1 ? "post" : "posts"} found
-				</p>
-			</div>
-
-			<div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+			<SectionHeader
+				heading="h1"
+				title={`Posts tagged with "${tagName}"`}
+				description={`${posts.length} ${posts.length === 1 ? "post" : "posts"} found`}
+				className="pt-8 sm:pt-10"
+			/>
+			<BoundedGrid noun="posts">
 				{posts.map((post: Post) => (
 					<BlogPostCard key={post.id} post={post} />
 				))}
-			</div>
-		</div>
-	);
-}
-
-function BlogPostCard({ post }: { post: Post }) {
-	const formattedDate = post.dateLong;
-
-	return (
-		<Link href={`/blog/${post.slug}`} className="group block h-full">
-			<div className="h-full overflow-hidden rounded-xl border border-border bg-card transition-colors group-hover:border-input">
-				{post.feature_image && (
-					<div className="relative h-48 w-full border-b border-border">
-						<Image
-							src={post.feature_image}
-							alt={post.title}
-							fill
-							className="object-cover"
-						/>
-					</div>
-				)}
-				<div className="p-6">
-					<h2 className="text-[17px] font-medium tracking-[-0.015em] text-foreground">
-						{post.title}
-					</h2>
-					<p className="mt-1.5 text-[13px] text-muted-foreground">
-						{formattedDate} • {post.reading_time} min read
-					</p>
-					<p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-						{post.custom_excerpt || post.excerpt}
-					</p>
-					<div className="mt-5 flex items-center">
-						{post.primary_author?.profile_image && (
-							<div className="relative mr-2.5 size-7 overflow-hidden rounded-full border border-border">
-								<Image
-									src={post.primary_author.profile_image}
-									alt={post.primary_author.name}
-									fill
-									className="object-cover"
-								/>
-							</div>
-						)}
-						<div>
-							<p className="text-sm font-medium text-foreground">
-								{post.primary_author?.name || "Unknown Author"}
-							</p>
-						</div>
-					</div>
-				</div>
-			</div>
-		</Link>
+			</BoundedGrid>
+		</PageShell>
 	);
 }

@@ -8,38 +8,39 @@ html {
 } */
 
 @layer base {
-  /* Dokploy v2 palette: pure black canvas, neutral grays, hairline borders. */
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
+    --a: #60a5fa;
+    --background: 0 0% 3.1%;
+    --foreground: 0 0% 96%;
 
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 6.3%;
+    --card-foreground: 0 0% 96%;
 
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 7.5%;
+    --popover-foreground: 0 0% 96%;
 
     --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 0%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 0 0% 7.8%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 0 0% 96%;
 
-    --muted: 0 0% 6.7%;
-    --muted-foreground: 0 0% 63.1%;
+    --muted: 0 0% 9%;
+    --muted-foreground: 0 0% 62%;
 
-    --accent: 0 0% 7.8%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 0 0% 11%;
+    --accent-foreground: 0 0% 96%;
 
     --destructive: 357 96% 58%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 12.2%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 32.2%;
+    --border: 0 0% 11.8%;
+    --input: 0 0% 17%;
+    --ring: 0 0% 40%;
+
+    --sidebar: 0 0% 4.3%;
 
     --radius: 0.5rem;
-    --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
 
     color-scheme: dark;
   }
@@ -75,82 +76,118 @@ html {
 }
 
 @layer components {
-  /* Headings: Inter, semibold, tight tracking — same type as the v2 dashboard. */
-  .font-display {
-    font-weight: 600;
-    letter-spacing: -0.035em;
+  .headline {
+    width: fit-content;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+    color: transparent;
+    background-image: linear-gradient(279deg, rgb(255 255 255 / 0.58), #fff 68%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  @media (forced-colors: active) {
+    .headline {
+      color: CanvasText;
+      background: none;
+    }
   }
 
-  /* Small uppercase eyebrow label used above section titles. */
-  .app-label {
-    font-size: 11px;
-    line-height: 1rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: hsl(var(--muted-foreground));
+  .frame-mark {
+    display: none;
+    position: absolute;
+    top: -4.5px;
+    z-index: 2;
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    pointer-events: none;
+    background: hsl(0 0% 9%);
+    box-shadow: 0 0 0 1px hsl(0 0% 22%);
+  }
+  @media (min-width: 640px) {
+    .frame-mark {
+      display: block;
+    }
   }
 
-  /* Faint blueprint grid used behind sections. */
-  .bg-grid {
-    background-image:
-      linear-gradient(to right, hsl(0 0% 98% / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(0 0% 98% / 0.06) 1px, transparent 1px);
-    background-size: 56px 56px;
+  .nodes {
+    position: relative;
+  }
+  .nodes::before {
+    --dot: linear-gradient(hsl(0 0% 9%) 0 0) no-repeat;
+    --rim: linear-gradient(hsl(0 0% 27%) 0 0) no-repeat;
+    content: "";
+    position: absolute;
+    inset: -3.5px;
+    pointer-events: none;
+    background:
+      var(--dot) 1px 1px / 4px 4px,
+      var(--dot) calc(100% - 1px) 1px / 4px 4px,
+      var(--dot) 1px calc(100% - 1px) / 4px 4px,
+      var(--dot) calc(100% - 1px) calc(100% - 1px) / 4px 4px,
+      var(--rim) 0 0 / 6px 6px,
+      var(--rim) 100% 0 / 6px 6px,
+      var(--rim) 0 100% / 6px 6px,
+      var(--rim) 100% 100% / 6px 6px;
+  }
+
+  .surface {
+    --lift: 0%;
+    border: 1px solid transparent;
+    transition: --lift 0.25s;
+    background:
+      radial-gradient(110% 130% at 0% 0%, hsl(0 0% calc(10.5% + var(--lift))), hsl(0 0% calc(4.7% + var(--lift))) 75%) padding-box,
+      linear-gradient(140deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06) 42%) border-box;
+  }
+  .surface-raised {
+    --lift: 4%;
+  }
+  .bezel {
+    padding: 7px;
+    border: 1px solid rgb(255 255 255 / 0.07);
+    border-radius: 19px;
+    background: rgb(8 8 8 / 0.55);
+  }
+
+  .stage {
+    background: url("/images/waves.webp") center / cover no-repeat;
+  }
+  .dot-fill {
+    background-image: radial-gradient(hsl(var(--foreground) / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .hero-light {
+    background: radial-gradient(60% 75% at 50% 0%, hsl(var(--foreground) / 0.09), transparent);
+  }
+
+  [data-offscreen] *:not(.rise, .tilt) {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+      .tilt {
+        animation: tilt linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 45%;
+        transform-origin: 50% 0;
+      }
+      .rise {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 22%;
+      }
+    }
   }
 }
-
-/* Hero backdrop: service graph that draws itself in and drifts slowly. */
-@keyframes hero-fade {
-  from {
-    opacity: 0;
-  }
+@property --lift { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@keyframes rise {
+  from { opacity: 0.2; transform: translateY(32px); }
+  to { opacity: 1; transform: none; }
 }
-
-@keyframes hero-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes hero-drift {
-  50% {
-    transform: translate(8px, -6px);
-  }
-}
-
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-.hero-graph {
-  animation: hero-drift 30s ease-in-out infinite;
-}
-
-.hero-node {
-  animation: hero-fade 1.2s ease-out both;
-}
-
-.hero-edge {
-  animation: hero-draw 2s cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
-.hero-in {
-  animation: hero-in 0.6s var(--ease-smooth-out) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-graph,
-  .hero-node,
-  .hero-edge,
-  .hero-in {
-    animation: none;
-  }
+@keyframes tilt {
+  from { transform: perspective(1400px) rotateX(18deg) scale(0.94); }
+  to { transform: none; }
 }
 
 @layer components {
@@ -184,43 +221,6 @@ html {
 @keyframes lp-blink { 50% { opacity: 0; } }
 .lp-pulse { animation: lp-pulse 1.6s ease-in-out infinite; }
 @keyframes lp-pulse { 50% { opacity: 0.3; } }
-.lp-scan {
-  background-color: #050505;
-  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 7px);
-  mask-image: radial-gradient(60% 70% at 50% 30%, #000, transparent 75%);
-  animation: lp-scan 6s linear infinite;
-}
-@keyframes lp-scan { to { background-position: 140px 0; } }
-.lp-lines {
-  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 7px);
-  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
-  mask-size: 75% 115%;
-  mask-repeat: no-repeat;
-  animation: lp-scan 6s linear infinite, lp-spot 22s ease-in-out infinite alternate;
-}
-.lp-lines-r { animation-direction: normal, alternate-reverse; }
-.lp-spot {
-  mask-image: radial-gradient(closest-side, #000 0%, transparent 100%);
-  mask-size: 70% 110%;
-  mask-repeat: no-repeat;
-  animation: lp-spot 22s ease-in-out infinite alternate;
-}
-.lp-spot-r { animation-direction: alternate-reverse; }
-@keyframes lp-spot { 0% { mask-position: 0% 20%; } 50% { mask-position: 60% 80%; } 100% { mask-position: 100% 30%; } }
-.lp-dots { background-image: radial-gradient(color-mix(in srgb, var(--a, #fff) 45%, transparent) 1px, transparent 1px); background-size: 22px 22px; }
-.lp-grid { background-image: linear-gradient(color-mix(in srgb, var(--a, #fff) 16%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--a, #fff) 16%, transparent) 1px, transparent 1px); background-size: 56px 56px; }
-.lp-diag { background-image: repeating-linear-gradient(45deg, color-mix(in srgb, var(--a, #fff) 18%, transparent) 0 1px, transparent 1px 11px); }
-.lp-hl { background-image: repeating-linear-gradient(0deg, color-mix(in srgb, var(--a, #fff) 18%, transparent) 0 1px, transparent 1px 9px); }
-.lp-beam {
-  position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--a, #fff) 50%, transparent);
-  box-shadow: 0 0 28px 2px color-mix(in srgb, var(--a, #fff) 35%, transparent);
-  animation: lp-beam 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-@keyframes lp-beam { 0% { top: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
-.lp-lift { transition: border-color 0.2s, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s; }
-.lp-lift:hover { border-color: color-mix(in srgb, var(--a, #fff) 55%, transparent); transform: translateY(-2px); }
-
 .lp-logl { animation: lp-login 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes lp-login { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 .lp-ag { opacity: 0; animation-duration: 12s; animation-iteration-count: infinite; animation-timing-function: ease-out; }
@@ -237,30 +237,35 @@ html {
 
 /* closing CTA sea */
 .lp-halftone { mask-image: radial-gradient(circle, #000 1.05px, transparent 1.35px); mask-size: 3px 3px; }
+.lp-scene { position: absolute; left: 0; bottom: 0; width: calc(100% / 0.7); height: 460px; transform: scale(0.7); transform-origin: 0 100%; }
 .lp-wv { will-change: transform; }
 .lp-wv-a { animation: lp-wvm 22s linear infinite; }
 .lp-wv-b { animation: lp-wvm 15s linear infinite reverse; }
 .lp-wv-c { animation: lp-wvm 10s linear infinite; }
 @keyframes lp-wvm { to { transform: translateX(-50%); } }
-.lp-ship { left: -440px; animation: lp-sail 55s linear infinite; animation-delay: -18s; will-change: left; }
-@keyframes lp-sail { from { left: -440px; } to { left: calc(100% + 20px); } }
+.lp-ship { animation: lp-sail 55s linear infinite; animation-delay: -18s; will-change: transform; }
+@keyframes lp-sail { from { transform: translateX(-440px); } to { transform: translateX(calc(100% + 20px)); } }
 .lp-bob { animation: lp-bob 4.5s ease-in-out infinite; }
 @keyframes lp-bob { 0%, 100% { transform: translateY(0) rotate(-0.8deg); } 50% { transform: translateY(-6px) rotate(0.8deg); } }
 .lp-box { animation: lp-drop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
 @keyframes lp-drop { from { transform: translateY(-220px); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
 .lp-wj { animation-name: lp-wj; animation-timing-function: ease-in-out; animation-iteration-count: infinite; transform: translateY(115%); }
 @keyframes lp-wj { 0%, 56% { transform: translateY(115%) rotate(0); } 64% { transform: translateY(-40%) rotate(-24deg); } 72% { transform: translateY(-55%) rotate(0deg); } 80% { transform: translateY(-20%) rotate(26deg); } 88%, 100% { transform: translateY(120%) rotate(30deg); } }
-.lp-puff { position: absolute; left: 47px; top: -2px; border-radius: 50%; background: #9aa3b5; opacity: 0; animation: lp-puff 3.6s ease-out infinite; pointer-events: none; }
+.lp-puff { position: absolute; left: 47px; top: -2px; border-radius: 50%; background: #a3a3a3; opacity: 0; animation: lp-puff 3.6s ease-out infinite; pointer-events: none; }
 @keyframes lp-puff { 0% { transform: translate(0, 0) scale(0.4); opacity: 0; } 12% { opacity: 0.75; } 60% { opacity: 0.4; } 100% { transform: translate(-46px, -70px) scale(2.4); opacity: 0; } }
 @property --mx { syntax: "<length>"; inherits: true; initial-value: -600px; }
 @property --my { syntax: "<length>"; inherits: true; initial-value: -600px; }
 @property --lr { syntax: "<length>"; inherits: true; initial-value: 0px; }
 .lp-cta { transition: --lr 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
-.lp-veil { background: radial-gradient(circle var(--lr) at var(--mx) var(--my), rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.25) 45%, rgba(0, 0, 0, 0.64) 100%); }
-.lp-sea:focus-visible { box-shadow: inset 0 0 0 2px #fafafa; }
+.lp-veil { background: radial-gradient(circle var(--lr) at var(--mx) var(--my), hsl(var(--background) / 0) 0%, hsl(var(--background) / 0.18) 45%, hsl(var(--background) / 0.38) 100%); }
+.lp-sea:focus-visible { box-shadow: inset 0 0 0 2px hsl(var(--foreground)); }
+
+@media (min-width: 1280px) and (min-height: 640px) {
+  .footer-reveal { position: sticky; bottom: 0; z-index: 0; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   [class*="lp-"] { animation: none !important; transition: none !important; }
-  .lp-ship { left: 55%; }
+  .lp-ship { transform: translateX(55%); }
   .lp-ag { opacity: 1 !important; }
 }
