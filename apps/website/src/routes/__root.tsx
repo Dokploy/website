@@ -3,8 +3,7 @@ import { Header } from "@/components/Header";
 import { NotFound } from "@/components/NotFound";
 import { ThirdPartyScripts } from "@/components/analitycs/third-party-scripts";
 import { notFoundHead } from "@/lib/seo";
-import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import lexendLatin from "@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
 import {
 	HeadContent,
 	Outlet,
@@ -34,13 +33,6 @@ export const Route = createRootRoute({
 			{
 				rel: "preload",
 				href: interLatin,
-				as: "font",
-				type: "font/woff2",
-				crossOrigin: "anonymous",
-			},
-			{
-				rel: "preload",
-				href: lexendLatin,
 				as: "font",
 				type: "font/woff2",
 				crossOrigin: "anonymous",

@@ -1,7 +1,7 @@
 "use client";
 
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
-import { ChevronDown, Minus, PlusIcon } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -34,8 +34,7 @@ const AccordionTrigger = React.forwardRef<
 			{...props}
 		>
 			{children}
-			<PlusIcon className="size-4 shrink-0 text-muted-foreground group-data-[state=open]:hidden" />
-			<Minus className="size-4 shrink-0 text-muted-foreground group-data-[state=closed]:hidden" />
+			<ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180" />
 		</AccordionPrimitive.Trigger>
 	</AccordionPrimitive.Header>
 ));
@@ -47,16 +46,21 @@ const AccordionContent = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
 	<AccordionPrimitive.Content
 		ref={ref}
-		className="overflow-hidden text-sm transition-all data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
+		forceMount
+		className="group/content data-[state=closed]:invisible"
 		{...props}
 	>
-		<div
-			className={cn(
-				"pb-5 pt-0 pr-8 text-sm leading-relaxed text-muted-foreground",
-				className,
-			)}
-		>
-			{children}
+		<div className="visible grid grid-rows-[1fr] transition-[grid-template-rows,visibility] duration-200 ease-out group-data-[state=closed]/content:invisible group-data-[state=closed]/content:grid-rows-[0fr] motion-reduce:transition-none">
+			<div className="min-h-0 overflow-hidden">
+				<div
+					className={cn(
+						"pb-5 pr-8 text-sm leading-relaxed text-muted-foreground",
+						className,
+					)}
+				>
+					{children}
+				</div>
+			</div>
 		</div>
 	</AccordionPrimitive.Content>
 ));
