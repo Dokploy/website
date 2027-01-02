@@ -926,7 +926,7 @@ function MetricChart({
 
 const ALERTS: [string, string][] = [
 	["web · deployment succeeded in 41s", "#00c950"],
-	["postgres · backup completed (182 MB)", "#00c950"],
+	["postgres · backup completed", "#00c950"],
 	["api · CPU above 80% for 5m", "#fb923c"],
 	["store.acme.com · certificate renewed", "#00c950"],
 	["worker · deployment started", "#efb100"],
@@ -995,7 +995,7 @@ export function MonitorSection() {
 						value={`${Math.round(memNow)} MB`}
 						sub={`of 1 GB · ${Math.round((memNow / MEM_LIMIT) * 100)}%`}
 					/>
-					<div className="flex flex-col gap-2.5 bg-background p-5 sm:col-span-2 sm:p-6 lg:col-span-1 lg:p-8">
+					<div className="flex flex-col gap-2.5 bg-background p-5 sm:col-span-2 sm:p-6 lg:col-span-1 lg:max-xl:p-5 xl:p-8">
 						<div className="mb-1 flex justify-between text-[13px] text-muted-foreground">
 							<span className="text-foreground">Alerts</span>
 							<span>Slack · Discord · Email</span>
@@ -1004,7 +1004,7 @@ export function MonitorSection() {
 							<div
 								key={`${alertIdx}-${k}`}
 								className={cn(
-									"flex items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-[13px]",
+									"flex items-center gap-2.5 rounded-lg border border-border bg-card px-3 py-2.5 text-[13px] max-[380px]:gap-2 max-[380px]:px-2 max-[380px]:text-xs lg:max-xl:gap-2 lg:max-xl:px-2 lg:max-xl:text-xs",
 									k === 0 && "lp-logl",
 								)}
 							>
@@ -1213,7 +1213,7 @@ function AuditPanel() {
 				<div
 					key={id}
 					className={cn(
-						"grid grid-cols-[64px_52px_minmax(0,1fr)_auto] gap-3 border-t border-border px-[18px] py-2.5 first:border-t-0",
+						"grid grid-cols-[64px_52px_minmax(0,1fr)_auto] gap-3 border-t border-border px-[18px] max-sm:grid-cols-[52px_44px_minmax(0,1fr)_auto] max-sm:gap-2 max-sm:px-3.5 max-sm:text-[11px] py-2.5 first:border-t-0",
 						i === 0 && "lp-logl bg-accent",
 					)}
 				>
@@ -1262,7 +1262,7 @@ export function SecuritySection() {
 					className="lg:grid-cols-2"
 				/>
 				<div className="stage flex min-w-0 items-center border-t border-border p-5 sm:p-6 lg:order-first lg:border-r lg:border-t-0 lg:p-8">
-					<Panel className="min-h-[370px] w-full">
+					<Panel className="min-h-[370px] w-full max-[380px]:min-h-[440px]">
 						<PanelHeader
 							title={item.panel.title}
 							badge={item.panel.badge}

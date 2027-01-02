@@ -206,7 +206,7 @@ export function CycleTabs({
 					);
 				})}
 			</div>
-			<p className="min-h-[74px] px-5 py-4 text-sm leading-normal text-muted-foreground sm:min-h-0 sm:px-6 lg:hidden">
+			<p className="min-h-[74px] px-5 py-4 text-sm leading-normal text-muted-foreground max-lg:text-balance max-lg:text-center sm:min-h-0 sm:px-6 lg:hidden">
 				{items[cycle.active].text}
 			</p>
 		</div>
@@ -236,23 +236,23 @@ export function LinesPanel({ lines }: { lines: Line[] }) {
 			{lines.slice(0, step).map((l) => (
 				<div key={l.text + (l.meta ?? "")} className="lp-logl flex gap-2.5">
 					<span className={cn("w-3 flex-none", MARKS[l.mark])}>{l.mark}</span>
-					<span
-						className={cn(
-							"min-w-0",
-							l.mark === "$" || l.mark === "✓"
-								? "text-foreground"
-								: l.mark === "✗"
-									? "text-muted-foreground/70 line-through"
-									: "text-foreground/85",
-						)}
-					>
-						{l.text}
-					</span>
-					{l.meta && (
-						<span className="ml-auto truncate pl-3 text-right text-muted-foreground">
-							{l.meta}
+					<span className="flex min-w-0 flex-1 flex-wrap justify-between gap-x-3">
+						<span
+							className={cn(
+								"min-w-0",
+								l.mark === "$" || l.mark === "✓"
+									? "text-foreground"
+									: l.mark === "✗"
+										? "text-muted-foreground/70 line-through"
+										: "text-foreground/85",
+							)}
+						>
+							{l.text}
 						</span>
-					)}
+						{l.meta && (
+							<span className="min-w-0 text-muted-foreground">{l.meta}</span>
+						)}
+					</span>
 				</div>
 			))}
 			{step < lines.length && (
