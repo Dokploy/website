@@ -206,10 +206,10 @@ function Tile({
 }: { children: React.ReactNode; label: string }) {
 	return (
 		<div className="flex w-24 shrink-0 flex-col items-center gap-2 sm:w-40">
-			<div className="flex size-14 items-center justify-center rounded-xl border border-fd-border bg-fd-background shadow-[0_0_0_4px_hsl(0_0%_100%/0.02)] sm:size-16">
+			<div className="flex size-14 items-center justify-center docs-surface rounded-xl shadow-[0_0_0_5px_hsl(0_0%_3%/0.55)] sm:size-16">
 				{children}
 			</div>
-			<span className="w-full text-balance text-center leading-snug font-mono text-[10px] uppercase tracking-wider text-fd-muted-foreground sm:text-[11px]">
+			<span className="w-full text-balance text-center leading-snug text-[10px] uppercase tracking-[0.08em] text-fd-muted-foreground sm:text-[11px]">
 				{label}
 			</span>
 		</div>
@@ -233,7 +233,7 @@ export function IntegrationHero({ provider }: { provider: string }) {
 		>
 			<div
 				aria-hidden
-				className="docs-scan pointer-events-none absolute inset-0 opacity-70"
+				className="docs-stage pointer-events-none absolute inset-0 opacity-70"
 			/>
 			<div className="relative flex items-start justify-center gap-3 px-4 pb-4 pt-6 sm:gap-6 sm:pt-7">
 				<Tile label="Dokploy">
@@ -261,7 +261,7 @@ export function IntegrationHero({ provider }: { provider: string }) {
 					/>
 				</Tile>
 			</div>
-			<div className="relative border-t border-dashed border-fd-border px-4 py-2 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-fd-muted-foreground">
+			<div className="relative border-t border-fd-border bg-fd-background/70 px-4 py-2 text-center text-[10px] uppercase tracking-[0.08em] text-fd-muted-foreground">
 				Integration · {p.category}
 			</div>
 		</div>

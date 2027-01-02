@@ -1,7 +1,11 @@
-import { Container } from "@/components/Container";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
-import { Button } from "@/components/ui/button";
-import Link from "@/components/ui/link";
+import { CallToAction } from "@/components/CallToAction";
+import { Action } from "@/components/page/Action";
+import { CheckColumns } from "@/components/page/CheckColumns";
+import { FaqSection } from "@/components/page/FaqSection";
+import { FeatureGrid } from "@/components/page/FeatureGrid";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { WideShot } from "@/components/page/Shot";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -75,42 +79,42 @@ const ssoFeatures = [
 const rbacFeatures = [
 	{
 		icon: Users,
-		plan: "All plans",
+		badge: "All plans",
 		title: "Assign built-in roles",
 		description:
 			"Built-in Owner, Admin, and Member roles ship with Dokploy, giving you immediate control over who can manage the platform and who simply uses it, with no configuration needed. On Dokploy Cloud, the Hobby plan is limited to a single user.",
 	},
 	{
 		icon: UserCog,
-		plan: "Enterprise",
+		badge: "Enterprise",
 		title: "Build custom roles from scratch",
 		description:
 			"Go beyond the defaults by creating roles with the permissions each function needs: a “deployer” who can trigger releases but can't touch infrastructure, or a “viewer” who can just read logs.",
 	},
 	{
 		icon: SlidersHorizontal,
-		plan: "Enterprise",
+		badge: "Enterprise",
 		title: "Set permissions at the resource level",
 		description:
 			"Permissions span users, projects, services, servers, certificates, environment variables, domains, backups, and more—each with granular read, write, create, and delete controls.",
 	},
 	{
 		icon: Rocket,
-		plan: "Enterprise",
+		badge: "Enterprise",
 		title: "Control deployment access independently",
 		description:
 			"Deployment permissions are separate from service configuration permissions. A team member might be able to trigger a deploy without access to edit environment variables or infrastructure settings.",
 	},
 	{
 		icon: EyeOff,
-		plan: "Enterprise",
+		badge: "Enterprise",
 		title: "Restrict environment variable visibility",
 		description:
 			"Sensitive configuration values stay hidden from users whose roles don't include environment variable read access, even if they can deploy and manage the service itself.",
 	},
 	{
 		icon: ScrollText,
-		plan: "Enterprise",
+		badge: "Enterprise",
 		title: "Scope access to logs and monitoring",
 		description:
 			"Read access to application logs, audit entries, and server metrics—each one has separate permissions, so teams get the visibility they need without exposure to production configuration.",
@@ -276,334 +280,105 @@ const faqs = [
 
 function SecurityPage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
-				<div className="absolute inset-0">
-					<HeroBackdrop />
-				</div>
-				<Container className="relative">
-					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-							Lock down your deployments without blocking your team
-						</h1>
-						<p className="mx-auto mt-6 max-w-2xl text-balance text-lg text-muted-foreground">
-							Dokploy gives you layered security at every level, from how your
-							team authenticates to exactly what each user can access. Get SSO,
-							custom roles, a complete audit trail, and host in your own secure
-							environment.
-						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-							<Button size="lg" asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									aria-label="Get Started with Dokploy"
-									target="_blank"
-								>
-									Get Started
-								</Link>
-							</Button>
-							<Button
-								size="lg"
-								variant="outline"
-								className="bg-background/60 backdrop-blur-md"
-								asChild
-							>
-								<Link href="/contact">Contact sales</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* SSO */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Connect any identity provider
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Enterprise users can authenticate through any OIDC or SAML
-							2.0-compatible identity provider. If your organization already
-							runs Okta, Azure AD, or Keycloak, Dokploy connects to it.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
-						{ssoFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* RBAC */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Control exactly what each user can access
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Built-in roles ship with every plan. Enterprise extends it with
-							fully custom roles built from individual permissions across every
-							resource type in the platform.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{rbacFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex items-center justify-between">
-									<div className="flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-										<feature.icon className="size-4" />
-									</div>
-									<span className="rounded-full border border-border bg-background px-2 py-0.5 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-										{feature.plan}
-									</span>
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-					<div className="mt-10 text-center">
-						<Button variant="outline" asChild>
-							<Link href="/enterprise">Discover Enterprise</Link>
-						</Button>
-					</div>
-				</Container>
-			</section>
-
-			{/* Audit Logs */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Know exactly who did what and when
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Audit Logs give Enterprise organizations a complete, filterable
-							record of every action taken across the platform&mdash;essential
-							for SOC 2, GDPR, and internal change management processes.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-						{auditLogItems.map((item) => (
-							<div
-								key={item.title}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{item.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{item.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Security features by plan */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Security features by plan
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Core access controls come with every paid plan. Enterprise adds
-							the layers that compliance-conscious teams and larger
-							organizations need.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-4xl gap-4 sm:grid-cols-2">
-						<div className="group rounded-xl border border-border bg-card p-8 transition-colors hover:border-input">
-							<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-								Startup and above
-							</h3>
-							<p className="mt-2 text-sm text-muted-foreground">
-								A great starting point:
-							</p>
-							<ul className="mt-6 space-y-3">
-								{startupPlanFeatures.map((feature) => (
-									<li
-										key={feature}
-										className="flex items-start gap-3 text-sm text-muted-foreground"
-									>
-										<ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-500" />
-										{feature}
-									</li>
-								))}
-							</ul>
-						</div>
-						<div className="rounded-xl border border-foreground/30 bg-card p-8">
-							<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-								Enterprise
-							</h3>
-							<p className="mt-2 text-sm text-muted-foreground">
-								Everything in Startup, plus:
-							</p>
-							<ul className="mt-6 space-y-3">
-								{enterprisePlanFeatures.map((feature) => (
-									<li
-										key={feature}
-										className="flex items-start gap-3 text-sm text-muted-foreground"
-									>
-										<ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-500" />
-										{feature}
-									</li>
-								))}
-							</ul>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Infrastructure security */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Security from the infrastructure up
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Access control is only one part of the picture. Dokploy is built
-							with server-level security in mind, including built-in guidance to
-							keep your infrastructure hardened alongside your access policies.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-2">
-						{infrastructureFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* FAQs */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Security and governance FAQs
-						</h2>
-					</div>
-					<div className="mx-auto mt-14 max-w-3xl space-y-4">
-						{faqs.map((faq) => (
-							<div
-								key={faq.question}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{faq.question}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{faq.answer}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Related Features */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Explore Dokploy&apos;s security features in depth
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Dive deeper into the access control and governance features that
-							keep your organization secure.
-						</p>
-					</div>
-					<div className="mx-auto mt-14 grid max-w-5xl gap-4 sm:grid-cols-3">
-						{relatedFeatures.map((feature) => (
-							<Link
-								key={feature.title}
-								href={feature.href}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</Link>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* CTA */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Deploy securely with Dokploy
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Start shipping applications today with Dokploy, safe in the
-							knowledge that your environment is secure. For additional
-							governance, choose our Enterprise plan.
-						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-							<Button asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									aria-label="Get Started with Dokploy"
-									target="_blank"
-								>
-									Get Started
-								</Link>
-							</Button>
-							<Button variant="outline" asChild>
-								<Link href="/contact">Contact sales</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-		</div>
+		<>
+			<PageHero
+				title="Lock down your deployments without blocking your team"
+				description="Dokploy gives you layered security at every level, from how your team authenticates to exactly what each user can access. Get SSO, custom roles, a complete audit trail, and host in your own secure environment."
+				actions={
+					<>
+						<Action
+							href="https://app.dokploy.com/register"
+							label="Get Started with Dokploy"
+						>
+							Get Started
+						</Action>
+						<Action href="/contact" variant="outline">
+							Contact sales
+						</Action>
+					</>
+				}
+				footer={
+					<WideShot
+						priority
+						src="/images/dokploy-users.webp"
+						alt="Dokploy members page showing each person's sign in method and role"
+					/>
+				}
+			/>
+			<Section
+				title="Connect any identity provider"
+				description="Enterprise users can authenticate through any OIDC or SAML 2.0-compatible identity provider. If your organization already runs Okta, Azure AD, or Keycloak, Dokploy connects to it."
+			>
+				<FeatureGrid cards items={ssoFeatures} />
+			</Section>
+			<Section
+				title="Control exactly what each user can access"
+				description="Built-in roles ship with every plan. Enterprise extends it with fully custom roles built from individual permissions across every resource type in the platform."
+				action={
+					<Action href="/enterprise" variant="outline" size="default">
+						Discover Enterprise
+					</Action>
+				}
+			>
+				<FeatureGrid items={rbacFeatures} />
+			</Section>
+			<Section
+				title="Know exactly who did what and when"
+				description="Audit Logs give Enterprise organizations a complete, filterable record of every action taken across the platform—essential for SOC 2, GDPR, and internal change management processes."
+			>
+				<FeatureGrid items={auditLogItems} />
+			</Section>
+			<Section
+				center
+				title="Security features by plan"
+				description="Core access controls come with every paid plan. Enterprise adds the layers that compliance-conscious teams and larger organizations need."
+			>
+				<CheckColumns
+					items={[
+						{
+							title: "Startup and above",
+							description: "A great starting point:",
+							points: startupPlanFeatures,
+						},
+						{
+							title: "Enterprise",
+							description: "Everything in Startup, plus:",
+							points: enterprisePlanFeatures,
+							highlight: true,
+						},
+					]}
+				/>
+			</Section>
+			<Section
+				title="Security from the infrastructure up"
+				description="Access control is only one part of the picture. Dokploy is built with server-level security in mind, including built-in guidance to keep your infrastructure hardened alongside your access policies."
+			>
+				<FeatureGrid items={infrastructureFeatures} columns={4} />
+			</Section>
+			<Section
+				title="Explore Dokploy's security features in depth"
+				description="Dive deeper into the access control and governance features that keep your organization secure."
+			>
+				<FeatureGrid cards items={relatedFeatures} />
+			</Section>
+			<FaqSection title="Security and governance FAQs" items={faqs} />
+			<CallToAction
+				title="Deploy securely with Dokploy"
+				description="Start shipping applications today with Dokploy, safe in the knowledge that your environment is secure. For additional governance, choose our Enterprise plan."
+				actions={
+					<>
+						<Action
+							href="https://app.dokploy.com/register"
+							label="Get Started with Dokploy"
+						>
+							Get Started
+						</Action>
+						<Action href="/contact" variant="outline">
+							Contact sales
+						</Action>
+					</>
+				}
+			/>
+		</>
 	);
 }

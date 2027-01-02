@@ -47,64 +47,64 @@
 }
 
 /*
- * Dokploy v2 palette (same tokens as the website redesign): pure black canvas,
- * neutral grays, hairline borders. The docs are dark-only, like the website,
- * so `:root` and `.dark` share the same values.
+ * Same palette as the website: a near black canvas, slightly lifted panels
+ * and thin borders. The docs are dark-only, so `:root` and `.dark` share the
+ * same values.
  */
 :root,
 .dark {
   color-scheme: dark;
   --radius: 0.5rem;
-  --background: hsl(0 0% 0%);
-  --foreground: hsl(0 0% 98%);
-  --card: hsl(0 0% 3.9%);
-  --card-foreground: hsl(0 0% 98%);
-  --popover: hsl(0 0% 3.9%);
-  --popover-foreground: hsl(0 0% 98%);
-  --primary: hsl(0 0% 98%);
-  --primary-foreground: hsl(0 0% 0%);
-  --secondary: hsl(0 0% 7.8%);
-  --secondary-foreground: hsl(0 0% 98%);
-  --muted: hsl(0 0% 6.7%);
-  --muted-foreground: hsl(0 0% 63.1%);
-  --accent: hsl(0 0% 7.8%);
-  --accent-foreground: hsl(0 0% 98%);
+  --background: #080808;
+  --foreground: #f5f5f5;
+  --card: #101010;
+  --card-foreground: #f5f5f5;
+  --popover: #131313;
+  --popover-foreground: #f5f5f5;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1c1c1c;
+  --secondary-foreground: #f5f5f5;
+  --muted: #171717;
+  --muted-foreground: #9e9e9e;
+  --accent: #1c1c1c;
+  --accent-foreground: #f5f5f5;
   --destructive: hsl(357 96% 58%);
-  --border: hsl(0 0% 12.2%);
-  --input: hsl(0 0% 14.9%);
-  --ring: hsl(0 0% 32.2%);
+  --border: #1e1e1e;
+  --input: #2b2b2b;
+  --ring: #666666;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: hsl(0 0% 3.9%);
-  --sidebar-foreground: hsl(0 0% 98%);
-  --sidebar-primary: hsl(0 0% 98%);
-  --sidebar-primary-foreground: hsl(0 0% 0%);
-  --sidebar-accent: hsl(0 0% 7.8%);
-  --sidebar-accent-foreground: hsl(0 0% 98%);
-  --sidebar-border: hsl(0 0% 12.2%);
-  --sidebar-ring: hsl(0 0% 32.2%);
+  --sidebar: #0b0b0b;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #1a1a1a;
+  --sidebar-accent-foreground: #f5f5f5;
+  --sidebar-border: #1e1e1e;
+  --sidebar-ring: #666666;
 
   /* Fumadocs tokens mapped onto the same palette */
-  --color-fd-background: hsl(0 0% 0%);
-  --color-fd-foreground: hsl(0 0% 98%);
-  --color-fd-muted: hsl(0 0% 6.7%);
-  --color-fd-muted-foreground: hsl(0 0% 63.1%);
-  --color-fd-popover: hsl(0 0% 3.9%);
-  --color-fd-popover-foreground: hsl(0 0% 98%);
-  --color-fd-card: hsl(0 0% 3.9%);
-  --color-fd-card-foreground: hsl(0 0% 98%);
-  --color-fd-border: hsl(0 0% 12.2%);
-  --color-fd-primary: hsl(0 0% 98%);
-  --color-fd-primary-foreground: hsl(0 0% 0%);
-  --color-fd-secondary: hsl(0 0% 7.8%);
-  --color-fd-secondary-foreground: hsl(0 0% 98%);
-  --color-fd-accent: hsl(0 0% 9%);
-  --color-fd-accent-foreground: hsl(0 0% 98%);
-  --color-fd-ring: hsl(0 0% 32.2%);
-  --color-fd-overlay: hsl(0 0% 0% / 0.6);
+  --color-fd-background: #080808;
+  --color-fd-foreground: #f5f5f5;
+  --color-fd-muted: #171717;
+  --color-fd-muted-foreground: #9e9e9e;
+  --color-fd-popover: #131313;
+  --color-fd-popover-foreground: #f5f5f5;
+  --color-fd-card: #101010;
+  --color-fd-card-foreground: #f5f5f5;
+  --color-fd-border: #1e1e1e;
+  --color-fd-primary: #fafafa;
+  --color-fd-primary-foreground: #0a0a0a;
+  --color-fd-secondary: #1c1c1c;
+  --color-fd-secondary-foreground: #f5f5f5;
+  --color-fd-accent: #1c1c1c;
+  --color-fd-accent-foreground: #f5f5f5;
+  --color-fd-ring: #666666;
+  --color-fd-overlay: rgb(0 0 0 / 0.7);
 
   /* the layout grid tops out wider than the default so the header spans */
   --fd-layout-width: 90rem;
@@ -125,7 +125,7 @@
     letter-spacing: -0.02em;
   }
   ::selection {
-    background: hsl(0 0% 98% / 0.18);
+    background: rgb(250 250 250 / 0.18);
   }
   ::-webkit-scrollbar {
     width: 0.3125rem;
@@ -149,31 +149,38 @@ html {
  * Shared website primitives
  * ------------------------------------------------------------------------- */
 
-/* Small mono uppercase eyebrow (website `Eyebrow`). */
+/* Small uppercase eyebrow (website `Eyebrow`). */
 .docs-eyebrow {
-  font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-fd-muted-foreground);
 }
 
-/* Moving scan lines from the website hero, masked to a soft spotlight. */
-.docs-scan {
-  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 7px);
-  mask-image: radial-gradient(55% 90% at 30% 0%, #000, transparent 80%);
-  animation: docs-scan 6s linear infinite;
+.docs-stage {
+  background: url("/waves.webp") center / cover no-repeat;
 }
-@keyframes docs-scan {
-  to {
-    background-position: 140px 0;
-  }
+
+.docs-surface,
+.docs-footer a,
+.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *),
+.prose div[data-card] {
+  --lift: 0%;
+  border: 1px solid transparent;
+  background:
+    radial-gradient(110% 130% at 0% 0%, hsl(0 0% calc(10.5% + var(--lift))), hsl(0 0% calc(4.7% + var(--lift))) 75%) padding-box,
+    linear-gradient(140deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06) 42%) border-box;
+  transition: --lift 0.25s;
 }
-@media (prefers-reduced-motion: reduce) {
-  .docs-scan {
-    animation: none;
-  }
+.docs-footer a:hover,
+.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *):hover {
+  --lift: 4%;
+}
+@property --lift {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
 }
 
 /* ---------------------------------------------------------------------------
@@ -182,116 +189,105 @@ html {
 
 /* Header: full-bleed hairline like the website header. */
 #nd-subnav {
-  background: hsl(0 0% 0% / 0.8);
-  backdrop-filter: blur(12px);
-  /* the full-bleed hairlines below reach past the viewport; clip them here */
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+  backdrop-filter: blur(24px);
+}
+/* the full-bleed hairlines below reach past the viewport; clip them here */
+#nd-notebook-layout {
   overflow-x: clip;
 }
-#nd-subnav [data-header-body],
-#nd-subnav [data-header-tabs] {
+#nd-subnav [data-header-body] {
   border-bottom: 0;
   position: relative;
 }
-#nd-subnav [data-header-body]::after,
-#nd-subnav [data-header-tabs]::after {
+#nd-subnav [data-header-body]::after {
   content: "";
   position: absolute;
-  inset: auto -100vmax -1px -100vmax;
+  inset: auto -100vmax 0 -100vmax;
   height: 1px;
   background: var(--color-fd-border);
   pointer-events: none;
 }
-#nd-subnav [data-header-body]::before,
-#nd-subnav [data-header-tabs]::before {
+#nd-subnav [data-header-body]::before {
   content: "";
   position: absolute;
   inset: 0 -100vmax;
-  background: hsl(0 0% 0% / 0.8);
+  background: color-mix(in srgb, var(--background) 70%, transparent);
   z-index: -1;
   pointer-events: none;
 }
-
-/* Section tabs (Core / CLI / API): dashboard-style underline tabs. */
-#nd-subnav [data-header-tabs] {
-  gap: 1.75rem;
-  /* three tabs never need scrolling; an auto overflow here turned the
-     full-bleed hairline into a stray horizontal scrollbar */
-  overflow: visible;
-}
-#nd-subnav [data-header-tabs] > a {
-  height: 100%;
-  padding-bottom: 0;
-  margin-bottom: -1px;
-  position: relative;
-  z-index: 1;
-  font-size: 13px;
-  color: var(--color-fd-muted-foreground);
-  border-bottom-width: 2px;
-}
-#nd-subnav [data-header-tabs] > a:hover {
-  color: var(--color-fd-foreground);
-}
-#nd-subnav [data-header-tabs] > a.border-fd-primary {
-  color: var(--color-fd-foreground);
-  border-color: var(--color-fd-foreground);
+@media (width >= 48rem) {
+  #nd-subnav .max-lg\:hidden {
+    display: flex;
+  }
 }
 
-/* Search trigger: website input look */
-#nd-subnav button[data-search-full] {
-  border-radius: 0.375rem;
-  background: var(--color-fd-card);
-  border-color: var(--color-fd-border);
-  font-size: 13px;
+/* Sidebar: logo, section switcher and search on top, pages below. */
+.dark #nd-sidebar {
+  --color-fd-muted: #171717;
+  --color-fd-secondary: #1c1c1c;
+  --color-fd-muted-foreground: #9e9e9e;
 }
-
-/* Sidebar collapse toggle: plain ghost icon button */
-#nd-subnav [data-header-body] > div:last-child > div:last-child > button:last-child {
-  border-radius: 0.375rem;
-  background: transparent;
+#nd-sidebar[data-collapsed="false"] {
+  background: var(--color-fd-background);
 }
-
-/* Sidebar: dashed rail, compact items, mono section headers. */
-#nd-sidebar {
-  border-inline-end: 1px dashed var(--color-fd-border);
+#nd-sidebar .max-lg\:flex {
+  display: none;
 }
-#nd-sidebar a,
-#nd-sidebar button,
-#nd-sidebar-mobile a,
-#nd-sidebar-mobile button {
-  border-radius: 0.375rem;
-  padding-block: 0.375rem;
-  font-size: 13.5px;
+#nd-sidebar > div:first-child,
+#nd-sidebar-mobile > div:first-child {
+  gap: 0.5rem;
+  padding: 0.75rem 0.75rem 0.5rem;
+}
+#nd-sidebar > div:first-child > div {
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+#nd-sidebar > div:first-child > button {
+  gap: 0.75rem;
+  height: 2.5rem;
+  padding: 0 0.5rem 0 0.4375rem;
+}
+#nd-sidebar > div:first-child > button,
+#nd-sidebar-mobile button:has(p) {
+  border-color: var(--input);
 }
 #nd-sidebar a[data-active="true"],
 #nd-sidebar-mobile a[data-active="true"] {
   background: var(--color-fd-accent);
-  color: var(--color-fd-foreground);
-  font-weight: 500;
 }
-#nd-sidebar a[data-active="true"]::before,
-#nd-sidebar-mobile a[data-active="true"]::before {
-  background: var(--color-fd-foreground);
+.fd-scroll-container[role="dialog"] {
+  background: var(--color-fd-popover);
+}
+@media (width >= 48rem) {
+  .fd-scroll-container[role="dialog"] a {
+    gap: 0.75rem;
+  }
+  .fd-scroll-container[role="dialog"] p {
+    font-size: 13px;
+  }
+  .fd-scroll-container[role="dialog"] p + p {
+    font-size: 12px;
+  }
+  #nd-sidebar button:has(p) > div:first-child,
+  .fd-scroll-container[role="dialog"] a > div:first-child {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+#nd-sidebar .overscroll-contain,
+#nd-sidebar-mobile .overscroll-contain {
+  padding-inline: 0.75rem;
 }
 /* section separators only, not the text inside the Core / CLI / API switcher */
 #nd-sidebar p:not(button p),
 #nd-sidebar-mobile p:not(button p) {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--color-fd-muted-foreground);
 }
-#nd-sidebar p:not(button p)::before,
-#nd-sidebar-mobile p:not(button p)::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  background: hsl(0 0% 98% / 0.35);
-}
 
-/* Page: scan-line header band behind the title, clean reading area below. */
+/* Page: soft wave behind the title, clean reading area below. */
 #nd-page {
   position: relative;
   isolation: isolate;
@@ -300,47 +296,52 @@ html {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 15rem;
+  height: 17rem;
   z-index: -1;
   pointer-events: none;
-  background-image: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.055) 0 1px, transparent 1px 7px);
-  mask-image: radial-gradient(70% 100% at 20% 0%, #000, transparent 85%);
-  animation: docs-scan 6s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  #nd-page::before {
-    animation: none;
-  }
+  background: url("/waves.webp") 50% 0 / cover no-repeat;
+  opacity: 0.55;
+  mask-image: linear-gradient(#000, transparent), linear-gradient(90deg, #000 55%, transparent);
+  mask-composite: intersect;
 }
 #nd-page h1 {
+  width: fit-content;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
   font-weight: 500;
   letter-spacing: -0.035em;
+  color: transparent;
+  background: linear-gradient(279deg, rgb(255 255 255 / 0.58), #fff 68%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@media (forced-colors: active) {
+  #nd-page h1 {
+    color: CanvasText;
+    background: none;
+  }
 }
 
-/* Breadcrumb: mono small caps like the website labels. */
+#nd-page :is(h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: calc(var(--fd-docs-row-3) + 1rem);
+}
+
+/* Breadcrumb: small caps like the website labels. */
 .docs-breadcrumb {
-  font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-/* Prev / next cards: square, hairline, mono label. */
+/* Prev / next cards */
 .docs-footer a {
-  border-radius: 0.5rem;
-  border-color: var(--color-fd-border);
-  background: var(--color-fd-card);
-}
-.docs-footer a:hover {
-  background: var(--color-fd-accent);
-  border-color: hsl(0 0% 20%);
+  border-radius: 0.75rem;
 }
 
 /* TOC: left rail with a bright active segment. */
 #toc-title {
-  font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-fd-muted-foreground);
 }

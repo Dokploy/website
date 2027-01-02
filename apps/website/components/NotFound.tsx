@@ -1,21 +1,25 @@
-import { HeroBackdrop } from "@/components/HeroBackdrop";
+import { PageShell } from "./page/Frame";
+import { H1 } from "./page/Section";
+import { Button } from "./ui/button";
+import Link from "./ui/link";
 
-// Same copy as Next's default 404 (next/error), styled to match the site.
 export function NotFound() {
 	return (
-		<section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden bg-background py-24 sm:py-32">
-			<div className="absolute inset-0">
-				<HeroBackdrop />
+		<PageShell>
+			<div className="flex min-h-[calc(100svh-56px)] flex-col items-center justify-center px-5 py-24 text-center">
+				<p className="text-sm font-medium text-muted-foreground">404</p>
+				<h1 className={`${H1} mt-4`}>This page could not be found.</h1>
+				<div className="mt-8 flex flex-wrap justify-center gap-3">
+					<Button asChild>
+						<Link href="/">Go to the home page</Link>
+					</Button>
+					<Button asChild variant="outline">
+						<Link href="https://docs.dokploy.com" target="_blank">
+							Read the docs
+						</Link>
+					</Button>
+				</div>
 			</div>
-			<div className="relative flex items-center gap-5 px-4">
-				<h1 className="text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
-					404
-				</h1>
-				<span aria-hidden className="h-12 w-px bg-border" />
-				<h2 className="text-base text-muted-foreground">
-					This page could not be found.
-				</h2>
-			</div>
-		</section>
+		</PageShell>
 	);
 }

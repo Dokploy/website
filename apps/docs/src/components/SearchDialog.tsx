@@ -24,8 +24,8 @@ export default function CustomSearchDialog(props: SharedProps) {
 
 	return (
 		<SearchDialog {...search} {...props}>
-			<SearchDialogOverlay className="bg-black/60 backdrop-blur-[2px]" />
-			<SearchDialogContent className="rounded-xl border-fd-border bg-fd-card shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)]">
+			<SearchDialogOverlay className="bg-black/70" />
+			<SearchDialogContent className="rounded-xl border-fd-border bg-fd-popover shadow-[0_24px_60px_-28px_rgba(0,0,0,0.9)]">
 				<SearchDialogHeader>
 					<SearchDialogIcon />
 					<SearchDialogInput className="text-base" />

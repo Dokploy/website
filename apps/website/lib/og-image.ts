@@ -84,7 +84,7 @@ export async function generateOGImage({
 				flexDirection: "column",
 				alignItems: "flex-start",
 				justifyContent: "center",
-				backgroundColor: "#000000",
+				backgroundColor: "#080808",
 				padding: "80px",
 				position: "relative",
 				overflow: "hidden",

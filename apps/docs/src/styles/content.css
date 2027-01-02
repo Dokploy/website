@@ -1,21 +1,22 @@
 /*
  * Docs content: MDX components (code blocks, callouts, tabs, cards, steps,
  * tables, images, headings) and the OpenAPI reference, in the style of the
- * website redesign (near-black panels, hairline/dashed borders, mono labels).
+ * website (near black rounded panels, thin borders, small labels).
  *
  * Unlayered on purpose: it has to win over the Fumadocs utility classes.
  * Colors build on the `--color-fd-*` theme tokens from app.css.
  */
 
 :root {
-  --docs-panel: hsl(0 0% 3.9%);
-  --docs-panel-header: hsl(0 0% 2.4%);
-  --docs-line: hsl(0 0% 12.2%);
-  --docs-line-strong: hsl(0 0% 18%);
-  --docs-radius: 0.5rem;
+  --docs-panel: #101010;
+  --docs-panel-header: #0d0d0d;
+  --docs-editor: #0b0b0b;
+  --docs-line: #1e1e1e;
+  --docs-line-strong: #2b2b2b;
+  --docs-radius: 0.75rem;
   --docs-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 
-  /* callout + method accents (muted, readable on black) */
+  /* callout + method accents (muted, readable on dark gray) */
   --color-fd-info: hsl(212 92% 64%);
   --color-fd-warning: hsl(38 92% 56%);
   --color-fd-error: hsl(357 90% 62%);
@@ -28,12 +29,12 @@
  * ------------------------------------------------------------------------- */
 
 .prose {
-  --tw-prose-body: var(--color-fd-muted-foreground);
+  --tw-prose-body: #b8b8b8;
   --tw-prose-headings: var(--color-fd-foreground);
   --tw-prose-links: var(--color-fd-foreground);
   --tw-prose-bold: var(--color-fd-foreground);
   --tw-prose-counters: var(--color-fd-muted-foreground);
-  --tw-prose-bullets: hsl(0 0% 30%);
+  --tw-prose-bullets: #666666;
   --tw-prose-hr: var(--docs-line);
   --tw-prose-quotes: var(--color-fd-foreground);
   --tw-prose-th-borders: var(--docs-line);
@@ -45,12 +46,15 @@
 .prose :where(p, li) {
   line-height: 1.75;
 }
+.prose :where(p, li):not(:where(.not-prose *, [data-card] *)) {
+  color: var(--tw-prose-body);
+}
 
-/* Section headings: tight tracking, dashed rule above h2 like the website sections. */
+/* Section headings: tight tracking, thin rule above h2 like the website sections. */
 .prose > h2 {
   margin-top: 2.5rem;
   padding-top: 1.75rem;
-  border-top: 1px dashed var(--docs-line);
+  border-top: 1px solid var(--docs-line);
   font-size: 1.375rem;
   font-weight: 500;
   letter-spacing: -0.03em;
@@ -68,7 +72,7 @@
   font-size: 1.125rem;
 }
 .prose :where(h1, h2, h3, h4, h5, h6) svg {
-  color: hsl(0 0% 40%);
+  color: #8a8a8a;
 }
 
 /* Links: underline with a soft hairline, solid on hover. */
@@ -76,7 +80,7 @@
   color: var(--color-fd-foreground);
   font-weight: 450;
   text-decoration-line: underline;
-  text-decoration-color: hsl(0 0% 98% / 0.3);
+  text-decoration-color: rgb(250 250 250 / 0.3);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.15s;
@@ -91,24 +95,24 @@
 }
 
 .prose :where(ul > li)::marker {
-  color: hsl(0 0% 32%);
+  color: #666666;
 }
 .prose :where(ol > li)::marker {
   font-family: var(--docs-mono);
   font-size: 0.8em;
-  color: hsl(0 0% 45%);
+  color: #8a8a8a;
 }
 
 .prose :where(hr):not(:where(.not-prose *)) {
-  border-top: 1px dashed var(--docs-line);
+  border-top: 1px solid var(--docs-line);
 }
 
 /* Inline code: hairline chip, mono, same as the blog. */
 .prose :where(:not(pre) > code):not(:where(.not-prose *, [data-docs-code] *)) {
   padding: 0.1em 0.4em;
-  border: 1px solid hsl(0 0% 15%);
+  border: 1px solid var(--docs-line);
   border-radius: 0.25rem;
-  background: hsl(0 0% 4%);
+  background: var(--color-fd-muted);
   color: var(--color-fd-foreground);
   font-family: var(--docs-mono);
   font-size: 0.84em;
@@ -121,11 +125,12 @@
   content: none;
 }
 
-/* Blockquote: left rule on a dark panel (blog style). */
+/* Blockquote: rounded panel. */
 .prose :where(blockquote):not(:where(.not-prose *)) {
   margin-block: 1.5rem;
   padding: 0.75rem 1.25rem;
-  border-inline-start: 2px solid hsl(0 0% 98% / 0.4);
+  border: 1px solid var(--docs-line);
+  border-radius: var(--docs-radius);
   background: var(--docs-panel);
   color: hsl(0 0% 85%);
   font-style: normal;
@@ -142,7 +147,7 @@
 figure.shiki {
   border-radius: var(--docs-radius);
   border: 1px solid var(--docs-line);
-  background: hsl(0 0% 2.4%);
+  background: var(--docs-editor);
   box-shadow: none;
 }
 .prose figure.shiki:not([data-docs-code] figure, [role="tabpanel"] figure) {
@@ -157,9 +162,8 @@ figure.shiki > div:first-child:has(> figcaption) {
   color: var(--color-fd-muted-foreground);
 }
 figure.shiki figcaption {
-  font-family: var(--docs-mono);
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 /* file-name titles (```ts title="vite.config.ts") keep their case */
@@ -172,14 +176,14 @@ figure.shiki[data-title] figcaption {
   display: inline-flex;
   width: 0.875rem;
   height: 0.875rem;
-  color: hsl(0 0% 45%);
+  color: #8a8a8a;
 }
 .docs-code-icon svg {
   width: 100%;
   height: 100%;
 }
 
-/* copy button: square hairline like the website CopyButton */
+/* copy button: same as the website CopyButton */
 figure.shiki button[aria-live="polite"] {
   width: 1.75rem;
   height: 1.75rem;
@@ -190,7 +194,7 @@ figure.shiki button[aria-live="polite"] {
 }
 figure.shiki button[aria-live="polite"]:hover {
   border-color: var(--docs-line-strong);
-  background: hsl(0 0% 8%);
+  background: var(--color-fd-accent);
   color: var(--color-fd-foreground);
 }
 figure.shiki button[aria-live="polite"][data-checked] {
@@ -216,8 +220,8 @@ figure.shiki .line {
   padding-inline: 1rem;
 }
 figure.shiki .highlighted {
-  background: hsl(0 0% 98% / 0.05);
-  box-shadow: inset 2px 0 0 hsl(0 0% 98% / 0.5);
+  background: rgb(250 250 250 / 0.05);
+  box-shadow: inset 2px 0 0 rgb(250 250 250 / 0.5);
 }
 
 /* Code block tabs (```bash tab="npm") */
@@ -266,10 +270,9 @@ div[style*="--callout-color"] > div:last-child {
 }
 div[style*="--callout-color"] > div:last-child::before {
   content: "Note";
-  font-family: var(--docs-mono);
   font-size: 10.5px;
   line-height: 1rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--callout-color);
   margin-top: 0.25rem;
@@ -308,13 +311,15 @@ div[style*="--callout-color"] figure.shiki {
   margin-block: 1.5rem;
 }
 .prose [role="tablist"] {
-  gap: 1.25rem;
-  padding-inline: 1rem;
+  gap: 0.25rem;
+  padding: 0.375rem;
   border-bottom: 1px solid var(--docs-line);
 }
 .prose [role="tablist"] > button[role="tab"] {
-  margin-bottom: -1px;
-  padding-block: 0.625rem;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
   font-size: 13px;
   font-weight: 450;
   color: var(--color-fd-muted-foreground);
@@ -325,11 +330,12 @@ div[style*="--callout-color"] figure.shiki {
 .prose [role="tablist"] > button[role="tab"][data-active],
 .prose [role="tablist"] > button[role="tab"][aria-selected="true"] {
   color: var(--color-fd-foreground);
-  border-color: var(--color-fd-foreground);
+  background: var(--color-fd-background);
+  border-color: var(--docs-line);
 }
 .prose [role="tabpanel"] {
   border-radius: 0 0 var(--docs-radius) var(--docs-radius);
-  background: hsl(0 0% 1.5%);
+  background: transparent;
   font-size: 14.5px;
 }
 
@@ -340,15 +346,8 @@ div[style*="--callout-color"] figure.shiki {
 .prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *),
 .prose div[data-card] {
   position: relative;
-  border: 1px solid var(--docs-line);
   border-radius: var(--docs-radius);
-  background: var(--docs-panel);
   padding: 1rem 1.125rem;
-  transition: border-color 0.15s, background-color 0.15s;
-}
-.prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *):hover {
-  border-color: var(--docs-line-strong);
-  background: hsl(0 0% 6%);
 }
 .prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *)::after {
   content: "→";
@@ -357,7 +356,7 @@ div[style*="--callout-color"] figure.shiki {
   right: 1rem;
   font-family: var(--docs-mono);
   font-size: 13px;
-  color: hsl(0 0% 40%);
+  color: #8a8a8a;
   transition: transform 0.15s, color 0.15s;
 }
 .prose a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > *):hover::after {
@@ -366,8 +365,8 @@ div[style*="--callout-color"] figure.shiki {
 }
 .prose [data-card] > div:first-child:has(svg) {
   border-radius: 0.375rem;
-  border-color: var(--docs-line);
-  background: hsl(0 0% 7%);
+  border-color: var(--docs-line-strong);
+  background: var(--color-fd-accent);
   box-shadow: none;
 }
 .prose [data-card] h3 {
@@ -378,11 +377,11 @@ div[style*="--callout-color"] figure.shiki {
 }
 
 /* ---------------------------------------------------------------------------
- * Steps — mono numbered squares on a dashed rail
+ * Steps — numbered squares on a rail
  * ------------------------------------------------------------------------- */
 
 .fd-steps {
-  border-inline-start: 1px dashed var(--docs-line-strong);
+  border-inline-start: 1px solid var(--docs-line-strong);
 }
 .fd-step::before {
   content: counter(step, decimal-leading-zero);
@@ -424,7 +423,6 @@ div[style*="--callout-color"] figure.shiki {
 }
 .prose .docs-table th {
   padding: 0.625rem 1rem;
-  font-family: var(--docs-mono);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.08em;
@@ -447,7 +445,7 @@ div[style*="--callout-color"] figure.shiki {
   transition: background-color 0.15s;
 }
 .prose .docs-table tbody tr:hover {
-  background: hsl(0 0% 3%);
+  background: rgb(255 255 255 / 0.02);
 }
 
 /* ---------------------------------------------------------------------------
@@ -463,11 +461,10 @@ div[style*="--callout-color"] figure.shiki {
   margin-block: 1.75rem;
 }
 .prose :where(figcaption):not(:where(.shiki *)) {
-  font-family: var(--docs-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: hsl(0 0% 45%);
+  color: #8a8a8a;
 }
 /* zoomed image overlay */
 [data-rmiz-modal-overlay="visible"] {
@@ -497,20 +494,18 @@ div[style*="--callout-color"] figure.shiki {
   gap: 0.5rem;
   height: 2rem;
   padding-inline: 0.75rem;
-  border: 1px solid var(--docs-line);
-  border-radius: 0.375rem;
+  border: 1px solid var(--docs-line-strong);
+  border-radius: 0.5rem;
   background: var(--docs-panel);
   color: var(--color-fd-muted-foreground);
-  font-family: var(--docs-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
   transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
 .docs-page-action:hover {
   border-color: var(--docs-line-strong);
-  background: hsl(0 0% 7%);
+  background: var(--color-fd-accent);
   color: var(--color-fd-foreground);
 }
 .docs-page-action[data-checked] {
@@ -533,12 +528,12 @@ div[style*="--callout-color"] figure.shiki {
  * OpenAPI reference (fumadocs-openapi)
  * ------------------------------------------------------------------------- */
 
-/* Same, tighter radius on every Fumadocs panel inside the page */
+/* Same radius on every Fumadocs panel inside the page */
 #nd-page :is(.rounded-xl, .rounded-2xl):not(button) {
   border-radius: var(--docs-radius);
 }
 
-/* HTTP method badges: compact mono pill tinted with the method color */
+/* HTTP method badges: compact pill tinted with the method color */
 #nd-page span.font-mono.font-medium:is(
     .text-green-600,
     .text-blue-600,
@@ -582,10 +577,9 @@ div[style*="--callout-color"] figure.shiki {
 
 /* section headings inside an operation (Authorization, Request Body, Response Body…) */
 #nd-page .gap-24.\@container h3 {
-  font-family: var(--docs-mono);
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-fd-muted-foreground);
 }
@@ -593,12 +587,12 @@ div[style*="--callout-color"] figure.shiki {
   color: inherit;
 }
 
-/* operation separators: dashed rule between endpoints */
+/* operation separators: thin rule between endpoints */
 #nd-page .gap-24.\@container {
   gap: 4rem;
 }
 #nd-page .gap-24.\@container > div + div {
-  border-top: 1px dashed var(--docs-line);
+  border-top: 1px solid var(--docs-line);
   padding-top: 4rem;
 }
 
@@ -631,7 +625,7 @@ div[style*="--callout-color"] figure.shiki {
  * Integration hero (Dokploy ⟷ provider) — connector line with a moving pulse
  * ------------------------------------------------------------------------- */
 .integration-link {
-  background-image: linear-gradient(90deg, var(--color-fd-border) 50%, transparent 50%);
+  background-image: linear-gradient(90deg, rgb(255 255 255 / 0.3) 50%, transparent 50%);
   background-size: 8px 1px;
 }
 .integration-pulse {
@@ -644,4 +638,13 @@ div[style*="--callout-color"] figure.shiki {
 }
 @media (prefers-reduced-motion: reduce) {
   .integration-pulse { animation: none; opacity: 0; }
+}
+
+#nd-page [role="tabpanel"] > figure.shiki:only-child,
+#nd-page .prose-no-margin > .border.bg-fd-card > figure.shiki {
+  border: 0;
+  border-radius: 0;
+}
+#nd-page .prose-no-margin > .border.bg-fd-card > figure.shiki {
+  margin-block: 0;
 }

@@ -38,6 +38,8 @@ const config = {
 				input: "hsl(var(--input))",
 				ring: "hsl(var(--ring))",
 				background: "hsl(var(--background))",
+				sidebar: "hsl(var(--sidebar))",
+				field: "rgb(255 255 255 / 0.04)",
 				foreground: "hsl(var(--foreground))",
 				primary: {
 					DEFAULT: "hsl(var(--primary))",
@@ -95,22 +97,6 @@ const config = {
 						transform: "translateY(calc(-100% - var(--gap)))",
 					},
 				},
-				"accordion-down": {
-					from: {
-						height: "0",
-					},
-					to: {
-						height: "var(--radix-accordion-content-height)",
-					},
-				},
-				"accordion-up": {
-					from: {
-						height: "var(--radix-accordion-content-height)",
-					},
-					to: {
-						height: "0",
-					},
-				},
 				"shiny-text": {
 					"0%, 90%, 100%": {
 						"background-position": "calc(-100% - var(--shiny-width)) 0",
@@ -134,8 +120,6 @@ const config = {
 				},
 			},
 			animation: {
-				"accordion-down": "accordion-down 0.2s ease-out",
-				"accordion-up": "accordion-up 0.2s ease-out",
 				"shiny-text": "shiny-text 8s infinite",
 				marquee: "marquee var(--duration) linear infinite",
 				"marquee-vertical": "marquee-vertical var(--duration) linear infinite",

@@ -3,8 +3,7 @@ import { Header } from "@/components/Header";
 import { NotFound } from "@/components/NotFound";
 import { ThirdPartyScripts } from "@/components/analitycs/third-party-scripts";
 import { notFoundHead } from "@/lib/seo";
-import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
-import lexendLatin from "@fontsource-variable/lexend/files/lexend-latin-wght-normal.woff2?url";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
 import {
 	HeadContent,
 	Outlet,
@@ -38,13 +37,6 @@ export const Route = createRootRoute({
 				type: "font/woff2",
 				crossOrigin: "anonymous",
 			},
-			{
-				rel: "preload",
-				href: lexendLatin,
-				as: "font",
-				type: "font/woff2",
-				crossOrigin: "anonymous",
-			},
 			{ rel: "stylesheet", href: fontsCss },
 			{ rel: "stylesheet", href: tailwindCss },
 			{ rel: "stylesheet", href: photoViewCss },
@@ -66,7 +58,9 @@ function RootDocument({ children }: { children: ReactNode }) {
 			<body className="bg-background">
 				<div className="flex h-full flex-col">
 					<Header />
-					{children}
+					<div className="relative z-10 flex flex-col border-b border-border bg-background">
+						{children}
+					</div>
 					<Footer />
 				</div>
 				<ThirdPartyScripts />

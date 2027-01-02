@@ -1,13 +1,12 @@
-import { Container } from "@/components/Container";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
-import {
-	Accordion,
-	AccordionContent,
-	AccordionItem,
-	AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import Link from "@/components/ui/link";
+import { CallToAction } from "@/components/CallToAction";
+import { Action } from "@/components/page/Action";
+import { FaqSection } from "@/components/page/FaqSection";
+import { FeatureGrid } from "@/components/page/FeatureGrid";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
+import { WideShot } from "@/components/page/Shot";
+import { Split } from "@/components/page/Split";
+import { SpecTable } from "@/components/page/Tables";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -25,7 +24,6 @@ import {
 	History,
 	Layers,
 	LayoutDashboard,
-	LayoutTemplate,
 	Unlock,
 	Webhook,
 	Workflow,
@@ -135,9 +133,9 @@ const comparisonRows = [
 const competitors = ["Dokploy", "Coolify", "Dokku", "Vercel", "Heroku"];
 
 const statusIcon = {
-	yes: <CheckCircle2 className="size-4 flex-shrink-0 text-emerald-500" />,
-	warn: <AlertTriangle className="size-4 flex-shrink-0 text-amber-500/80" />,
-	no: <XCircle className="size-4 flex-shrink-0 text-red-500/80" />,
+	yes: <CheckCircle2 className="mt-0.5 size-4 flex-none text-emerald-500" />,
+	warn: <AlertTriangle className="mt-0.5 size-4 flex-none text-amber-500/80" />,
+	no: <XCircle className="mt-0.5 size-4 flex-none text-red-500/80" />,
 } as const;
 
 const automationFeatures = [
@@ -321,258 +319,71 @@ const faqs = [
 
 function DeploymentPlatformLandingPage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
-				<div className="absolute inset-0">
-					<HeroBackdrop />
-				</div>
-				<Container className="relative">
-					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-							The Ultimate Application Deployment Platform
-						</h1>
-						<p className="mt-6 text-balance text-lg text-muted-foreground">
-							Deploy any type of application, including AI, with our
-							straightforward solution. Benefit from multiple build types,
-							Docker Compose support, and our native Git integration.
-						</p>
-						<div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-							<Button asChild>
-								<Link href="/contact">Contact Sales</Link>
-							</Button>
-							<Button variant="outline" asChild>
-								<Link
-									href="https://app.dokploy.com/register"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									Get Started
-								</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Professional features for every developer */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Professional features for every developer
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Take advantage of flexible features that empower everyone, no
-							matter your build strategy or the size of your team.
-						</p>
-					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
-						{professionalFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-4 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Dokploy vs. the competition */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Dokploy vs. the competition
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Learn why so many development teams are choosing Dokploy.
-						</p>
-					</div>
-
-					<div className="mx-auto mt-16 max-w-6xl overflow-x-auto rounded-xl border border-border">
-						<table className="w-full min-w-[820px] border-collapse text-left text-sm">
-							<thead>
-								<tr className="bg-card text-[13px] text-muted-foreground">
-									<th className="px-4 py-3 font-medium text-muted-foreground">
-										Comparison point
-									</th>
-									{competitors.map((name) => (
-										<th
-											key={name}
-											className={
-												name === "Dokploy"
-													? "px-4 py-3 font-medium text-foreground"
-													: "px-4 py-3 font-medium text-muted-foreground"
-											}
-										>
-											{name}
-										</th>
-									))}
-								</tr>
-							</thead>
-							<tbody>
-								{comparisonRows.map((row) => (
-									<tr
-										key={row.point}
-										className="border-t border-border align-top"
-									>
-										<th className="px-4 py-3 text-left font-medium text-foreground">
-											{row.point}
-										</th>
-										{row.values.map((value, i) => (
-											<td
-												key={`${row.point}-${competitors[i]}`}
-												className={
-													i === 0
-														? "bg-card/60 px-4 py-3 text-muted-foreground"
-														: "px-4 py-3 text-muted-foreground"
-												}
-											>
-												<div className="flex items-start gap-2">
-													{statusIcon[value.status as keyof typeof statusIcon]}
-													<span>{value.text}</span>
-												</div>
-											</td>
-										))}
-									</tr>
-								))}
-							</tbody>
-						</table>
-					</div>
-				</Container>
-			</section>
-
-			{/* Automate deployments and test changes */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Automate deployments and test changes
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Keep application deployments hands-off, while still staying in
-							control of what ships and when.
-						</p>
-					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
-						{automationFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-4 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Hundreds of templates to get started */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-3xl text-center">
-						<div className="mx-auto mb-6 flex size-10 items-center justify-center rounded-lg border border-border text-muted-foreground">
-							<LayoutTemplate className="size-5" />
-						</div>
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Hundreds of templates to get started
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Deploy popular open-source apps in one click with Dokploy
-							Templates, a ready-to-run library of pre-configured apps you can
-							deploy fast, without rebuilding the same stack from scratch.
-						</p>
-						<div className="mt-10">
-							<Button asChild>
-								<Link
-									href="https://templates.dokploy.com"
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									Browse templates
-								</Link>
-							</Button>
-						</div>
-					</div>
-				</Container>
-			</section>
-
-			{/* Everything you need in a deployment platform */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Everything you need in a deployment platform
-						</h2>
-						<p className="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
-							Dokploy is the software deployment platform for shipping anything
-							from a single service to a full multi-container stack.
-						</p>
-					</div>
-					<div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
-						{platformFeatures.map((feature) => (
-							<div
-								key={feature.title}
-								className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="mb-4 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground">
-									<feature.icon className="size-4" />
-								</div>
-								<h3 className="text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{feature.title}
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* FAQs */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Application deployment FAQs
-						</h2>
-					</div>
-					<Accordion
-						type="single"
-						collapsible
-						className="mx-auto mt-12 w-full max-w-3xl"
-					>
-						{faqs.map((faq, index) => (
-							<AccordionItem value={`faq-${index}`} key={faq.question}>
-								<AccordionTrigger className="text-left text-foreground">
-									{faq.question}
-								</AccordionTrigger>
-								<AccordionContent>{faq.answer}</AccordionContent>
-							</AccordionItem>
-						))}
-					</Accordion>
-				</Container>
-			</section>
-		</div>
+		<>
+			<PageHero
+				title="The Ultimate Application Deployment Platform"
+				description="Deploy any type of application, including AI, with our straightforward solution. Benefit from multiple build types, Docker Compose support, and our native Git integration."
+				actions={
+					<>
+						<Action href="/contact">Contact Sales</Action>
+						<Action href="https://app.dokploy.com/register" variant="outline">
+							Get Started
+						</Action>
+					</>
+				}
+				footer={
+					<WideShot
+						priority
+						src="/images/dokploy-provider-settings.webp"
+						alt="Dokploy application settings with the connected Git repository and autodeploy"
+					/>
+				}
+			/>
+			<Section
+				title="Professional features for every developer"
+				description="Take advantage of flexible features that empower everyone, no matter your build strategy or the size of your team."
+			>
+				<FeatureGrid cards items={professionalFeatures} />
+			</Section>
+			<Section
+				title="Dokploy vs. the competition"
+				description="Learn why so many development teams are choosing Dokploy."
+			>
+				<SpecTable
+					columns={["Comparison point", ...competitors]}
+					rows={comparisonRows.map((row) => [
+						row.point,
+						...row.values.map((value) => (
+							<span key={value.text} className="flex items-start gap-2">
+								{statusIcon[value.status as keyof typeof statusIcon]}
+								<span>{value.text}</span>
+							</span>
+						)),
+					])}
+				/>
+			</Section>
+			<Section
+				title="Automate deployments and test changes"
+				description="Keep application deployments hands-off, while still staying in control of what ships and when."
+			>
+				<FeatureGrid items={automationFeatures} />
+			</Section>
+			<Split
+				title="Hundreds of templates to get started"
+				description="Deploy popular open-source apps in one click with Dokploy Templates, a ready-to-run library of pre-configured apps you can deploy fast, without rebuilding the same stack from scratch."
+				action={
+					<Action href="https://templates.dokploy.com">Browse templates</Action>
+				}
+				image={{ src: "/templates.webp", alt: "Dokploy template catalog" }}
+			/>
+			<Section
+				title="Everything you need in a deployment platform"
+				description="Dokploy is the software deployment platform for shipping anything from a single service to a full multi-container stack."
+			>
+				<FeatureGrid cards items={platformFeatures} />
+			</Section>
+			<FaqSection title="Application deployment FAQs" items={faqs} />
+			<CallToAction />
+		</>
 	);
 }

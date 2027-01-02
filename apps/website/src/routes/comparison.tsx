@@ -1,11 +1,11 @@
 import { CallToAction } from "@/components/CallToAction";
-import { Container } from "@/components/Container";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
-import { Button } from "@/components/ui/button";
-import Link from "@/components/ui/link";
+import { Action } from "@/components/page/Action";
+import { FeatureGrid } from "@/components/page/FeatureGrid";
+import { PageHero } from "@/components/page/PageHero";
+import { Section } from "@/components/page/Section";
 import { type Metadata, buildHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
-import { Activity, ArrowRight, Gauge, GitBranch, Users } from "lucide-react";
+import { Activity, Gauge, GitBranch, Users } from "lucide-react";
 
 const metadata: Metadata = {
 	title: "Dokploy vs. Other PaaS: Comparison Pages",
@@ -98,92 +98,29 @@ const whyDokploy = [
 
 function ComparisonPage() {
 	return (
-		<div className="min-h-screen bg-background">
-			{/* Hero Section */}
-			<section className="relative overflow-hidden border-b border-border bg-background py-24 sm:py-32">
-				<div className="absolute inset-0">
-					<HeroBackdrop />
-				</div>
-				<Container className="relative z-10">
-					<div className="mx-auto max-w-4xl text-center">
-						<h1 className="text-balance text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl lg:text-6xl">
-							Dokploy vs.
-						</h1>
-						<p className="mt-6 text-pretty text-lg text-muted-foreground">
-							Read our comparison pages to discover why so many people are
-							choosing Dokploy.
-						</p>
-
-						<Button size="lg" className="mt-10" asChild>
-							<Link
-								href="https://app.dokploy.com/register"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								Get started
-							</Link>
-						</Button>
-					</div>
-				</Container>
-			</section>
-
-			{/* Competitor comparison cards */}
-			<section className="border-b border-border py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto grid max-w-5xl gap-4 sm:grid-cols-2">
-						{competitors.map((competitor) => (
-							<Link
-								key={competitor.name}
-								href={competitor.href}
-								className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-input"
-							>
-								<div className="flex items-center justify-between">
-									<h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
-										Dokploy vs. {competitor.name}
-									</h2>
-									<ArrowRight className="size-4 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-foreground" />
-								</div>
-								<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-									{competitor.description}
-								</p>
-							</Link>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Why Dokploy is the best PaaS solution */}
-			<section className="border-b border-border bg-background py-24 sm:py-32">
-				<Container>
-					<div className="mx-auto max-w-2xl text-center">
-						<h2 className="text-balance text-3xl font-semibold tracking-[-0.035em] text-foreground sm:text-4xl">
-							Why Dokploy is the best PaaS solution for scaling teams
-						</h2>
-					</div>
-
-					<div className="mx-auto mt-14 grid max-w-6xl grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
-						{whyDokploy.map((item) => (
-							<div
-								key={item.title}
-								className="group bg-background p-8 transition-colors hover:bg-card"
-							>
-								<div className="mb-5 flex size-8 items-center justify-center rounded-md border border-border text-muted-foreground transition-colors group-hover:border-input group-hover:text-foreground">
-									<item.icon className="size-4" />
-								</div>
-								<h3 className="mb-2 text-[15px] font-medium tracking-[-0.01em] text-foreground">
-									{item.title}
-								</h3>
-								<p className="text-sm leading-relaxed text-muted-foreground">
-									{item.description}
-								</p>
-							</div>
-						))}
-					</div>
-				</Container>
-			</section>
-
-			{/* Final CTA */}
+		<>
+			<PageHero
+				title="Dokploy vs."
+				description="Read our comparison pages to discover why so many people are choosing Dokploy."
+				actions={
+					<Action href="https://app.dokploy.com/register">Get started</Action>
+				}
+				footer={
+					<FeatureGrid
+						columns={4}
+						heading="h2"
+						items={competitors.map(({ name, href, description }) => ({
+							title: `Dokploy vs. ${name}`,
+							href,
+							description,
+						}))}
+					/>
+				}
+			/>
+			<Section title="Why Dokploy is the best PaaS solution for scaling teams">
+				<FeatureGrid items={whyDokploy} columns={2} />
+			</Section>
 			<CallToAction />
-		</div>
+		</>
 	);
 }

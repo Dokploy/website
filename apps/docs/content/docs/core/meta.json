@@ -1,6 +1,6 @@
 {
 	"title": "Core",
-	"description": "Essential guides for deploying and managing applications, databases, and server configurations",
+	"description": "Deploy and run your apps",
 	"icon": "Package",
 	"root": true,
 	"pages": [

@@ -1,96 +1,44 @@
 "use client";
 
-import { ArrowUpRight, HandCoins, Users } from "lucide-react";
-import React, { useEffect, useState } from "react";
-import { useId } from "react";
-import {
-	LandingHeading,
-	LandingSection,
-	SectionBg,
-} from "./landing/primitives";
+import { useProjectStats } from "@/lib/hooks/use-project-stats";
+import { HandCoins, Users } from "lucide-react";
+import { Section } from "./page/Section";
 import NumberTicker from "./ui/number-ticker";
 
-const defaultStats = {
-	githubStars: 38000,
-	dockerDownloads: 16000000,
-	contributors: 200,
-	sponsors: 50,
-};
-
 export function StatsSection() {
-	const [githubStars, setGithubStars] = useState(defaultStats.githubStars);
-	const [dockerDownloads, setDockerDownloads] = useState(
-		defaultStats.dockerDownloads,
-	);
-	const [contributors, setContributors] = useState(defaultStats.contributors);
-
-	useEffect(() => {
-		const fetchStats = async () => {
-			const [starsRes, dockerRes, contribRes] = await Promise.allSettled([
-				fetch("/api/github-stars?owner=dokploy&repo=dokploy"),
-				fetch("/api/docker-stats"),
-				fetch("/api/github-contributors"),
-			]);
-
-			if (starsRes.status === "fulfilled" && starsRes.value.ok) {
-				const data = await starsRes.value.json();
-				setGithubStars(data.stargazers_count);
-			}
-
-			if (dockerRes.status === "fulfilled" && dockerRes.value.ok) {
-				const data = await dockerRes.value.json();
-				setDockerDownloads(data.pull_count);
-			}
-
-			if (contribRes.status === "fulfilled" && contribRes.value.ok) {
-				const data = await contribRes.value.json();
-				setContributors(data.contributors_count);
-			}
-		};
-
-		fetchStats();
-	}, []);
+	const stats = useProjectStats();
 
 	return (
-		<LandingSection bg={<SectionBg pattern="diag" accent="#fb923c" />}>
-			<LandingHeading
-				label="Stats"
-				accent="#fb923c"
-				title="Stats You Didn't Ask For (But Secretly Love to See)"
-				description="Just a few numbers to show we're not completely making this up. Turns out, Dokploy has actually helped a few people—who knew?"
-			/>
-			<div className="mt-14 grid grid-cols-1 border border-border bg-[#0a0a0a] sm:grid-cols-2 lg:grid-cols-4">
-				{getGrid({ githubStars, dockerDownloads, contributors }).map(
-					(feature, i) => (
-						<a
-							key={feature.title}
-							href={feature.href}
-							target="_blank"
-							rel="noopener noreferrer"
-							className={`group relative flex flex-col p-6 transition-colors hover:bg-[#111] ${i > 0 ? "border-t border-border sm:border-t-0 " : ""}${i % 2 === 1 ? "sm:border-l " : ""}${i === 2 ? "sm:border-t lg:border-l lg:border-t-0 " : ""}${i === 3 ? "sm:border-t lg:border-t-0" : ""}`}
-						>
-							<div className="flex items-start justify-between">
-								<span className="flex size-9 items-center justify-center rounded-md border border-border text-muted-foreground [&_svg]:size-4 [&_svg]:fill-current [&_svg]:stroke-current">
-									{feature.icon}
-								</span>
-								<ArrowUpRight className="size-4 text-muted-foreground/50 transition-colors group-hover:text-foreground" />
-							</div>
-							<p className="mt-6 whitespace-nowrap text-3xl font-medium tabular-nums tracking-[-0.045em] text-foreground xl:text-[34px]">
-								<NumberTicker value={feature.value} />
-								{feature.suffix}
-							</p>
-							<p className="mt-1 text-sm font-medium text-muted-foreground">
-								{feature.title}
-							</p>
-						</a>
-					),
-				)}
+		<Section
+			center
+			label="Stats"
+			title="Stats You Didn't Ask For (But Secretly Love to See)"
+			description="Just a few numbers to show we're not completely making this up. Turns out, Dokploy has actually helped a few people—who knew?"
+		>
+			<div className="grid grid-cols-2 gap-y-12 px-5 pb-20 sm:px-6 sm:pb-28 lg:grid-cols-4 lg:px-8">
+				{getGrid(stats).map((item) => (
+					<a
+						key={item.title}
+						href={item.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="group flex flex-col items-center border-input outline-none even:border-l focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring lg:[&:not(:first-child)]:border-l"
+					>
+						<p className="whitespace-nowrap text-[44px] font-medium tabular-nums leading-none tracking-[-0.045em] text-foreground sm:text-6xl">
+							<NumberTicker value={item.value} />
+							{item.suffix}
+						</p>
+						<p className="mt-4 flex items-center gap-2 text-center text-sm text-muted-foreground transition-colors group-hover:text-foreground [&_svg]:size-4 [&_svg]:flex-none [&_svg]:fill-current max-sm:[&_svg]:hidden">
+							{item.icon}
+							{item.title}
+						</p>
+					</a>
+				))}
 			</div>
-		</LandingSection>
+		</Section>
 	);
 }
 
-/** Rounds a count down for display: 39,133 → 39 + "k+", 17,498,860 → 17 + "M+". */
 function compact(n: number): { value: number; suffix: string } {
 	if (n >= 1_000_000) return { value: Math.floor(n / 1_000_000), suffix: "M+" };
 	if (n >= 1_000) return { value: Math.floor(n / 1_000), suffix: "k+" };
@@ -101,11 +49,8 @@ function getGrid({
 	githubStars,
 	dockerDownloads,
 	contributors,
-}: {
-	githubStars: number;
-	dockerDownloads: number;
-	contributors: number;
-}) {
+	sponsors,
+}: ReturnType<typeof useProjectStats>) {
 	return [
 		{
 			title: "GitHub stars",
@@ -136,96 +81,8 @@ function getGrid({
 		{
 			title: "Sponsors",
 			href: "https://github.com/sponsors/Siumauricio",
-			...compact(defaultStats.sponsors),
+			...compact(sponsors),
 			icon: <HandCoins className="!fill-none" />,
 		},
 	];
-}
-
-// Seeded PRNG so the server and client render identical squares (no hydration
-// mismatch) and generated pairs never repeat (unique React keys).
-function generatePattern(seed: number) {
-	let state = seed * 747796405 + 2891336453;
-	const random = () => {
-		state = (state * 1664525 + 1013904223) % 4294967296;
-		return state / 4294967296;
-	};
-	const squares: number[][] = [];
-	const used = new Set<string>();
-	while (squares.length < 5) {
-		const x = Math.floor(random() * 4) + 7;
-		const y = Math.floor(random() * 6) + 1;
-		if (!used.has(`${x}-${y}`)) {
-			used.add(`${x}-${y}`);
-			squares.push([x, y]);
-		}
-	}
-	return squares;
-}
-
-export const Grid = ({
-	pattern,
-	size,
-	seed = 1,
-}: {
-	pattern?: number[][];
-	size?: number;
-	seed?: number;
-}) => {
-	const p = pattern ?? generatePattern(seed);
-	return (
-		<div className="pointer-events-none absolute left-1/2 top-0  -ml-20 -mt-2 h-full w-full [mask-image:linear-gradient(white,transparent)]">
-			<div className="absolute inset-0 bg-gradient-to-r  from-zinc-900/30 to-zinc-900/30 opacity-100 [mask-image:radial-gradient(farthest-side_at_top,white,transparent)]">
-				<GridPattern
-					width={size ?? 20}
-					height={size ?? 20}
-					x="-12"
-					y="4"
-					squares={p}
-					className="absolute inset-0 h-full w-full  fill-white/10 stroke-white/10 mix-blend-overlay  "
-				/>
-			</div>
-		</div>
-	);
-};
-
-export function GridPattern({ width, height, x, y, squares, ...props }: any) {
-	const patternId = useId();
-
-	return (
-		<svg aria-hidden="true" {...props}>
-			<defs>
-				<pattern
-					id={patternId}
-					width={width}
-					height={height}
-					patternUnits="userSpaceOnUse"
-					x={x}
-					y={y}
-				>
-					<path d={`M.5 ${height}V.5H${width}`} fill="none" />
-				</pattern>
-			</defs>
-			<rect
-				width="100%"
-				height="100%"
-				strokeWidth={0}
-				fill={`url(#${patternId})`}
-			/>
-			{squares && (
-				<svg x={x} y={y} className="overflow-visible">
-					{squares.map(([x, y]: any, index: number) => (
-						<rect
-							strokeWidth="0"
-							key={`${x}-${y}-${index}`}
-							width={width + 1}
-							height={height + 1}
-							x={x * width}
-							y={y * height}
-						/>
-					))}
-				</svg>
-			)}
-		</svg>
-	);
 }

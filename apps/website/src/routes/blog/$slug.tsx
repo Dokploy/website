@@ -3,10 +3,13 @@ import { CodeBlock } from "@/components/blog/CodeBlock";
 import { H1, H2, H3 } from "@/components/blog/Headings";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { ZoomableImage } from "@/components/blog/ZoomableImage";
+import { CellGrid } from "@/components/page/FeatureGrid";
+import { INSET, PageShell } from "@/components/page/Frame";
 import Link from "@/components/ui/link";
 import { getPostCanonicalUrl } from "@/lib/ghost";
 import { SITE_URL, buildHead, notFoundHead } from "@/lib/seo";
 import { fetchBlogPost } from "@/lib/server-fns";
+import { cn } from "@/lib/utils";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import type React from "react";
 import ReactMarkdown from "react-markdown";
@@ -78,7 +81,10 @@ function BlogPostPage() {
 		h2: H2,
 		h3: H3,
 		p: ({ node, children, ...props }) => (
-			<p className="mb-6 text-[17px] leading-[1.8] text-neutral-300" {...props}>
+			<p
+				className="mb-6 text-[17px] leading-[1.8] text-foreground/85"
+				{...props}
+			>
 				{children}
 			</p>
 		),
@@ -93,13 +99,13 @@ function BlogPostPage() {
 		),
 		ul: ({ node, ...props }) => (
 			<ul
-				className="mb-6 list-disc space-y-2 pl-5 text-neutral-300 marker:text-neutral-600"
+				className="mb-6 list-disc space-y-2 pl-5 text-foreground/85 marker:text-muted-foreground/70"
 				{...props}
 			/>
 		),
 		ol: ({ node, ...props }) => (
 			<ol
-				className="mb-6 list-decimal space-y-2 pl-5 text-neutral-300 marker:font-mono marker:text-sm marker:text-neutral-500"
+				className="mb-6 list-decimal space-y-2 pl-5 text-foreground/85 marker:font-mono marker:text-sm marker:text-muted-foreground"
 				{...props}
 			/>
 		),
@@ -108,18 +114,18 @@ function BlogPostPage() {
 		),
 		blockquote: ({ node, ...props }) => (
 			<blockquote
-				className="my-8 border-l-2 border-white/40 bg-[#0a0a0a] py-4 pl-5 pr-5 text-[17px] text-neutral-200 [&_p]:mb-0"
+				className="my-8 border-l-2 border-white/40 bg-card py-4 pl-5 pr-5 text-[17px] text-foreground/85 [&_p]:mb-0"
 				{...props}
 			/>
 		),
 		table: ({ node, ...props }) => (
-			<div className="my-8 w-full overflow-x-auto border border-border">
+			<div className="my-8 w-full overflow-x-auto rounded-xl border border-border">
 				<table className="w-full border-collapse" {...props} />
 			</div>
 		),
 		thead: ({ node, ...props }) => (
 			<thead
-				className="border-b border-border bg-[#0a0a0a] font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground"
+				className="border-b border-border bg-card text-[11px] uppercase tracking-[0.08em] text-muted-foreground"
 				{...props}
 			/>
 		),
@@ -127,14 +133,14 @@ function BlogPostPage() {
 			<tbody className="divide-y divide-border" {...props} />
 		),
 		tr: ({ node, ...props }) => (
-			<tr className="transition-colors hover:bg-[#0a0a0a]" {...props} />
+			<tr className="transition-colors hover:bg-muted" {...props} />
 		),
 		th: ({ node, ...props }) => (
 			<th className="px-4 py-3 text-left font-medium" {...props} />
 		),
 		td: ({ node, ...props }) => (
 			<td
-				className="px-4 py-3 align-top text-sm leading-relaxed text-neutral-300"
+				className="px-4 py-3 align-top text-sm leading-relaxed text-foreground/85"
 				{...props}
 			/>
 		),
@@ -142,7 +148,7 @@ function BlogPostPage() {
 			<ZoomableImage
 				src={typeof src === "string" ? src : ""}
 				alt={alt || ""}
-				className="mx-auto my-8 h-auto w-full border border-border"
+				className="mx-auto my-8 h-auto w-full rounded-xl border border-border"
 			/>
 		),
 		code: ({
@@ -156,7 +162,7 @@ function BlogPostPage() {
 		}) => {
 			if (inline || !className || !/language-(\w+)/.test(className)) {
 				return (
-					<code className="border border-[#262626] bg-[#0a0a0a] px-1.5 py-0.5 font-mono text-[13px] text-foreground">
+					<code className="rounded-md border border-input bg-card px-1.5 py-0.5 font-mono text-[13px] text-foreground">
 						{children}
 					</code>
 				);
@@ -175,13 +181,9 @@ function BlogPostPage() {
 	const authorName = author?.name || "Unknown Author";
 
 	return (
-		<div className="relative">
-			<div
-				aria-hidden
-				className="lp-scan pointer-events-none absolute inset-x-0 top-0 h-[560px]"
-			/>
-			<article className="relative mx-auto w-full max-w-[1200px] px-4 pb-24 sm:px-8 sm:pb-32">
-				<nav className="flex items-center gap-2 pt-12 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground sm:pt-16">
+		<PageShell>
+			<article className={cn("pb-20 sm:pb-28", INSET)}>
+				<nav className="flex items-center gap-2 pt-12 text-sm text-muted-foreground sm:pt-16">
 					<Link
 						href="/blog"
 						className="group inline-flex items-center gap-2 transition-colors hover:text-foreground"
@@ -193,10 +195,10 @@ function BlogPostPage() {
 					</Link>
 					{post.primary_tag && (
 						<>
-							<span className="text-neutral-700">/</span>
+							<span className="text-ring">/</span>
 							<Link
 								href={`/blog/tag/${post.primary_tag.slug}`}
-								className="text-neutral-300 transition-colors hover:text-foreground"
+								className="text-foreground/85 transition-colors hover:text-foreground"
 							>
 								{post.primary_tag.name}
 							</Link>
@@ -207,9 +209,9 @@ function BlogPostPage() {
 				<div className="mt-10 grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,760px)_minmax(0,1fr)]">
 					<div className="min-w-0">
 						<header className="flex flex-col gap-6 border-b border-border pb-10">
-							<div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground">
+							<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
 								<time dateTime={post.published_at}>{formattedDate}</time>
-								<span className="text-neutral-700">·</span>
+								<span className="text-ring">·</span>
 								<span>{post.reading_time} min read</span>
 							</div>
 							<h1 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.045em] text-foreground sm:text-[46px]">
@@ -225,7 +227,7 @@ function BlogPostPage() {
 									<img
 										src={author.profile_image}
 										alt=""
-										className="size-9 rounded-full object-cover shadow-[0_0_0_1px_#262626]"
+										className="size-9 rounded-full object-cover shadow-[0_0_0_1px_hsl(var(--input))]"
 									/>
 								)}
 								{author?.twitter ? (
@@ -246,7 +248,7 @@ function BlogPostPage() {
 						</header>
 
 						{post.feature_image && (
-							<div className="my-10 aspect-[16/9] overflow-hidden border border-border bg-[#0a0a0a]">
+							<div className="my-10 aspect-[16/9] overflow-hidden rounded-xl border border-border bg-card">
 								<ZoomableImage
 									src={post.feature_image}
 									alt={post.title}
@@ -271,30 +273,30 @@ function BlogPostPage() {
 						<footer className="mt-16 flex flex-col gap-6 border-t border-border pt-8">
 							{post.tags && post.tags.length > 0 && (
 								<div className="flex flex-wrap items-center gap-2">
-									<span className="mr-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+									<span className="mr-1 text-sm text-muted-foreground">
 										Tags
 									</span>
 									{post.tags.map((tag) => (
 										<Link
 											key={tag.id}
 											href={`/blog/tag/${tag.slug}`}
-											className="border border-[#262626] px-3 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-[#3a3a3a] hover:text-foreground"
+											className="rounded-full border border-border px-2.5 py-0.5 text-xs text-muted-foreground transition-colors hover:border-input hover:text-foreground"
 										>
 											{tag.name}
 										</Link>
 									))}
 								</div>
 							)}
-							<div className="flex items-center gap-4 border border-border bg-[#0a0a0a] p-5">
+							<div className="flex items-center gap-4 overflow-hidden rounded-xl border border-border bg-card p-5">
 								{author?.profile_image && (
 									<img
 										src={author.profile_image}
 										alt=""
-										className="size-12 rounded-full object-cover shadow-[0_0_0_1px_#262626]"
+										className="size-12 rounded-full object-cover shadow-[0_0_0_1px_hsl(var(--input))]"
 									/>
 								)}
 								<div className="flex min-w-0 flex-col gap-1">
-									<span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+									<span className="text-sm text-muted-foreground">
 										Written by
 									</span>
 									<span className="font-medium text-foreground">
@@ -322,37 +324,33 @@ function BlogPostPage() {
 						</div>
 					</aside>
 				</div>
-
-				{relatedPosts.length > 0 && (
-					<div className="mt-24 flex flex-col gap-8">
-						<div className="flex items-end justify-between gap-4">
-							<h2 className="text-2xl font-medium tracking-[-0.035em] text-foreground sm:text-3xl">
-								Related Posts
-							</h2>
-							<Link
-								href="/blog"
-								className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-							>
-								All posts →
-							</Link>
-						</div>
-						<div className="grid gap-px border border-border bg-border md:grid-cols-3">
-							{relatedPosts.map((relatedPost) => (
-								<BlogPostCard key={relatedPost.id} post={relatedPost} />
-							))}
-							{Array.from(
-								{ length: (3 - (relatedPosts.length % 3)) % 3 },
-								(_, i) => (
-									<div
-										key={`filler-${i}`}
-										className="hidden bg-background md:block"
-									/>
-								),
-							)}
-						</div>
-					</div>
-				)}
 			</article>
-		</div>
+
+			{relatedPosts.length > 0 && (
+				<section className="border-t border-border">
+					<div
+						className={cn(
+							"flex items-end justify-between gap-4 pb-6 pt-10 sm:pt-12",
+							INSET,
+						)}
+					>
+						<h2 className="text-2xl font-medium tracking-[-0.035em] text-foreground">
+							Related Posts
+						</h2>
+						<Link
+							href="/blog"
+							className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+						>
+							All posts →
+						</Link>
+					</div>
+					<CellGrid>
+						{relatedPosts.map((relatedPost) => (
+							<BlogPostCard key={relatedPost.id} post={relatedPost} />
+						))}
+					</CellGrid>
+				</section>
+			)}
+		</PageShell>
 	);
 }
