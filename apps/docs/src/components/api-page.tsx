@@ -1,3 +1,4 @@
+import { readySync } from "@/lib/preload-page";
 import { createIsomorphicFn, createServerFn } from "@tanstack/react-start";
 import type { Document } from "fumadocs-openapi";
 import { createOpenAPIPage } from "fumadocs-openapi/ui";
@@ -26,13 +27,15 @@ const loadDocument = createIsomorphicFn()
 	.client((id: string): Promise<Document> => {
 		let promise = cache.get(id);
 		if (!promise) {
-			promise = getDocument({ data: id }).then(
-				(text) => JSON.parse(text) as Document,
+			promise = readySync(
+				getDocument({ data: id }).then((text) => JSON.parse(text) as Document),
 			);
 			promise.catch(() => cache.delete(id));
 			cache.set(id, promise);
 		}
 		return promise;
 	});
+
+export const preloadDocument = () => loadDocument("./public/openapi.json");
 
 export const OpenAPIPage = createOpenAPIPage({ loadDocument });
